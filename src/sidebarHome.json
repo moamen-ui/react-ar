@@ -1,0 +1,118 @@
+{
+  "title": "وثائق React",
+  "path": "/",
+  "routes": [
+    {
+      "hasSectionHeader": true,
+      "sectionHeader": "ابدأ الآن"
+    },
+    {
+      "title": "بداية سريعة",
+      "path": "/learn"
+    },
+    {
+      "title": "التثبيت",
+      "path": "/learn/installation"
+    },
+    {
+      "title": "الإعداد",
+      "path": "/learn/setup"
+    },
+    {
+      "title": "مصرِّف React",
+      "path": "/learn/react-compiler"
+    },
+    {
+      "hasSectionHeader": true,
+      "sectionHeader": "تعلّم React"
+    },
+    {
+      "title": "وصف واجهات المستخدم (UI)",
+      "path": "/learn/describing-the-ui"
+    },
+    {
+      "title": "إضافة التفاعلية",
+      "path": "/learn/adding-interactivity"
+    },
+    {
+      "title": "إدارة الحالة",
+      "path": "/learn/managing-state"
+    },
+    {
+      "title": "مخارج الطوارئ (Escape Hatches)",
+      "path": "/learn/escape-hatches"
+    },
+    {
+      "hasSectionHeader": true,
+      "sectionHeader": "واجهة React"
+    },
+    {
+      "title": "الخطّافات",
+      "path": "/reference/react"
+    },
+    {
+      "title": "المكوّنات",
+      "path": "/reference/react/components"
+    },
+    {
+      "title": "الواجهات البرمجية",
+      "path": "/reference/react/apis"
+    },
+    {
+      "title": "الواجهات القديمة",
+      "path": "/reference/react/legacy"
+    },
+    {
+      "hasSectionHeader": true,
+      "sectionHeader": "واجهة React DOM"
+    },
+    {
+      "title": "المكوّنات",
+      "path": "/reference/react-dom/components"
+    },
+    {
+      "title": "الواجهات البرمجية",
+      "path": "/reference/react-dom"
+    },
+    {
+      "title": "واجهات العميل",
+      "path": "/reference/react-dom/client"
+    },
+    {
+      "title": "واجهات الخادم",
+      "path": "/reference/react-dom/server"
+    },
+    {
+      "hasSectionHeader": true,
+      "sectionHeader": "واجهة مصرِّف React"
+    },
+    {
+      "title": "الإعدادات",
+      "path": "/reference/react-compiler/configuration"
+    },
+    {
+      "title": "التوجيهات",
+      "path": "/reference/react-compiler/directives"
+    },
+    {
+      "title": "تصريف المكتبات",
+      "path": "/reference/react-compiler/compiling-libraries"
+    },
+    {
+      "hasSectionHeader": true,
+      "sectionHeader": "شارك"
+    },
+    {
+      "title": "مجتمع React",
+      "path": "/community"
+    },
+    {
+      "hasSectionHeader": true,
+      "sectionHeader": "ابقَ على اطلاع"
+    },
+    {
+      "title": "مدونة React",
+      "path": "/blog"
+    }
+  ]
+}

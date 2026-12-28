@@ -1,0 +1,74 @@
+---
+title: شكر وتقدير
+---
+
+<Intro>
+
+أنشأ [Jordan Walke](https://github.com/jordwalke) مكتبة React في الأصل. واليوم يعمل عليها [فريق متفرغ بدوام كامل](/community/team)، إضافةً إلى أكثر من ألف [مساهم في المصدر المفتوح.](https://github.com/react/react/graphs/contributors)
+
+</Intro>
+
+## مساهمون سابقون {/*past-contributors*/}
+
+نود أن نشكر عددًا من الأشخاص الذين قدّموا مساهمات كبيرة في React وتوثيقه فيما مضى، وساعدوا في صيانتهما على مر السنين:
+
+* [Almero Steyn](https://github.com/AlmeroSteyn)
+* [Andreas Svensson](https://github.com/syranide)
+* [Alex Krolick](https://github.com/alexkrolick)
+* [Alexey Pyltsyn](https://github.com/lex111)
+* [Andrey Lunyov](https://github.com/alunyov)
+* [Brandon Dail](https://github.com/aweary)
+* [Brian Vaughn](https://github.com/bvaughn)
+* [Caleb Meredith](https://github.com/calebmer)
+* [Chang Yan](https://github.com/cyan33)
+* [Cheng Lou](https://github.com/chenglou)
+* [Christoph Nakazawa](https://github.com/cpojer)
+* [Christopher Chedeau](https://github.com/vjeux)
+* [Clement Hoang](https://github.com/clemmy)
+* [Dave McCabe](https://github.com/davidmccabe)
+* [Dominic Gannaway](https://github.com/trueadm)
+* [Flarnie Marchan](https://github.com/flarnie)
+* [Jason Quense](https://github.com/jquense)
+* [Jesse Beach](https://github.com/jessebeach)
+* [Jessica Franco](https://github.com/Jessidhia)
+* [Jim Sproch](https://github.com/jimfb)
+* [Josh Duck](https://github.com/joshduck)
+* [Joe Critchley](https://github.com/joecritch)
+* [Jeff Morrison](https://github.com/jeffmo)
+* [Luna Ruan](https://github.com/lunaruan)
+* [Luna Wei](https://github.com/lunaleaps)
+* [Noah Lemen](https://github.com/noahlemen)
+* [Kathryn Middleton](https://github.com/kmiddleton14)
+* [Keyan Zhang](https://github.com/keyz)
+* [Marco Salazar](https://github.com/salazarm)
+* [Mengdi Chen](https://github.com/mondaychen)
+* [Nat Alison](https://github.com/tesseralis)
+* [Nathan Hunzaker](https://github.com/nhunzaker)
+* [Nicolas Gallagher](https://github.com/necolas)
+* [Paul O'Shannessy](https://github.com/zpao)
+* [Pete Hunt](https://github.com/petehunt)
+* [Philipp Spiess](https://github.com/philipp-spiess)
+* [Rachel Nabors](https://github.com/rachelnabors)
+* [Robert Zhang](https://github.com/robertzhidealx)
+* [Samuel Susla](https://github.com/sammy-SC)
+* [Sander Spies](https://github.com/sanderspies)
+* [Sasha Aickin](https://github.com/aickin)
+* [Sathya Gunasekaran](https://github.com/gsathya)
+* [Sophia Shoemaker](https://github.com/mrscobbler)
+* [Sunil Pai](https://github.com/threepointone)
+* [Tianyu Yao](https://github.com/)
+* [Tim Yung](https://github.com/yungsters)
+* [Xuan Huang](https://github.com/huxpro)
+
+هذه القائمة ليست شاملة.
+
+نود أن نخص بالشكر [Tom Occhino](https://github.com/tomocchino) و[Adam Wolff](https://github.com/wolffiex) على توجيههما ودعمهما على مر السنين. ونشكر أيضًا جميع المتطوعين الذين [ترجموا React إلى لغات أخرى.](https://translations.react.dev/)
+
+## شكر إضافي {/*additional-thanks*/}
+
+إضافةً إلى ذلك، نحن ممتنون لكل من:
+
+* [Jeff Barczewski](https://github.com/jeffbski) لسماحه لنا باستخدام اسم الحزمة `react` على npm
+* [Christopher Aue](https://christopheraue.net/) لإتاحته لنا استخدام اسم النطاق reactjs.com واسم المستخدم [@reactjs](https://twitter.com/reactjs) على Twitter
+* [ProjectMoon](https://github.com/ProjectMoon) لإتاحته لنا استخدام اسم الحزمة [flux](https://www.npmjs.com/package/flux) على npm
+* Shane Anderson لسماحه لنا باستخدام المنظمة [react](https://github.com/react) على GitHub

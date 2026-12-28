@@ -1,0 +1,239 @@
+{
+  "title": "تعلّم React",
+  "path": "/learn",
+  "routes": [
+    {
+      "hasSectionHeader": true,
+      "sectionHeader": "ابدأ الآن"
+    },
+    {
+      "title": "بداية سريعة",
+      "path": "/learn",
+      "routes": [
+        {
+          "title": "شرح تطبيقي لتنفيذ لعبة تيك تاك توو X-O",
+          "path": "/learn/tutorial-tic-tac-toe"
+        },
+        {
+          "title": "التفكير على طريقة React",
+          "path": "/learn/thinking-in-react"
+        }
+      ]
+    },
+    {
+      "title": "التثبيت",
+      "path": "/learn/installation",
+      "routes": [
+        {
+          "title": "إنشاء تطبيق React",
+          "path": "/learn/creating-a-react-app"
+        },
+        {
+          "title": "بناء تطبيق React من الصفر",
+          "path": "/learn/build-a-react-app-from-scratch"
+        },
+        {
+          "title": "إضافة React إلى مشروع موجود بالفعل",
+          "path": "/learn/add-react-to-an-existing-project"
+        }
+      ]
+    },
+    {
+      "title": "الإعداد",
+      "path": "/learn/setup",
+      "routes": [
+        {
+          "title": "تجهيز محرر الأكواد",
+          "path": "/learn/editor-setup"
+        },
+        {
+          "title": "استخدام TypeScript",
+          "path": "/learn/typescript"
+        },
+        {
+          "title": "أدوات مطوري React",
+          "path": "/learn/react-developer-tools"
+        }
+      ]
+    },
+    {
+      "title": "مصرِّف React",
+      "path": "/learn/react-compiler",
+      "canary": true,
+      "routes": [
+        {
+          "title": "مقدمة",
+          "path": "/learn/react-compiler/introduction"
+        },
+        {
+          "title": "التثبيت",
+          "path": "/learn/react-compiler/installation"
+        },
+        {
+          "title": "الاعتماد التدريجي",
+          "path": "/learn/react-compiler/incremental-adoption"
+        },
+        {
+          "title": "تصحيح الأخطاء واستكشافها وإصلاحها",
+          "path": "/learn/react-compiler/debugging"
+        }
+      ]
+    },
+    {
+      "hasSectionHeader": true,
+      "sectionHeader": "تعلّم React"
+    },
+    {
+      "title": "وصف واجهات المستخدم (UI)",
+      "tags": [],
+      "path": "/learn/describing-the-ui",
+      "routes": [
+        {
+          "title": "مكوّنك الأول",
+          "path": "/learn/your-first-component"
+        },
+        {
+          "title": "استيراد وتصدير المكونات",
+          "path": "/learn/importing-and-exporting-components"
+        },
+        {
+          "title": "كتابة ترميز البناء بـ JSX",
+          "path": "/learn/writing-markup-with-jsx"
+        },
+        {
+          "title": "JavaScript في JSX باستخدام الأقواس المنحنية",
+          "path": "/learn/javascript-in-jsx-with-curly-braces"
+        },
+        {
+          "title": "تمرير الخصائص إلى مكوّن",
+          "path": "/learn/passing-props-to-a-component"
+        },
+        {
+          "title": "التصيير الشرطي",
+          "path": "/learn/conditional-rendering"
+        },
+        {
+          "title": "تصيير القوائم",
+          "path": "/learn/rendering-lists"
+        },
+        {
+          "title": "الحفاظ على نقاء المكوّنات",
+          "path": "/learn/keeping-components-pure"
+        },
+        {
+          "title": "فهم واجهتك كشجرة",
+          "path": "/learn/understanding-your-ui-as-a-tree"
+        }
+      ]
+    },
+    {
+      "title": "إضافة التفاعلية",
+      "path": "/learn/adding-interactivity",
+      "tags": [],
+      "routes": [
+        {
+          "title": "الاستجابة للأحداث",
+          "path": "/learn/responding-to-events"
+        },
+        {
+          "title": "الحالة: ذاكرة المكوّن",
+          "path": "/learn/state-a-components-memory"
+        },
+        {
+          "title": "التصيير والتأكيد",
+          "path": "/learn/render-and-commit"
+        },
+        {
+          "title": "الحالة كلقطة",
+          "path": "/learn/state-as-a-snapshot"
+        },
+        {
+          "title": "وضع سلسلة من تحديثات الحالة في قائمة الانتظار",
+          "path": "/learn/queueing-a-series-of-state-updates"
+        },
+        {
+          "title": "تحديث الكائنات في الحالة",
+          "path": "/learn/updating-objects-in-state"
+        },
+        {
+          "title": "تحديث المصفوفات في الحالة",
+          "path": "/learn/updating-arrays-in-state"
+        }
+      ]
+    },
+    {
+      "title": "إدارة الحالة",
+      "path": "/learn/managing-state",
+      "tags": ["intermediate"],
+      "routes": [
+        {
+          "title": "الاستجابة للمدخلات باستخدام الحالة",
+          "path": "/learn/reacting-to-input-with-state"
+        },
+        {
+          "title": "اختيار بنية الحالة",
+          "path": "/learn/choosing-the-state-structure"
+        },
+        {
+          "title": "مشاركة الحالة بين المكوّنات",
+          "path": "/learn/sharing-state-between-components"
+        },
+        {
+          "title": "الحفاظ على الحالة وإعادة ضبطها",
+          "path": "/learn/preserving-and-resetting-state"
+        },
+        {
+          "title": "استخراج منطق الحالة إلى مخفِّض (Reducer)",
+          "path": "/learn/extracting-state-logic-into-a-reducer"
+        },
+        {
+          "title": "تمرير البيانات بعمق باستخدام السياق",
+          "path": "/learn/passing-data-deeply-with-context"
+        },
+        {
+          "title": "التوسّع باستخدام المخفِّض والسياق",
+          "path": "/learn/scaling-up-with-reducer-and-context"
+        }
+      ]
+    },
+    {
+      "title": "مخارج الطوارئ (Escape Hatches)",
+      "path": "/learn/escape-hatches",
+      "tags": ["advanced"],
+      "routes": [
+        {
+          "title": "الإشارة إلى القيم باستخدام المراجع",
+          "path": "/learn/referencing-values-with-refs"
+        },
+        {
+          "title": "التعامل مع DOM باستخدام المراجع",
+          "path": "/learn/manipulating-the-dom-with-refs"
+        },
+        {
+          "title": "المزامنة باستخدام التأثيرات",
+          "path": "/learn/synchronizing-with-effects"
+        },
+        {
+          "title": "قد لا تحتاج إلى تأثير (Effect)",
+          "path": "/learn/you-might-not-need-an-effect"
+        },
+        {
+          "title": "دورة حياة التأثيرات التفاعلية",
+          "path": "/learn/lifecycle-of-reactive-effects"
+        },
+        {
+          "title": "فصل الأحداث عن التأثيرات",
+          "path": "/learn/separating-events-from-effects"
+        },
+        {
+          "title": "إزالة تبعيات التأثير",
+          "path": "/learn/removing-effect-dependencies"
+        },
+        {
+          "title": "إعادة استخدام المنطق باستخدام الخطّافات المخصصة",
+          "path": "/learn/reusing-logic-with-custom-hooks"
+        }
+      ]
+    }
+  ]
+}

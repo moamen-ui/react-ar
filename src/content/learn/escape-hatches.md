@@ -1,0 +1,842 @@
+---
+title: مخارج الطوارئ (Escape Hatches)
+---
+
+<Intro>
+
+قد تحتاج بعض مكوّناتك (components) إلى التحكم في أنظمة خارج React والتزامن معها. فمثلًا، قد تحتاج إلى إعطاء التركيز لحقل إدخال باستخدام واجهة المتصفح البرمجية، أو إلى تشغيل مشغّل فيديو مبني بدون React وإيقافه مؤقتًا، أو إلى الاتصال بخادم بعيد والاستماع إلى رسائله. في هذا الفصل ستتعلم مخارج الطوارئ (escape hatches) التي تتيح لك «الخروج» من React والاتصال بأنظمة خارجية. ينبغي ألّا يعتمد معظم منطق تطبيقك وتدفق بياناته على هذه الميزات.
+
+</Intro>
+
+<YouWillLearn isChapter={true}>
+
+* [كيف «تتذكر» معلومة دون إعادة التصيير](/learn/referencing-values-with-refs)
+* [كيف تصل إلى عناصر DOM التي يديرها React](/learn/manipulating-the-dom-with-refs)
+* [كيف تزامن المكوّنات مع الأنظمة الخارجية](/learn/synchronizing-with-effects)
+* [كيف تزيل التأثيرات (Effects) غير الضرورية من مكوّناتك](/learn/you-might-not-need-an-effect)
+* [كيف تختلف دورة حياة التأثير عن دورة حياة المكوّن](/learn/lifecycle-of-reactive-effects)
+* [كيف تمنع بعض القيم من إعادة تشغيل التأثيرات](/learn/separating-events-from-effects)
+* [كيف تقلل عدد مرات إعادة تشغيل تأثيرك](/learn/removing-effect-dependencies)
+* [كيف تشارك المنطق بين المكوّنات](/learn/reusing-logic-with-custom-hooks)
+
+</YouWillLearn>
+
+## الإشارة إلى القيم باستخدام المراجع {/*referencing-values-with-refs*/}
+
+عندما تريد أن «يتذكر» مكوّن معلومة ما، لكنك لا تريد أن [تُطلق هذه المعلومة عمليات تصيير جديدة](/learn/render-and-commit)، يمكنك استخدام *مرجع (ref)*:
+
+```js
+const ref = useRef(0);
+```
+
+مثل الحالة، يحتفظ React بالمراجع بين عمليات إعادة التصيير. لكن ضبط الحالة يعيد تصيير المكوّن، أما تغيير المرجع فلا! يمكنك الوصول إلى القيمة الحالية لذلك المرجع عبر الخاصية `ref.current`.
+
+<Sandpack>
+
+```js
+import { useRef } from 'react';
+
+export default function Counter() {
+  let ref = useRef(0);
+
+  function handleClick() {
+    ref.current = ref.current + 1;
+    alert('You clicked ' + ref.current + ' times!');
+  }
+
+  return (
+    <button onClick={handleClick}>
+      Click me!
+    </button>
+  );
+}
+```
+
+</Sandpack>
+
+المرجع يشبه جيبًا سريًا في مكوّنك لا يتتبعه React. فمثلًا، يمكنك استخدام المراجع لتخزين [معرّفات المؤقتات (timeout IDs)](https://developer.mozilla.org/en-US/docs/Web/API/setTimeout#return_value) و[عناصر DOM](https://developer.mozilla.org/en-US/docs/Web/API/Element) وغيرها من الكائنات التي لا تؤثر في مخرجات تصيير المكوّن.
+
+<LearnMore path="/learn/referencing-values-with-refs">
+
+اقرأ **[الإشارة إلى القيم باستخدام المراجع](/learn/referencing-values-with-refs)** لتتعلم كيف تستخدم المراجع لتذكّر المعلومات.
+
+</LearnMore>
+
+## التعامل مع DOM باستخدام المراجع {/*manipulating-the-dom-with-refs*/}
+
+يحدّث React الـ DOM تلقائيًا ليطابق مخرجات التصيير، ولذلك لن تحتاج مكوّناتك كثيرًا إلى التعامل معها مباشرةً. لكنك قد تحتاج أحيانًا إلى الوصول إلى عناصر DOM التي يديرها React، مثلًا لإعطاء التركيز لعقدة، أو التمرير إليها، أو قياس حجمها وموضعها. لا توجد طريقة مدمجة في React لفعل ذلك، لذا ستحتاج إلى مرجع (ref) لعقدة DOM. فمثلًا، سيعطي النقر على الزر التركيز للحقل باستخدام مرجع:
+
+<Sandpack>
+
+```js
+import { useRef } from 'react';
+
+export default function Form() {
+  const inputRef = useRef(null);
+
+  function handleClick() {
+    inputRef.current.focus();
+  }
+
+  return (
+    <>
+      <input ref={inputRef} />
+      <button onClick={handleClick}>
+        Focus the input
+      </button>
+    </>
+  );
+}
+```
+
+</Sandpack>
+
+<LearnMore path="/learn/manipulating-the-dom-with-refs">
+
+اقرأ **[التعامل مع DOM باستخدام المراجع](/learn/manipulating-the-dom-with-refs)** لتتعلم كيف تصل إلى عناصر DOM التي يديرها React.
+
+</LearnMore>
+
+## المزامنة باستخدام التأثيرات {/*synchronizing-with-effects*/}
+
+تحتاج بعض المكوّنات إلى المزامنة مع أنظمة خارجية. فمثلًا، قد تريد التحكم في مكوّن ليس من React بناءً على حالة React (state)، أو إنشاء اتصال بخادم، أو إرسال سجل تحليلات عندما يظهر مكوّن على الشاشة. وعلى خلاف معالجات الأحداث التي تتيح لك التعامل مع أحداث محددة، تتيح لك *التأثيرات (Effects)* تشغيل شيفرة بعد التصيير. استخدمها لمزامنة مكوّنك مع نظام خارج React.
+
+اضغط Play/Pause عدة مرات وشاهد كيف يبقى مشغّل الفيديو متزامنًا مع قيمة الخاصية `isPlaying`:
+
+<Sandpack>
+
+```js
+import { useState, useRef, useEffect } from 'react';
+
+function VideoPlayer({ src, isPlaying }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (isPlaying) {
+      ref.current.play();
+    } else {
+      ref.current.pause();
+    }
+  }, [isPlaying]);
+
+  return <video ref={ref} src={src} loop playsInline />;
+}
+
+export default function App() {
+  const [isPlaying, setIsPlaying] = useState(false);
+  return (
+    <>
+      <button onClick={() => setIsPlaying(!isPlaying)}>
+        {isPlaying ? 'Pause' : 'Play'}
+      </button>
+      <VideoPlayer
+        isPlaying={isPlaying}
+        src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      />
+    </>
+  );
+}
+```
+
+```css
+button { display: block; margin-bottom: 20px; }
+video { width: 250px; }
+```
+
+</Sandpack>
+
+كما أن تأثيرات كثيرة «تنظّف» ما تخلّفه وراءها. فمثلًا، ينبغي أن يُرجع التأثير الذي ينشئ اتصالًا بخادم دردشة *دالة تنظيف* تخبر React كيف تفصل مكوّنك عن ذلك الخادم:
+
+<Sandpack>
+
+```js
+import { useState, useEffect } from 'react';
+import { createConnection } from './chat.js';
+
+export default function ChatRoom() {
+  useEffect(() => {
+    const connection = createConnection();
+    connection.connect();
+    return () => connection.disconnect();
+  }, []);
+  return <h1>Welcome to the chat!</h1>;
+}
+```
+
+```js src/chat.js
+export function createConnection() {
+  // A real implementation would actually connect to the server
+  return {
+    connect() {
+      console.log('✅ Connecting...');
+    },
+    disconnect() {
+      console.log('❌ Disconnected.');
+    }
+  };
+}
+```
+
+```css
+input { display: block; margin-bottom: 20px; }
+```
+
+</Sandpack>
+
+في بيئة التطوير، سيشغّل React تأثيرك وينظّفه فورًا مرة إضافية. لهذا ترى `"✅ Connecting..."` تُطبع مرتين. يضمن هذا ألّا تنسى كتابة دالة التنظيف.
+
+<LearnMore path="/learn/synchronizing-with-effects">
+
+اقرأ **[المزامنة باستخدام التأثيرات](/learn/synchronizing-with-effects)** لتتعلم كيف تزامن المكوّنات مع الأنظمة الخارجية.
+
+</LearnMore>
+
+## قد لا تحتاج إلى تأثير {/*you-might-not-need-an-effect*/}
+
+التأثيرات مخرج طوارئ من نموذج React. فهي تتيح لك «الخروج» من React ومزامنة مكوّناتك مع نظام خارجي. وإذا لم يكن هناك نظام خارجي (مثلًا، إذا أردت تحديث حالة مكوّن عندما تتغير بعض الخصائص أو الحالة)، فلا ينبغي أن تحتاج إلى تأثير. إن إزالة التأثيرات غير الضرورية تجعل شيفرتك أسهل في المتابعة، وأسرع في التشغيل، وأقل عرضة للأخطاء.
+
+هناك حالتان شائعتان لا تحتاج فيهما إلى التأثيرات:
+- **لا تحتاج إلى التأثيرات لتحويل البيانات قبل التصيير.**
+- **لا تحتاج إلى التأثيرات للتعامل مع أحداث المستخدم.**
+
+فمثلًا، لا تحتاج إلى تأثير لتعديل حالة ما بناءً على حالة أخرى:
+
+```js {expectedErrors: {'react-compiler': [8]}} {5-9}
+function Form() {
+  const [firstName, setFirstName] = useState('Taylor');
+  const [lastName, setLastName] = useState('Swift');
+
+  // 🔴 Avoid: redundant state and unnecessary Effect
+  const [fullName, setFullName] = useState('');
+  useEffect(() => {
+    setFullName(firstName + ' ' + lastName);
+  }, [firstName, lastName]);
+  // ...
+}
+```
+
+بدلًا من ذلك، احسب أكبر قدر ممكن من القيم أثناء التصيير:
+
+```js {4-5}
+function Form() {
+  const [firstName, setFirstName] = useState('Taylor');
+  const [lastName, setLastName] = useState('Swift');
+  // ✅ Good: calculated during rendering
+  const fullName = firstName + ' ' + lastName;
+  // ...
+}
+```
+
+لكنك *تحتاج* إلى التأثيرات للمزامنة مع الأنظمة الخارجية.
+
+<LearnMore path="/learn/you-might-not-need-an-effect">
+
+اقرأ **[قد لا تحتاج إلى تأثير](/learn/you-might-not-need-an-effect)** لتتعلم كيف تزيل التأثيرات غير الضرورية.
+
+</LearnMore>
+
+## دورة حياة التأثيرات التفاعلية {/*lifecycle-of-reactive-effects*/}
+
+للتأثيرات دورة حياة تختلف عن دورة حياة المكوّنات. فقد يُركَّب المكوّن (mount) أو يُحدَّث أو يُزال (unmount). أما التأثير فلا يستطيع سوى أمرين: أن يبدأ مزامنة شيء ما، ثم يوقف مزامنته لاحقًا. وقد تتكرر هذه الدورة عدة مرات إذا كان تأثيرك يعتمد على خصائص وحالة تتغير بمرور الوقت.
+
+يعتمد هذا التأثير على قيمة الخاصية `roomId`. الخصائص *قيم تفاعلية*، أي أنها قد تتغير عند إعادة التصيير. لاحظ أن التأثير *يعيد المزامنة* (ويعيد الاتصال بالخادم) إذا تغيرت `roomId`:
+
+<Sandpack>
+
+```js
+import { useState, useEffect } from 'react';
+import { createConnection } from './chat.js';
+
+const serverUrl = 'https://localhost:1234';
+
+function ChatRoom({ roomId }) {
+  useEffect(() => {
+    const connection = createConnection(serverUrl, roomId);
+    connection.connect();
+    return () => connection.disconnect();
+  }, [roomId]);
+
+  return <h1>Welcome to the {roomId} room!</h1>;
+}
+
+export default function App() {
+  const [roomId, setRoomId] = useState('general');
+  return (
+    <>
+      <label>
+        Choose the chat room:{' '}
+        <select
+          value={roomId}
+          onChange={e => setRoomId(e.target.value)}
+        >
+          <option value="general">general</option>
+          <option value="travel">travel</option>
+          <option value="music">music</option>
+        </select>
+      </label>
+      <hr />
+      <ChatRoom roomId={roomId} />
+    </>
+  );
+}
+```
+
+```js src/chat.js
+export function createConnection(serverUrl, roomId) {
+  // A real implementation would actually connect to the server
+  return {
+    connect() {
+      console.log('✅ Connecting to "' + roomId + '" room at ' + serverUrl + '...');
+    },
+    disconnect() {
+      console.log('❌ Disconnected from "' + roomId + '" room at ' + serverUrl);
+    }
+  };
+}
+```
+
+```css
+input { display: block; margin-bottom: 20px; }
+button { margin-left: 10px; }
+```
+
+</Sandpack>
+
+يوفر React قاعدة في أداة الفحص (linter) للتحقق من أنك حدّدت تبعيات (dependencies) تأثيرك بشكل صحيح. فإذا نسيت تحديد `roomId` في قائمة التبعيات في المثال أعلاه، فستكتشف أداة الفحص هذا الخطأ تلقائيًا.
+
+<LearnMore path="/learn/lifecycle-of-reactive-effects">
+
+اقرأ **[دورة حياة التأثيرات التفاعلية](/learn/lifecycle-of-reactive-effects)** لتتعلم كيف تختلف دورة حياة التأثير عن دورة حياة المكوّن.
+
+</LearnMore>
+
+## فصل الأحداث عن التأثيرات {/*separating-events-from-effects*/}
+
+لا يُعاد تشغيل معالجات الأحداث إلا عندما تكرر التفاعل نفسه. أما التأثيرات، فعلى خلاف معالجات الأحداث، تعيد المزامنة إذا اختلفت أي من القيم التي تقرؤها، مثل الخصائص أو الحالة، عمّا كانت عليه في التصيير السابق. وأحيانًا تريد مزيجًا من السلوكين: تأثيرًا يُعاد تشغيله استجابةً لبعض القيم دون غيرها.
+
+كل الشيفرة داخل التأثيرات *تفاعلية.* أي أنها ستعمل مجددًا إذا تغيرت قيمة تفاعلية تقرؤها بسبب إعادة تصيير. فمثلًا، سيعيد هذا التأثير الاتصال بالدردشة إذا تغيّرت `roomId` أو `theme`:
+
+<Sandpack>
+
+```json package.json hidden
+{
+  "dependencies": {
+    "react": "latest",
+    "react-dom": "latest",
+    "react-scripts": "latest",
+    "toastify-js": "1.12.0"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test --env=jsdom",
+    "eject": "react-scripts eject"
+  }
+}
+```
+
+```js
+import { useState, useEffect } from 'react';
+import { createConnection, sendMessage } from './chat.js';
+import { showNotification } from './notifications.js';
+
+const serverUrl = 'https://localhost:1234';
+
+function ChatRoom({ roomId, theme }) {
+  useEffect(() => {
+    const connection = createConnection(serverUrl, roomId);
+    connection.on('connected', () => {
+      showNotification('Connected!', theme);
+    });
+    connection.connect();
+    return () => connection.disconnect();
+  }, [roomId, theme]);
+
+  return <h1>Welcome to the {roomId} room!</h1>
+}
+
+export default function App() {
+  const [roomId, setRoomId] = useState('general');
+  const [isDark, setIsDark] = useState(false);
+  return (
+    <>
+      <label>
+        Choose the chat room:{' '}
+        <select
+          value={roomId}
+          onChange={e => setRoomId(e.target.value)}
+        >
+          <option value="general">general</option>
+          <option value="travel">travel</option>
+          <option value="music">music</option>
+        </select>
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          checked={isDark}
+          onChange={e => setIsDark(e.target.checked)}
+        />
+        Use dark theme
+      </label>
+      <hr />
+      <ChatRoom
+        roomId={roomId}
+        theme={isDark ? 'dark' : 'light'}
+      />
+    </>
+  );
+}
+```
+
+```js src/chat.js
+export function createConnection(serverUrl, roomId) {
+  // A real implementation would actually connect to the server
+  let connectedCallback;
+  let timeout;
+  return {
+    connect() {
+      timeout = setTimeout(() => {
+        if (connectedCallback) {
+          connectedCallback();
+        }
+      }, 100);
+    },
+    on(event, callback) {
+      if (connectedCallback) {
+        throw Error('Cannot add the handler twice.');
+      }
+      if (event !== 'connected') {
+        throw Error('Only "connected" event is supported.');
+      }
+      connectedCallback = callback;
+    },
+    disconnect() {
+      clearTimeout(timeout);
+    }
+  };
+}
+```
+
+```js src/notifications.js
+import Toastify from 'toastify-js';
+import 'toastify-js/src/toastify.css';
+
+export function showNotification(message, theme) {
+  Toastify({
+    text: message,
+    duration: 2000,
+    gravity: 'top',
+    position: 'right',
+    style: {
+      background: theme === 'dark' ? 'black' : 'white',
+      color: theme === 'dark' ? 'white' : 'black',
+    },
+  }).showToast();
+}
+```
+
+```css
+label { display: block; margin-top: 10px; }
+```
+
+</Sandpack>
+
+هذا ليس مثاليًا. أنت تريد إعادة الاتصال بالدردشة فقط إذا تغيرت `roomId`. فتبديل `theme` ينبغي ألّا يعيد الاتصال بالدردشة! انقل الشيفرة التي تقرأ `theme` خارج تأثيرك إلى *حدث التأثير (Effect Event)*:
+
+<Sandpack>
+
+```json package.json hidden
+{
+  "dependencies": {
+    "react": "latest",
+    "react-dom": "latest",
+    "react-scripts": "latest",
+    "toastify-js": "1.12.0"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test --env=jsdom",
+    "eject": "react-scripts eject"
+  }
+}
+```
+
+```js
+import { useState, useEffect } from 'react';
+import { useEffectEvent } from 'react';
+import { createConnection, sendMessage } from './chat.js';
+import { showNotification } from './notifications.js';
+
+const serverUrl = 'https://localhost:1234';
+
+function ChatRoom({ roomId, theme }) {
+  const onConnected = useEffectEvent(() => {
+    showNotification('Connected!', theme);
+  });
+
+  useEffect(() => {
+    const connection = createConnection(serverUrl, roomId);
+    connection.on('connected', () => {
+      onConnected();
+    });
+    connection.connect();
+    return () => connection.disconnect();
+  }, [roomId]);
+
+  return <h1>Welcome to the {roomId} room!</h1>
+}
+
+export default function App() {
+  const [roomId, setRoomId] = useState('general');
+  const [isDark, setIsDark] = useState(false);
+  return (
+    <>
+      <label>
+        Choose the chat room:{' '}
+        <select
+          value={roomId}
+          onChange={e => setRoomId(e.target.value)}
+        >
+          <option value="general">general</option>
+          <option value="travel">travel</option>
+          <option value="music">music</option>
+        </select>
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          checked={isDark}
+          onChange={e => setIsDark(e.target.checked)}
+        />
+        Use dark theme
+      </label>
+      <hr />
+      <ChatRoom
+        roomId={roomId}
+        theme={isDark ? 'dark' : 'light'}
+      />
+    </>
+  );
+}
+```
+
+```js src/chat.js
+export function createConnection(serverUrl, roomId) {
+  // A real implementation would actually connect to the server
+  let connectedCallback;
+  let timeout;
+  return {
+    connect() {
+      timeout = setTimeout(() => {
+        if (connectedCallback) {
+          connectedCallback();
+        }
+      }, 100);
+    },
+    on(event, callback) {
+      if (connectedCallback) {
+        throw Error('Cannot add the handler twice.');
+      }
+      if (event !== 'connected') {
+        throw Error('Only "connected" event is supported.');
+      }
+      connectedCallback = callback;
+    },
+    disconnect() {
+      clearTimeout(timeout);
+    }
+  };
+}
+```
+
+```js src/notifications.js hidden
+import Toastify from 'toastify-js';
+import 'toastify-js/src/toastify.css';
+
+export function showNotification(message, theme) {
+  Toastify({
+    text: message,
+    duration: 2000,
+    gravity: 'top',
+    position: 'right',
+    style: {
+      background: theme === 'dark' ? 'black' : 'white',
+      color: theme === 'dark' ? 'white' : 'black',
+    },
+  }).showToast();
+}
+```
+
+```css
+label { display: block; margin-top: 10px; }
+```
+
+</Sandpack>
+
+الشيفرة داخل أحداث التأثير ليست تفاعلية، ولذلك لم يعد تغيير `theme` يجعل تأثيرك يعيد الاتصال.
+
+<LearnMore path="/learn/separating-events-from-effects">
+
+اقرأ **[فصل الأحداث عن التأثيرات](/learn/separating-events-from-effects)** لتتعلم كيف تمنع بعض القيم من إعادة تشغيل التأثيرات.
+
+</LearnMore>
+
+## إزالة تبعيات التأثير {/*removing-effect-dependencies*/}
+
+عندما تكتب تأثيرًا، ستتحقق أداة الفحص من أنك أدرجت في قائمة تبعيات التأثير كل قيمة تفاعلية (مثل الخصائص والحالة) يقرؤها التأثير. يضمن هذا بقاء تأثيرك متزامنًا مع أحدث خصائص مكوّنك وحالته. وقد تتسبب التبعيات غير الضرورية في تشغيل تأثيرك أكثر مما يلزم، أو حتى في إنشاء حلقة لا نهائية. وتختلف طريقة إزالتها بحسب الحالة.
+
+فمثلًا، يعتمد هذا التأثير على الكائن `options` الذي يُعاد إنشاؤه في كل مرة تعدّل فيها حقل الإدخال:
+
+<Sandpack>
+
+```js
+import { useState, useEffect } from 'react';
+import { createConnection } from './chat.js';
+
+const serverUrl = 'https://localhost:1234';
+
+function ChatRoom({ roomId }) {
+  const [message, setMessage] = useState('');
+
+  const options = {
+    serverUrl: serverUrl,
+    roomId: roomId
+  };
+
+  useEffect(() => {
+    const connection = createConnection(options);
+    connection.connect();
+    return () => connection.disconnect();
+  }, [options]);
+
+  return (
+    <>
+      <h1>Welcome to the {roomId} room!</h1>
+      <input value={message} onChange={e => setMessage(e.target.value)} />
+    </>
+  );
+}
+
+export default function App() {
+  const [roomId, setRoomId] = useState('general');
+  return (
+    <>
+      <label>
+        Choose the chat room:{' '}
+        <select
+          value={roomId}
+          onChange={e => setRoomId(e.target.value)}
+        >
+          <option value="general">general</option>
+          <option value="travel">travel</option>
+          <option value="music">music</option>
+        </select>
+      </label>
+      <hr />
+      <ChatRoom roomId={roomId} />
+    </>
+  );
+}
+```
+
+```js src/chat.js
+export function createConnection({ serverUrl, roomId }) {
+  // A real implementation would actually connect to the server
+  return {
+    connect() {
+      console.log('✅ Connecting to "' + roomId + '" room at ' + serverUrl + '...');
+    },
+    disconnect() {
+      console.log('❌ Disconnected from "' + roomId + '" room at ' + serverUrl);
+    }
+  };
+}
+```
+
+```css
+input { display: block; margin-bottom: 20px; }
+button { margin-left: 10px; }
+```
+
+</Sandpack>
+
+أنت لا تريد أن يُعاد الاتصال بالدردشة في كل مرة تبدأ فيها كتابة رسالة في تلك الدردشة. ولإصلاح هذه المشكلة، انقل إنشاء الكائن `options` إلى داخل التأثير بحيث يعتمد التأثير على النص `roomId` فقط:
+
+<Sandpack>
+
+```js
+import { useState, useEffect } from 'react';
+import { createConnection } from './chat.js';
+
+const serverUrl = 'https://localhost:1234';
+
+function ChatRoom({ roomId }) {
+  const [message, setMessage] = useState('');
+
+  useEffect(() => {
+    const options = {
+      serverUrl: serverUrl,
+      roomId: roomId
+    };
+    const connection = createConnection(options);
+    connection.connect();
+    return () => connection.disconnect();
+  }, [roomId]);
+
+  return (
+    <>
+      <h1>Welcome to the {roomId} room!</h1>
+      <input value={message} onChange={e => setMessage(e.target.value)} />
+    </>
+  );
+}
+
+export default function App() {
+  const [roomId, setRoomId] = useState('general');
+  return (
+    <>
+      <label>
+        Choose the chat room:{' '}
+        <select
+          value={roomId}
+          onChange={e => setRoomId(e.target.value)}
+        >
+          <option value="general">general</option>
+          <option value="travel">travel</option>
+          <option value="music">music</option>
+        </select>
+      </label>
+      <hr />
+      <ChatRoom roomId={roomId} />
+    </>
+  );
+}
+```
+
+```js src/chat.js
+export function createConnection({ serverUrl, roomId }) {
+  // A real implementation would actually connect to the server
+  return {
+    connect() {
+      console.log('✅ Connecting to "' + roomId + '" room at ' + serverUrl + '...');
+    },
+    disconnect() {
+      console.log('❌ Disconnected from "' + roomId + '" room at ' + serverUrl);
+    }
+  };
+}
+```
+
+```css
+input { display: block; margin-bottom: 20px; }
+button { margin-left: 10px; }
+```
+
+</Sandpack>
+
+لاحظ أنك لم تبدأ بتعديل قائمة التبعيات لإزالة التبعية `options`. فلو فعلت ذلك لكان خطأً. بل غيّرت الشيفرة المحيطة بحيث أصبحت التبعية *غير ضرورية.* فكّر في قائمة التبعيات على أنها قائمة بكل القيم التفاعلية التي تستخدمها شيفرة تأثيرك. أنت لا تختار عمدًا ما تضعه في تلك القائمة؛ فهي تصف شيفرتك. ولتغيير قائمة التبعيات، غيّر الشيفرة.
+
+<LearnMore path="/learn/removing-effect-dependencies">
+
+اقرأ **[إزالة تبعيات التأثير](/learn/removing-effect-dependencies)** لتتعلم كيف تقلل عدد مرات إعادة تشغيل تأثيرك.
+
+</LearnMore>
+
+## إعادة استخدام المنطق باستخدام الخطّافات المخصصة {/*reusing-logic-with-custom-hooks*/}
+
+يأتي React بخطّافات (Hooks) مدمجة مثل `useState` و`useContext` و`useEffect`. وستتمنى أحيانًا لو كان هناك خطّاف لغرض أكثر تحديدًا: مثلًا لجلب البيانات، أو لمعرفة ما إذا كان المستخدم متصلًا بالإنترنت، أو للاتصال بغرفة دردشة. ولفعل ذلك يمكنك إنشاء خطّافاتك الخاصة بحسب احتياجات تطبيقك.
+
+في هذا المثال، يتتبع الخطّاف المخصص `usePointerPosition` موضع المؤشر، بينما يُرجع الخطّاف المخصص `useDelayedValue` قيمة «متأخرة» عن القيمة التي مرّرتها بعدد معين من الملّي ثانية. حرّك المؤشر فوق منطقة المعاينة في بيئة التجربة لترى أثرًا متحركًا من النقاط يتبع المؤشر:
+
+<Sandpack>
+
+```js
+import { usePointerPosition } from './usePointerPosition.js';
+import { useDelayedValue } from './useDelayedValue.js';
+
+export default function Canvas() {
+  const pos1 = usePointerPosition();
+  const pos2 = useDelayedValue(pos1, 100);
+  const pos3 = useDelayedValue(pos2, 200);
+  const pos4 = useDelayedValue(pos3, 100);
+  const pos5 = useDelayedValue(pos4, 50);
+  return (
+    <>
+      <Dot position={pos1} opacity={1} />
+      <Dot position={pos2} opacity={0.8} />
+      <Dot position={pos3} opacity={0.6} />
+      <Dot position={pos4} opacity={0.4} />
+      <Dot position={pos5} opacity={0.2} />
+    </>
+  );
+}
+
+function Dot({ position, opacity }) {
+  return (
+    <div style={{
+      position: 'absolute',
+      backgroundColor: 'pink',
+      borderRadius: '50%',
+      opacity,
+      transform: `translate(${position.x}px, ${position.y}px)`,
+      pointerEvents: 'none',
+      left: -20,
+      top: -20,
+      width: 40,
+      height: 40,
+    }} />
+  );
+}
+```
+
+```js src/usePointerPosition.js
+import { useState, useEffect } from 'react';
+
+export function usePointerPosition() {
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  useEffect(() => {
+    function handleMove(e) {
+      setPosition({ x: e.clientX, y: e.clientY });
+    }
+    window.addEventListener('pointermove', handleMove);
+    return () => window.removeEventListener('pointermove', handleMove);
+  }, []);
+  return position;
+}
+```
+
+```js src/useDelayedValue.js
+import { useState, useEffect } from 'react';
+
+export function useDelayedValue(value, delay) {
+  const [delayedValue, setDelayedValue] = useState(value);
+
+  useEffect(() => {
+    setTimeout(() => {
+      setDelayedValue(value);
+    }, delay);
+  }, [value, delay]);
+
+  return delayedValue;
+}
+```
+
+```css
+body { min-height: 300px; }
+```
+
+</Sandpack>
+
+يمكنك إنشاء خطّافات مخصصة، وتركيبها معًا، وتمرير البيانات بينها، وإعادة استخدامها بين المكوّنات. ومع نمو تطبيقك ستكتب تأثيرات يدويًا أقل، لأنك ستتمكن من إعادة استخدام الخطّافات المخصصة التي كتبتها سابقًا. وهناك أيضًا خطّافات مخصصة ممتازة كثيرة يتولى مجتمع React صيانتها.
+
+<LearnMore path="/learn/reusing-logic-with-custom-hooks">
+
+اقرأ **[إعادة استخدام المنطق باستخدام الخطّافات المخصصة](/learn/reusing-logic-with-custom-hooks)** لتتعلم كيف تشارك المنطق بين المكوّنات.
+
+</LearnMore>
+
+## ما التالي؟ {/*whats-next*/}
+
+انتقل إلى [الإشارة إلى القيم باستخدام المراجع](/learn/referencing-values-with-refs) لتبدأ قراءة هذا الفصل صفحةً صفحة!

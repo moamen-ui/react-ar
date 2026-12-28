@@ -1,0 +1,141 @@
+/**
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+/*
+ * Copyright (c) Facebook, Inc. and its affiliates.
+ */
+
+import Breadcrumbs from 'components/Breadcrumbs';
+import Tag from 'components/Tag';
+import {H1} from './MDX/Heading';
+import type {RouteTag, RouteItem} from './Layout/getRouteMeta';
+import * as React from 'react';
+import {useState, useEffect} from 'react';
+import {useRouter} from 'next/router';
+import {IconCanary} from './Icon/IconCanary';
+import {IconExperimental} from './Icon/IconExperimental';
+import {IconCopy} from './Icon/IconCopy';
+import {Button} from './Button';
+import {BidiText} from './BidiText';
+import {asset, cleanPath} from 'utils/paths';
+
+interface PageHeadingProps {
+  title: string;
+  version?: 'experimental' | 'canary' | 'rc';
+  experimental?: boolean;
+  status?: string;
+  description?: string;
+  tags?: RouteTag[];
+  breadcrumbs: RouteItem[];
+  isEnglish?: boolean;
+}
+
+function CopyAsMarkdownButton() {
+  const {asPath} = useRouter();
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  async function fetchPageBlob() {
+    const res = await fetch(asset(cleanPath(asPath) + '.md'));
+    if (!res.ok) throw new Error('Failed to fetch');
+    const text = await res.text();
+    return new Blob([text], {type: 'text/plain'});
+  }
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.write([
+        // Don't wait for the blob, or Safari will refuse clipboard access
+        new ClipboardItem({'text/plain': fetchPageBlob()}),
+      ]);
+      setCopied(true);
+    } catch {
+      // Silently fail
+    }
+  }
+
+  // The error pages have no markdown source to copy.
+  if (cleanPath(asPath).startsWith('/errors')) {
+    return null;
+  }
+
+  return (
+    <Button onClick={handleCopy} className="text-sm py-1 px-3">
+      <IconCopy className="w-3.5 h-3.5 me-1.5" />
+      {copied ? (
+        'تم النسخ!'
+      ) : (
+        <>
+          <span className="hidden sm:inline">انسخ الصفحة</span>
+          <span className="sm:hidden">نسخ</span>
+        </>
+      )}
+    </Button>
+  );
+}
+
+function PageHeading({
+  title,
+  status,
+  version,
+  tags = [],
+  breadcrumbs,
+  isEnglish,
+}: PageHeadingProps) {
+  return (
+    <div className="px-5 sm:px-12 pt-3.5">
+      <div className="max-w-4xl ms-0 2xl:mx-auto">
+        <div
+          className="flex justify-between items-start"
+          data-pagefind-ignore="">
+          <div className="flex-1">
+            {breadcrumbs ? <Breadcrumbs breadcrumbs={breadcrumbs} /> : null}
+          </div>
+          <CopyAsMarkdownButton />
+        </div>
+        <H1
+          dir={isEnglish ? 'ltr' : undefined}
+          className="mt-0 text-primary dark:text-primary-dark -mx-.5 break-words">
+          <BidiText>{title}</BidiText>
+          {version === 'canary' && (
+            <IconCanary
+              title=" - هذه الميزة متاحة في أحدث إصدار Canary من React"
+              className="ms-4 mt-1 text-gray-50 dark:text-gray-40 inline-block w-6 h-6 align-[-1px]"
+            />
+          )}
+          {version === 'rc' && (
+            <IconCanary
+              title=" - هذه الميزة متاحة في أحدث إصدار RC"
+              className="ms-4 mt-1 text-gray-50 dark:text-gray-40 inline-block w-6 h-6 align-[-1px]"
+            />
+          )}
+          {version === 'experimental' && (
+            <IconExperimental
+              title=" - هذه الميزة متاحة في أحدث إصدار تجريبي من React"
+              className="ms-4 mt-1 text-gray-50 dark:text-gray-40 inline-block w-6 h-6 align-[-1px]"
+            />
+          )}
+          {status ? <em>—{status}</em> : ''}
+        </H1>
+        {tags?.length > 0 && (
+          <div className="mt-4">
+            {tags.map((tag) => (
+              <Tag key={tag} variant={tag as RouteTag} />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default PageHeading;

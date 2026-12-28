@@ -1,0 +1,49 @@
+{
+  "title": "المجتمع",
+  "path": "/community",
+  "routes": [
+    {
+      "hasSectionHeader": true,
+      "sectionHeader": "شارك"
+    },
+    {
+      "title": "المجتمع",
+      "path": "/community",
+      "skipBreadcrumb": true,
+      "routes": [
+        {
+          "title": "مؤتمرات React",
+          "path": "/community/conferences"
+        },
+        {
+          "title": "لقاءات React",
+          "path": "/community/meetups"
+        },
+        {
+          "title": "فيديوهات React",
+          "path": "/community/videos"
+        },
+        {
+          "title": "تعرّف على الفريق",
+          "path": "/community/team"
+        },
+        {
+          "title": "المساهمون في الوثائق",
+          "path": "/community/docs-contributors"
+        },
+        {
+          "title": "الترجمات",
+          "path": "/community/translations"
+        },
+        {
+          "title": "شكر وتقدير",
+          "path": "/community/acknowledgements"
+        },
+        {
+          "title": "سياسة الإصدارات",
+          "path": "/community/versioning-policy"
+        }
+      ]
+    }
+  ]
+}

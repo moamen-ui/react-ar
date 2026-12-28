@@ -1,0 +1,113 @@
+---
+title: إنشاء تطبيق React
+---
+
+<Intro>
+
+إذا كنت تريد بناء تطبيق أو موقع جديد باستخدام React، فنوصيك بالبدء بإطار عمل (framework).
+
+</Intro>
+
+إذا كانت لتطبيقك قيود لا تلبّيها أطر العمل الحالية، أو كنت تفضّل بناء إطار العمل الخاص بك، أو أردت فقط تعلّم أساسيات تطبيق React، فيمكنك [بناء تطبيق React من الصفر](/learn/build-a-react-app-from-scratch).
+
+## أطر العمل الكاملة (Full-stack) {/*full-stack-frameworks*/}
+
+تدعم أطر العمل الموصى بها هذه كل الميزات التي تحتاج إليها لنشر تطبيقك وتوسيعه في بيئة الإنتاج. وقد دمجت أحدث ميزات React واستفادت من بنية React.
+
+<Note>
+
+#### أطر العمل الكاملة لا تتطلب خادمًا. {/*react-frameworks-do-not-require-a-server*/}
+
+تدعم جميع أطر العمل في هذه الصفحة التصيير من جانب العميل ([CSR](https://developer.mozilla.org/en-US/docs/Glossary/CSR))، والتطبيقات ذات الصفحة الواحدة ([SPA](https://developer.mozilla.org/en-US/docs/Glossary/SPA))، وتوليد المواقع الثابتة ([SSG](https://developer.mozilla.org/en-US/docs/Glossary/SSG)). يمكن نشر هذه التطبيقات على [CDN](https://developer.mozilla.org/en-US/docs/Glossary/CDN) أو على خدمة استضافة ثابتة دون خادم. كما تتيح لك أطر العمل هذه إضافة التصيير من جانب الخادم لكل مسار على حدة، عندما يناسب ذلك حالة استخدامك.
+
+وهذا يتيح لك البدء بتطبيق يعمل على العميل فقط، وإذا تغيرت احتياجاتك لاحقًا، فيمكنك اختيار استخدام ميزات الخادم في مسارات محددة دون إعادة كتابة تطبيقك. راجع وثائق إطار العمل الذي تستخدمه لضبط استراتيجية التصيير.
+
+</Note>
+
+### Next.js (App Router) {/*nextjs-app-router*/}
+
+**[App Router في Next.js](https://nextjs.org/docs) هو إطار عمل لـ React يستفيد استفادة كاملة من بنية React لتمكين تطبيقات React الكاملة (full-stack).**
+
+<TerminalBlock>
+npx create-next-app@latest
+</TerminalBlock>
+
+تتولى [Vercel](https://vercel.com/) صيانة Next.js. يمكنك [نشر تطبيق Next.js](https://nextjs.org/docs/app/building-your-application/deploying) على أي مزوّد استضافة يدعم Node.js أو حاويات Docker، أو على خادمك الخاص. يدعم Next.js أيضًا [التصدير الثابت](https://nextjs.org/docs/app/building-your-application/deploying/static-exports) الذي لا يتطلب خادمًا.
+
+### React Router (v7) {/*react-router-v7*/}
+
+**[React Router](https://reactrouter.com/start/framework/installation) هي مكتبة التوجيه الأكثر شعبية في React، ويمكن دمجها مع Vite لإنشاء إطار عمل React كامل**. وهي تركّز على واجهات الويب القياسية (Web APIs)، ولديها عدة [قوالب جاهزة للنشر](https://github.com/remix-run/react-router-templates) لمختلف بيئات تشغيل JavaScript ومنصاتها.
+
+لإنشاء مشروع جديد بإطار عمل React Router، شغّل:
+
+<TerminalBlock>
+npx create-react-router@latest
+</TerminalBlock>
+
+تتولى [Shopify](https://www.shopify.com) صيانة React Router.
+
+### Expo (للتطبيقات الأصلية) {/*expo*/}
+
+**[Expo](https://expo.dev/) هو إطار عمل لـ React يتيح لك إنشاء تطبيقات شاملة تعمل على Android وiOS والويب بواجهات مستخدم أصلية فعلًا.** ويوفر حزمة تطوير (SDK) لـ [React Native](https://reactnative.dev/) تجعل الأجزاء الأصلية أسهل في الاستخدام. لإنشاء مشروع Expo جديد، شغّل:
+
+<TerminalBlock>
+npx create-expo-app@latest
+</TerminalBlock>
+
+إذا كنت جديدًا على Expo، فاطّلع على [دليل Expo التعليمي](https://docs.expo.dev/tutorial/introduction/).
+
+تتولى [Expo (الشركة)](https://expo.dev/about) صيانة Expo. بناء التطبيقات باستخدام Expo مجاني، ويمكنك تقديمها إلى متجري Google وApple دون قيود. كما يوفر Expo خدمات سحابية مدفوعة اختيارية.
+
+
+## أطر عمل أخرى {/*other-frameworks*/}
+
+هناك أطر عمل ناشئة أخرى تعمل على تحقيق رؤيتنا لـ React الكامل (full-stack):
+
+- [TanStack Start (Beta)](https://tanstack.com/start/): TanStack Start هو إطار عمل React كامل مبني على TanStack Router. يوفر التصيير الكامل للمستند من جانب الخادم (SSR)، والبثّ، ودوال الخادم، والتحزيم، وغير ذلك باستخدام أدوات مثل Nitro وVite.
+- [RedwoodSDK](https://rwsdk.com/): Redwood هو إطار عمل React كامل يأتي بحزم وإعدادات كثيرة مثبّتة مسبقًا تسهّل بناء تطبيقات الويب الكاملة.
+
+<DeepDive>
+
+#### ما الميزات التي تشكّل رؤية فريق React للبنية الكاملة (full-stack)؟ {/*which-features-make-up-the-react-teams-full-stack-architecture-vision*/}
+
+تطبّق أداة التحزيم في App Router من Next.js [مواصفات مكوّنات الخادم في React](https://github.com/reactjs/rfcs/blob/main/text/0188-server-components.md) الرسمية تطبيقًا كاملًا. وهذا يتيح لك المزج بين مكوّنات تُنفَّذ وقت البناء ومكوّنات للخادم فقط ومكوّنات تفاعلية في شجرة React واحدة.
+
+على سبيل المثال، يمكنك كتابة مكوّن React للخادم فقط على هيئة دالة `async` تقرأ من قاعدة بيانات أو من ملف. ثم يمكنك تمرير البيانات منه إلى مكوّناتك التفاعلية:
+
+```js
+// This component runs *only* on the server (or during the build).
+async function Talks({ confId }) {
+  // 1. You're on the server, so you can talk to your data layer. API endpoint not required.
+  const talks = await db.Talks.findAll({ confId });
+
+  // 2. Add any amount of rendering logic. It won't make your JavaScript bundle larger.
+  const videos = talks.map(talk => talk.video);
+
+  // 3. Pass the data down to the components that will run in the browser.
+  return <SearchableVideoList videos={videos} />;
+}
+```
+
+يدمج App Router في Next.js أيضًا [جلب البيانات مع Suspense](/blog/2022/03/29/react-v18#suspense-in-data-frameworks). وهذا يتيح لك تحديد حالة تحميل، مثل عنصر نائب هيكلي (skeleton)، لأجزاء مختلفة من واجهة المستخدم مباشرةً في شجرة React:
+
+```js
+<Suspense fallback={<TalksLoading />}>
+  <Talks confId={conf.id} />
+</Suspense>
+```
+
+مكوّنات الخادم وSuspense من ميزات React وليست من ميزات Next.js. لكن اعتمادهما على مستوى إطار العمل يتطلب التزامًا وجهدًا غير بسيط في التنفيذ. وفي الوقت الحالي، يُعد App Router في Next.js التنفيذ الأكمل لها. ويعمل فريق React مع مطوّري أدوات التحزيم لجعل تنفيذ هذه الميزات أسهل في الجيل القادم من أطر العمل.
+
+</DeepDive>
+
+## ابدأ من الصفر {/*start-from-scratch*/}
+
+إذا كانت لتطبيقك قيود لا تلبّيها أطر العمل الحالية، أو كنت تفضّل بناء إطار العمل الخاص بك، أو أردت فقط تعلّم أساسيات تطبيق React، فهناك خيارات أخرى متاحة لبدء مشروع React من الصفر.
+
+يمنحك البدء من الصفر مرونة أكبر، لكنه يتطلب منك اختيار الأدوات المستخدمة للتوجيه وجلب البيانات وأنماط الاستخدام الشائعة الأخرى. وهو يشبه كثيرًا بناء إطار عمل خاص بك بدلًا من استخدام إطار عمل موجود. أما [أطر العمل التي نوصي بها](#full-stack-frameworks) فلديها حلول مدمجة لهذه المشكلات.
+
+إذا كنت تريد بناء حلولك الخاصة، فراجع دليلنا حول [بناء تطبيق React من الصفر](/learn/build-a-react-app-from-scratch) للاطلاع على تعليمات إعداد مشروع React جديد بدءًا من أداة بناء مثل [Vite](https://vite.dev/) أو [Parcel](https://parceljs.org/) أو [RSbuild](https://rsbuild.dev/).
+
+-----
+
+_إذا كنت مؤلف إطار عمل وتودّ إدراجه في هذه الصفحة، [فيرجى إخبارنا](https://github.com/reactjs/react.dev/issues/new?assignees=&labels=type%3A+framework&projects=&template=3-framework.yml&title=%5BFramework%5D%3A+)._
