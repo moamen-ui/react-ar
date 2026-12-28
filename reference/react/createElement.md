@@ -1,0 +1,205 @@
+---
+title: createElement
+---
+
+<Intro>
+
+تتيح لك `createElement` إنشاء عنصر React. وهي بديل عن كتابة [JSX.](/learn/writing-markup-with-jsx)
+
+```js
+const element = createElement(type, props, ...children)
+```
+
+</Intro>
+
+<InlineToc />
+
+---
+
+## المرجع {/*reference*/}
+
+### `createElement(type, props, ...children)` {/*createelement*/}
+
+استدعِ `createElement` لإنشاء عنصر React بالقيم المعطاة لـ `type` و`props` و`children`.
+
+```js
+import { createElement } from 'react';
+
+function Greeting({ name }) {
+  return createElement(
+    'h1',
+    { className: 'greeting' },
+    'Hello'
+  );
+}
+```
+
+[شاهد المزيد من الأمثلة أدناه.](#usage)
+
+#### المعاملات {/*parameters*/}
+
+* `type`: يجب أن يكون الوسيط `type` نوع مكوّن React صالحًا. فقد يكون مثلًا سلسلة نصية لاسم وسم (مثل `'div'` أو `'span'`)، أو مكوّن React (دالة، أو صنف، أو مكوّن خاص مثل [`Fragment`](/reference/react/Fragment)).
+
+* `props`: يجب أن يكون الوسيط `props` كائنًا أو `null`. إذا مررت `null` فسيُعامل معاملة الكائن الفارغ. سينشئ React عنصرًا تطابق خصائصه (props) ما مررته في `props`. لاحظ أن `ref` و`key` في كائن `props` خاصّان، ولن يكونا متاحين كـ `element.props.ref` و`element.props.key` في `element` المُرجَع. بل سيكونان متاحين كـ `element.ref` و`element.key`.
+
+* `...children` **اختياري**: صفر أو أكثر من العقد الابنة. يمكن أن تكون أي عقد React، بما في ذلك عناصر React، والسلاسل النصية، والأرقام، و[البوابات (portals)](/reference/react-dom/createPortal)، والعقد الفارغة (`null` و`undefined` و`true` و`false`)، ومصفوفات عقد React.
+
+#### القيمة المُرجعة {/*returns*/}
+
+تُرجع `createElement` كائن عنصر React له بضع خصائص:
+
+* `type`: قيمة `type` التي مررتها.
+* `props`: قيمة `props` التي مررتها باستثناء `ref` و`key`.
+* `ref`: قيمة `ref` التي مررتها. وإن لم تمررها فهي `null`.
+* `key`: قيمة `key` التي مررتها، محوّلة إلى سلسلة نصية. وإن لم تمررها فهي `null`.
+
+عادةً ستُرجع العنصر من مكوّنك أو تجعله ابنًا لعنصر آخر. ومع أنه يمكنك قراءة خصائص العنصر، فمن الأفضل التعامل مع كل عنصر على أنه معتم (opaque) بعد إنشائه، وألا تفعل به سوى تصييره.
+
+#### محاذير {/*caveats*/}
+
+* يجب أن **تتعامل مع عناصر React وخصائصها على أنها [غير قابلة للتغيير](https://en.wikipedia.org/wiki/Immutable_object)** وألا تغيّر محتواها أبدًا بعد إنشائها. في بيئة التطوير، سيقوم React بـ[تجميد](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze) العنصر المُرجَع وخاصيته `props` تجميدًا سطحيًا لفرض ذلك.
+
+* عند استخدام JSX، **يجب أن تبدأ الوسم بحرف كبير لتصيير مكوّنك المخصص.** أي أن `<Something />` يكافئ `createElement(Something)`، أما `<something />` (بحرف صغير) فيكافئ `createElement('something')` (لاحظ أنها سلسلة نصية، لذا ستُعامل على أنها وسم HTML مدمج).
+
+* ينبغي ألا **تمرر الأبناء كوسائط متعددة إلى `createElement` إلا إذا كانت كلها معروفة مسبقًا وثابتة،** مثل `createElement('h1', {}, child1, child2, child3)`. أما إذا كان الأبناء ديناميكيين، فمرر المصفوفة كاملة وسيطًا ثالثًا: `createElement('ul', {}, listItems)`. هذا يضمن أن يحذّرك React [من غياب `key`](/learn/rendering-lists#keeping-list-items-in-order-with-key) في أي قوائم ديناميكية. أما في القوائم الثابتة فلا حاجة لذلك لأنها لا يُعاد ترتيبها أبدًا.
+
+---
+
+## الاستخدام {/*usage*/}
+
+### إنشاء عنصر بدون JSX {/*creating-an-element-without-jsx*/}
+
+إذا كنت لا تحب [JSX](/learn/writing-markup-with-jsx) أو لا يمكنك استخدامه في مشروعك، فيمكنك استخدام `createElement` بديلًا عنه.
+
+لإنشاء عنصر بدون JSX، استدعِ `createElement` مع <CodeStep step={1}>نوع</CodeStep> و<CodeStep step={2}>خصائص</CodeStep> و<CodeStep step={3}>أبناء</CodeStep>:
+
+```js [[1, 5, "'h1'"], [2, 6, "{ className: 'greeting' }"], [3, 7, "'Hello ',"], [3, 8, "createElement('i', null, name),"], [3, 9, "'. Welcome!'"]]
+import { createElement } from 'react';
+
+function Greeting({ name }) {
+  return createElement(
+    'h1',
+    { className: 'greeting' },
+    'Hello ',
+    createElement('i', null, name),
+    '. Welcome!'
+  );
+}
+```
+
+<CodeStep step={3}>الأبناء</CodeStep> اختياريون، ويمكنك تمرير ما تحتاجه منهم (في المثال أعلاه ثلاثة أبناء). ستعرض هذه الشيفرة عنوان `<h1>` يحتوي على تحية. وللمقارنة، إليك المثال نفسه مكتوبًا بـ JSX:
+
+```js [[1, 3, "h1"], [2, 3, "className=\\"greeting\\""], [3, 4, "Hello <i>{name}</i>. Welcome!"], [1, 5, "h1"]]
+function Greeting({ name }) {
+  return (
+    <h1 className="greeting">
+      Hello <i>{name}</i>. Welcome!
+    </h1>
+  );
+}
+```
+
+لتصيير مكوّن React خاص بك، مرر دالة مثل `Greeting` بوصفها <CodeStep step={1}>النوع</CodeStep> بدلًا من سلسلة نصية مثل `'h1'`:
+
+```js [[1, 2, "Greeting"], [2, 2, "{ name: 'Taylor' }"]]
+export default function App() {
+  return createElement(Greeting, { name: 'Taylor' });
+}
+```
+
+وبـ JSX سيبدو هكذا:
+
+```js [[1, 2, "Greeting"], [2, 2, "name=\\"Taylor\\""]]
+export default function App() {
+  return <Greeting name="Taylor" />;
+}
+```
+
+إليك مثالًا كاملًا مكتوبًا بـ `createElement`:
+
+<Sandpack>
+
+```js
+import { createElement } from 'react';
+
+function Greeting({ name }) {
+  return createElement(
+    'h1',
+    { className: 'greeting' },
+    'Hello ',
+    createElement('i', null, name),
+    '. Welcome!'
+  );
+}
+
+export default function App() {
+  return createElement(
+    Greeting,
+    { name: 'Taylor' }
+  );
+}
+```
+
+```css
+.greeting {
+  color: darkgreen;
+  font-family: Georgia;
+}
+```
+
+</Sandpack>
+
+وهذا هو المثال نفسه مكتوبًا باستخدام JSX:
+
+<Sandpack>
+
+```js
+function Greeting({ name }) {
+  return (
+    <h1 className="greeting">
+      Hello <i>{name}</i>. Welcome!
+    </h1>
+  );
+}
+
+export default function App() {
+  return <Greeting name="Taylor" />;
+}
+```
+
+```css
+.greeting {
+  color: darkgreen;
+  font-family: Georgia;
+}
+```
+
+</Sandpack>
+
+كلا الأسلوبين مقبول، لذا يمكنك استخدام ما تفضّله في مشروعك. الميزة الرئيسية لـ JSX مقارنةً بـ `createElement` هي سهولة معرفة وسم الإغلاق المقابل لكل وسم فتح.
+
+<DeepDive>
+
+#### ما هو عنصر React بالضبط؟ {/*what-is-a-react-element-exactly*/}
+
+العنصر وصف خفيف لجزء من واجهة المستخدم. فمثلًا، كلٌّ من `<Greeting name="Taylor" />` و`createElement(Greeting, { name: 'Taylor' })` ينتج كائنًا كهذا:
+
+```js
+// Slightly simplified
+{
+  type: Greeting,
+  props: {
+    name: 'Taylor'
+  },
+  key: null,
+  ref: null,
+}
+```
+
+**لاحظ أن إنشاء هذا الكائن لا يصيّر المكوّن `Greeting` ولا ينشئ أي عناصر DOM.**
+
+عنصر React أشبه بوصف، أي تعليمة لـ React ليصيّر المكوّن `Greeting` لاحقًا. وبإرجاع هذا الكائن من مكوّنك `App` تخبر React بما يفعله بعد ذلك.
+
+إنشاء العناصر رخيص للغاية، فلا حاجة لمحاولة تحسينه أو تجنّبه.
+
+</DeepDive>
