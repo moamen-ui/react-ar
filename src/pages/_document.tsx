@@ -96,6 +96,7 @@ const MyDocument = () => {
         />
         <Main />
         <NextScript />
+        <script defer src={asset('/stats.js')} />
       </body>
     </Html>
   );

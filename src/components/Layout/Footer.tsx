@@ -122,7 +122,8 @@ export function Footer() {
         <FooterTextLink href="https://creativecommons.org/licenses/by/4.0/">
           CC BY 4.0
         </FooterTextLink>
-        . التغييرات: تُرجم المحتوى إلى العربية. من إعداد مشروع تعريب:{' '}
+        . التغييرات: تُرجم المحتوى إلى العربية. نعدّ الزيارات بأداة GoatCounter دون
+        ملفات تعريف ارتباط. من إعداد مشروع تعريب:{' '}
         <FooterTextLink href="https://github.com/moamen-ui/taareeb">
           github.com/moamen-ui/taareeb
         </FooterTextLink>
