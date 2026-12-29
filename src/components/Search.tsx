@@ -80,7 +80,9 @@ function useSearchKeyboardEvents({isOpen, onOpen, onClose}: SearchProps) {
     function onKeyDown(event: KeyboardEvent) {
       if (
         (event.key === 'Escape' && isOpen) ||
-        (event.key === 'k' && (event.metaKey || event.ctrlKey)) ||
+        // On an Arabic keyboard layout the K key gives another letter, so check its place too.
+        ((event.key === 'k' || (event.code === 'KeyK' && event.key > '~')) &&
+          (event.metaKey || event.ctrlKey)) ||
         (!isEditingContent(event) && event.key === '/' && !isOpen)
       ) {
         event.preventDefault();
