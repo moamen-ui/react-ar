@@ -15,7 +15,7 @@
 - انطلقت 35 صفحة من ترجمة المجتمع [reactjs/ar.react.dev](https://github.com/reactjs/ar.react.dev)، ثم أُعيدت صياغة معظم نصها ليطابق النص الإنجليزي الحالي. شكرًا لكل من ساهم فيها.
 - منشورات المدونة نفسها باقية بالإنجليزية.
 - المصطلحات التقنية مكتوبة بالإنجليزية داخل النص، وكلمات البرمجة العامة بالعربية ومعها الأصل الإنجليزي بين قوسين عند أول ورود في كل قسم. القاعدة كاملة في [TERMS.md](TERMS.md)، ومقابل كل مصطلح ومعناه في صفحة [المصطلحات](https://moamen-ui.github.io/react-ar/learn/glossary)، وهي من إضافتنا وليست في الأصل.
-- طُبّقت هذه القاعدة على كل الصفحات في 30 ديسمبر 2026 بأدوات الذكاء الاصطناعي. فُحصت كل الصفحات آليًا (الشيفرة والروابط والمصطلحات)، وأُعيدت قراءة 38 صفحة كاملةً من أصل 198 في جولة منفصلة بالأدوات نفسها. لم يراجعها إنسان صفحةً صفحة.
+- طُبّقت هذه القاعدة على كل الصفحات في 30 ديسمبر 2026 بأدوات الذكاء الاصطناعي. فُحصت كل الصفحات آليًا (الشيفرة والروابط والمصطلحات)، وأُعيدت قراءة 38 صفحة كاملةً من أصل 198 في جولة منفصلة بالأدوات نفسها.
 
 ## وجدت خطأ؟
 
@@ -59,7 +59,7 @@ npm run build:pages   # static site in ./out, with search and an address check
 An **unofficial** Arabic translation of the React documentation ([react.dev](https://react.dev/)), published at https://moamen-ui.github.io/react-ar/. It is not affiliated with or endorsed by Meta or the React Foundation.
 
 - **Translation:** made and checked with AI tools, from upstream commit `3d9862b`. 35 pages started from the community translation [reactjs/ar.react.dev](https://github.com/reactjs/ar.react.dev) and were then largely rewritten against the current English text. Blog posts are still in English.
-- **Terms:** technical terms stay in English in the text; general programming words are Arabic with the English in brackets at the first use in each section ([TERMS.md](TERMS.md)). The [glossary page](https://moamen-ui.github.io/react-ar/learn/glossary) gives the Arabic equivalent of each; it is our addition. The rule was applied to all pages with AI tools on 30 December 2026: every page was checked by script (code, links, terms), and 38 of the 198 changed pages were read again in full by a separate AI run. No person has reviewed them page by page.
+- **Terms:** technical terms stay in English in the text; general programming words are Arabic with the English in brackets at the first use in each section ([TERMS.md](TERMS.md)). The [glossary page](https://moamen-ui.github.io/react-ar/learn/glossary) gives the Arabic equivalent of each; it is our addition. The rule was applied to all pages with AI tools on 30 December 2026: every page was checked by script (code, links, terms), and 38 of the 198 changed pages were read again in full by a separate AI run.
 - **Licence:** the original documentation is by Meta and contributors, under [CC BY 4.0](LICENSE-DOCS.md); the translation is under the same licence.
 - **Typeface:** Thmanyah Sans belongs to [Thmanyah](https://font.thmanyah.com/) and has its own licence. It is used here with permission and is **not** covered by this repository's licence. Do not take the font files from here.
 - **Build:** Node.js 24+, `yarn`, then `npm run build:pages` (output in `./out`).
