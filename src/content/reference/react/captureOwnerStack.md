@@ -4,7 +4,7 @@ title: captureOwnerStack
 
 <Intro>
 
-تقرأ `captureOwnerStack` مكدّس المالك (Owner Stack) الحالي أثناء التطوير، وتُرجعه نصًا إن كان متاحًا.
+تقرأ `captureOwnerStack` الـ owner stack الحالي أثناء التطوير، وتُرجعه سلسلة نصية (string) إن كان متاحًا.
 
 ```js
 const stack = captureOwnerStack();
@@ -20,7 +20,7 @@ const stack = captureOwnerStack();
 
 ### `captureOwnerStack()` {/*captureownerstack*/}
 
-استدعِ `captureOwnerStack` للحصول على مكدّس المالك الحالي.
+استدعِ `captureOwnerStack` للحصول على الـ owner stack الحالي.
 
 ```js {5,5}
 import * as React from 'react';
@@ -35,29 +35,29 @@ function Component() {
 
 #### المعاملات {/*parameters*/}
 
-لا تأخذ `captureOwnerStack` أي معاملات.
+لا تأخذ `captureOwnerStack` أي معاملات (parameter).
 
 #### القيمة المُرجعة {/*returns*/}
 
 تُرجع `captureOwnerStack` القيمة `string | null`.
 
-تتوفر مكدّسات المالك في:
-- تصيير المكوّن
-- التأثيرات (Effects) (مثل `useEffect`)
-- معالجات الأحداث في React (مثل `<button onClick={...} />`)
-- معالجات الأخطاء في React (خيارات [جذر React](/reference/react-dom/client/createRoot#parameters) وهي `onCaughtError` و`onRecoverableError` و`onUncaughtError`)
+تتوفر الـ owner stacks في:
+- عمل render للـ component
+- الـ Effects (مثل `useEffect`)
+- معالجات الأحداث (event handler) في React (مثل `<button onClick={...} />`)
+- معالجات الأخطاء في React (خيارات [الـ root في React](/reference/react-dom/client/createRoot#parameters) وهي `onCaughtError` و`onRecoverableError` و`onUncaughtError`)
 
-إذا لم يتوفر مكدّس مالك، تُرجع الدالة `null` (انظر [استكشاف الأخطاء وإصلاحها: مكدّس المالك هو `null`](#the-owner-stack-is-null)).
+إذا لم يتوفر أي owner stack، تُرجع الدالة `null` (انظر [استكشاف الأخطاء وإصلاحها: الـ owner stack هو `null`](#the-owner-stack-is-null)).
 
 #### محاذير {/*caveats*/}
 
-- مكدّسات المالك متاحة أثناء التطوير فقط. وستُرجع `captureOwnerStack` دائمًا `null` خارج بيئة التطوير.
+- الـ owner stacks متاحة أثناء التطوير فقط. وستُرجع `captureOwnerStack` دائمًا `null` خارج بيئة التطوير.
 
 <DeepDive>
 
-#### مكدّس المالك مقابل مكدّس المكوّنات {/*owner-stack-vs-component-stack*/}
+#### الـ owner stack مقابل الـ component stack {/*owner-stack-vs-component-stack*/}
 
-يختلف مكدّس المالك عن مكدّس المكوّنات (Component Stack) المتاح في معالجات الأخطاء في React، مثل [`errorInfo.componentStack` في `onUncaughtError`](/reference/react-dom/client/hydrateRoot#error-logging-in-production).
+يختلف الـ owner stack عن الـ component stack المتاح في معالجات الأخطاء في React، مثل [`errorInfo.componentStack` في `onUncaughtError`](/reference/react-dom/client/hydrateRoot#error-logging-in-production).
 
 فلننظر مثلًا إلى الشيفرة التالية:
 
@@ -137,7 +137,7 @@ createRoot(document.createElement('div'), {
 </Sandpack>
 
 سيرمي `SubComponent` خطأً.
-وسيكون مكدّس المكوّنات لذلك الخطأ:
+وسيكون الـ component stack لذلك الخطأ:
 
 ```
 at SubComponent
@@ -148,17 +148,17 @@ at React.Suspense
 at App
 ```
 
-أما مكدّس المالك فلن يتضمن سوى:
+أما الـ owner stack فلن يتضمن سوى:
 
 ```
 at Component
 ```
 
-لا يُعدّ `App` ولا مكوّنات DOM (مثل `fieldset`) مالكين في هذا المكدّس، لأنها لم تساهم في «إنشاء» العقدة التي تحتوي على `SubComponent`. فقد اكتفى `App` ومكوّنات DOM بتمرير العقدة. إذ صيّر `App` العقدة `children` فقط، بخلاف `Component` الذي أنشأ عقدة تحتوي على `SubComponent` عبر `<SubComponent />`.
+لا يُعدّ `App` ولا الـ DOM components (مثل `fieldset`) مالكين في هذا الـ owner stack، لأنها لم تساهم في «إنشاء» العقدة (node) التي تحتوي على `SubComponent`. فقد اكتفى `App` والـ DOM components بتمرير العقدة. إذ عرض `App` العقدة `children` فقط، بخلاف `Component` الذي أنشأ عقدة تحتوي على `SubComponent` عبر `<SubComponent />`.
 
-أما `Navigation` و`legend` فلا يظهران في المكدّس إطلاقًا، لأنهما مجرد شقيقين للعقدة التي تحتوي على `<SubComponent />`.
+أما `Navigation` و`legend` فلا يظهران في الـ owner stack إطلاقًا، لأنهما مجرد شقيقين (sibling) للعقدة التي تحتوي على `<SubComponent />`.
 
-ويُحذف `SubComponent` لأنه جزء من مكدّس الاستدعاءات أصلًا.
+ويُحذف `SubComponent` لأنه جزء من الـ call stack أصلًا.
 
 </DeepDive>
 
@@ -183,7 +183,7 @@ console.error = function patchedConsoleError(...args) {
 };
 ```
 
-إذا كنت تعترض استدعاءات <CodeStep step={1}>`console.error`</CodeStep> لإبرازها في شاشة الأخطاء، فيمكنك استدعاء <CodeStep step={2}>`captureOwnerStack`</CodeStep> لتضمين مكدّس المالك.
+إذا كنت تعترض استدعاءات <CodeStep step={1}>`console.error`</CodeStep> لإبرازها في شاشة الأخطاء، فيمكنك استدعاء <CodeStep step={2}>`captureOwnerStack`</CodeStep> لتضمين الـ owner stack.
 
 <Sandpack>
 
@@ -349,11 +349,11 @@ export default function App() {
 
 ## استكشاف الأخطاء وإصلاحها {/*troubleshooting*/}
 
-### مكدّس المالك هو `null` {/*the-owner-stack-is-null*/}
+### الـ owner stack هو `null` {/*the-owner-stack-is-null*/}
 
-حدث استدعاء `captureOwnerStack` خارج دالة يتحكم بها React، مثلًا داخل دالة مرتدة لـ `setTimeout`، أو بعد استدعاء `fetch`، أو داخل معالج حدث DOM مخصص. أثناء التصيير، وفي التأثيرات، ومعالجات الأحداث في React، ومعالجات الأخطاء في React (مثل `hydrateRoot#options.onCaughtError`) يجب أن تكون مكدّسات المالك متاحة.
+حدث استدعاء `captureOwnerStack` خارج دالة (function) يتحكم بها React، مثلًا داخل callback الخاص بـ `setTimeout`، أو بعد استدعاء `fetch`، أو داخل معالج حدث (event handler) DOM مخصص. أثناء الـ render، وفي الـ Effects، ومعالجات الأحداث في React، ومعالجات الأخطاء في React (مثل `hydrateRoot#options.onCaughtError`) يجب أن تكون الـ owner stacks متاحة.
 
-في المثال أدناه، سيؤدي النقر على الزر إلى تسجيل مكدّس مالك فارغ، لأن `captureOwnerStack` استُدعيت داخل معالج حدث DOM مخصص. يجب التقاط مكدّس المالك في وقت أبكر، مثلًا بنقل استدعاء `captureOwnerStack` إلى جسم التأثير.
+في المثال أدناه، سيؤدي النقر على الزر إلى تسجيل owner stack فارغ، لأن `captureOwnerStack` استُدعيت داخل معالج حدث DOM مخصص. يجب التقاط الـ owner stack في وقت أبكر، مثلًا بنقل استدعاء `captureOwnerStack` إلى جسم الـ Effect.
 <Sandpack>
 
 ```js
@@ -383,7 +383,7 @@ export default function App() {
 
 ### `captureOwnerStack` غير متاحة {/*captureownerstack-is-not-available*/}
 
-تُصدَّر `captureOwnerStack` في نسخ التطوير فقط، وستكون `undefined` في نسخ الإنتاج. إذا استُخدمت `captureOwnerStack` في ملفات تُحزَّم للإنتاج وللتطوير معًا، فعليك الوصول إليها بشكل شرطي من استيراد مساحة أسماء (namespace import).
+تُصدَّر `captureOwnerStack` في نسخ التطوير فقط، وستكون `undefined` في نسخ الإنتاج. إذا استُخدمت `captureOwnerStack` في ملفات يُعمل لها bundle للإنتاج وللتطوير معًا، فعليك الوصول إليها بشكل شرطي من استيراد مساحة أسماء (namespace import).
 
 ```js
 // Don't use named imports of `captureOwnerStack` in files that are bundled for development and production.

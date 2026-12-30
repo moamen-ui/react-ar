@@ -4,7 +4,7 @@ title: gating
 
 <Intro>
 
-يتيح الخيار `gating` التصريف الشرطي، فيمكّنك من التحكم في وقت استخدام الشيفرة المحسّنة أثناء التشغيل.
+يتيح الخيار `gating` التصريف الشرطي، فيمكّنك من التحكم في متى تُستخدم الشيفرة المحسّنة في وقت التشغيل (runtime).
 
 </Intro>
 
@@ -25,7 +25,7 @@ title: gating
 
 ### `gating` {/*gating*/}
 
-يضبط التحكم في الدوال المصرَّفة أثناء التشغيل بواسطة مفتاح ميزة (feature flag).
+يضبط الـ gating في وقت التشغيل (runtime) للدوال (function) المصرَّفة بواسطة feature flag.
 
 #### النوع {/*type*/}
 
@@ -42,22 +42,22 @@ title: gating
 
 #### الخصائص {/*properties*/}
 
-- **`source`**: مسار الوحدة التي يُستورد منها مفتاح الميزة
-- **`importSpecifierName`**: اسم الدالة المُصدَّرة التي ستُستورد
+- **`source`**: مسار الـ module الذي يُستورد منه الـ feature flag
+- **`importSpecifierName`**: اسم الدالة (function) المُصدَّرة التي ستُستورد
 
 #### محاذير {/*caveats*/}
 
-- يجب أن تُرجع دالة البوابة قيمة منطقية (boolean)
-- تزيد النسختان، المصرَّفة والأصلية، من حجم الحزمة
+- يجب أن تُرجع الدالة (function) الخاصة بالـ gating قيمة منطقية (boolean)
+- تزيد النسختان، المصرَّفة والأصلية، من حجم الـ bundle
 - يُضاف الاستيراد إلى كل ملف يحتوي على دوال مصرَّفة
 
 ---
 
 ## الاستخدام {/*usage*/}
 
-### إعداد مفتاح ميزة بسيط {/*basic-setup*/}
+### إعداد feature flag بسيط {/*basic-setup*/}
 
-1. أنشئ وحدة لمفتاح الميزة:
+1. أنشئ module للـ feature flag:
 
 ```js
 // src/utils/feature-flags.js
@@ -67,7 +67,7 @@ export function shouldUseCompiler() {
 }
 ```
 
-2. اضبط المصرِّف:
+2. اضبط المصرّف (compiler):
 
 ```js
 {
@@ -78,7 +78,7 @@ export function shouldUseCompiler() {
 }
 ```
 
-3. يولّد المصرِّف الشيفرة المحميّة بالبوابة:
+3. يولّد المصرّف الشيفرة الخاضعة للـ gating:
 
 ```js
 // Input
@@ -94,15 +94,15 @@ const Button = shouldUseCompiler()
   : function Button_original(props) { /* original version */ };
 ```
 
-لاحظ أن دالة البوابة تُقيَّم مرة واحدة عند تحميل الوحدة، لذا بعد تحليل حزمة JS وتقييمها يبقى اختيار المكوّن ثابتًا لبقية جلسة المتصفح.
+لاحظ أن الدالة (function) الخاصة بالـ gating تُقيَّم مرة واحدة عند تحميل الـ module، لذا بعد تحليل الـ JS bundle وتقييمه يبقى اختيار الـ component ثابتًا لبقية جلسة المتصفح.
 
 ---
 
 ## استكشاف الأخطاء وإصلاحها {/*troubleshooting*/}
 
-### مفتاح الميزة لا يعمل {/*flag-not-working*/}
+### الـ feature flag لا يعمل {/*flag-not-working*/}
 
-تأكد من أن وحدة المفتاح تصدّر الدالة الصحيحة:
+تأكد من أن الـ module الخاص بالـ feature flag يصدّر الدالة (function) الصحيحة:
 
 ```js
 // ❌ Wrong: Default export

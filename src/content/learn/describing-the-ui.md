@@ -4,27 +4,27 @@ title: وصف واجهة المستخدم
 
 <Intro>
 
-React مكتبة JavaScript لتصيير واجهات المستخدم (UI). تُبنى واجهة المستخدم من وحدات صغيرة مثل الأزرار والنصوص والصور. ويتيح لك React جمعها في *مكوّنات (components)* قابلة لإعادة الاستخدام والتداخل. من مواقع الويب إلى تطبيقات الهاتف، يمكن تقسيم كل ما يظهر على الشاشة إلى مكوّنات. ستتعلم في هذا الفصل إنشاء مكوّنات React وتخصيصها وعرضها شرطيًا.
+React مكتبة JavaScript لعرض واجهات المستخدم (UI). تُبنى واجهة المستخدم من وحدات صغيرة مثل الأزرار والنصوص والصور. ويتيح لك React جمعها في *components* قابلة لإعادة الاستخدام والتداخل. من مواقع الويب إلى تطبيقات الهاتف، يمكن تقسيم كل ما يظهر على الشاشة إلى components. ستتعلم في هذا الفصل إنشاء الـ components في React وتخصيصها وعرضها شرطيًا.
 
 </Intro>
 
 <YouWillLearn isChapter={true}>
 
-* [كيفية كتابة أول مكوّن React لك](/learn/your-first-component)
-* [متى وكيف تنشئ ملفات متعددة المكوّنات](/learn/importing-and-exporting-components)
-* [كيفية إضافة الترميز إلى JavaScript باستخدام JSX](/learn/writing-markup-with-jsx)
-* [كيفية استخدام الأقواس المعقوفة في JSX للوصول إلى إمكانات JavaScript من مكوّناتك](/learn/javascript-in-jsx-with-curly-braces)
-* [كيفية ضبط المكوّنات باستخدام الخصائص (props)](/learn/passing-props-to-a-component)
-* [كيفية تصيير المكوّنات شرطيًا](/learn/conditional-rendering)
-* [كيفية تصيير عدة مكوّنات في الوقت نفسه](/learn/rendering-lists)
-* [كيفية تجنّب الأخطاء المربكة بالحفاظ على نقاء المكوّنات](/learn/keeping-components-pure)
-* [لماذا يفيدك فهم واجهتك كأشجار](/learn/understanding-your-ui-as-a-tree)
+* [كيفية كتابة أول component لك في React](/learn/your-first-component)
+* [متى وكيف تنشئ ملفات متعددة الـ components](/learn/importing-and-exporting-components)
+* [كيفية إضافة الترميز (markup) إلى JavaScript باستخدام JSX](/learn/writing-markup-with-jsx)
+* [كيفية استخدام الأقواس المعقوفة في JSX للوصول إلى إمكانات JavaScript من الـ components](/learn/javascript-in-jsx-with-curly-braces)
+* [كيفية ضبط الـ components باستخدام الـ props](/learn/passing-props-to-a-component)
+* [كيفية عرض الـ components شرطيًا](/learn/conditional-rendering)
+* [كيفية عرض عدة components في الوقت نفسه](/learn/rendering-lists)
+* [كيفية تجنّب الأخطاء المربكة بالحفاظ على نقاء الـ components](/learn/keeping-components-pure)
+* [لماذا يفيدك فهم واجهتك كأشجار (tree)](/learn/understanding-your-ui-as-a-tree)
 
 </YouWillLearn>
 
-## مكوّنك الأول {/*your-first-component*/}
+## الـ component الأول {/*your-first-component*/}
 
-تُبنى تطبيقات React من قطع معزولة من واجهة المستخدم تسمى *مكوّنات*. مكوّن React هو دالة JavaScript يمكنك أن تضيف إليها الترميز. قد تكون المكوّنات صغيرة كزر، أو كبيرة كصفحة كاملة. إليك مكوّن `Gallery` يصيّر ثلاثة مكوّنات `Profile`:
+تُبنى تطبيقات React من قطع معزولة من واجهة المستخدم تسمى *components*. الـ component في React هو دالة (function) JavaScript يمكنك أن تضيف إليها الترميز (markup). قد تكون الـ components صغيرة كزر، أو كبيرة كصفحة كاملة. إليك component اسمه `Gallery` يعرض ثلاثة components `Profile`:
 
 <Sandpack>
 
@@ -58,13 +58,13 @@ img { margin: 0 10px 10px 0; height: 90px; }
 
 <LearnMore path="/learn/your-first-component">
 
-اقرأ **[مكوّنك الأول](/learn/your-first-component)** لتتعلم كيفية تعريف مكوّنات React واستخدامها.
+اقرأ **[الـ component الأول](/learn/your-first-component)** لتتعلم كيفية تعريف الـ components في React واستخدامها.
 
 </LearnMore>
 
-## استيراد المكوّنات وتصديرها {/*importing-and-exporting-components*/}
+## استيراد الـ components وتصديرها {/*importing-and-exporting-components*/}
 
-يمكنك تعريف مكوّنات كثيرة في ملف واحد، لكن الملفات الكبيرة قد يصعب التنقل فيها. لحل ذلك، يمكنك *تصدير (export)* مكوّن إلى ملف خاص به، ثم *استيراد (import)* ذلك المكوّن من ملف آخر:
+يمكنك تعريف components كثيرة في ملف واحد، لكن الملفات الكبيرة قد يصعب التنقل فيها. لحل ذلك، يمكنك *تصدير (export)* component إلى ملف خاص به، ثم *استيراد (import)* ذلك الـ component من ملف آخر:
 
 
 <Sandpack>
@@ -113,15 +113,15 @@ img { margin: 0 10px 10px 0; }
 
 <LearnMore path="/learn/importing-and-exporting-components">
 
-اقرأ **[استيراد المكوّنات وتصديرها](/learn/importing-and-exporting-components)** لتتعلم كيفية تقسيم المكوّنات إلى ملفات خاصة بها.
+اقرأ **[استيراد الـ components وتصديرها](/learn/importing-and-exporting-components)** لتتعلم كيفية تقسيم الـ components إلى ملفات خاصة بها.
 
 </LearnMore>
 
 ## كتابة الترميز باستخدام JSX {/*writing-markup-with-jsx*/}
 
-كل مكوّن React هو دالة JavaScript قد تحتوي على بعض الترميز الذي يصيّره React في المتصفح. تستخدم مكوّنات React امتدادًا للصياغة يسمى JSX لتمثيل ذلك الترميز. يشبه JSX لغة HTML كثيرًا، لكنه أكثر صرامة قليلًا ويمكنه عرض معلومات ديناميكية.
+كل component في React هو دالة (function) JavaScript قد تحتوي على بعض الترميز (markup) الذي يعرضه React في المتصفح. تستخدم الـ components في React امتدادًا للصياغة (syntax) يسمى JSX لتمثيل ذلك الترميز. يشبه JSX لغة HTML كثيرًا، لكنه أكثر صرامة قليلًا ويمكنه عرض معلومات ديناميكية.
 
-إذا لصقنا ترميز HTML موجودًا في مكوّن React، فلن يعمل دائمًا:
+إذا لصقنا ترميز HTML موجودًا داخل component في React، فلن يعمل دائمًا:
 
 <Sandpack>
 
@@ -188,7 +188,7 @@ img { height: 90px; }
 
 ## JavaScript في JSX باستخدام الأقواس المعقوفة {/*javascript-in-jsx-with-curly-braces*/}
 
-يتيح لك JSX كتابة ترميز شبيه بـ HTML داخل ملف JavaScript، فيبقى منطق التصيير والمحتوى في المكان نفسه. قد ترغب أحيانًا في إضافة القليل من منطق JavaScript أو الإشارة إلى خاصية ديناميكية داخل ذلك الترميز. في هذه الحالة، يمكنك استخدام الأقواس المعقوفة في JSX "لفتح نافذة" على JavaScript:
+يتيح لك JSX كتابة ترميز (markup) شبيه بـ HTML داخل ملف JavaScript، فيبقى منطق الـ render والمحتوى في المكان نفسه. قد ترغب أحيانًا في إضافة القليل من منطق JavaScript أو الإشارة إلى خاصية (property) ديناميكية داخل ذلك الترميز. في هذه الحالة، يمكنك استخدام الأقواس المعقوفة في JSX "لفتح نافذة" على JavaScript:
 
 <Sandpack>
 
@@ -234,9 +234,9 @@ body > div > div { padding: 20px; }
 
 </LearnMore>
 
-## تمرير الخصائص إلى مكوّن {/*passing-props-to-a-component*/}
+## تمرير الـ props إلى الـ component {/*passing-props-to-a-component*/}
 
-تستخدم مكوّنات React *الخصائص (props)* للتواصل فيما بينها. يمكن لكل مكوّن أب تمرير بعض المعلومات إلى مكوّناته الأبناء بإعطائها خصائص. قد تذكّرك الخصائص بسمات HTML، لكن يمكنك أن تمرّر عبرها أي قيمة JavaScript، بما في ذلك الكائنات والمصفوفات والدوال، وحتى JSX!
+تستخدم الـ components في React *الـ props* للتواصل فيما بينها. يمكن لكل component أب (parent) تمرير بعض المعلومات إلى الـ components الأبناء (child) الخاصة به بإعطائها props. قد تذكّرك الـ props بسمات (attribute) HTML، لكن يمكنك أن تمرّر عبرها أي قيمة JavaScript، بما في ذلك الكائنات (object) والمصفوفات (array) والدوال (function)، وحتى JSX!
 
 <Sandpack>
 
@@ -311,15 +311,15 @@ export function getImageUrl(person, size = 's') {
 
 <LearnMore path="/learn/passing-props-to-a-component">
 
-اقرأ **[تمرير الخصائص إلى مكوّن](/learn/passing-props-to-a-component)** لتتعلم كيفية تمرير الخصائص وقراءتها.
+اقرأ **[تمرير الـ props إلى الـ component](/learn/passing-props-to-a-component)** لتتعلم كيفية تمرير الـ props وقراءتها.
 
 </LearnMore>
 
-## التصيير الشرطي {/*conditional-rendering*/}
+## العرض الشرطي {/*conditional-rendering*/}
 
-ستحتاج مكوّناتك غالبًا إلى عرض أشياء مختلفة بحسب شروط مختلفة. في React، يمكنك تصيير JSX شرطيًا باستخدام صياغة JavaScript مثل عبارات `if` والعاملين `&&` و`? :`.
+ستحتاج الـ components غالبًا إلى عرض أشياء مختلفة بحسب شروط مختلفة. في React، يمكنك عرض JSX شرطيًا باستخدام صياغة (syntax) JavaScript مثل عبارات `if` والعاملين `&&` و`? :`.
 
-في هذا المثال، يُستخدم العامل `&&` في JavaScript لتصيير علامة صح شرطيًا:
+في هذا المثال، يُستخدم العامل `&&` في JavaScript لعرض علامة صح شرطيًا:
 
 <Sandpack>
 
@@ -359,15 +359,15 @@ export default function PackingList() {
 
 <LearnMore path="/learn/conditional-rendering">
 
-اقرأ **[التصيير الشرطي](/learn/conditional-rendering)** لتتعلم الطرق المختلفة لتصيير المحتوى شرطيًا.
+اقرأ **[العرض الشرطي](/learn/conditional-rendering)** لتتعلم الطرق المختلفة لعرض المحتوى شرطيًا.
 
 </LearnMore>
 
-## تصيير القوائم {/*rendering-lists*/}
+## عرض القوائم {/*rendering-lists*/}
 
-ستحتاج غالبًا إلى عرض عدة مكوّنات متشابهة من مجموعة بيانات. يمكنك استخدام `filter()` و`map()` في JavaScript مع React لتصفية مصفوفة بياناتك وتحويلها إلى مصفوفة من المكوّنات.
+ستحتاج غالبًا إلى عرض عدة components متشابهة من مجموعة بيانات. يمكنك استخدام `filter()` و`map()` في JavaScript مع React لتصفية مصفوفة (array) بياناتك وتحويلها إلى مصفوفة من الـ components.
 
-ستحتاج إلى تحديد مفتاح `key` لكل عنصر في المصفوفة. وعادةً ما تستخدم معرّفًا (ID) من قاعدة البيانات بوصفه `key`. تتيح المفاتيح لـ React تتبّع مكان كل عنصر في القائمة حتى إذا تغيّرت القائمة.
+ستحتاج إلى تحديد مفتاح `key` لكل عنصر في المصفوفة. وعادةً ما تستخدم معرّفًا (ID) من قاعدة البيانات بوصفه `key`. تتيح المفاتيح (key) لـ React تتبّع مكان كل عنصر في القائمة حتى إذا تغيّرت القائمة.
 
 <Sandpack>
 
@@ -459,18 +459,18 @@ h2 { font-size: 20px; }
 
 <LearnMore path="/learn/rendering-lists">
 
-اقرأ **[تصيير القوائم](/learn/rendering-lists)** لتتعلم كيفية تصيير قائمة من المكوّنات، وكيفية اختيار مفتاح.
+اقرأ **[عرض القوائم](/learn/rendering-lists)** لتتعلم كيفية عرض قائمة من الـ components، وكيفية اختيار مفتاح.
 
 </LearnMore>
 
-## الحفاظ على نقاء المكوّنات {/*keeping-components-pure*/}
+## الحفاظ على نقاء الـ components {/*keeping-components-pure*/}
 
-بعض دوال JavaScript *نقية (pure).* والدالة النقية:
+بعض دوال (function) JavaScript *نقية (pure).* والدالة النقية:
 
-* **لا تتدخل فيما لا يعنيها.** فهي لا تغيّر أي كائنات أو متغيرات كانت موجودة قبل استدعائها.
+* **لا تتدخل فيما لا يعنيها.** فهي لا تغيّر أي كائنات (object) أو متغيرات (variable) كانت موجودة قبل استدعائها.
 * **المدخلات نفسها تعطي المخرجات نفسها.** عند إعطائها المدخلات نفسها، ينبغي أن تُرجع الدالة النقية النتيجة نفسها دائمًا.
 
-إذا التزمت بكتابة مكوّناتك كدوال نقية فقط، فستتجنّب فئة كاملة من الأخطاء المحيّرة والسلوك غير المتوقع مع نمو قاعدة الشيفرة لديك. إليك مثالًا على مكوّن غير نقي:
+إذا التزمت بكتابة الـ components كدوال نقية فقط، فستتجنّب فئة كاملة من الأخطاء المحيّرة والسلوك غير المتوقع مع نمو قاعدة الشيفرة لديك. إليك مثالًا على component غير نقي (impure):
 
 <Sandpack>
 
@@ -496,7 +496,7 @@ export default function TeaSet() {
 
 </Sandpack>
 
-يمكنك جعل هذا المكوّن نقيًا بتمرير خاصية بدلًا من تعديل متغير موجود مسبقًا:
+يمكنك جعل هذا الـ component نقيًا بتمرير prop بدلًا من تعديل متغير موجود مسبقًا:
 
 <Sandpack>
 
@@ -520,43 +520,43 @@ export default function TeaSet() {
 
 <LearnMore path="/learn/keeping-components-pure">
 
-اقرأ **[الحفاظ على نقاء المكوّنات](/learn/keeping-components-pure)** لتتعلم كيفية كتابة المكوّنات كدوال نقية يمكن توقّع سلوكها.
+اقرأ **[الحفاظ على نقاء الـ components](/learn/keeping-components-pure)** لتتعلم كيفية كتابة الـ components كدوال نقية يمكن توقّع سلوكها.
 
 </LearnMore>
 
 ## واجهتك كشجرة {/*your-ui-as-a-tree*/}
 
-يستخدم React الأشجار لنمذجة العلاقات بين المكوّنات والوحدات.
+يستخدم React الأشجار (tree) لنمذجة العلاقات بين الـ components والـ modules.
 
-شجرة التصيير في React هي تمثيل لعلاقة الأب والابن بين المكوّنات.
+شجرة الـ render في React هي تمثيل لعلاقة الأب (parent) والابن (child) بين الـ components.
 
-<Diagram name="generic_render_tree" height={250} width={500} alt="رسم بياني شجري من خمس عقد، تمثل كل عقدة منها مكوّنًا. تقع العقدة الجذر في أعلى الرسم الشجري وتحمل التسمية 'Root Component'. يمتد منها سهمان إلى الأسفل نحو عقدتين تحملان التسميتين 'Component A' و'Component C'. ويحمل كل سهم التسمية 'renders'. يمتد من 'Component A' سهم 'renders' واحد إلى عقدة تحمل التسمية 'Component B'. ويمتد من 'Component C' سهم 'renders' واحد إلى عقدة تحمل التسمية 'Component D'.">
+<Diagram name="generic_render_tree" height={250} width={500} alt="رسم بياني شجري من خمس عقد (node)، تمثل كل عقدة منها component. تقع العقدة الجذر في أعلى الرسم الشجري وتحمل التسمية 'Root Component'. يمتد منها سهمان إلى الأسفل نحو عقدتين تحملان التسميتين 'Component A' و'Component C'. ويحمل كل سهم التسمية 'renders'. يمتد من 'Component A' سهم 'renders' واحد إلى عقدة تحمل التسمية 'Component B'. ويمتد من 'Component C' سهم 'renders' واحد إلى عقدة تحمل التسمية 'Component D'.">
 
-مثال على شجرة تصيير في React.
-
-</Diagram>
-
-تُعد المكوّنات القريبة من أعلى الشجرة، بالقرب من المكوّن الجذر، مكوّنات المستوى الأعلى. أما المكوّنات التي ليس لها مكوّنات أبناء فهي مكوّنات أوراق. هذا التصنيف للمكوّنات مفيد لفهم تدفق البيانات وأداء التصيير.
-
-نمذجة العلاقة بين وحدات JavaScript طريقة مفيدة أخرى لفهم تطبيقك. ونسميها شجرة تبعيات الوحدات.
-
-<Diagram name="generic_dependency_tree" height={250} width={500} alt="رسم بياني شجري من خمس عقد. تمثل كل عقدة وحدة JavaScript. تحمل العقدة العليا التسمية 'RootModule.js'. تمتد منها ثلاثة أسهم إلى العقد: 'ModuleA.js' و'ModuleB.js' و'ModuleC.js'. ويحمل كل سهم التسمية 'imports'. ويمتد من العقدة 'ModuleC.js' سهم 'imports' واحد يشير إلى عقدة تحمل التسمية 'ModuleD.js'.">
-
-مثال على شجرة تبعيات الوحدات.
+مثال على شجرة الـ render في React.
 
 </Diagram>
 
-كثيرًا ما تستخدم أدوات البناء شجرة التبعيات لتحزيم كل شيفرة JavaScript ذات الصلة كي ينزّلها العميل ويصيّرها. ويؤدي كبر حجم الحزمة إلى تراجع تجربة المستخدم في تطبيقات React. لذا يساعد فهم شجرة تبعيات الوحدات على تصحيح مثل هذه المشكلات.
+تُعد الـ components القريبة من أعلى الشجرة، بالقرب من الـ root component، components من المستوى الأعلى. أما الـ components التي ليس لها components أبناء فهي components أوراق. هذا التصنيف للـ components مفيد لفهم تدفق البيانات وأداء الـ render.
+
+نمذجة العلاقة بين الـ modules في JavaScript طريقة مفيدة أخرى لفهم تطبيقك. ونسميها شجرة الـ dependencies الخاصة بالـ modules.
+
+<Diagram name="generic_dependency_tree" height={250} width={500} alt="رسم بياني شجري من خمس عقد. تمثل كل عقدة module في JavaScript. تحمل العقدة العليا التسمية 'RootModule.js'. تمتد منها ثلاثة أسهم إلى العقد: 'ModuleA.js' و'ModuleB.js' و'ModuleC.js'. ويحمل كل سهم التسمية 'imports'. ويمتد من العقدة 'ModuleC.js' سهم 'imports' واحد يشير إلى عقدة تحمل التسمية 'ModuleD.js'.">
+
+مثال على شجرة الـ dependencies الخاصة بالـ modules.
+
+</Diagram>
+
+كثيرًا ما تستخدم أدوات البناء شجرة الـ dependencies لعمل bundle لكل شيفرة JavaScript ذات الصلة كي ينزّلها العميل (client) ويعمل render لها. ويؤدي كبر حجم الـ bundle إلى تراجع تجربة المستخدم في تطبيقات React. لذا يساعد فهم شجرة الـ dependencies الخاصة بالـ modules على تصحيح مثل هذه المشكلات.
 
 <LearnMore path="/learn/understanding-your-ui-as-a-tree">
 
-اقرأ **[واجهتك كشجرة](/learn/understanding-your-ui-as-a-tree)** لتتعلم كيفية إنشاء شجرة التصيير وشجرة تبعيات الوحدات لتطبيق React، وكيف تفيدان بوصفهما نموذجين ذهنيين لتحسين تجربة المستخدم والأداء.
+اقرأ **[واجهتك كشجرة](/learn/understanding-your-ui-as-a-tree)** لتتعلم كيفية إنشاء شجرة الـ render وشجرة الـ dependencies الخاصة بالـ modules لتطبيق React، وكيف تفيدان بوصفهما نموذجين ذهنيين لتحسين تجربة المستخدم والأداء.
 
 </LearnMore>
 
 
 ## ما التالي؟ {/*whats-next*/}
 
-انتقل إلى [مكوّنك الأول](/learn/your-first-component) لتبدأ قراءة هذا الفصل صفحة بصفحة!
+انتقل إلى [الـ component الأول](/learn/your-first-component) لتبدأ قراءة هذا الفصل صفحة بصفحة!
 
 أو، إذا كنت على دراية بهذه المواضيع بالفعل، فلمَ لا تقرأ عن [إضافة التفاعلية](/learn/adding-interactivity)؟

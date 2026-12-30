@@ -4,7 +4,7 @@ title: useReducer
 
 <Intro>
 
-`useReducer` هو خطّاف (Hook) في React يتيح لك إضافة [مخفِّض (reducer)](/learn/extracting-state-logic-into-a-reducer) إلى مكوّنك.
+الـ Hook `useReducer` في React يتيح لك إضافة [reducer](/learn/extracting-state-logic-into-a-reducer) إلى الـ component.
 
 ```js
 const [state, dispatch] = useReducer(reducer, initialArg, init?)
@@ -20,7 +20,7 @@ const [state, dispatch] = useReducer(reducer, initialArg, init?)
 
 ### `useReducer(reducer, initialArg, init?)` {/*usereducer*/}
 
-استدعِ `useReducer` في المستوى الأعلى من مكوّنك لإدارة حالته (state) بواسطة [مخفِّض.](/learn/extracting-state-logic-into-a-reducer)
+استدعِ `useReducer` في المستوى الأعلى من الـ component لإدارة حالته (state) بواسطة [reducer.](/learn/extracting-state-logic-into-a-reducer)
 
 ```js
 import { useReducer } from 'react';
@@ -38,28 +38,28 @@ function MyComponent() {
 
 #### المعاملات {/*parameters*/}
 
-* `reducer`: دالة المخفِّض التي تحدد كيف تُحدَّث الحالة. يجب أن تكون نقية، وأن تأخذ الحالة والإجراء (action) وسيطين، وأن تُرجع الحالة التالية. يمكن أن تكون الحالة والإجراء من أي نوع.
-* `initialArg`: القيمة التي تُحسب منها الحالة الأولية. يمكن أن تكون قيمة من أي نوع. وتعتمد طريقة حساب الحالة الأولية منها على الوسيط التالي `init`.
-* **اختياري** `init`: دالة المهيِّئ التي ينبغي أن تُرجع الحالة الأولية. إذا لم تُحدَّد، فتُضبط الحالة الأولية على `initialArg`. وإلا فتُضبط الحالة الأولية على نتيجة استدعاء `init(initialArg)`.
+* `reducer`: دالة (function) الـ reducer التي تحدد كيف تُحدَّث الحالة (state). يجب أن تكون نقية (pure)، وأن تأخذ الحالة والـ action وسيطين (argument)، وأن تُرجع الحالة التالية. يمكن أن تكون الحالة والـ action من أي نوع (type).
+* `initialArg`: القيمة التي تُحسب منها الحالة الابتدائية. يمكن أن تكون قيمة من أي نوع. وتعتمد طريقة حساب الحالة الابتدائية منها على الوسيط التالي `init`.
+* **اختياري** `init`: دالة المهيِّئ التي ينبغي أن تُرجع الحالة الابتدائية. إذا لم تُحدَّد، فتُضبط الحالة الابتدائية على `initialArg`. وإلا فتُضبط الحالة الابتدائية على نتيجة استدعاء `init(initialArg)`.
 
 #### القيمة المُرجعة {/*returns*/}
 
-يُرجع `useReducer` مصفوفة فيها قيمتان بالضبط:
+يُرجع `useReducer` مصفوفة (array) فيها قيمتان بالضبط:
 
-1. الحالة الحالية. في التصيير الأول تُضبط على `init(initialArg)` أو على `initialArg` (إن لم يوجد `init`).
-2. [الدالة `dispatch`](#dispatch) التي تتيح لك تحديث الحالة إلى قيمة مختلفة وإطلاق إعادة تصيير.
+1. الحالة (state) الحالية. في الـ render الأول تُضبط على `init(initialArg)` أو على `initialArg` (إن لم يوجد `init`).
+2. [الدالة `dispatch`](#dispatch) التي تتيح لك تحديث الحالة إلى قيمة مختلفة والتسبب في re-render.
 
 #### محاذير {/*caveats*/}
 
-* `useReducer` خطّاف، لذا لا يمكنك استدعاؤه إلا **في المستوى الأعلى من مكوّنك** أو من خطّافاتك الخاصة. ولا يمكنك استدعاؤه داخل الحلقات أو الشروط. وإذا احتجت إلى ذلك، فاستخرج مكوّنًا جديدًا وانقل الحالة إليه.
-* للدالة `dispatch` هوية ثابتة، لذا ستراها كثيرًا محذوفة من تبعيات التأثير (Effect)، لكن تضمينها لن يجعل التأثير يعمل. وإذا سمحت لك أداة الفحص (linter) بحذف تبعية دون أخطاء فحذفها آمن. [اعرف المزيد عن إزالة تبعيات التأثير.](/learn/removing-effect-dependencies#move-dynamic-objects-and-functions-inside-your-effect)
-* في الوضع الصارم (Strict Mode)، سيستدعي React **المخفِّض والمهيِّئ مرتين** من أجل [مساعدتك في اكتشاف الشوائب غير المقصودة.](#my-reducer-or-initializer-function-runs-twice) هذا سلوك خاص ببيئة التطوير فقط ولا يؤثر في الإنتاج. وإذا كان المخفِّض والمهيِّئ نقيَّين (كما ينبغي)، فلن يؤثر ذلك في منطقك. ويُتجاهل ناتج أحد الاستدعاءين.
+* يُعدّ `useReducer` من الـ Hooks، لذا لا يمكنك استدعاؤه إلا **في المستوى الأعلى من الـ component** أو من الـ Hooks الخاصة بك. ولا يمكنك استدعاؤه داخل الحلقات أو الشروط. وإذا احتجت إلى ذلك، فاستخرج component جديدًا وانقل الحالة (state) إليه.
+* للدالة `dispatch` هوية ثابتة، لذا ستراها كثيرًا محذوفة من الـ dependencies الخاصة بالـ Effect، لكن تضمينها لن يجعل الـ Effect يعمل. وإذا سمح لك الـ linter بحذف dependency دون أخطاء فحذفها آمن. [اعرف المزيد عن إزالة الـ dependencies الخاصة بالـ Effect.](/learn/removing-effect-dependencies#move-dynamic-objects-and-functions-inside-your-effect)
+* في الـ Strict Mode، سيستدعي React **الـ reducer والمهيِّئ مرتين** من أجل [مساعدتك في اكتشاف الشوائب غير المقصودة.](#my-reducer-or-initializer-function-runs-twice) هذا سلوك خاص ببيئة التطوير فقط ولا يؤثر في الإنتاج. وإذا كان كلٌّ من الـ reducer والمهيِّئ نقيًّا (pure)، كما ينبغي، فلن يؤثر ذلك في منطقك. ويُتجاهل ناتج أحد الاستدعاءين.
 
 ---
 
 ### الدالة `dispatch` {/*dispatch*/}
 
-تتيح لك الدالة `dispatch` التي يُرجعها `useReducer` تحديث الحالة إلى قيمة مختلفة وإطلاق إعادة تصيير. عليك تمرير الإجراء وسيطًا وحيدًا إلى الدالة `dispatch`:
+تتيح لك الدالة `dispatch` التي يُرجعها `useReducer` تحديث الحالة (state) إلى قيمة مختلفة والتسبب في re-render. عليك تمرير الـ action وسيطًا (argument) وحيدًا إلى الدالة `dispatch`:
 
 ```js
 const [state, dispatch] = useReducer(reducer, { age: 42 });
@@ -69,11 +69,11 @@ function handleClick() {
   // ...
 ```
 
-سيضبط React الحالة التالية على نتيجة استدعاء الدالة `reducer` التي وفّرتها مع الحالة الحالية `state` والإجراء الذي مررته إلى `dispatch`.
+سيضبط React الحالة التالية على نتيجة استدعاء الدالة `reducer` التي وفّرتها مع الحالة الحالية `state` والـ action الذي مررته إلى `dispatch`.
 
 #### المعاملات {/*dispatch-parameters*/}
 
-* `action`: الإجراء الذي نفّذه المستخدم. يمكن أن يكون قيمة من أي نوع. وبحسب العُرف، يكون الإجراء عادةً كائنًا له خاصية `type` تحدد هويته، وربما خصائص أخرى تحمل معلومات إضافية.
+* `action`: الـ action الذي نفّذه المستخدم. يمكن أن يكون قيمة من أي نوع (type). وبحسب العُرف، يكون الـ action عادةً كائنًا (object) له خاصية `type` تحدد هويته، وربما خصائص (property) أخرى تحمل معلومات إضافية.
 
 #### القيمة المُرجعة {/*dispatch-returns*/}
 
@@ -81,19 +81,19 @@ function handleClick() {
 
 #### محاذير {/*setstate-caveats*/}
 
-* الدالة `dispatch` **تحدّث متغير الحالة للتصيير *التالي* فقط**. وإذا قرأت متغير الحالة بعد استدعاء `dispatch`، [فستظل تحصل على القيمة القديمة](#ive-dispatched-an-action-but-logging-gives-me-the-old-state-value) التي كانت على الشاشة قبل استدعائك.
+* الدالة `dispatch` **تحدّث متغير الحالة (state variable) للـ render *التالي* فقط**. وإذا قرأت متغير الحالة بعد استدعاء `dispatch`، [فستظل تحصل على القيمة القديمة](#ive-dispatched-an-action-but-logging-gives-me-the-old-state-value) التي كانت على الشاشة قبل استدعائك.
 
-* إذا كانت القيمة الجديدة التي تقدّمها مطابقة للحالة الحالية `state`، بحسب مقارنة [`Object.is`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is)، فسيتخطى React **إعادة تصيير المكوّن وأبنائه.** وهذا تحسين للأداء. وقد يحتاج React مع ذلك إلى استدعاء مكوّنك قبل تجاهل النتيجة، لكن ذلك لا ينبغي أن يؤثر في شيفرتك.
+* إذا كانت القيمة الجديدة التي تقدّمها مطابقة للحالة الحالية `state`، بحسب مقارنة [`Object.is`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is)، فسيتخطى React **عمل re-render للـ component وأبنائه (child).** وهذا تحسين للأداء. وقد يحتاج React مع ذلك إلى استدعاء الـ component قبل تجاهل النتيجة، لكن ذلك لا ينبغي أن يؤثر في شيفرتك.
 
-* يجمّع React تحديثات الحالة ([التجميع (batching)](/learn/queueing-a-series-of-state-updates)). فهو يحدّث الشاشة **بعد أن تنتهي كل معالجات الأحداث من العمل** وتستدعي دوال `set` الخاصة بها. وهذا يمنع إعادة التصيير عدة مرات أثناء حدث واحد. وفي الحالات النادرة التي تحتاج فيها إلى إجبار React على تحديث الشاشة مبكرًا، مثلًا للوصول إلى DOM، يمكنك استخدام [`flushSync`.](/reference/react-dom/flushSync)
+* يجمّع React تحديثات الحالة ([التجميع (batching)](/learn/queueing-a-series-of-state-updates)). فهو يحدّث الشاشة **بعد أن تنتهي كل معالجات الأحداث (event handler) من العمل** وتستدعي دوال الضبط `set` الخاصة بها. وهذا يمنع عمل re-render عدة مرات أثناء حدث (event) واحد. وفي الحالات النادرة التي تحتاج فيها إلى إجبار React على تحديث الشاشة مبكرًا، مثلًا للوصول إلى الـ DOM، يمكنك استخدام [`flushSync`.](/reference/react-dom/flushSync)
 
 ---
 
 ## الاستخدام {/*usage*/}
 
-### إضافة مخفِّض إلى مكوّن {/*adding-a-reducer-to-a-component*/}
+### إضافة reducer إلى component {/*adding-a-reducer-to-a-component*/}
 
-استدعِ `useReducer` في المستوى الأعلى من مكوّنك لإدارة الحالة بواسطة [مخفِّض.](/learn/extracting-state-logic-into-a-reducer)
+استدعِ `useReducer` في المستوى الأعلى من الـ component لإدارة الحالة (state) بواسطة [reducer.](/learn/extracting-state-logic-into-a-reducer)
 
 ```js [[1, 8, "state"], [2, 8, "dispatch"], [4, 8, "reducer"], [3, 8, "{ age: 42 }"]]
 import { useReducer } from 'react';
@@ -107,12 +107,12 @@ function MyComponent() {
   // ...
 ```
 
-يُرجع `useReducer` مصفوفة فيها عنصران بالضبط:
+يُرجع `useReducer` مصفوفة (array) فيها عنصران بالضبط:
 
-1. <CodeStep step={1}>الحالة الحالية</CodeStep> لمتغير الحالة هذا، وتُضبط مبدئيًا على <CodeStep step={3}>الحالة الأولية</CodeStep> التي وفّرتها.
+1. <CodeStep step={1}>الحالة الحالية</CodeStep> لمتغير الحالة (state variable) هذا، وتُضبط مبدئيًا على <CodeStep step={3}>الحالة الابتدائية</CodeStep> التي وفّرتها.
 2. <CodeStep step={2}>الدالة `dispatch`</CodeStep> التي تتيح لك تغييرها استجابةً للتفاعل.
 
-لتحديث ما على الشاشة، استدعِ <CodeStep step={2}>`dispatch`</CodeStep> بكائن يمثل ما فعله المستخدم، ويسمى *إجراءً (action)*:
+لتحديث ما على الشاشة، استدعِ <CodeStep step={2}>`dispatch`</CodeStep> بكائن (object) يمثل ما فعله المستخدم، ويسمى *action*:
 
 ```js [[2, 2, "dispatch"]]
 function handleClick() {
@@ -120,7 +120,7 @@ function handleClick() {
 }
 ```
 
-سيمرر React الحالة الحالية والإجراء إلى <CodeStep step={4}>دالة المخفِّض</CodeStep> الخاصة بك. سيحسب المخفِّض الحالة التالية ويُرجعها. وسيحفظ React تلك الحالة التالية، ويصيّر مكوّنك بها، ويحدّث واجهة المستخدم.
+سيمرر React الحالة الحالية والـ action إلى <CodeStep step={4}>دالة الـ reducer</CodeStep> الخاصة بك. سيحسب الـ reducer الحالة التالية ويُرجعها. وسيحفظ React تلك الحالة التالية، ويعمل render للـ component بها، ويحدّث واجهة المستخدم.
 
 <Sandpack>
 
@@ -158,13 +158,13 @@ button { display: block; margin-top: 10px; }
 
 </Sandpack>
 
-`useReducer` شبيه جدًا بـ [`useState`](/reference/react/useState)، لكنه يتيح لك نقل منطق تحديث الحالة من معالجات الأحداث إلى دالة واحدة خارج مكوّنك. اقرأ المزيد عن [الاختيار بين `useState` و`useReducer`.](/learn/extracting-state-logic-into-a-reducer#comparing-usestate-and-usereducer)
+الـ Hook `useReducer` شبيه جدًا بـ [`useState`](/reference/react/useState)، لكنه يتيح لك نقل منطق تحديث الحالة من معالجات الأحداث (event handler) إلى دالة (function) واحدة خارج الـ component. اقرأ المزيد عن [الاختيار بين `useState` و`useReducer`.](/learn/extracting-state-logic-into-a-reducer#comparing-usestate-and-usereducer)
 
 ---
 
-### كتابة دالة المخفِّض {/*writing-the-reducer-function*/}
+### كتابة دالة الـ reducer {/*writing-the-reducer-function*/}
 
-تُعرَّف دالة المخفِّض هكذا:
+تُعرَّف دالة (function) الـ reducer هكذا:
 
 ```js
 function reducer(state, action) {
@@ -172,7 +172,7 @@ function reducer(state, action) {
 }
 ```
 
-ثم عليك ملء الشيفرة التي ستحسب الحالة التالية وتُرجعها. وبحسب العُرف، من الشائع كتابتها على شكل [عبارة `switch`.](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch) لكل `case` في `switch`، احسب حالة تالية وأرجعها.
+ثم عليك ملء الشيفرة التي ستحسب الحالة (state) التالية وتُرجعها. وبحسب العُرف، من الشائع كتابتها على شكل [عبارة `switch`.](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch) لكل `case` في `switch`، احسب حالة تالية وأرجعها.
 
 ```js {4-7,10-13}
 function reducer(state, action) {
@@ -194,7 +194,7 @@ function reducer(state, action) {
 }
 ```
 
-يمكن أن يكون للإجراءات أي شكل. وبحسب العُرف، من الشائع تمرير كائنات لها خاصية `type` تحدد الإجراء. وينبغي أن يتضمن الحد الأدنى من المعلومات التي يحتاجها المخفِّض لحساب الحالة التالية.
+يمكن أن يكون للـ actions أي شكل. وبحسب العُرف، من الشائع تمرير كائنات (object) لها خاصية `type` تحدد الـ action. وينبغي أن يتضمن الحد الأدنى من المعلومات التي يحتاجها الـ reducer لحساب الحالة التالية.
 
 ```js {5,9-12}
 function Form() {
@@ -213,9 +213,9 @@ function Form() {
   // ...
 ```
 
-أسماء أنواع الإجراءات محلية لمكوّنك. [كل إجراء يصف تفاعلًا واحدًا، حتى لو أدى إلى تغييرات متعددة في البيانات.](/learn/extracting-state-logic-into-a-reducer#writing-reducers-well) يمكن أن تكون الحالة بأي شكل، لكنها تكون عادةً كائنًا أو مصفوفة.
+أسماء أنواع الـ actions محلية للـ component. [كل action يصف تفاعلًا واحدًا، حتى لو أدى إلى تغييرات متعددة في البيانات.](/learn/extracting-state-logic-into-a-reducer#writing-reducers-well) يمكن أن تكون الحالة بأي شكل، لكنها تكون عادةً كائنًا أو مصفوفة (array).
 
-اقرأ [استخراج منطق الحالة إلى مخفِّض](/learn/extracting-state-logic-into-a-reducer) لتعرف المزيد.
+اقرأ [استخراج منطق الحالة إلى reducer](/learn/extracting-state-logic-into-a-reducer) لتعرف المزيد.
 
 <Pitfall>
 
@@ -231,7 +231,7 @@ function reducer(state, action) {
     }
 ```
 
-بدلًا من ذلك، أرجع دائمًا كائنات جديدة من المخفِّض:
+بدلًا من ذلك، أرجع دائمًا كائنات جديدة من الـ reducer:
 
 ```js {4-8}
 function reducer(state, action) {
@@ -253,7 +253,7 @@ function reducer(state, action) {
 
 #### نموذج (كائن) {/*form-object*/}
 
-في هذا المثال، يدير المخفِّض كائن حالة فيه حقلان: `name` و`age`.
+في هذا المثال، يدير الـ reducer كائن حالة (state object) فيه حقلان: `name` و`age`.
 
 <Sandpack>
 
@@ -319,7 +319,7 @@ button { display: block; margin-top: 10px; }
 
 #### قائمة مهام (مصفوفة) {/*todo-list-array*/}
 
-في هذا المثال، يدير المخفِّض مصفوفة من المهام. يجب تحديث المصفوفة [دون تعديل مباشر.](/learn/updating-arrays-in-state)
+في هذا المثال، يدير الـ reducer مصفوفة (array) من المهام. يجب تحديث المصفوفة [دون تعديل القيمة نفسها.](/learn/updating-arrays-in-state)
 
 <Sandpack>
 
@@ -512,7 +512,7 @@ ul, li { margin: 0; padding: 0; }
 
 #### كتابة منطق تحديث موجز باستخدام Immer {/*writing-concise-update-logic-with-immer*/}
 
-إذا كان تحديث المصفوفات والكائنات دون تعديل مباشر مملًّا، فيمكنك استخدام مكتبة مثل [Immer](https://github.com/immerjs/use-immer#useimmerreducer) لتقليل الشيفرة المتكررة. تتيح لك Immer كتابة شيفرة موجزة كأنك تعدّل الكائنات مباشرةً، لكنها تجري في الخلفية تحديثات غير قابلة للتغيير:
+إذا كان تحديث المصفوفات (array) والكائنات (object) دون تعديل القيمة نفسها (mutation) مملًّا، فيمكنك استخدام مكتبة مثل [Immer](https://github.com/immerjs/use-immer#useimmerreducer) لتقليل الشيفرة المتكررة. تتيح لك Immer كتابة شيفرة موجزة كأنك تعدّل قيمة الكائنات نفسها، لكنها تجري في الخلفية تحديثات immutable:
 
 <Sandpack>
 
@@ -724,9 +724,9 @@ ul, li { margin: 0; padding: 0; }
 
 ---
 
-### تجنّب إعادة إنشاء الحالة الأولية {/*avoiding-recreating-the-initial-state*/}
+### تجنّب إعادة إنشاء الحالة الابتدائية {/*avoiding-recreating-the-initial-state*/}
 
-يحفظ React الحالة الأولية مرة واحدة ويتجاهلها في التصييرات التالية.
+يحفظ React الحالة الابتدائية (initial state) مرة واحدة ويتجاهلها في عمليات الـ render التالية.
 
 ```js
 function createInitialState(username) {
@@ -738,9 +738,9 @@ function TodoList({ username }) {
   // ...
 ```
 
-مع أن ناتج `createInitialState(username)` يُستخدم في التصيير الأول فقط، فإنك ما زلت تستدعي هذه الدالة في كل تصيير. وقد يكون هذا إهدارًا إذا كانت تنشئ مصفوفات كبيرة أو تجري حسابات مكلفة.
+مع أن ناتج `createInitialState(username)` يُستخدم في الـ render الأول فقط، فإنك ما زلت تستدعي هذه الدالة (function) في كل render. وقد يكون هذا إهدارًا إذا كانت تنشئ مصفوفات (array) كبيرة أو تجري حسابات مكلفة.
 
-لحل ذلك، يمكنك **تمريرها بوصفها دالة _مهيِّئ_ (initializer)** إلى `useReducer` وسيطًا ثالثًا بدلًا من ذلك:
+لحل ذلك، يمكنك **تمريرها بوصفها دالة _مهيِّئ_ (initializer)** إلى `useReducer` وسيطًا (argument) ثالثًا بدلًا من ذلك:
 
 ```js {6}
 function createInitialState(username) {
@@ -752,15 +752,15 @@ function TodoList({ username }) {
   // ...
 ```
 
-لاحظ أنك تمرر `createInitialState`، وهي *الدالة نفسها*، وليس `createInitialState()` التي هي ناتج استدعائها. بهذه الطريقة لا يُعاد إنشاء الحالة الأولية بعد التهيئة.
+لاحظ أنك تمرر `createInitialState`، وهي *الدالة نفسها*، وليس `createInitialState()` التي هي ناتج استدعائها. بهذه الطريقة لا يُعاد إنشاء الحالة الابتدائية بعد التهيئة.
 
-في المثال أعلاه، تأخذ `createInitialState` الوسيط `username`. وإذا كان المهيِّئ لا يحتاج إلى أي معلومات لحساب الحالة الأولية، فيمكنك تمرير `null` وسيطًا ثانيًا إلى `useReducer`.
+في المثال أعلاه، تأخذ `createInitialState` الوسيط `username`. وإذا كان المهيِّئ لا يحتاج إلى أي معلومات لحساب الحالة الابتدائية، فيمكنك تمرير `null` وسيطًا ثانيًا إلى `useReducer`.
 
-<Recipes titleText="الفرق بين تمرير مهيِّئ وتمرير الحالة الأولية مباشرةً" titleId="examples-initializer">
+<Recipes titleText="الفرق بين تمرير مهيِّئ وتمرير الحالة الابتدائية مباشرةً" titleId="examples-initializer">
 
 #### تمرير دالة المهيِّئ {/*passing-the-initializer-function*/}
 
-يمرر هذا المثال دالة المهيِّئ، لذا لا تعمل الدالة `createInitialState` إلا أثناء التهيئة. ولا تعمل عند إعادة تصيير المكوّن، كما يحدث عندما تكتب في حقل الإدخال.
+يمرر هذا المثال دالة (function) المهيِّئ، لذا لا تعمل الدالة `createInitialState` إلا أثناء التهيئة. ولا تعمل عند حدوث re-render للـ component، كما يحدث عندما تكتب في حقل الإدخال.
 
 <Sandpack>
 
@@ -846,9 +846,9 @@ export default function TodoList({ username }) {
 
 <Solution />
 
-#### تمرير الحالة الأولية مباشرةً {/*passing-the-initial-state-directly*/}
+#### تمرير الحالة الابتدائية مباشرةً {/*passing-the-initial-state-directly*/}
 
-هذا المثال **لا** يمرر دالة المهيِّئ، لذا تعمل الدالة `createInitialState` في كل تصيير، كما يحدث عندما تكتب في حقل الإدخال. لا يوجد فرق ملحوظ في السلوك، لكن هذه الشيفرة أقل كفاءة.
+هذا المثال **لا** يمرر دالة (function) المهيِّئ، لذا تعمل الدالة `createInitialState` في كل render، كما يحدث عندما تكتب في حقل الإدخال. لا يوجد فرق ملحوظ في السلوك، لكن هذه الشيفرة أقل كفاءة.
 
 <Sandpack>
 
@@ -939,9 +939,9 @@ export default function TodoList({ username }) {
 
 ## استكشاف الأخطاء وإصلاحها {/*troubleshooting*/}
 
-### أرسلت إجراءً، لكن السجل يعرض لي قيمة الحالة القديمة {/*ive-dispatched-an-action-but-logging-gives-me-the-old-state-value*/}
+### عملت dispatch لـ action، لكن السجل يعرض لي قيمة الحالة القديمة {/*ive-dispatched-an-action-but-logging-gives-me-the-old-state-value*/}
 
-استدعاء الدالة `dispatch` **لا يغيّر الحالة في الشيفرة الجارية**:
+استدعاء الدالة `dispatch` **لا يغيّر الحالة (state) في الشيفرة الجارية**:
 
 ```js {4,5,8}
 function handleClick() {
@@ -956,9 +956,9 @@ function handleClick() {
 }
 ```
 
-وذلك لأن [الحالة تتصرف كلقطة (snapshot).](/learn/state-as-a-snapshot) تحديث الحالة يطلب تصييرًا آخر بقيمة الحالة الجديدة، لكنه لا يؤثر في متغير JavaScript `state` داخل معالج الحدث الذي يعمل بالفعل.
+وذلك لأن [الحالة تتصرف كلقطة (snapshot).](/learn/state-as-a-snapshot) تحديث الحالة يطلب render آخر بقيمة الحالة الجديدة، لكنه لا يؤثر في متغير (variable) JavaScript `state` داخل معالج الحدث (event handler) الذي يعمل بالفعل.
 
-إذا احتجت إلى تخمين قيمة الحالة التالية، فيمكنك حسابها يدويًا باستدعاء المخفِّض بنفسك:
+إذا احتجت إلى تخمين قيمة الحالة التالية، فيمكنك حسابها يدويًا باستدعاء الـ reducer بنفسك:
 
 ```js
 const action = { type: 'incremented_age' };
@@ -971,9 +971,9 @@ console.log(nextState); // { age: 43 }
 
 ---
 
-### أرسلت إجراءً، لكن الشاشة لا تُحدَّث {/*ive-dispatched-an-action-but-the-screen-doesnt-update*/}
+### عملت dispatch لـ action، لكن الشاشة لا تُحدَّث {/*ive-dispatched-an-action-but-the-screen-doesnt-update*/}
 
-سيتجاهل React **تحديثك إذا كانت الحالة التالية مساوية للحالة السابقة،** بحسب مقارنة [`Object.is`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is). يحدث هذا عادةً عندما تغيّر كائنًا أو مصفوفة في الحالة مباشرةً:
+سيتجاهل React **تحديثك إذا كانت الحالة (state) التالية مساوية للحالة السابقة،** بحسب مقارنة [`Object.is`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is). يحدث هذا عادةً عندما تغيّر كائنًا (object) أو مصفوفة (array) في الحالة مباشرةً:
 
 ```js {4-5,9-10}
 function reducer(state, action) {
@@ -993,7 +993,7 @@ function reducer(state, action) {
 }
 ```
 
-لقد عدّلت كائن `state` الموجود مباشرةً وأرجعته، فتجاهل React التحديث. لإصلاح ذلك، تأكد من أنك دائمًا [تحدّث الكائنات في الحالة](/learn/updating-objects-in-state) و[تحدّث المصفوفات في الحالة](/learn/updating-arrays-in-state) بدلًا من تعديلها مباشرةً:
+لقد عدّلت قيمة كائن `state` الموجود نفسها (mutate) وأرجعته، فتجاهل React التحديث. لإصلاح ذلك، تأكد من أنك دائمًا [تحدّث الكائنات في الحالة](/learn/updating-objects-in-state) و[تحدّث المصفوفات في الحالة](/learn/updating-arrays-in-state) بدلًا من تعديلها مباشرةً:
 
 ```js {4-8,11-15}
 function reducer(state, action) {
@@ -1019,9 +1019,9 @@ function reducer(state, action) {
 
 ---
 
-### جزء من حالة المخفِّض يصبح undefined بعد الإرسال {/*a-part-of-my-reducer-state-becomes-undefined-after-dispatching*/}
+### جزء من حالة الـ reducer يصبح undefined بعد الـ dispatch {/*a-part-of-my-reducer-state-becomes-undefined-after-dispatching*/}
 
-تأكد من أن كل فرع `case` **ينسخ كل الحقول الموجودة** عند إرجاع الحالة الجديدة:
+تأكد من أن كل فرع `case` **ينسخ كل الحقول الموجودة** عند إرجاع الحالة (state) الجديدة:
 
 ```js {5}
 function reducer(state, action) {
@@ -1039,9 +1039,9 @@ function reducer(state, action) {
 
 ---
 
-### حالة المخفِّض بأكملها تصبح undefined بعد الإرسال {/*my-entire-reducer-state-becomes-undefined-after-dispatching*/}
+### حالة الـ reducer بأكملها تصبح undefined بعد الـ dispatch {/*my-entire-reducer-state-becomes-undefined-after-dispatching*/}
 
-إذا أصبحت حالتك `undefined` دون توقع، فالأرجح أنك نسيت `return` للحالة في إحدى الحالات (cases)، أو أن نوع الإجراء لا يطابق أيًّا من عبارات `case`. لمعرفة السبب، ارمِ خطأً خارج `switch`:
+إذا أصبحت حالتك (state) `undefined` دون توقع، فالأرجح أنك نسيت `return` للحالة في إحدى الحالات (cases)، أو أن نوع الـ action لا يطابق أيًّا من عبارات `case`. لمعرفة السبب، ارمِ خطأً خارج `switch`:
 
 ```js {10}
 function reducer(state, action) {
@@ -1057,13 +1057,13 @@ function reducer(state, action) {
 }
 ```
 
-يمكنك أيضًا استخدام مدقق أنواع ثابت مثل TypeScript لاكتشاف مثل هذه الأخطاء.
+يمكنك أيضًا استخدام مدقق أنواع (type checker) ثابت مثل TypeScript لاكتشاف مثل هذه الأخطاء.
 
 ---
 
 ### تظهر لي رسالة خطأ: "Too many re-renders" {/*im-getting-an-error-too-many-re-renders*/}
 
-قد تظهر لك رسالة خطأ تقول: `Too many re-renders. React limits the number of renders to prevent an infinite loop.` يعني هذا عادةً أنك ترسل إجراءً دون شرط *أثناء التصيير*، فيدخل مكوّنك في حلقة: تصيير، ثم إرسال (يسبب تصييرًا)، ثم تصيير، ثم إرسال (يسبب تصييرًا)، وهكذا. وغالبًا ما يكون السبب خطأً في تحديد معالج حدث:
+قد تظهر لك رسالة خطأ تقول: `Too many re-renders. React limits the number of renders to prevent an infinite loop.` يعني هذا عادةً أنك تعمل dispatch لـ action دون شرط *أثناء الـ render*، فيدخل الـ component في حلقة: render، ثم dispatch (يسبب render)، ثم render، ثم dispatch (يسبب render)، وهكذا. وغالبًا ما يكون السبب خطأً في تحديد معالج حدث (event handler):
 
 ```js {1-2}
 // 🚩 Wrong: calls the handler during render
@@ -1080,13 +1080,13 @@ return <button onClick={(e) => handleClick(e)}>Click me</button>
 
 ---
 
-### دالة المخفِّض أو المهيِّئ تعمل مرتين {/*my-reducer-or-initializer-function-runs-twice*/}
+### دالة الـ reducer أو المهيِّئ تعمل مرتين {/*my-reducer-or-initializer-function-runs-twice*/}
 
-في [الوضع الصارم (Strict Mode)](/reference/react/StrictMode)، سيستدعي React دالتي المخفِّض والمهيِّئ مرتين. ينبغي ألا يكسر هذا شيفرتك.
+في [الـ Strict Mode](/reference/react/StrictMode)، سيستدعي React دالة (function) الـ reducer ودالة المهيِّئ مرتين. ينبغي ألا يكسر هذا شيفرتك.
 
-هذا السلوك **الخاص ببيئة التطوير فقط** يساعدك على [إبقاء المكوّنات نقية.](/learn/keeping-components-pure) يستخدم React ناتج أحد الاستدعاءين ويتجاهل ناتج الآخر. وما دامت دوال المكوّن والمهيِّئ والمخفِّض نقية، فلن يؤثر ذلك في منطقك. لكن إذا كانت غير نقية دون قصد، فهذا يساعدك على ملاحظة الأخطاء.
+هذا السلوك **الخاص ببيئة التطوير فقط** يساعدك على [إبقاء الـ components نقية.](/learn/keeping-components-pure) يستخدم React ناتج أحد الاستدعاءين ويتجاهل ناتج الآخر. وما دامت دوال الـ component والمهيِّئ والـ reducer نقية (pure)، فلن يؤثر ذلك في منطقك. لكن إذا كانت غير نقية (impure) دون قصد، فهذا يساعدك على ملاحظة الأخطاء.
 
-مثلًا، دالة المخفِّض غير النقية هذه تعدّل مصفوفة في الحالة مباشرةً:
+مثلًا، دالة الـ reducer غير النقية هذه تعدّل قيمة المصفوفة (array) في الحالة (state) نفسها (mutate):
 
 ```js {4-6}
 function reducer(state, action) {
@@ -1101,7 +1101,7 @@ function reducer(state, action) {
 }
 ```
 
-ولأن React يستدعي دالة المخفِّض مرتين، سترى أن المهمة أُضيفت مرتين، فتعرف أن هناك خطأ. في هذا المثال، يمكنك إصلاح الخطأ بـ[استبدال المصفوفة بدلًا من تعديلها مباشرةً](/learn/updating-arrays-in-state#adding-to-an-array):
+ولأن React يستدعي دالة الـ reducer مرتين، سترى أن المهمة أُضيفت مرتين، فتعرف أن هناك خطأ. في هذا المثال، يمكنك إصلاح الخطأ بـ[استبدال المصفوفة بدلًا من تعديلها مباشرةً](/learn/updating-arrays-in-state#adding-to-an-array):
 
 ```js {4-11}
 function reducer(state, action) {
@@ -1121,6 +1121,6 @@ function reducer(state, action) {
 }
 ```
 
-الآن وقد أصبحت دالة المخفِّض هذه نقية، فإن استدعاءها مرة إضافية لا يغيّر السلوك. ولهذا يساعدك استدعاء React لها مرتين على اكتشاف الأخطاء. **لا يلزم أن تكون نقية إلا دوال المكوّن والمهيِّئ والمخفِّض.** أما معالجات الأحداث فلا يلزم أن تكون نقية، لذا لن يستدعي React معالجات أحداثك مرتين أبدًا.
+الآن وقد أصبحت دالة الـ reducer هذه نقية، فإن استدعاءها مرة إضافية لا يغيّر السلوك. ولهذا يساعدك استدعاء React لها مرتين على اكتشاف الأخطاء. **لا يلزم أن تكون نقية إلا دوال الـ component والمهيِّئ والـ reducer.** أما معالجات الأحداث (event handler) فلا يلزم أن تكون نقية، لذا لن يستدعي React معالجات أحداثك مرتين أبدًا.
 
-اقرأ [إبقاء المكوّنات نقية](/learn/keeping-components-pure) لتعرف المزيد.
+اقرأ [إبقاء الـ components نقية](/learn/keeping-components-pure) لتعرف المزيد.

@@ -11,8 +11,8 @@ TypeScript طريقة شائعة لإضافة تعريفات الأنواع إل
 
 <YouWillLearn>
 
-* [TypeScript مع مكوّنات React](/learn/typescript#typescript-with-react-components)
-* [أمثلة على تحديد الأنواع مع الخطّافات](/learn/typescript#example-hooks)
+* [TypeScript مع الـ components في React](/learn/typescript#typescript-with-react-components)
+* [أمثلة على تحديد الأنواع مع الـ Hooks](/learn/typescript#example-hooks)
 * [الأنواع الشائعة من `@types/react`](/learn/typescript#useful-types)
 * [أماكن لمواصلة التعلم](/learn/typescript#further-learning)
 
@@ -20,7 +20,7 @@ TypeScript طريقة شائعة لإضافة تعريفات الأنواع إل
 
 ## التثبيت {/*installation*/}
 
-تدعم جميع [أُطر عمل React الجاهزة للإنتاج](/learn/creating-a-react-app#full-stack-frameworks) استخدام TypeScript. اتبع الدليل الخاص بإطار العمل الذي تستخدمه للتثبيت:
+تدعم جميع [أُطر عمل (framework) React الجاهزة للإنتاج](/learn/creating-a-react-app#full-stack-frameworks) استخدام TypeScript. اتبع الدليل الخاص بإطار العمل الذي تستخدمه للتثبيت:
 
 - [Next.js](https://nextjs.org/docs/app/building-your-application/configuring/typescript)
 - [Remix](https://remix.run/docs/en/1.19.2/guides/typescript)
@@ -35,13 +35,13 @@ TypeScript طريقة شائعة لإضافة تعريفات الأنواع إل
 npm install --save-dev @types/react @types/react-dom
 </TerminalBlock>
 
-يجب ضبط خيارات المصرِّف التالية في الملف `tsconfig.json`:
+يجب ضبط خيارات المصرّف (compiler) التالية في الملف `tsconfig.json`:
 
 1. يجب تضمين `dom` في [`lib`](https://www.typescriptlang.org/tsconfig/#lib) (ملاحظة: إذا لم يُحدَّد الخيار `lib`، فإن `dom` مضمَّن افتراضيًا).
 2. يجب ضبط [`jsx`](https://www.typescriptlang.org/tsconfig/#jsx) على أحد الخيارات الصالحة. يكفي `preserve` لمعظم التطبيقات.
   إذا كنت تنشر مكتبة، فراجع [توثيق `jsx`](https://www.typescriptlang.org/tsconfig/#jsx) لمعرفة القيمة التي ينبغي اختيارها.
 
-## TypeScript مع مكوّنات React {/*typescript-with-react-components*/}
+## TypeScript مع الـ components في React {/*typescript-with-react-components*/}
 
 <Note>
 
@@ -49,9 +49,9 @@ npm install --save-dev @types/react @types/react-dom
 
 </Note>
 
-كتابة TypeScript مع React تشبه كثيرًا كتابة JavaScript مع React. والفرق الأساسي عند العمل مع مكوّن هو أنه يمكنك تحديد أنواع لخصائص (props) مكوّنك. ويمكن استخدام هذه الأنواع للتحقق من الصحة وتوفير توثيق مضمَّن في المحررات.
+كتابة TypeScript مع React تشبه كثيرًا كتابة JavaScript مع React. والفرق الأساسي عند العمل مع الـ component هو أنه يمكنك تحديد أنواع للـ props الخاصة بالـ component. ويمكن استخدام هذه الأنواع للتحقق من الصحة وتوفير توثيق مضمَّن في المحررات.
 
-إذا أخذنا [المكوّن `MyButton`](/learn#components) من دليل [البدء السريع](/learn)، فيمكننا إضافة نوع يصف `title` الخاص بالزر:
+إذا أخذنا [الـ component `MyButton`](/learn#components) من دليل [البدء السريع](/learn)، فيمكننا إضافة نوع يصف `title` الخاص بالزر:
 
 <Sandpack>
 
@@ -80,11 +80,11 @@ export default App = AppTSX;
 
  <Note>
 
-تستطيع بيئات التجربة (sandboxes) هذه التعامل مع شيفرة TypeScript، لكنها لا تشغّل مدقّق الأنواع. هذا يعني أنه يمكنك تعديل بيئات TypeScript للتعلم، لكنك لن تحصل على أي أخطاء أو تحذيرات متعلقة بالأنواع. للحصول على التحقق من الأنواع، يمكنك استخدام [TypeScript Playground](https://www.typescriptlang.org/play) أو بيئة تجربة عبر الإنترنت أكثر اكتمالًا.
+تستطيع هذه الـ sandboxes التعامل مع شيفرة TypeScript، لكنها لا تشغّل مدقّق الأنواع. هذا يعني أنه يمكنك تعديل الـ sandboxes الخاصة بـ TypeScript للتعلم، لكنك لن تحصل على أي أخطاء أو تحذيرات متعلقة بالأنواع. للحصول على التحقق من الأنواع، يمكنك استخدام [TypeScript Playground](https://www.typescriptlang.org/play) أو sandbox عبر الإنترنت أكثر اكتمالًا.
 
 </Note>
 
-هذه الصياغة المضمَّنة هي أبسط طريقة لتحديد الأنواع لمكوّن، لكنها قد تصبح غير عملية عندما يكون هناك عدة حقول لوصفها. وبدلًا من ذلك، يمكنك استخدام `interface` أو `type` لوصف خصائص المكوّن:
+هذه الصياغة المضمَّنة هي أبسط طريقة لتحديد الأنواع لـ component، لكنها قد تصبح غير عملية عندما يكون هناك عدة حقول لوصفها. وبدلًا من ذلك، يمكنك استخدام `interface` أو `type` لوصف الـ props الخاصة بالـ component:
 
 <Sandpack>
 
@@ -119,32 +119,32 @@ export default App = AppTSX;
 
 </Sandpack>
 
-يمكن أن يكون النوع الذي يصف خصائص مكوّنك بسيطًا أو معقدًا بقدر ما تحتاج، مع أنه ينبغي أن يكون نوع كائن يُوصف بـ`type` أو `interface`. يمكنك التعرف على كيفية وصف TypeScript للكائنات في [Object Types](https://www.typescriptlang.org/docs/handbook/2/objects.html)، وقد يهمّك أيضًا استخدام [Union Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types) لوصف خاصية يمكن أن تكون من عدة أنواع مختلفة، ودليل [Creating Types from Types](https://www.typescriptlang.org/docs/handbook/2/types-from-types.html) لحالات الاستخدام الأكثر تقدمًا.
+يمكن أن يكون النوع الذي يصف الـ props الخاصة بالـ component بسيطًا أو معقدًا بقدر ما تحتاج، مع أنه ينبغي أن يكون نوع كائن (object) يُوصف بـ`type` أو `interface`. يمكنك التعرف على كيفية وصف TypeScript للكائنات في [Object Types](https://www.typescriptlang.org/docs/handbook/2/objects.html)، وقد يهمّك أيضًا استخدام [Union Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types) لوصف prop يمكن أن يكون من عدة أنواع مختلفة، ودليل [Creating Types from Types](https://www.typescriptlang.org/docs/handbook/2/types-from-types.html) لحالات الاستخدام الأكثر تقدمًا.
 
 
-## أمثلة على الخطّافات {/*example-hooks*/}
+## أمثلة على الـ Hooks {/*example-hooks*/}
 
-تتضمن تعريفات الأنواع في `@types/react` أنواعًا للخطّافات (Hooks) المدمجة، فيمكنك استخدامها في مكوّناتك دون أي إعداد إضافي. وقد بُنيت لتأخذ في الحسبان الشيفرة التي تكتبها في مكوّنك، فستحصل في أغلب الأحيان على [أنواع مستنتجة](https://www.typescriptlang.org/docs/handbook/type-inference.html)، وفي الوضع المثالي لن تحتاج إلى الخوض في تفاصيل تحديد الأنواع.
+تتضمن تعريفات الأنواع في `@types/react` أنواعًا للـ Hooks المدمجة، فيمكنك استخدامها في الـ components دون أي إعداد إضافي. وقد بُنيت لتأخذ في الحسبان الشيفرة التي تكتبها في الـ component، فستحصل في أغلب الأحيان على [أنواع مستنتجة](https://www.typescriptlang.org/docs/handbook/type-inference.html)، وفي الوضع المثالي لن تحتاج إلى الخوض في تفاصيل تحديد الأنواع.
 
-مع ذلك، يمكننا النظر في بعض الأمثلة على كيفية تحديد أنواع الخطّافات.
+مع ذلك، يمكننا النظر في بعض الأمثلة على كيفية تحديد أنواع الـ Hooks.
 
 ### `useState` {/*typing-usestate*/}
 
-يعيد [الخطّاف `useState`](/reference/react/useState) استخدام القيمة الممرَّرة بوصفها الحالة الأولية لتحديد نوع القيمة. على سبيل المثال:
+يعيد [الـ Hook `useState`](/reference/react/useState) استخدام القيمة الممرَّرة بوصفها الحالة الابتدائية (state) لتحديد نوع القيمة. على سبيل المثال:
 
 ```ts
 // Infer the type as "boolean"
 const [enabled, setEnabled] = useState(false);
 ```
 
-سيعطي هذا `enabled` النوع `boolean`، وستكون `setEnabled` دالة تقبل وسيطًا من النوع `boolean`، أو دالة تُرجع `boolean`. إذا أردت تحديد نوع الحالة صراحةً، فيمكنك ذلك بتمرير وسيط نوع (type argument) إلى استدعاء `useState`:
+سيعطي هذا `enabled` النوع `boolean`، وستكون `setEnabled` دالة (function) تقبل وسيطًا من النوع `boolean`، أو دالة تُرجع `boolean`. إذا أردت تحديد نوع الحالة صراحةً، فيمكنك ذلك بتمرير وسيط نوع (type argument) إلى استدعاء `useState`:
 
 ```ts
 // Explicitly set the type to "boolean"
 const [enabled, setEnabled] = useState<boolean>(false);
 ```
 
-هذا ليس مفيدًا كثيرًا في هذه الحالة، لكن من الحالات الشائعة التي قد ترغب فيها بتحديد نوع أن يكون لديك نوع اتحادي (union type). على سبيل المثال، يمكن أن تكون `status` هنا إحدى عدة سلاسل نصية مختلفة:
+هذا ليس مفيدًا كثيرًا في هذه الحالة، لكن من الحالات الشائعة التي قد ترغب فيها بتحديد نوع أن يكون لديك نوع اتحادي (union type). على سبيل المثال، يمكن أن تكون `status` هنا إحدى عدة سلاسل نصية (string) مختلفة:
 
 ```ts
 type Status = "idle" | "loading" | "success" | "error";
@@ -152,7 +152,7 @@ type Status = "idle" | "loading" | "success" | "error";
 const [status, setStatus] = useState<Status>("idle");
 ```
 
-أو، كما يُوصى في [مبادئ هيكلة الحالة](/learn/choosing-the-state-structure#principles-for-structuring-state)، يمكنك تجميع الحالات المترابطة في كائن ووصف الاحتمالات المختلفة عبر أنواع الكائنات:
+أو، كما يُوصى في [مبادئ هيكلة الحالة](/learn/choosing-the-state-structure#principles-for-structuring-state)، يمكنك تجميع الحالات المترابطة في كائن (object) ووصف الاحتمالات المختلفة عبر أنواع الكائنات:
 
 ```ts
 type RequestState =
@@ -166,7 +166,7 @@ const [requestState, setRequestState] = useState<RequestState>({ status: 'idle' 
 
 ### `useReducer` {/*typing-usereducer*/}
 
-[الخطّاف `useReducer`](/reference/react/useReducer) خطّاف أكثر تعقيدًا يأخذ دالة مخفِّض (reducer) وحالة أولية. تُستنتج أنواع دالة المخفِّض من الحالة الأولية. ويمكنك اختياريًا تمرير وسيط نوع إلى استدعاء `useReducer` لتحديد نوع الحالة، لكن غالبًا ما يكون من الأفضل تحديد النوع على الحالة الأولية بدلًا من ذلك:
+[الـ Hook `useReducer`](/reference/react/useReducer) هو Hook أكثر تعقيدًا يأخذ دالة (function) الـ reducer وحالة ابتدائية (state). تُستنتج أنواع دالة الـ reducer من الحالة الابتدائية. ويمكنك اختياريًا تمرير وسيط نوع (type argument) إلى استدعاء `useReducer` لتحديد نوع الحالة، لكن غالبًا ما يكون من الأفضل تحديد النوع على الحالة الابتدائية بدلًا من ذلك:
 
 <Sandpack>
 
@@ -223,10 +223,10 @@ export default App = AppTSX;
 
 نستخدم TypeScript في بضعة مواضع أساسية:
 
- - `interface State` تصف شكل حالة المخفِّض.
- - `type CounterAction` تصف الإجراءات (actions) المختلفة التي يمكن إرسالها (dispatch) إلى المخفِّض.
- - `const initialState: State` تحدد نوع الحالة الأولية، وهو أيضًا النوع الذي يستخدمه `useReducer` افتراضيًا.
- - `stateReducer(state: State, action: CounterAction): State` تحدد أنواع وسائط دالة المخفِّض وقيمتها المُرجعة.
+ - `interface State` تصف شكل حالة الـ reducer.
+ - `type CounterAction` تصف الـ actions المختلفة التي يمكن عمل dispatch لها إلى الـ reducer.
+ - `const initialState: State` تحدد نوع الحالة الابتدائية، وهو أيضًا النوع الذي يستخدمه `useReducer` افتراضيًا.
+ - `stateReducer(state: State, action: CounterAction): State` تحدد أنواع وسائط دالة الـ reducer وقيمتها المُرجعة.
 
 بديل أكثر صراحةً عن تحديد النوع على `initialState` هو تمرير وسيط نوع إلى `useReducer`:
 
@@ -242,9 +242,9 @@ export default function App() {
 
 ### `useContext` {/*typing-usecontext*/}
 
-[الخطّاف `useContext`](/reference/react/useContext) أسلوب لتمرير البيانات إلى أسفل شجرة المكوّنات دون الحاجة إلى تمرير الخصائص عبر المكوّنات. ويُستخدم بإنشاء مكوّن مزوّد (provider)، وغالبًا بإنشاء خطّاف لاستهلاك القيمة في مكوّن ابن.
+[الـ Hook `useContext`](/reference/react/useContext) أسلوب لتمرير البيانات إلى أسفل شجرة (tree) الـ components دون الحاجة إلى تمرير الـ props عبر الـ components. ويُستخدم بإنشاء provider component، وغالبًا بإنشاء Hook لاستهلاك القيمة في component ابن (child).
 
-يُستنتج نوع القيمة التي يوفرها السياق (context) من القيمة الممرَّرة إلى استدعاء `createContext`:
+يُستنتج نوع القيمة التي يوفرها الـ context من القيمة الممرَّرة إلى استدعاء `createContext`:
 
 <Sandpack>
 
@@ -286,7 +286,7 @@ export default App = AppTSX;
 
 ينجح هذا الأسلوب عندما تكون لديك قيمة افتراضية منطقية، لكن هناك أحيانًا حالات لا تكون لديك فيها قيمة كهذه، وفي هذه الحالات قد تبدو `null` قيمة افتراضية معقولة. ومع ذلك، لكي يفهم نظام الأنواع شيفرتك، عليك ضبط `ContextShape | null` صراحةً في `createContext`.
 
-ينتج عن هذا أنك تحتاج إلى إزالة `| null` من النوع لدى مستهلكي السياق. توصيتنا أن يجري الخطّاف فحصًا وقت التشغيل لوجود القيمة، ويرمي خطأً عند غيابها:
+ينتج عن هذا أنك تحتاج إلى إزالة `| null` من النوع لدى الـ context consumers. توصيتنا أن يجري الـ Hook فحصًا وقت التشغيل (runtime) لوجود القيمة، ويرمي خطأً عند غيابها:
 
 ```js {5, 16-20}
 import { createContext, useContext, useState, useMemo } from 'react';
@@ -331,11 +331,11 @@ function MyComponent() {
 
 <Note>
 
-يحفظ [React Compiler](/learn/react-compiler) نتائج القيم والدوال تلقائيًا (memoization)، مما يقلل الحاجة إلى استدعاءات `useMemo` اليدوية. يمكنك استخدام المصرِّف للتعامل مع حفظ النتائج تلقائيًا.
+يعمل [React Compiler](/learn/react-compiler) memoize للقيم والدوال (function) تلقائيًا، مما يقلل الحاجة إلى استدعاءات `useMemo` اليدوية. يمكنك استخدام المصرّف (compiler) للتعامل مع الـ memoization تلقائيًا.
 
 </Note>
 
-ينشئ الخطّاف [`useMemo`](/reference/react/useMemo) قيمة محفوظة من استدعاء دالة أو يعيد الوصول إليها، ولا يعيد تشغيل الدالة إلا عند تغيّر التبعيات الممرَّرة بوصفها المعامل الثاني. ويُستنتج نوع نتيجة استدعاء الخطّاف من القيمة المُرجعة من الدالة في المعامل الأول. ويمكنك أن تكون أكثر صراحةً بتمرير وسيط نوع إلى الخطّاف.
+ينشئ الـ Hook [`useMemo`](/reference/react/useMemo) قيمة memoized من استدعاء دالة أو يعيد الوصول إليها، ولا يعيد تشغيل الدالة إلا عند تغيّر الـ dependencies الممرَّرة بوصفها المعامل (parameter) الثاني. ويُستنتج نوع نتيجة استدعاء الـ Hook من القيمة المُرجعة من الدالة في المعامل الأول. ويمكنك أن تكون أكثر صراحةً بتمرير وسيط نوع (type argument) إلى الـ Hook.
 
 ```ts
 // The type of visibleTodos is inferred from the return value of filterTodos
@@ -347,11 +347,11 @@ const visibleTodos = useMemo(() => filterTodos(todos, tab), [todos, tab]);
 
 <Note>
 
-يحفظ [React Compiler](/learn/react-compiler) نتائج القيم والدوال تلقائيًا (memoization)، مما يقلل الحاجة إلى استدعاءات `useCallback` اليدوية. يمكنك استخدام المصرِّف للتعامل مع حفظ النتائج تلقائيًا.
+يعمل [React Compiler](/learn/react-compiler) memoize للقيم والدوال (function) تلقائيًا، مما يقلل الحاجة إلى استدعاءات `useCallback` اليدوية. يمكنك استخدام المصرّف (compiler) للتعامل مع الـ memoization تلقائيًا.
 
 </Note>
 
-يوفر [`useCallback`](/reference/react/useCallback) مرجعًا ثابتًا لدالة ما دامت التبعيات الممرَّرة في المعامل الثاني نفسها. وكما في `useMemo`، يُستنتج نوع الدالة من القيمة المُرجعة من الدالة في المعامل الأول، ويمكنك أن تكون أكثر صراحةً بتمرير وسيط نوع إلى الخطّاف.
+يوفر [`useCallback`](/reference/react/useCallback) مرجعًا ثابتًا لدالة ما دامت الـ dependencies الممرَّرة في المعامل (parameter) الثاني نفسها. وكما في `useMemo`، يُستنتج نوع الدالة من القيمة المُرجعة من الدالة في المعامل الأول، ويمكنك أن تكون أكثر صراحةً بتمرير وسيط نوع (type argument) إلى الـ Hook.
 
 
 ```ts
@@ -360,9 +360,9 @@ const handleClick = useCallback(() => {
 }, [todos]);
 ```
 
-عند العمل في الوضع الصارم (strict mode) في TypeScript، يتطلب `useCallback` إضافة أنواع لمعاملات دالة الاستدعاء (callback). والسبب أن نوع دالة الاستدعاء يُستنتج من القيمة المُرجعة من الدالة، ومن دون المعاملات لا يمكن فهم النوع فهمًا كاملًا.
+عند العمل في الـ strict mode في TypeScript، يتطلب `useCallback` إضافة أنواع لمعاملات الـ callback. والسبب أن نوع الـ callback يُستنتج من القيمة المُرجعة من الدالة، ومن دون المعاملات لا يمكن فهم النوع فهمًا كاملًا.
 
-بحسب تفضيلاتك في أسلوب كتابة الشيفرة، يمكنك استخدام الدوال `*EventHandler` من أنواع React لتحديد نوع معالج الحدث في الوقت نفسه الذي تعرّف فيه دالة الاستدعاء:
+بحسب تفضيلاتك في أسلوب كتابة الشيفرة، يمكنك استخدام الدوال `*EventHandler` من أنواع React لتحديد نوع معالج الحدث (event handler) في الوقت نفسه الذي تعرّف فيه الـ callback:
 
 ```ts
 import { useState, useCallback } from 'react';
@@ -385,11 +385,11 @@ export default function Form() {
 
 ## الأنواع المفيدة {/*useful-types*/}
 
-هناك مجموعة واسعة من الأنواع في الحزمة `@types/react`، وتستحق الاطلاع عليها عندما تألف كيفية تفاعل React مع TypeScript. يمكنك العثور عليها [في مجلد React ضمن DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/react/index.d.ts). وسنتناول هنا بعض الأنواع الأكثر شيوعًا.
+هناك مجموعة واسعة من الأنواع في الـ package `@types/react`، وتستحق الاطلاع عليها عندما تألف كيفية تفاعل React مع TypeScript. يمكنك العثور عليها [في مجلد React ضمن DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/react/index.d.ts). وسنتناول هنا بعض الأنواع الأكثر شيوعًا.
 
 ### أحداث DOM {/*typing-dom-events*/}
 
-عند العمل مع أحداث DOM في React، يمكن غالبًا استنتاج نوع الحدث من معالج الحدث. لكن عندما تريد استخراج دالة لتمريرها إلى معالج حدث، ستحتاج إلى تحديد نوع الحدث صراحةً.
+عند العمل مع أحداث (event) DOM في React، يمكن غالبًا استنتاج نوع الحدث من معالج الحدث (event handler). لكن عندما تريد استخراج دالة (function) لتمريرها إلى معالج حدث، ستحتاج إلى تحديد نوع الحدث صراحةً.
 
 <Sandpack>
 
@@ -419,15 +419,15 @@ export default App = AppTSX;
 
 </Sandpack>
 
-هناك أنواع كثيرة من الأحداث في أنواع React، ويمكن العثور على القائمة الكاملة [هنا](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/b580df54c0819ec9df62b0835a315dd48b8594a9/types/react/index.d.ts#L1247C1-L1373)، وهي مبنية على [أشهر الأحداث في DOM](https://developer.mozilla.org/en-US/docs/Web/Events).
+هناك أنواع كثيرة من الأحداث في أنواع React، ويمكن العثور على القائمة الكاملة [هنا](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/b580df54c0819ec9df62b0835a315dd48b8594a9/types/react/index.d.ts#L1247C1-L1373)، وهي مبنية على [أشهر الأحداث في الـ DOM](https://developer.mozilla.org/en-US/docs/Web/Events).
 
 عند تحديد النوع الذي تبحث عنه، يمكنك أولًا النظر في المعلومات التي تظهر عند تمرير المؤشر (hover) فوق معالج الحدث الذي تستخدمه، إذ تعرض نوع الحدث.
 
 إذا احتجت إلى استخدام حدث غير مدرج في هذه القائمة، فيمكنك استخدام النوع `React.SyntheticEvent`، وهو النوع الأساسي لجميع الأحداث.
 
-### المحتوى المتداخل (children) {/*typing-children*/}
+### الـ children {/*typing-children*/}
 
-هناك طريقتان شائعتان لوصف المحتوى المتداخل (children) في المكوّن. الأولى هي استخدام النوع `React.ReactNode`، وهو اتحاد لجميع الأنواع الممكنة التي يمكن تمريرها بوصفها children في JSX:
+هناك طريقتان شائعتان لوصف الـ children في الـ component. الأولى هي استخدام النوع `React.ReactNode`، وهو اتحاد لجميع الأنواع الممكنة التي يمكن تمريرها بوصفها children في JSX:
 
 ```ts
 interface ModalRendererProps {
@@ -436,7 +436,7 @@ interface ModalRendererProps {
 }
 ```
 
-هذا تعريف واسع جدًا لـ children. والثانية هي استخدام النوع `React.ReactElement`، وهو لعناصر JSX فقط، دون القيم الأولية في JavaScript مثل السلاسل النصية أو الأرقام:
+هذا تعريف واسع جدًا للـ children. والثانية هي استخدام النوع `React.ReactElement`، وهو لعناصر (element) JSX فقط، دون القيم الأولية في JavaScript مثل السلاسل النصية (string) أو الأرقام:
 
 ```ts
 interface ModalRendererProps {
@@ -445,13 +445,13 @@ interface ModalRendererProps {
 }
 ```
 
-لاحظ أنه لا يمكنك استخدام TypeScript لوصف أن children من نوع معيّن من عناصر JSX، فلا يمكنك استخدام نظام الأنواع لوصف مكوّن لا يقبل إلا عناصر `<li>` بوصفها children.
+لاحظ أنه لا يمكنك استخدام TypeScript لوصف أن الـ children من نوع معيّن من عناصر JSX، فلا يمكنك استخدام نظام الأنواع لوصف component لا يقبل إلا عناصر `<li>` بوصفها children.
 
 يمكنك رؤية مثال على كلٍّ من `React.ReactNode` و`React.ReactElement` مع مدقّق الأنواع في [ملعب TypeScript هذا](https://www.typescriptlang.org/play?#code/JYWwDg9gTgLgBAJQKYEMDG8BmUIjgIilQ3wChSB6CxYmAOmXRgDkIATJOdNJMGAZzgwAFpxAR+8YADswAVwGkZMJFEzpOjDKw4AFHGEEBvUnDhphwADZsi0gFw0mDWjqQBuUgF9yaCNMlENzgAXjgACjADfkctFnYkfQhDAEpQgD44AB42YAA3dKMo5P46C2tbJGkvLIpcgt9-QLi3AEEwMFCItJDMrPTTbIQ3dKywdIB5aU4kKyQQKpha8drhhIGzLLWODbNs3b3s8YAxKBQAcwXpAThMaGWDvbH0gFloGbmrgQfBzYpd1YjQZbEYARkB6zMwO2SHSAAlZlYIBCdtCRkZpHIrFYahQYQD8UYYFA5EhcfjyGYqHAXnJAsIUHlOOUbHYhMIIHJzsI0Qk4P9SLUBuRqXEXEwAKKfRZcNA8PiCfxWACecAAUgBlAAacFm80W-CU11U6h4TgwUv11yShjgJjMLMqDnN9Dilq+nh8pD8AXgCHdMrCkWisVoAet0R6fXqhWKhjKllZVVxMcavpd4Zg7U6Qaj+2hmdG4zeRF10uu-Aeq0LBfLMEe-V+T2L7zLVu+FBWLdLeq+lc7DYFf39deFVOotMCACNOCh1dq219a+30uC8YWoZsRyuEdjkevR8uvoVMdjyTWt4WiSSydXD4NqZP4AymeZE072ZzuUeZQKheQgA).
 
-### خصائص الأنماط {/*typing-style-props*/}
+### الـ props الخاصة بالأنماط {/*typing-style-props*/}
 
-عند استخدام الأنماط المضمَّنة (inline styles) في React، يمكنك استخدام `React.CSSProperties` لوصف الكائن الممرَّر إلى الخاصية `style`. وهذا النوع اتحاد لجميع خصائص CSS الممكنة، وهو وسيلة جيدة للتأكد من أنك تمرّر خصائص CSS صالحة إلى `style`، وللحصول على الإكمال التلقائي في محررك.
+عند استخدام الأنماط المضمَّنة (inline styles) في React، يمكنك استخدام `React.CSSProperties` لوصف الكائن (object) الممرَّر إلى الـ prop `style`. وهذا النوع اتحاد لجميع خصائص (property) CSS الممكنة، وهو وسيلة جيدة للتأكد من أنك تمرّر خصائص CSS صالحة إلى `style`، وللحصول على الإكمال التلقائي في محررك.
 
 ```ts
 interface MyComponentProps {
@@ -462,7 +462,7 @@ interface MyComponentProps {
 ## مواصلة التعلم {/*further-learning*/}
 
 غطّى هذا الدليل أساسيات استخدام TypeScript مع React، لكن ما زال هناك الكثير لتتعلمه.
-قد تتضمن صفحات واجهات البرمجة (API) المنفردة في التوثيق شرحًا أعمق لكيفية استخدامها مع TypeScript.
+قد تتضمن صفحات الـ APIs المنفردة في التوثيق شرحًا أعمق لكيفية استخدامها مع TypeScript.
 
 نوصي بالمصادر التالية:
 

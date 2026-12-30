@@ -4,13 +4,13 @@ title: error-boundaries
 
 <Intro>
 
-تتحقق من استخدام حدود الأخطاء (Error Boundaries) بدلًا من try/catch لمعالجة الأخطاء في المكوّنات الأبناء.
+تتحقق من استخدام Error Boundaries بدلًا من try/catch لمعالجة الأخطاء في الـ components الأبناء (child).
 
 </Intro>
 
 ## تفاصيل القاعدة {/*rule-details*/}
 
-لا تستطيع كتل try/catch التقاط الأخطاء التي تحدث أثناء عملية التصيير في React. فالأخطاء التي تُرمى في دوال التصيير أو في الخطّافات (Hooks) تصعد عبر شجرة المكوّنات. وحدها [حدود الأخطاء](/reference/react/Component#catching-rendering-errors-with-an-error-boundary) تستطيع التقاط هذه الأخطاء.
+لا تستطيع كتل try/catch التقاط الأخطاء التي تحدث أثناء عملية الـ render في React. فالأخطاء التي تُرمى في دوال الـ render أو في الـ Hooks تصعد عبر شجرة (tree) الـ components. وحدها [Error Boundaries](/reference/react/Component#catching-rendering-errors-with-an-error-boundary) تستطيع التقاط هذه الأخطاء.
 
 ### غير صالح {/*invalid*/}
 
@@ -44,9 +44,9 @@ function Parent() {
 
 ## استكشاف الأخطاء وإصلاحها {/*troubleshooting*/}
 
-### لماذا يطلب مني المدقّق ألا ألفّ `use` داخل `try`/`catch`؟ {/*why-is-the-linter-telling-me-not-to-wrap-use-in-trycatch*/}
+### لماذا يطلب مني الـ linter ألا ألفّ `use` داخل `try`/`catch`؟ {/*why-is-the-linter-telling-me-not-to-wrap-use-in-trycatch*/}
 
-لا يرمي الخطّاف `use` الأخطاء بالمعنى التقليدي، بل يعلّق تنفيذ المكوّن. فعندما يواجه `use` وعدًا (promise) قيد الانتظار، يعلّق المكوّن ويتيح لـ React عرض المحتوى البديل (fallback). ولا يستطيع سوى Suspense وحدود الأخطاء التعامل مع هذه الحالات. ويحذّر المدقّق من وضع `use` داخل `try`/`catch` لتجنّب الالتباس، لأن كتلة `catch` لن تعمل أبدًا.
+لا يرمي الـ hook `use` الأخطاء بالمعنى التقليدي، بل يعمل suspend لتنفيذ الـ component. فعندما يواجه `use` promise قيد الانتظار، يعمل suspend للـ component ويتيح لـ React عرض الـ fallback. ولا يستطيع التعامل مع هذه الحالات سوى Suspense وError Boundaries. ويحذّر الـ linter من وضع `use` داخل `try`/`catch` لتجنّب الالتباس، لأن كتلة `catch` لن تعمل أبدًا.
 
 ```js {expectedErrors: {'react-compiler': [5]}}
 // ❌ Try/catch around `use` hook

@@ -49,7 +49,7 @@ export function Footer() {
           <FooterLink href="/learn/">بداية سريعة</FooterLink>
           <FooterLink href="/learn/installation">التثبيت</FooterLink>
           <FooterLink href="/learn/describing-the-ui">
-            وصف واجهات المستخدم
+            وصف واجهة المستخدم
           </FooterLink>
           <FooterLink href="/learn/adding-interactivity">
             إضافة التفاعلية
@@ -59,11 +59,11 @@ export function Footer() {
         </div>
         <div className="flex flex-col">
           <FooterLink href="/reference/react" isHeader={true}>
-            مرجع الواجهات البرمجية
+            مرجع الـ API
           </FooterLink>
-          <FooterLink href="/reference/react">واجهات React البرمجية</FooterLink>
+          <FooterLink href="/reference/react">الـ APIs في React</FooterLink>
           <FooterLink href="/reference/react-dom">
-            واجهات React DOM البرمجية
+            الـ APIs في React DOM
           </FooterLink>
         </div>
         <div className="md:col-start-2 xl:col-start-4 flex flex-col">
@@ -122,8 +122,8 @@ export function Footer() {
         <FooterTextLink href="https://creativecommons.org/licenses/by/4.0/">
           CC BY 4.0
         </FooterTextLink>
-        . التغييرات: تُرجم المحتوى إلى العربية. نعدّ الزيارات بأداة GoatCounter دون
-        ملفات تعريف ارتباط. من إعداد مشروع تعريب:{' '}
+        . التغييرات: تُرجم المحتوى إلى العربية. نعدّ الزيارات بأداة GoatCounter
+        دون ملفات تعريف ارتباط. من إعداد مشروع تعريب:{' '}
         <FooterTextLink href="https://github.com/moamen-ui/taareeb">
           github.com/moamen-ui/taareeb
         </FooterTextLink>

@@ -19,7 +19,7 @@
       "path": "/learn/setup"
     },
     {
-      "title": "مصرِّف React",
+      "title": "React Compiler",
       "path": "/learn/react-compiler"
     },
     {
@@ -27,7 +27,7 @@
       "sectionHeader": "تعلّم React"
     },
     {
-      "title": "وصف واجهات المستخدم (UI)",
+      "title": "وصف واجهة المستخدم",
       "path": "/learn/describing-the-ui"
     },
     {
@@ -39,59 +39,59 @@
       "path": "/learn/managing-state"
     },
     {
-      "title": "مخارج الطوارئ (Escape Hatches)",
+      "title": "مخارج الطوارئ",
       "path": "/learn/escape-hatches"
     },
     {
       "hasSectionHeader": true,
-      "sectionHeader": "واجهة React"
+      "sectionHeader": "الـ APIs في React"
     },
     {
-      "title": "الخطّافات",
+      "title": "الـ Hooks",
       "path": "/reference/react"
     },
     {
-      "title": "المكوّنات",
+      "title": "الـ components",
       "path": "/reference/react/components"
     },
     {
-      "title": "الواجهات البرمجية",
+      "title": "الـ APIs",
       "path": "/reference/react/apis"
     },
     {
-      "title": "الواجهات القديمة",
+      "title": "الـ APIs القديمة",
       "path": "/reference/react/legacy"
     },
     {
       "hasSectionHeader": true,
-      "sectionHeader": "واجهة React DOM"
+      "sectionHeader": "الـ APIs في React DOM"
     },
     {
-      "title": "المكوّنات",
+      "title": "الـ components",
       "path": "/reference/react-dom/components"
     },
     {
-      "title": "الواجهات البرمجية",
+      "title": "الـ APIs",
       "path": "/reference/react-dom"
     },
     {
-      "title": "واجهات العميل",
+      "title": "الـ APIs الخاصة بالعميل",
       "path": "/reference/react-dom/client"
     },
     {
-      "title": "واجهات الخادم",
+      "title": "الـ APIs الخاصة بالخادم",
       "path": "/reference/react-dom/server"
     },
     {
       "hasSectionHeader": true,
-      "sectionHeader": "واجهة مصرِّف React"
+      "sectionHeader": "الـ APIs في React Compiler"
     },
     {
       "title": "الإعدادات",
       "path": "/reference/react-compiler/configuration"
     },
     {
-      "title": "التوجيهات",
+      "title": "الـ directives",
       "path": "/reference/react-compiler/directives"
     },
     {

@@ -10,7 +10,7 @@ title: cloneElement
 
 <Intro>
 
-تتيح لك `cloneElement` إنشاء عنصر React جديد انطلاقًا من عنصر آخر.
+تتيح لك `cloneElement` إنشاء عنصر (element) React جديد انطلاقًا من عنصر آخر.
 
 ```js
 const clonedElement = cloneElement(element, props, ...children)
@@ -26,7 +26,7 @@ const clonedElement = cloneElement(element, props, ...children)
 
 ### `cloneElement(element, props, ...children)` {/*cloneelement*/}
 
-استدعِ `cloneElement` لإنشاء عنصر React مبنيّ على `element`، لكن بخصائص (props) و`children` مختلفة:
+استدعِ `cloneElement` لإنشاء عنصر (element) React مبنيّ على `element`، لكن بـ props و`children` مختلفة:
 
 ```js
 import { cloneElement } from 'react';
@@ -47,28 +47,28 @@ console.log(clonedElement); // <Row title="Cabbage" isHighlighted={true}>Goodbye
 
 #### المعاملات {/*parameters*/}
 
-* `element`: يجب أن يكون الوسيط `element` عنصر React صالحًا. فمثلًا، قد يكون عقدة JSX مثل `<Something />`، أو نتيجة استدعاء [`createElement`](/reference/react/createElement)، أو نتيجة استدعاء `cloneElement` آخر.
+* `element`: يجب أن يكون الوسيط `element` عنصر (element) React صالحًا. فمثلًا، قد يكون عقدة (node) JSX مثل `<Something />`، أو نتيجة استدعاء [`createElement`](/reference/react/createElement)، أو نتيجة استدعاء `cloneElement` آخر.
 
-* `props`: يجب أن يكون الوسيط `props` كائنًا أو `null`. إذا مرّرت `null`، فسيحتفظ العنصر المستنسخ بكل `element.props` الأصلية. وإلا، فسيفضّل العنصر المُرجَع، لكل خاصية في الكائن `props`، القيمةَ الواردة من `props` على القيمة الواردة من `element.props`. وتُملأ بقية الخصائص من `element.props` الأصلية. وإذا مرّرت `props.key` أو `props.ref`، فستحلّان محل الأصليتين.
+* `props`: يجب أن يكون الوسيط `props` كائنًا (object) أو `null`. إذا مرّرت `null`، فسيحتفظ العنصر المستنسخ بكل `element.props` الأصلية. وإلا، فسيفضّل العنصر المُرجَع، لكل prop في الكائن `props`، القيمةَ الواردة من `props` على القيمة الواردة من `element.props`. وتُملأ بقية الـ props من `element.props` الأصلية. وإذا مرّرت `props.key` أو `props.ref`، فستحلّان محل الأصليتين.
 
-* **اختياري** `...children`: صفر أو أكثر من العُقد الابنة. يمكن أن تكون أي عُقد React، ومنها عناصر React والسلاسل النصية والأرقام و[البوابات (portals)](/reference/react-dom/createPortal) والعُقد الفارغة (`null` و`undefined` و`true` و`false`) ومصفوفات عُقد React. وإذا لم تمرّر أي وسائط `...children`، فستُحفظ `element.props.children` الأصلية.
+* **اختياري** `...children`: صفر أو أكثر من العُقد الابنة (child). يمكن أن تكون أي عُقد React، ومنها عناصر React والسلاسل النصية (string) والأرقام و[الـ portals](/reference/react-dom/createPortal) والعُقد الفارغة (`null` و`undefined` و`true` و`false`) ومصفوفات (array) عُقد React. وإذا لم تمرّر أي وسائط `...children`، فستُحفظ `element.props.children` الأصلية.
 
 #### القيمة المُرجعة {/*returns*/}
 
-تُرجع `cloneElement` كائن عنصر React له بعض الخصائص:
+تُرجع `cloneElement` كائن (object) عنصر (element) React له بعض الخصائص (property):
 
 * `type`: مثل `element.type`.
-* `props`: نتيجة الدمج السطحي بين `element.props` والخصائص `props` التي مرّرتها لتحلّ محلها.
+* `props`: نتيجة الدمج السطحي بين `element.props` والـ `props` التي مرّرتها لتحلّ محلها.
 * `ref`: قيمة `element.ref` الأصلية، ما لم تُستبدل بـ `props.ref`.
 * `key`: قيمة `element.key` الأصلية، ما لم تُستبدل بـ `props.key`.
 
-عادةً ستُرجع العنصر من مكوّنك أو تجعله ابنًا لعنصر آخر. ورغم أنه يمكنك قراءة خصائص العنصر، فالأفضل أن تتعامل مع كل عنصر بعد إنشائه على أنه معتم (opaque)، وألّا تفعل به سوى تصييره.
+عادةً ستُرجع العنصر من الـ component الخاص بك أو تجعله ابنًا (child) لعنصر آخر. ورغم أنه يمكنك قراءة خصائص العنصر، فالأفضل أن تتعامل مع كل عنصر بعد إنشائه على أنه معتم (opaque)، وألّا تفعل به سوى عمل render له.
 
 #### محاذير {/*caveats*/}
 
-* استنساخ عنصر **لا يعدّل العنصر الأصلي.**
+* استنساخ عنصر (element) **لا يعدّل العنصر الأصلي.**
 
-* لا ينبغي أن **تمرّر الأبناء كوسائط متعددة إلى `cloneElement` إلا إذا كانت كلها معروفة مسبقًا وثابتة،** مثل `cloneElement(element, null, child1, child2, child3)`. أما إذا كان الأبناء ديناميكيين، فمرّر المصفوفة كاملة وسيطًا ثالثًا: `cloneElement(element, null, listItems)`. وهذا يضمن أن يحذّرك React من [غياب `key`](/learn/rendering-lists#keeping-list-items-in-order-with-key) في أي قوائم ديناميكية. أما القوائم الثابتة فلا حاجة إلى ذلك فيها لأنها لا يُعاد ترتيبها أبدًا.
+* لا ينبغي أن **تمرّر الـ children كوسائط (argument) متعددة إلى `cloneElement` إلا إذا كانت كلها معروفة مسبقًا وثابتة،** مثل `cloneElement(element, null, child1, child2, child3)`. أما إذا كانت الـ children ديناميكية، فمرّر المصفوفة (array) كاملة وسيطًا ثالثًا: `cloneElement(element, null, listItems)`. وهذا يضمن أن يحذّرك React من [غياب `key`](/learn/rendering-lists#keeping-list-items-in-order-with-key) في أي قوائم ديناميكية. أما القوائم الثابتة فلا حاجة إلى ذلك فيها لأنها لا يُعاد ترتيبها أبدًا.
 
 * تجعل `cloneElement` تتبّع تدفق البيانات أصعب، لذا **جرّب [البدائل](#alternatives) بدلًا منها.**
 
@@ -76,9 +76,9 @@ console.log(clonedElement); // <Row title="Cabbage" isHighlighted={true}>Goodbye
 
 ## الاستخدام {/*usage*/}
 
-### استبدال خصائص عنصر {/*overriding-props-of-an-element*/}
+### استبدال الـ props لعنصر {/*overriding-props-of-an-element*/}
 
-لاستبدال خصائص <CodeStep step={1}>عنصر React</CodeStep> ما، مرّره إلى `cloneElement` مع <CodeStep step={2}>الخصائص التي تريد استبدالها</CodeStep>:
+لاستبدال الـ props الخاصة بـ <CodeStep step={1}>عنصر (element) React</CodeStep> ما، مرّره إلى `cloneElement` مع <CodeStep step={2}>الـ props التي تريد استبدالها</CodeStep>:
 
 ```js [[1, 5, "<Row title=\\"Cabbage\\" />"], [2, 6, "{ isHighlighted: true }"], [3, 4, "clonedElement"]]
 import { cloneElement } from 'react';
@@ -94,7 +94,7 @@ const clonedElement = cloneElement(
 
 **لنتتبّع مثالًا لنرى متى تكون مفيدة.**
 
-تخيّل مكوّن `List` يصيّر [`children`](/learn/passing-props-to-a-component#passing-jsx-as-children) الخاصة به على شكل قائمة من الصفوف القابلة للتحديد، مع زر "Next" يغيّر الصف المحدد. يحتاج المكوّن `List` إلى تصيير الصف `Row` المحدد بشكل مختلف، لذا يستنسخ كل ابن `<Row>` تلقّاه، ويضيف إليه الخاصية الإضافية `isHighlighted: true` أو `isHighlighted: false`:
+تخيّل component اسمه `List` يعرض [`children`](/learn/passing-props-to-a-component#passing-jsx-as-children) الخاصة به على شكل قائمة من الصفوف القابلة للتحديد، مع زر "Next" يغيّر الصف المحدد. يحتاج الـ component `List` إلى عرض الصف `Row` المحدد بشكل مختلف، لذا يستنسخ كل ابن `<Row>` تلقّاه، ويضيف إليه الـ prop الإضافي `isHighlighted: true` أو `isHighlighted: false`:
 
 ```js {6-8}
 export default function List({ children }) {
@@ -118,7 +118,7 @@ export default function List({ children }) {
 </List>
 ```
 
-باستنساخ الأبناء، يستطيع `List` تمرير معلومات إضافية إلى كل `Row` بداخله. وتبدو النتيجة هكذا:
+باستنساخ الـ children، يستطيع `List` تمرير معلومات إضافية إلى كل `Row` بداخله. وتبدو النتيجة هكذا:
 
 ```js {4,8,12}
 <List>
@@ -137,7 +137,7 @@ export default function List({ children }) {
 </List>
 ```
 
-لاحظ كيف يؤدي الضغط على "Next" إلى تحديث حالة `List` وتمييز صف مختلف:
+لاحظ كيف يؤدي الضغط على "Next" إلى تحديث حالة (state) `List` وتمييز صف مختلف:
 
 <Sandpack>
 
@@ -232,11 +232,11 @@ button {
 
 </Sandpack>
 
-وخلاصة القول، استنسخ `List` عناصر `<Row />` التي تلقّاها وأضاف إليها خاصية إضافية.
+وخلاصة القول، استنسخ `List` عناصر `<Row />` التي تلقّاها وأضاف إليها prop إضافيًا.
 
 <Pitfall>
 
-استنساخ الأبناء يجعل من الصعب معرفة كيف تتدفق البيانات عبر تطبيقك. جرّب أحد [البدائل.](#alternatives)
+استنساخ الـ children يجعل من الصعب معرفة كيف تتدفق البيانات عبر تطبيقك. جرّب أحد [البدائل.](#alternatives)
 
 </Pitfall>
 
@@ -244,9 +244,9 @@ button {
 
 ## البدائل {/*alternatives*/}
 
-### تمرير البيانات عبر خاصية تصيير (render prop) {/*passing-data-with-a-render-prop*/}
+### تمرير البيانات باستخدام الـ render prop {/*passing-data-with-a-render-prop*/}
 
-بدلًا من استخدام `cloneElement`، فكّر في قبول *خاصية تصيير (render prop)* مثل `renderItem`. هنا يتلقى `List` الخاصية `renderItem`. ويستدعي `List` الدالة `renderItem` لكل عنصر ويمرّر `isHighlighted` وسيطًا:
+بدلًا من استخدام `cloneElement`، فكّر في قبول *render prop* مثل `renderItem`. هنا يتلقى `List` الـ prop `renderItem`. ويستدعي `List` الدالة `renderItem` لكل عنصر ويمرّر `isHighlighted` وسيطًا (argument):
 
 ```js {1,7}
 export default function List({ items, renderItem }) {
@@ -259,7 +259,7 @@ export default function List({ items, renderItem }) {
       })}
 ```
 
-تُسمّى الخاصية `renderItem` "خاصية تصيير (render prop)" لأنها خاصية تحدّد كيفية تصيير شيء ما. فمثلًا، يمكنك تمرير دالة `renderItem` تصيّر `<Row>` بالقيمة المعطاة لـ `isHighlighted`:
+يُسمّى الـ prop `renderItem` "render prop" لأنه prop يحدّد كيفية عمل render لشيء ما. فمثلًا، يمكنك تمرير دالة `renderItem` تعرض `<Row>` بالقيمة المعطاة لـ `isHighlighted`:
 
 ```js {3,7}
 <List
@@ -393,9 +393,9 @@ button {
 
 ---
 
-### تمرير البيانات عبر السياق (context) {/*passing-data-through-context*/}
+### تمرير البيانات عبر الـ context {/*passing-data-through-context*/}
 
-بديل آخر لـ `cloneElement` هو [تمرير البيانات عبر السياق (context).](/learn/passing-data-deeply-with-context)
+بديل آخر لـ `cloneElement` هو [تمرير البيانات عبر الـ context.](/learn/passing-data-deeply-with-context)
 
 
 فمثلًا، يمكنك استدعاء [`createContext`](/reference/react/createContext) لتعريف `HighlightContext`:
@@ -404,7 +404,7 @@ button {
 export const HighlightContext = createContext(false);
 ```
 
-يمكن لمكوّنك `List` أن يلفّ كل عنصر يصيّره داخل مزوّد `HighlightContext`:
+يمكن للـ component `List` أن يلفّ كل عنصر يعرضه داخل الـ provider الخاص بـ `HighlightContext`:
 
 ```js {8,10}
 export default function List({ items, renderItem }) {
@@ -421,7 +421,7 @@ export default function List({ items, renderItem }) {
       })}
 ```
 
-بهذا الأسلوب، لا يحتاج `Row` إلى تلقّي الخاصية `isHighlighted` إطلاقًا. بل يقرأ السياق:
+بهذا الأسلوب، لا يحتاج `Row` إلى تلقّي الـ prop `isHighlighted` إطلاقًا. بل يقرأ الـ context:
 
 ```js src/Row.js {2}
 export default function Row({ title }) {
@@ -429,7 +429,7 @@ export default function Row({ title }) {
   // ...
 ```
 
-وهذا يتيح للمكوّن المستدعي ألّا يعرف أمر تمرير `isHighlighted` إلى `<Row>` ولا يشغل باله به:
+وهذا يتيح للـ component المستدعي ألّا يعرف أمر تمرير `isHighlighted` إلى `<Row>` ولا يشغل باله به:
 
 ```js {4}
 <List
@@ -440,7 +440,7 @@ export default function Row({ title }) {
 />
 ```
 
-وبدلًا من ذلك، ينسّق `List` و`Row` منطق التمييز عبر السياق.
+وبدلًا من ذلك، ينسّق `List` و`Row` منطق التمييز عبر الـ context.
 
 <Sandpack>
 
@@ -550,13 +550,13 @@ button {
 
 </Sandpack>
 
-[اقرأ المزيد عن تمرير البيانات عبر السياق.](/reference/react/useContext#passing-data-deeply-into-the-tree)
+[اقرأ المزيد عن تمرير البيانات عبر الـ context.](/reference/react/useContext#passing-data-deeply-into-the-tree)
 
 ---
 
-### استخراج المنطق إلى خطّاف مخصص {/*extracting-logic-into-a-custom-hook*/}
+### استخراج المنطق إلى custom Hook {/*extracting-logic-into-a-custom-hook*/}
 
-نهج آخر يمكنك تجربته هو استخراج المنطق "غير البصري" إلى خطّاف (Hook) خاص بك، واستخدام المعلومات التي يُرجعها خطّافك لتحديد ما يُصيَّر. فمثلًا، يمكنك كتابة خطّاف مخصص `useList` هكذا:
+نهج آخر يمكنك تجربته هو استخراج المنطق "غير البصري" إلى الـ Hook الخاص بك، واستخدام المعلومات التي يُرجعها الـ Hook لتحديد ما يُعرض. فمثلًا، يمكنك كتابة custom Hook `useList` هكذا:
 
 ```js
 import { useState } from 'react';
@@ -598,7 +598,7 @@ export default function App() {
 }
 ```
 
-تدفق البيانات هنا صريح، لكن الحالة موجودة داخل الخطّاف المخصص `useList` الذي يمكنك استخدامه من أي مكوّن:
+تدفق البيانات هنا صريح، لكن الحالة (state) موجودة داخل الـ custom Hook `useList` الذي يمكنك استخدامه من أي component:
 
 <Sandpack>
 
@@ -691,4 +691,4 @@ button {
 
 </Sandpack>
 
-هذا النهج مفيد بشكل خاص إذا أردت إعادة استخدام هذا المنطق بين مكوّنات مختلفة.
+هذا النهج مفيد بشكل خاص إذا أردت إعادة استخدام هذا المنطق بين components مختلفة.

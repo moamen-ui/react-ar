@@ -4,7 +4,7 @@ title: preload
 
 <Note>
 
-غالبًا ما تتولى [أُطر العمل المبنية على React](/learn/creating-a-react-app) تحميل الموارد نيابةً عنك، لذا قد لا تحتاج إلى استدعاء هذه الواجهة بنفسك. راجع توثيق إطار العمل الذي تستخدمه لمعرفة التفاصيل.
+غالبًا ما تتولى [أُطر العمل (framework) المبنية على React](/learn/creating-a-react-app) تحميل الموارد نيابةً عنك، لذا قد لا تحتاج إلى استدعاء هذا الـ API بنفسك. راجع توثيق إطار العمل الذي تستخدمه لمعرفة التفاصيل.
 
 </Note>
 
@@ -26,7 +26,7 @@ preload("https://example.com/font.woff2", {as: "font"});
 
 ### `preload(href, options)` {/*preload*/}
 
-لتحميل مورد مسبقًا، استدعِ الدالة `preload` من `react-dom`.
+لعمل preload لمورد، استدعِ الدالة `preload` من `react-dom`.
 
 ```js
 import { preload } from 'react-dom';
@@ -44,9 +44,9 @@ function AppRoot() {
 
 #### المعاملات {/*parameters*/}
 
-* `href`: سلسلة نصية. عنوان URL للمورد الذي تريد تنزيله.
-* `options`: كائن. يحتوي على الخصائص التالية:
-  *  `as`: سلسلة نصية مطلوبة. نوع المورد. [قيمها الممكنة](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link#as) هي `audio` و`document` و`embed` و`fetch` و`font` و`image` و`object` و`script` و`style` و`track` و`video` و`worker`.
+* `href`: سلسلة نصية (string). عنوان URL للمورد الذي تريد تنزيله.
+* `options`: كائن (object). يحتوي على الخصائص (property) التالية:
+  *  `as`: سلسلة نصية مطلوبة. نوع (type) المورد. [قيمها الممكنة](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link#as) هي `audio` و`document` و`embed` و`fetch` و`font` و`image` و`object` و`script` و`style` و`track` و`video` و`worker`.
   *  `crossOrigin`: سلسلة نصية. [سياسة CORS](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/crossorigin) المستخدمة. قيمها الممكنة هي `anonymous` و`use-credentials`. وهي مطلوبة عندما تكون `as` مضبوطة على `"fetch"`.
   *  `referrerPolicy`: سلسلة نصية. [ترويسة Referrer](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link#referrerpolicy) التي تُرسل عند الجلب. قيمها الممكنة هي `no-referrer-when-downgrade` (الافتراضية) و`no-referrer` و`origin` و`origin-when-cross-origin` و`unsafe-url`.
   *  `integrity`: سلسلة نصية. تجزئة تشفيرية للمورد، وذلك [للتحقق من أصالته](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity).
@@ -65,20 +65,20 @@ function AppRoot() {
 * للاستدعاءات المتكافئة المتعددة للدالة `preload` الأثر نفسه الذي لاستدعاء واحد. وتُعدّ استدعاءات `preload` متكافئة وفق القواعد التالية:
   * يكون الاستدعاءان متكافئين إذا كان لهما `href` نفسه، باستثناء ما يلي:
   * إذا كانت `as` مضبوطة على `image`، فيكون الاستدعاءان متكافئين إذا كانت لهما قيم `href` و`imageSrcSet` و`imageSizes` نفسها.
-* في المتصفح، يمكنك استدعاء `preload` في أي موضع: أثناء تصيير (render) مكوّن، أو في تأثير (Effect)، أو في معالج حدث، وهكذا.
-* في التصيير على الخادم أو عند تصيير مكوّنات الخادم (Server Components)، لا يكون لـ `preload` أثر إلا إذا استدعيتها أثناء تصيير مكوّن أو في سياق غير متزامن ناشئ عن تصيير مكوّن. أما أي استدعاءات أخرى فتُتجاهل.
+* في المتصفح، يمكنك استدعاء `preload` في أي موضع: أثناء عمل render للـ component، أو في Effect، أو في معالج حدث (event handler)، وهكذا.
+* في الـ server rendering أو عند عمل render للـ Server Components، لا يكون لـ `preload` أثر إلا إذا استدعيتها أثناء عمل render للـ component أو في سياق غير متزامن (asynchronous) ناشئ عن عمل render للـ component. أما أي استدعاءات أخرى فتُتجاهل.
 
 ---
 
 ## الاستخدام {/*usage*/}
 
-### التحميل المسبق أثناء التصيير {/*preloading-when-rendering*/}
+### عمل preload أثناء الـ render {/*preloading-when-rendering*/}
 
-استدعِ `preload` أثناء تصيير مكوّن إذا كنت تعلم أنه أو أبناءه سيستخدمون موردًا معينًا.
+استدعِ `preload` أثناء عمل render للـ component إذا كنت تعلم أن الـ component أو أبناءه (child) سيستخدمون موردًا معينًا.
 
-<Recipes titleText="أمثلة على التحميل المسبق">
+<Recipes titleText="أمثلة على عمل preload">
 
-#### التحميل المسبق لسكربت خارجي {/*preloading-an-external-script*/}
+#### عمل preload لسكربت خارجي {/*preloading-an-external-script*/}
 
 ```js
 import { preload } from 'react-dom';
@@ -89,11 +89,11 @@ function AppRoot() {
 }
 ```
 
-إذا أردت أن يبدأ المتصفح تنفيذ السكربت فورًا (وليس تنزيله فقط)، فاستخدم [`preinit`](/reference/react-dom/preinit) بدلًا من ذلك. وإذا أردت تحميل وحدة ESM، فاستخدم [`preloadModule`](/reference/react-dom/preloadModule).
+إذا أردت أن يبدأ المتصفح تنفيذ السكربت فورًا (وليس تنزيله فقط)، فاستخدم [`preinit`](/reference/react-dom/preinit) بدلًا من ذلك. وإذا أردت تحميل ESM module، فاستخدم [`preloadModule`](/reference/react-dom/preloadModule).
 
 <Solution />
 
-#### التحميل المسبق لورقة أنماط {/*preloading-a-stylesheet*/}
+#### عمل preload لورقة أنماط {/*preloading-a-stylesheet*/}
 
 ```js
 import { preload } from 'react-dom';
@@ -108,7 +108,7 @@ function AppRoot() {
 
 <Solution />
 
-#### التحميل المسبق لخط {/*preloading-a-font*/}
+#### عمل preload لخط {/*preloading-a-font*/}
 
 ```js
 import { preload } from 'react-dom';
@@ -120,11 +120,11 @@ function AppRoot() {
 }
 ```
 
-إذا حمّلت ورقة أنماط مسبقًا، فمن الحكمة أن تحمّل مسبقًا أيضًا أي خطوط تشير إليها. بهذه الطريقة يستطيع المتصفح بدء تنزيل الخط قبل أن ينتهي من تنزيل ورقة الأنماط وتحليلها.
+إذا عملت preload لورقة أنماط، فمن الحكمة أن تعمل preload أيضًا لأي خطوط تشير إليها. بهذه الطريقة يستطيع المتصفح بدء تنزيل الخط قبل أن ينتهي من تنزيل ورقة الأنماط وتحليلها.
 
 <Solution />
 
-#### التحميل المسبق لصورة {/*preloading-an-image*/}
+#### عمل preload لصورة {/*preloading-an-image*/}
 
 ```js
 import { preload } from 'react-dom';
@@ -139,15 +139,15 @@ function AppRoot() {
 }
 ```
 
-عند التحميل المسبق لصورة، يساعد الخياران `imageSrcSet` و`imageSizes` المتصفح على [جلب الصورة بالحجم المناسب لحجم الشاشة](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images).
+عند عمل preload لصورة، يساعد الخياران `imageSrcSet` و`imageSizes` المتصفح على [جلب الصورة بالحجم المناسب لحجم الشاشة](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images).
 
 <Solution />
 
 </Recipes>
 
-### التحميل المسبق في معالج حدث {/*preloading-in-an-event-handler*/}
+### عمل preload في معالج حدث {/*preloading-in-an-event-handler*/}
 
-استدعِ `preload` في معالج حدث قبل الانتقال إلى صفحة أو حالة (state) ستلزم فيها موارد خارجية. يؤدي ذلك إلى بدء العملية في وقت أبكر مما لو استدعيتها أثناء تصيير الصفحة أو الحالة الجديدة.
+استدعِ `preload` في معالج حدث (event handler) قبل الانتقال إلى صفحة أو حالة (state) ستلزم فيها موارد خارجية. يؤدي ذلك إلى بدء العملية في وقت أبكر مما لو استدعيتها أثناء عمل render للصفحة أو الحالة الجديدة.
 
 ```js
 import { preload } from 'react-dom';

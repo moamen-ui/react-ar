@@ -1,22 +1,22 @@
 ---
-title: التوجيهات (Directives)
+title: الـ Directives
 ---
 
 <RSC>
 
-التوجيهات مخصصة للاستخدام في [مكوّنات خادم React (React Server Components)](/reference/rsc/server-components).
+الـ directives مخصصة للاستخدام في [الـ Server Components في React](/reference/rsc/server-components).
 
 </RSC>
 
 <Intro>
 
-تقدّم التوجيهات تعليمات إلى [أدوات التحزيم المتوافقة مع مكوّنات خادم React](/learn/creating-a-react-app#full-stack-frameworks).
+تقدّم الـ directives تعليمات إلى [الـ bundlers المتوافقة مع الـ Server Components في React](/learn/creating-a-react-app#full-stack-frameworks).
 
 </Intro>
 
 ---
 
-## توجيهات الشيفرة المصدرية {/*source-code-directives*/}
+## الـ directives في الشيفرة المصدرية {/*source-code-directives*/}
 
-* [`'use client'`](/reference/rsc/use-client) يتيح لك تحديد الشيفرة التي تعمل على العميل.
-* [`'use server'`](/reference/rsc/use-server) يَسِم دوال جانب الخادم التي يمكن استدعاؤها من شيفرة جانب العميل.
+* [`'use client'`](/reference/rsc/use-client) يتيح لك تحديد الشيفرة التي تعمل على العميل (client).
+* [`'use server'`](/reference/rsc/use-server) يَسِم دوال (function) جانب الخادم (server) التي يمكن استدعاؤها من شيفرة جانب العميل.

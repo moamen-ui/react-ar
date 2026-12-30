@@ -4,7 +4,7 @@ title: requestFormReset
 
 <Intro>
 
-تتيح لك `requestFormReset` إعادة ضبط نموذج يديره React بعد انتهاء إجراء (Action) أو انتقال (Transition).
+تتيح لك `requestFormReset` إعادة ضبط نموذج يديره React بعد انتهاء Action أو Transition.
 
 ```js
 requestFormReset(form)
@@ -20,7 +20,7 @@ requestFormReset(form)
 
 ### `requestFormReset(form)` {/*requestformreset*/}
 
-استدعِ `requestFormReset` لطلب إعادة ضبط النموذج بعد اكتمال الإجراء (Action) أو الانتقال (Transition) الحالي.
+استدعِ `requestFormReset` لطلب إعادة ضبط النموذج بعد اكتمال الـ Action أو الـ Transition الحالي.
 
 ```js
 import { startTransition } from 'react';
@@ -39,7 +39,7 @@ function handleSubmit(form) {
 
 #### المعاملات {/*parameters*/}
 
-* `form`: [عنصر نموذج HTML](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement) يصيّره React.
+* `form`: [عنصر (element) نموذج HTML](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement) يعرضه React.
 
 #### القيمة المُرجعة {/*returns*/}
 
@@ -47,18 +47,18 @@ function handleSubmit(form) {
 
 #### محاذير {/*caveats*/}
 
-* مرِّر عنصر نموذج يصيّره React. تمرير عنصر ليس نموذجًا، أو نموذج لا يديره React، يرمي خطأً.
-* `requestFormReset` مخصصة للإجراءات (Actions) والانتقالات (Transitions). إذا استُدعيت خارج إجراء أو انتقال، يعرض React تحذيرًا في وضع التطوير وينفّذ إعادة ضبط متزامنة.
+* مرِّر عنصر (element) نموذج يعرضه React. تمرير عنصر ليس نموذجًا، أو نموذج لا يديره React، يرمي خطأً.
+* `requestFormReset` مخصصة للـ Actions والـ Transitions. إذا استُدعيت خارج Action أو Transition، يعرض React تحذيرًا في وضع التطوير وينفّذ إعادة ضبط متزامنة (synchronous).
 * `requestFormReset` مفيدة عندما تنفّذ منطق إرسال النموذج بنفسك (مثلًا باستخدام `onSubmit` مع `startTransition`) وتريد مع ذلك سلوك إعادة الضبط الذي يوفره React.
-* تطلب هذه الواجهة إعادة ضبط الحقول غير المتحكَّم بها. أما الحقول المتحكَّم بها، فعالج إعادة ضبطها بتحديث الحالة، كما في `onReset`.
+* يطلب هذا الـ API إعادة ضبط الحقول غير المتحكَّم بها (uncontrolled). أما الحقول المتحكَّم بها (controlled)، فعالج إعادة ضبطها بتحديث الحالة (state)، كما في `onReset`.
 
 ---
 
 ## الاستخدام {/*usage*/}
 
-### طلب إعادة الضبط في إجراء نموذج مخصص {/*requesting-a-reset-in-a-custom-form-action*/}
+### طلب إعادة الضبط في Action مخصص للنموذج {/*requesting-a-reset-in-a-custom-form-action*/}
 
-يعيد React تلقائيًا [ضبط الحقول غير المتحكَّم بها بعد نجاح إرسال `<form action={...}>`](/reference/react-dom/components/form#handle-form-submission-with-an-action-prop). وعندما تنفّذ الإرسال يدويًا، يمكنك الحصول على السلوك نفسه باستدعاء `requestFormReset`.
+يعيد React تلقائيًا [ضبط الحقول غير المتحكَّم بها (uncontrolled) بعد نجاح إرسال `<form action={...}>`](/reference/react-dom/components/form#handle-form-submission-with-an-action-prop). وعندما تنفّذ الإرسال يدويًا، يمكنك الحصول على السلوك نفسه باستدعاء `requestFormReset`.
 
 ```js
 import { startTransition } from 'react';

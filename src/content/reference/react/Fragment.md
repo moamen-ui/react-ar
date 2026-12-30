@@ -4,9 +4,9 @@ title: <Fragment> (<>...</>)
 
 <Intro>
 
-يتيح لك `<Fragment>`، الذي يُستخدم غالبًا عبر الصياغة `<>...</>`، تجميع العناصر دون عقدة غلاف.
+يتيح لك `<Fragment>`، الذي يُستخدم غالبًا عبر الصياغة `<>...</>`، تجميع العناصر (element) دون عقدة (node) غلاف.
 
-يمكن للـ Fragments أيضًا أن تقبل مراجع (refs)، ما يتيح التعامل مع عقد DOM التي تضمّها دون إضافة عناصر غلاف.
+يمكن للـ Fragments أيضًا أن تقبل الـ refs، ما يتيح التعامل مع عقد DOM التي تضمّها دون إضافة عناصر غلاف.
 
 ```js
 <>
@@ -25,33 +25,33 @@ title: <Fragment> (<>...</>)
 
 ### `<Fragment>` {/*fragment*/}
 
-غلّف العناصر بـ `<Fragment>` لتجميعها معًا في المواضع التي تحتاج فيها إلى عنصر واحد. لا يؤثر تجميع العناصر في `Fragment` على DOM الناتج؛ فهو كما لو أن العناصر لم تُجمَّع. وسم JSX الفارغ `<></>` هو اختصار لـ `<Fragment></Fragment>` في معظم الحالات.
+غلّف العناصر (element) بـ `<Fragment>` لتجميعها معًا في المواضع التي تحتاج فيها إلى عنصر واحد. لا يؤثر تجميع العناصر في `Fragment` على الـ DOM الناتج؛ فهو كما لو أن العناصر لم تُجمَّع. وسم JSX الفارغ `<></>` هو اختصار لـ `<Fragment></Fragment>` في معظم الحالات.
 
-#### الخصائص {/*props*/}
+#### الـ props {/*props*/}
 
-- **اختياري** `key`: يمكن أن تكون للـ Fragments المعلنة بالصياغة الصريحة `<Fragment>` [مفاتيح (keys).](/learn/rendering-lists#keeping-list-items-in-order-with-key)
-- **اختياري** `ref`: كائن مرجع (مثلًا من [`useRef`](/reference/react/useRef)) أو [دالة استدعاء](/reference/react-dom/components/common#ref-callback). يوفر React كائن `FragmentInstance` كقيمة للمرجع، وفيه دوال للتعامل مع عقد DOM التي يغلّفها الـ Fragment.
+- **اختياري** `key`: يمكن أن تكون للـ Fragments المعلنة بالصياغة الصريحة `<Fragment>` [مفاتيح (key).](/learn/rendering-lists#keeping-list-items-in-order-with-key)
+- **اختياري** `ref`: كائن (object) ref (مثلًا من [`useRef`](/reference/react/useRef)) أو [callback](/reference/react-dom/components/common#ref-callback). يوفر React كائن `FragmentInstance` كقيمة للـ ref، وفيه دوال (function) للتعامل مع عقد DOM (DOM node) التي يغلّفها الـ Fragment.
 
 #### محاذير {/*caveats*/}
 
-* إذا أردت تمرير `key` إلى Fragment، فلا يمكنك استخدام الصياغة `<>...</>`. عليك استيراد `Fragment` صراحةً من `'react'` وتصيير `<Fragment key={yourKey}>...</Fragment>`.
+* إذا أردت تمرير `key` إلى Fragment، فلا يمكنك استخدام الصياغة `<>...</>`. عليك استيراد `Fragment` صراحةً من `'react'` وعمل render لـ `<Fragment key={yourKey}>...</Fragment>`.
 
-* لا [يعيد React ضبط الحالة](/learn/preserving-and-resetting-state) عندما تنتقل من تصيير `<><Child /></>` إلى `[<Child />]` أو العكس، أو عندما تنتقل من تصيير `<><Child /></>` إلى `<Child />` أو العكس. وهذا يعمل على مستوى واحد فقط من العمق: فمثلًا، الانتقال من `<><><Child /></></>` إلى `<Child />` يعيد ضبط الحالة. اطّلع على الدلالات الدقيقة [هنا.](https://gist.github.com/clemmy/b3ef00f9507909429d8aa0d3ee4f986b)
+* لا [يعيد React ضبط الحالة (state)](/learn/preserving-and-resetting-state) عندما تنتقل من عمل render لـ `<><Child /></>` إلى `[<Child />]` أو العكس، أو عندما تنتقل من عمل render لـ `<><Child /></>` إلى `<Child />` أو العكس. وهذا يعمل على مستوى واحد فقط من العمق: فمثلًا، الانتقال من `<><><Child /></></>` إلى `<Child />` يعيد ضبط الحالة. اطّلع على الدلالات الدقيقة [هنا.](https://gist.github.com/clemmy/b3ef00f9507909429d8aa0d3ee4f986b)
 
-* إذا أردت تمرير `ref` إلى Fragment، فلا يمكنك استخدام الصياغة `<>...</>`. عليك استيراد `Fragment` صراحةً من `'react'` وتصيير `<Fragment ref={yourRef}>...</Fragment>`.
+* إذا أردت تمرير `ref` إلى Fragment، فلا يمكنك استخدام الصياغة `<>...</>`. عليك استيراد `Fragment` صراحةً من `'react'` وعمل render لـ `<Fragment ref={yourRef}>...</Fragment>`.
 
 ---
 
 ### `FragmentInstance` {/*fragmentinstance*/}
 
-عندما تمرر `ref` إلى Fragment، يوفر React كائن `FragmentInstance`. وهو يوفّر دوالًا للتعامل مع أبناء DOM من المستوى الأول الذين يغلّفهم الـ Fragment.
+عندما تمرر `ref` إلى Fragment، يوفر React كائن `FragmentInstance`. وهو يوفّر دوالًا للتعامل مع أبناء (child) DOM من المستوى الأول الذين يغلّفهم الـ Fragment.
 
-* [`addEventListener`](#addeventlistener) و [`removeEventListener`](#removeeventlistener) تديران مستمعي الأحداث عبر جميع أبناء DOM من المستوى الأول.
-* [`dispatchEvent`](#dispatchevent) ترسل حدثًا على الـ Fragment، ويمكن أن ينتشر (bubble) إلى الأب في DOM.
+* [`addEventListener`](#addeventlistener) و [`removeEventListener`](#removeeventlistener) تديران مستمعي الأحداث (event) عبر جميع أبناء DOM من المستوى الأول.
+* [`dispatchEvent`](#dispatchevent) ترسل حدثًا على الـ Fragment، ويمكن أن ينتشر (bubble) إلى الأب (parent) في الـ DOM.
 * [`focus`](#focus) و [`focusLast`](#focuslast) و [`blur`](#blur) تدير التركيز عبر جميع الأبناء المتداخلين بأسلوب العمق أولًا (depth-first).
 * [`observeUsing`](#observeusing) و [`unobserveUsing`](#unobserveusing) تربطان نسخ `IntersectionObserver` أو `ResizeObserver` وتفصلانها.
 * [`getClientRects`](#getclientrects) تُرجع المستطيلات المحيطة بجميع أبناء DOM من المستوى الأول.
-* [`getRootNode`](#getrootnode) تُرجع العقدة الجذر للأب الخاص بالـ Fragment.
+* [`getRootNode`](#getrootnode) تُرجع العقدة (node) الجذر للأب الخاص بالـ Fragment.
 * [`compareDocumentPosition`](#comparedocumentposition) تقارن موضع الـ Fragment بموضع عقدة أخرى.
 * [`scrollIntoView`](#scrollintoview) تمرّر أبناء الـ Fragment إلى مجال الرؤية.
 
@@ -59,7 +59,7 @@ title: <Fragment> (<>...</>)
 
 #### `addEventListener(type, listener, options?)` {/*addeventlistener*/}
 
-تضيف مستمع حدث إلى جميع أبناء DOM من المستوى الأول في الـ Fragment.
+تضيف مستمع حدث (event) إلى جميع أبناء (child) DOM من المستوى الأول في الـ Fragment.
 
 ```js
 fragmentRef.current.addEventListener('click', handleClick);
@@ -67,9 +67,9 @@ fragmentRef.current.addEventListener('click', handleClick);
 
 ##### المعاملات {/*addeventlistener-parameters*/}
 
-* `type`: سلسلة نصية تمثل نوع الحدث المراد الاستماع إليه (مثل `'click'` و `'focus'`).
-* `listener`: دالة معالج الحدث.
-* **اختياري** `options`: كائن خيارات أو قيمة منطقية للالتقاط (capture)، تطابق [واجهة `addEventListener` في DOM.](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
+* `type`: سلسلة نصية (string) تمثل نوع الحدث (event) المراد الاستماع إليه (مثل `'click'` و `'focus'`).
+* `listener`: دالة (function) معالج الحدث (event handler).
+* **اختياري** `options`: كائن (object) خيارات أو قيمة منطقية للالتقاط (capture)، تطابق [الـ API الخاص بـ `addEventListener` في الـ DOM.](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
 
 ##### القيمة المُرجعة {/*addeventlistener-returns*/}
 
@@ -79,7 +79,7 @@ fragmentRef.current.addEventListener('click', handleClick);
 
 #### `removeEventListener(type, listener, options?)` {/*removeeventlistener*/}
 
-تزيل مستمع حدث من جميع أبناء DOM من المستوى الأول في الـ Fragment.
+تزيل مستمع حدث (event) من جميع أبناء (child) DOM من المستوى الأول في الـ Fragment.
 
 ```js
 fragmentRef.current.removeEventListener('click', handleClick);
@@ -87,9 +87,9 @@ fragmentRef.current.removeEventListener('click', handleClick);
 
 ##### المعاملات {/*removeeventlistener-parameters*/}
 
-* `type`: السلسلة النصية لنوع الحدث.
-* `listener`: دالة معالج الحدث المراد إزالتها.
-* **اختياري** `options`: كائن خيارات أو قيمة منطقية، تطابق [واجهة `removeEventListener` في DOM.](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener)
+* `type`: السلسلة النصية (string) لنوع الحدث (event).
+* `listener`: دالة (function) معالج الحدث (event handler) المراد إزالتها.
+* **اختياري** `options`: كائن (object) خيارات أو قيمة منطقية، تطابق [الـ API الخاص بـ `removeEventListener` في الـ DOM.](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener)
 
 ##### القيمة المُرجعة {/*removeeventlistener-returns*/}
 
@@ -99,7 +99,7 @@ fragmentRef.current.removeEventListener('click', handleClick);
 
 #### `dispatchEvent(event)` {/*dispatchevent*/}
 
-ترسل حدثًا على الـ Fragment. يُستدعى مستمعو الأحداث المضافون، ويمكن أن ينتشر الحدث إلى عقدة DOM الأب للـ Fragment.
+ترسل حدثًا (event) على الـ Fragment. يُستدعى مستمعو الأحداث المضافون، ويمكن أن ينتشر الحدث إلى عقدة DOM الأب (parent) للـ Fragment.
 
 ```js
 fragmentRef.current.dispatchEvent(new Event('custom', { bubbles: true }));
@@ -107,17 +107,17 @@ fragmentRef.current.dispatchEvent(new Event('custom', { bubbles: true }));
 
 ##### المعاملات {/*dispatchevent-parameters*/}
 
-* `event`: كائن [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event) المراد إرساله. إذا كانت `bubbles` تساوي `true`، فسينتشر الحدث إلى عقدة DOM الأب للـ Fragment.
+* `event`: كائن (object) [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event) المراد إرساله. إذا كانت `bubbles` تساوي `true`، فسينتشر الحدث (event) إلى عقدة (node) DOM الأب (parent) للـ Fragment.
 
 ##### القيمة المُرجعة {/*dispatchevent-returns*/}
 
-`true` إذا لم يُلغَ الحدث، و `false` إذا استُدعيت `preventDefault()`.
+`true` إذا لم يُلغَ الحدث (event)، و `false` إذا استُدعيت `preventDefault()`.
 
 ---
 
 #### `focus(options?)` {/*focus*/}
 
-تنقل التركيز إلى أول عقدة DOM قابلة للتركيز في الـ Fragment. وعلى عكس استدعاء `element.focus()` على عنصر DOM، تبحث هذه الدالة في *جميع* الأبناء المتداخلين بأسلوب العمق أولًا حتى تجد عنصرًا قابلًا للتركيز، وليس في العنصر نفسه أو أبنائه المباشرين فقط.
+تنقل التركيز إلى أول عقدة (node) DOM قابلة للتركيز في الـ Fragment. وعلى عكس استدعاء `element.focus()` على عنصر (element) DOM، تبحث هذه الدالة في *جميع* الأبناء (child) المتداخلين بأسلوب العمق أولًا حتى تجد عنصرًا قابلًا للتركيز، وليس في العنصر نفسه أو أبنائه المباشرين فقط.
 
 ```js
 fragmentRef.current.focus();
@@ -125,7 +125,7 @@ fragmentRef.current.focus();
 
 ##### المعاملات {/*focus-parameters*/}
 
-* **اختياري** `options`: كائن [`FocusOptions`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus#options) (مثل `{ preventScroll: true }`).
+* **اختياري** `options`: كائن (object) [`FocusOptions`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus#options) (مثل `{ preventScroll: true }`).
 
 ##### القيمة المُرجعة {/*focus-returns*/}
 
@@ -135,7 +135,7 @@ fragmentRef.current.focus();
 
 #### `focusLast(options?)` {/*focuslast*/}
 
-تنقل التركيز إلى آخر عقدة DOM قابلة للتركيز في الـ Fragment. تبحث في الأبناء المتداخلين بأسلوب العمق أولًا، ثم تمرّ عليهم بترتيب عكسي.
+تنقل التركيز إلى آخر عقدة (node) DOM قابلة للتركيز في الـ Fragment. تبحث في الأبناء (child) المتداخلين بأسلوب العمق أولًا، ثم تمرّ عليهم بترتيب عكسي.
 
 ```js
 fragmentRef.current.focusLast();
@@ -143,7 +143,7 @@ fragmentRef.current.focusLast();
 
 ##### المعاملات {/*focuslast-parameters*/}
 
-* **اختياري** `options`: كائن [`FocusOptions`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus#options).
+* **اختياري** `options`: كائن (object) [`FocusOptions`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus#options).
 
 ##### القيمة المُرجعة {/*focuslast-returns*/}
 
@@ -153,7 +153,7 @@ fragmentRef.current.focusLast();
 
 #### `blur()` {/*blur*/}
 
-تزيل التركيز عن العنصر النشط إذا كان داخل الـ Fragment. وإذا لم يكن `document.activeElement` داخل الـ Fragment، فلا تفعل `blur` شيئًا.
+تزيل التركيز عن العنصر (element) النشط إذا كان داخل الـ Fragment. وإذا لم يكن `document.activeElement` داخل الـ Fragment، فلا تفعل `blur` شيئًا.
 
 ```js
 fragmentRef.current.blur();
@@ -167,7 +167,7 @@ fragmentRef.current.blur();
 
 #### `observeUsing(observer)` {/*observeusing*/}
 
-تبدأ مراقبة جميع أبناء DOM من المستوى الأول في الـ Fragment باستخدام المراقب (observer) المُقدَّم.
+تبدأ مراقبة جميع أبناء (child) DOM من المستوى الأول في الـ Fragment باستخدام المراقب (observer) المُقدَّم.
 
 ```js
 const observer = new IntersectionObserver(callback, options);
@@ -186,7 +186,7 @@ fragmentRef.current.observeUsing(observer);
 
 #### `unobserveUsing(observer)` {/*unobserveusing*/}
 
-تتوقف عن مراقبة أبناء DOM للـ Fragment باستخدام المراقب المحدد.
+تتوقف عن مراقبة أبناء (child) DOM للـ Fragment باستخدام المراقب المحدد.
 
 ```js
 fragmentRef.current.unobserveUsing(observer);
@@ -204,7 +204,7 @@ fragmentRef.current.unobserveUsing(observer);
 
 #### `getClientRects()` {/*getclientrects*/}
 
-تُرجع مصفوفة مسطّحة من كائنات [`DOMRect`](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect) تمثل المستطيلات المحيطة بجميع أبناء DOM من المستوى الأول.
+تُرجع مصفوفة (array) مسطّحة من كائنات (object) [`DOMRect`](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect) تمثل المستطيلات المحيطة بجميع أبناء (child) DOM من المستوى الأول.
 
 ```js
 const rects = fragmentRef.current.getClientRects();
@@ -212,13 +212,13 @@ const rects = fragmentRef.current.getClientRects();
 
 ##### القيمة المُرجعة {/*getclientrects-returns*/}
 
-مصفوفة `Array<DOMRect>` تحتوي على المستطيلات المحيطة بجميع الأبناء.
+مصفوفة `Array<DOMRect>` تحتوي على المستطيلات المحيطة بجميع الأبناء (child).
 
 ---
 
 #### `getRootNode(options?)` {/*getrootnode*/}
 
-تُرجع العقدة الجذر التي تحتوي على عقدة DOM الأب للـ Fragment، وتطابق سلوك [`Node.getRootNode()`](https://developer.mozilla.org/en-US/docs/Web/API/Node/getRootNode).
+تُرجع العقدة (node) الجذر التي تحتوي على عقدة DOM الأب (parent) للـ Fragment، وتطابق سلوك [`Node.getRootNode()`](https://developer.mozilla.org/en-US/docs/Web/API/Node/getRootNode).
 
 ```js
 const root = fragmentRef.current.getRootNode();
@@ -226,17 +226,17 @@ const root = fragmentRef.current.getRootNode();
 
 ##### المعاملات {/*getrootnode-parameters*/}
 
-* **اختياري** `options`: كائن له خاصية منطقية `composed`، يطابق [واجهة `getRootNode` في DOM.](https://developer.mozilla.org/en-US/docs/Web/API/Node/getRootNode#options)
+* **اختياري** `options`: كائن (object) له خاصية (property) منطقية `composed`، يطابق [الـ API الخاص بـ `getRootNode` في الـ DOM.](https://developer.mozilla.org/en-US/docs/Web/API/Node/getRootNode#options)
 
 ##### القيمة المُرجعة {/*getrootnode-returns*/}
 
-`Document` أو `ShadowRoot`، أو `FragmentInstance` نفسه إذا لم توجد عقدة DOM أب.
+`Document` أو `ShadowRoot`، أو `FragmentInstance` نفسه إذا لم توجد عقدة (node) DOM أب (parent).
 
 ---
 
 #### `compareDocumentPosition(otherNode)` {/*comparedocumentposition*/}
 
-تقارن موضع الـ Fragment في المستند بموضع عقدة أخرى، وتُرجع قناع بتات (bitmask) يطابق سلوك [`Node.compareDocumentPosition()`](https://developer.mozilla.org/en-US/docs/Web/API/Node/compareDocumentPosition).
+تقارن موضع الـ Fragment في المستند بموضع عقدة (node) أخرى، وتُرجع قناع بتات (bitmask) يطابق سلوك [`Node.compareDocumentPosition()`](https://developer.mozilla.org/en-US/docs/Web/API/Node/compareDocumentPosition).
 
 ```js
 const position = fragmentRef.current.compareDocumentPosition(otherElement);
@@ -244,17 +244,17 @@ const position = fragmentRef.current.compareDocumentPosition(otherElement);
 
 ##### المعاملات {/*comparedocumentposition-parameters*/}
 
-* `otherNode`: عقدة DOM المراد المقارنة بها.
+* `otherNode`: عقدة (node) DOM المراد المقارنة بها.
 
 ##### القيمة المُرجعة {/*comparedocumentposition-returns*/}
 
-قناع بتات من [أعلام الموضع](https://developer.mozilla.org/en-US/docs/Web/API/Node/compareDocumentPosition#return_value). تتضمن النتيجة `Node.DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC` في حالة الـ Fragments الفارغة والـ Fragments التي يُصيَّر أبناؤها عبر [بوابة (portal)](/reference/react-dom/createPortal).
+قناع بتات من [أعلام الموضع](https://developer.mozilla.org/en-US/docs/Web/API/Node/compareDocumentPosition#return_value). تتضمن النتيجة `Node.DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC` في حالة الـ Fragments الفارغة والـ Fragments التي يعمل React render لأبنائها عبر [portal](/reference/react-dom/createPortal).
 
 ---
 
 #### `scrollIntoView(alignToTop?)` {/*scrollintoview*/}
 
-تمرّر أبناء الـ Fragment إلى مجال الرؤية. عندما تكون `alignToTop` تساوي `true` أو محذوفة، يكون التمرير بمحاذاة أول ابن مع أعلى العنصر الأب القابل للتمرير. وعندما تكون `alignToTop` تساوي `false`، يكون التمرير بمحاذاة آخر ابن مع الأسفل.
+تمرّر أبناء (child) الـ Fragment إلى مجال الرؤية. عندما تكون `alignToTop` تساوي `true` أو محذوفة، يكون التمرير بمحاذاة أول ابن مع أعلى العنصر الأب (parent) القابل للتمرير. وعندما تكون `alignToTop` تساوي `false`، يكون التمرير بمحاذاة آخر ابن مع الأسفل.
 
 ```js
 fragmentRef.current.scrollIntoView();
@@ -262,7 +262,7 @@ fragmentRef.current.scrollIntoView();
 
 ##### المعاملات {/*scrollintoview-parameters*/}
 
-* **اختياري** `alignToTop`: قيمة منطقية. إذا كانت `true` (الافتراضي)، فتمرّر أول ابن إلى أعلى المنطقة القابلة للتمرير. وإذا كانت `false`، فتمرّر آخر ابن إلى الأسفل. وعلى عكس [`Element.scrollIntoView()`](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView)، لا تقبل هذه الدالة كائن `ScrollIntoViewOptions`.
+* **اختياري** `alignToTop`: قيمة منطقية. إذا كانت `true` (الافتراضي)، فتمرّر أول ابن (child) إلى أعلى المنطقة القابلة للتمرير. وإذا كانت `false`، فتمرّر آخر ابن إلى الأسفل. وعلى عكس [`Element.scrollIntoView()`](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView)، لا تقبل هذه الدالة كائن `ScrollIntoViewOptions`.
 
 ##### القيمة المُرجعة {/*scrollintoview-returns*/}
 
@@ -270,17 +270,17 @@ fragmentRef.current.scrollIntoView();
 
 ##### محاذير {/*scrollintoview-caveats*/}
 
-* لا تقبل `scrollIntoView` كائن خيارات. وتمريره يرمي خطأً. استخدم القيمة المنطقية `alignToTop` بدلًا منه.
-* عندما لا يكون للـ Fragment أبناء، تمرّر `scrollIntoView` أقرب شقيق أو أب إلى مجال الرؤية كبديل.
+* لا تقبل `scrollIntoView` كائن (object) خيارات. وتمريره يرمي خطأً. استخدم القيمة المنطقية `alignToTop` بدلًا منه.
+* عندما لا يكون للـ Fragment أبناء (child)، تمرّر `scrollIntoView` أقرب شقيق أو أب (parent) إلى مجال الرؤية كبديل.
 
 ---
 
 #### محاذير `FragmentInstance` {/*fragmentinstance-caveats*/}
 
-* الدوال التي تستهدف الأبناء (مثل `addEventListener` و `observeUsing` و `getClientRects`) تعمل على *أبناء المضيف (DOM) من المستوى الأول* للـ Fragment. ولا تستهدف مباشرةً الأبناء المتداخلين داخل عنصر DOM آخر.
-* تبحث `focus` و `focusLast` في الأبناء المتداخلين بأسلوب العمق أولًا عن العناصر القابلة للتركيز، بخلاف دوال الأحداث والمراقبين التي تستهدف أبناء المضيف من المستوى الأول فقط.
-* لا تعمل `observeUsing` على العقد النصية. يسجّل React تحذيرًا أثناء التطوير إذا كان الـ Fragment لا يحتوي إلا على أبناء نصيين.
-* لا يطبّق React مستمعي الأحداث المضافين عبر `addEventListener` على أشجار [`<Activity>`](/reference/react/Activity) المخفية. وعندما يتحول حدّ `Activity` من الإخفاء إلى الظهور، يُطبَّق المستمعون تلقائيًا.
+* الدوال التي تستهدف الأبناء (child) (مثل `addEventListener` و `observeUsing` و `getClientRects`) تعمل على *أبناء المضيف (DOM) من المستوى الأول* للـ Fragment. ولا تستهدف مباشرةً الأبناء المتداخلين داخل عنصر (element) DOM آخر.
+* تبحث `focus` و `focusLast` في الأبناء المتداخلين بأسلوب العمق أولًا عن العناصر القابلة للتركيز، بخلاف دوال الأحداث (event) والمراقبين التي تستهدف أبناء المضيف من المستوى الأول فقط.
+* لا تعمل `observeUsing` على العقد (node) النصية. يسجّل React تحذيرًا أثناء التطوير إذا كان الـ Fragment لا يحتوي إلا على أبناء نصيين.
+* لا يطبّق React مستمعي الأحداث المضافين عبر `addEventListener` على أشجار (tree) [`<Activity>`](/reference/react/Activity) المخفية. وعندما يتحول حدّ `Activity` من الإخفاء إلى الظهور، يُطبَّق المستمعون تلقائيًا.
 * يحصل كل ابن DOM من المستوى الأول لـ Fragment له `ref` على الخاصية `reactFragments`، وهي `Set<FragmentInstance>` تحتوي على جميع نسخ Fragment التي تملك العنصر. وهذا يتيح [تخزين مراقب مشترك مؤقتًا](#caching-global-intersection-observer) عبر عدة Fragments.
 
 ---
@@ -289,7 +289,7 @@ fragmentRef.current.scrollIntoView();
 
 ### إرجاع عدة عناصر {/*returning-multiple-elements*/}
 
-استخدم `Fragment`، أو الصياغة المكافئة `<>...</>`، لتجميع عدة عناصر معًا. يمكنك استخدامه لوضع عدة عناصر في أي مكان يمكن أن يوضع فيه عنصر واحد. فمثلًا، لا يمكن للمكوّن أن يُرجع إلا عنصرًا واحدًا، لكن باستخدام Fragment يمكنك تجميع عدة عناصر معًا ثم إرجاعها كمجموعة:
+استخدم `Fragment`، أو الصياغة المكافئة `<>...</>`، لتجميع عدة عناصر (element) معًا. يمكنك استخدامه لوضع عدة عناصر في أي مكان يمكن أن يوضع فيه عنصر واحد. فمثلًا، لا يمكن للـ component أن يُرجع إلا عنصرًا واحدًا، لكن باستخدام Fragment يمكنك تجميع عدة عناصر معًا ثم إرجاعها كمجموعة:
 
 ```js {3,6}
 function Post() {
@@ -302,7 +302,7 @@ function Post() {
 }
 ```
 
-الـ Fragments مفيدة لأن تجميع العناصر بها لا يؤثر على التخطيط أو الأنماط، بخلاف ما لو غلّفت العناصر بحاوية أخرى مثل عنصر DOM. وإذا فحصت هذا المثال بأدوات المتصفح، فسترى أن جميع عقد DOM من نوع `<h1>` و `<article>` تظهر كأشقاء دون أغلفة حولها:
+الـ Fragments مفيدة لأن تجميع العناصر بها لا يؤثر على التخطيط أو الأنماط، بخلاف ما لو غلّفت العناصر بحاوية أخرى مثل عنصر DOM. وإذا فحصت هذا المثال بأدوات المتصفح، فسترى أن جميع عقد (node) DOM من نوع `<h1>` و `<article>` تظهر كأشقاء دون أغلفة حولها:
 
 <Sandpack>
 
@@ -367,7 +367,7 @@ function Post() {
 
 ### إسناد عدة عناصر إلى متغير {/*assigning-multiple-elements-to-a-variable*/}
 
-مثل أي عنصر آخر، يمكنك إسناد عناصر Fragment إلى متغيرات وتمريرها كخصائص (props)، وهكذا:
+مثل أي عنصر (element) آخر، يمكنك إسناد عناصر Fragment إلى متغيرات (variable) وتمريرها كـ props، وهكذا:
 
 ```js
 function CloseDialog() {
@@ -389,7 +389,7 @@ function CloseDialog() {
 
 ### تجميع العناصر مع النص {/*grouping-elements-with-text*/}
 
-يمكنك استخدام `Fragment` لتجميع النص مع المكوّنات:
+يمكنك استخدام `Fragment` لتجميع النص مع الـ components:
 
 ```js
 function DateRangePicker({ start, end }) {
@@ -406,9 +406,9 @@ function DateRangePicker({ start, end }) {
 
 ---
 
-### تصيير قائمة من الـ Fragments {/*rendering-a-list-of-fragments*/}
+### عمل render لقائمة من الـ Fragments {/*rendering-a-list-of-fragments*/}
 
-هذه حالة تحتاج فيها إلى كتابة `Fragment` صراحةً بدلًا من الصياغة `<></>`. عندما [تصيّر عدة عناصر في حلقة](/learn/rendering-lists)، تحتاج إلى إسناد `key` إلى كل عنصر. وإذا كانت العناصر داخل الحلقة Fragments، فعليك استخدام صياغة عنصر JSX العادية لتوفير السمة `key`:
+هذه حالة تحتاج فيها إلى كتابة `Fragment` صراحةً بدلًا من الصياغة `<></>`. عندما [تعمل render لعدة عناصر (element) في حلقة](/learn/rendering-lists)، تحتاج إلى إسناد `key` إلى كل عنصر. وإذا كانت العناصر داخل الحلقة Fragments، فعليك استخدام صياغة عنصر JSX العادية لتوفير السمة `key`:
 
 ```js {3,6}
 function Blog() {
@@ -421,7 +421,7 @@ function Blog() {
 }
 ```
 
-يمكنك فحص DOM للتحقق من عدم وجود عناصر غلاف حول أبناء الـ Fragment:
+يمكنك فحص الـ DOM للتحقق من عدم وجود عناصر غلاف حول أبناء (child) الـ Fragment:
 
 <Sandpack>
 
@@ -461,7 +461,7 @@ function PostBody({ body }) {
 
 ### إضافة مستمعي الأحداث دون عنصر غلاف {/*adding-event-listeners-without-wrapper*/}
 
-تتيح لك مراجع (refs) الـ Fragment إضافة مستمعي أحداث إلى مجموعة عناصر دون إضافة عقدة DOM غلاف. استخدم [دالة استدعاء للمرجع (ref callback)](/reference/react-dom/components/common#ref-callback) لربط المستمعين وتنظيفهم:
+تتيح لك الـ refs الخاصة بالـ Fragment إضافة مستمعي أحداث (event) إلى مجموعة عناصر (element) دون إضافة عقدة (node) DOM غلاف. استخدم [الـ ref callback](/reference/react-dom/components/common#ref-callback) لربط المستمعين وتنظيفهم:
 
 <Sandpack>
 
@@ -520,13 +520,13 @@ export default function App() {
 
 </Sandpack>
 
-يطبّق استدعاء `addEventListener` المستمع على كل ابن DOM من المستوى الأول في الـ Fragment. وعندما تُضاف الأبناء أو تُزال ديناميكيًا، يضيف `FragmentInstance` المستمع أو يزيله تلقائيًا.
+يطبّق استدعاء `addEventListener` المستمع على كل ابن (child) DOM من المستوى الأول في الـ Fragment. وعندما تُضاف الأبناء أو تُزال ديناميكيًا، يضيف `FragmentInstance` المستمع أو يزيله تلقائيًا.
 
 <DeepDive>
 
-#### أي الأبناء يستهدفها مرجع الـ Fragment؟ {/*which-children-does-a-fragment-ref-target*/}
+#### أي الأبناء يستهدفها الـ ref الخاص بالـ Fragment؟ {/*which-children-does-a-fragment-ref-target*/}
 
-يستهدف `FragmentInstance` **أبناء المضيف (DOM) من المستوى الأول** للـ Fragment. لنأخذ هذه الشجرة:
+يستهدف `FragmentInstance` **أبناء (child) المضيف (DOM) من المستوى الأول** للـ Fragment. لنأخذ هذه الشجرة (tree):
 
 ```js
 <Fragment ref={ref}>
@@ -540,7 +540,7 @@ export default function App() {
 </Fragment>
 ```
 
-`Wrapper` مكوّن React، لذا ينظر `FragmentInstance` عبره للعثور على عقد DOM. الأبناء المستهدفون هم `A` و `B` و `D`. أما `C` فلا يُستهدف لأنه متداخل داخل عنصر DOM `B`.
+`Wrapper` هو component في React، لذا ينظر `FragmentInstance` عبره للعثور على عقد (node) DOM. الأبناء المستهدفون هم `A` و `B` و `D`. أما `C` فلا يُستهدف لأنه متداخل داخل عنصر (element) DOM `B`.
 
 تعمل دوال مثل `addEventListener` و `observeUsing` و `getClientRects` على أبناء DOM من المستوى الأول هؤلاء. أما `focus` و `focusLast` فتختلفان، إذ تبحثان في *جميع* الأبناء المتداخلين بأسلوب العمق أولًا للعثور على العناصر القابلة للتركيز.
 
@@ -550,7 +550,7 @@ export default function App() {
 
 ### إدارة التركيز عبر مجموعة عناصر {/*managing-focus-across-elements*/}
 
-توفر مراجع الـ Fragment الدوال `focus` و `focusLast` و `blur` التي تعمل عبر جميع عقد DOM داخل الـ Fragment:
+توفر الـ refs الخاصة بالـ Fragment الدوال `focus` و `focusLast` و `blur` التي تعمل عبر جميع عقد (node) DOM داخل الـ Fragment:
 
 <Sandpack>
 
@@ -629,13 +629,13 @@ label {
 
 </Sandpack>
 
-ينقل استدعاء `focus()` التركيز إلى حقل الإدخال `street`، رغم أنه متداخل داخل `<fieldset>` و `<label>`. تبحث `focus()` بأسلوب العمق أولًا في جميع الأبناء المتداخلين، وليس في الأبناء المباشرين للـ Fragment فقط. وتفعل `focusLast()` الشيء نفسه بترتيب عكسي، وتزيل `blur()` التركيز إذا كان العنصر الذي عليه التركيز حاليًا داخل الـ Fragment.
+ينقل استدعاء `focus()` التركيز إلى حقل الإدخال `street`، رغم أنه متداخل داخل `<fieldset>` و `<label>`. تبحث `focus()` بأسلوب العمق أولًا في جميع الأبناء (child) المتداخلين، وليس في الأبناء المباشرين للـ Fragment فقط. وتفعل `focusLast()` الشيء نفسه بترتيب عكسي، وتزيل `blur()` التركيز إذا كان العنصر (element) الذي عليه التركيز حاليًا داخل الـ Fragment.
 
 ---
 
 ### تمرير مجموعة عناصر إلى مجال الرؤية {/*scrolling-group-into-view*/}
 
-استخدم `scrollIntoView` لتمرير أبناء Fragment إلى مجال الرؤية دون عنصر غلاف. مرّر `true` (أو احذف الوسيط) لتمرير أول ابن إلى الأعلى. ومرّر `false` لتمرير آخر ابن إلى الأسفل:
+استخدم `scrollIntoView` لتمرير أبناء (child) Fragment إلى مجال الرؤية دون عنصر (element) غلاف. مرّر `true`، أو احذف الوسيط (argument)، لتمرير أول ابن إلى الأعلى. ومرّر `false` لتمرير آخر ابن إلى الأسفل:
 
 <Sandpack>
 
@@ -729,7 +729,7 @@ p {
 
 ### مراقبة الظهور دون عنصر غلاف {/*observing-visibility-without-wrapper*/}
 
-استخدم `observeUsing` لربط `IntersectionObserver` بجميع أبناء DOM من المستوى الأول في Fragment. وهذا يتيح لك تتبع الظهور دون أن تضطر المكوّنات الأبناء إلى كشف مراجعها (`ref`s) ودون إضافة عنصر غلاف:
+استخدم `observeUsing` لربط `IntersectionObserver` بجميع أبناء DOM من المستوى الأول في Fragment. وهذا يتيح لك تتبع الظهور دون أن تضطر الـ components الأبناء (child) إلى كشف الـ `ref`s الخاصة بها ودون إضافة عنصر (element) غلاف:
 
 <Sandpack>
 
@@ -841,9 +841,9 @@ export default function Card({ title }) {
 
 ### تخزين IntersectionObserver عام مؤقتًا {/*caching-global-intersection-observer*/}
 
-من تحسينات الأداء الشائعة للمواقع التي فيها مراقبون كثيرون مشاركة IntersectionObserver واحد لكل إعداد، وتوجيه مُدخلاته إلى دوال الاستدعاء الصحيحة بحسب العنصر الذي حدث له التقاطع. وتدعم مراجع الـ Fragment هذا النمط نفسه عبر الخاصية `reactFragments`.
+من تحسينات الأداء الشائعة للمواقع التي فيها مراقبون كثيرون مشاركة IntersectionObserver واحد لكل إعداد، وتوجيه مُدخلاته إلى الـ callbacks الصحيحة بحسب العنصر (element) الذي حدث له التقاطع. وتدعم الـ refs الخاصة بالـ Fragment هذا النمط نفسه عبر الخاصية (property) `reactFragments`.
 
-لكل ابن DOM من المستوى الأول في Fragment له `ref` الخاصية `reactFragments`: وهي `Set` من كائنات `FragmentInstance` التي تحتوي ذلك العنصر. وعندما يُطلَق المراقب المشترك، يمكنك استخدام هذه الخاصية لمعرفة أي `FragmentInstance` يملك العنصر المتقاطع وتشغيل دوال الاستدعاء الصحيحة.
+لكل ابن (child) DOM من المستوى الأول في Fragment له `ref` الخاصية `reactFragments`: وهي `Set` من كائنات `FragmentInstance` التي تحتوي ذلك العنصر. وعندما يُطلَق المراقب المشترك، يمكنك استخدام هذه الخاصية لمعرفة أي `FragmentInstance` يملك العنصر المتقاطع وتشغيل الـ callbacks الصحيحة.
 
 <Sandpack>
 
@@ -1027,4 +1027,4 @@ export default function Card({ title, className }) {
 
 </Sandpack>
 
-تعيد عدة مكوّنات `ObservedGroup` بالخيارات نفسها استخدام `IntersectionObserver` واحد. وعندما يُمرَّر أي من القسمين إلى مجال الرؤية، يُطلَق المراقب المشترك ويستخدم `reactFragments` لتوجيه المُدخل إلى دالة الاستدعاء الصحيحة.
+تعيد عدة components من `ObservedGroup` بالخيارات نفسها استخدام `IntersectionObserver` واحد. وعندما يُمرَّر أي من القسمين إلى مجال الرؤية، يُطلَق المراقب المشترك ويستخدم `reactFragments` لتوجيه المُدخل إلى الـ callback الصحيح.

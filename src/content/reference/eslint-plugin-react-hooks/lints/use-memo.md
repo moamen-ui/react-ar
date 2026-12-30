@@ -4,13 +4,13 @@ title: use-memo
 
 <Intro>
 
-تتحقق من أن الخطّاف (Hook) `useMemo` يُستخدم مع قيمة مُرجعة. راجع [توثيق `useMemo`](/reference/react/useMemo) لمزيد من المعلومات.
+تتحقق من أن الـ hook `useMemo` يُستخدم مع قيمة مُرجعة. راجع [توثيق `useMemo`](/reference/react/useMemo) لمزيد من المعلومات.
 
 </Intro>
 
 ## تفاصيل القاعدة {/*rule-details*/}
 
-يُستخدم `useMemo` لحساب القيم المكلفة وحفظها في ذاكرة التخزين المؤقت، وليس للآثار الجانبية. فمن دون قيمة مُرجعة يُرجع `useMemo` القيمة `undefined`، وهذا يُفقده الغرض منه، ويدل غالبًا على أنك تستخدم الخطّاف الخطأ.
+يُستخدم `useMemo` لحساب القيم المكلفة وتخزينها في الـ cache، وليس للـ side effects. فمن دون قيمة مُرجعة يُرجع `useMemo` القيمة `undefined`، وهذا يُفقده الغرض منه، ويدل غالبًا على أنك تستخدم الـ hook الخطأ.
 
 ### غير صالح {/*invalid*/}
 
@@ -45,9 +45,9 @@ function Component({ data }) {
 
 ## استكشاف الأخطاء وإصلاحها {/*troubleshooting*/}
 
-### أحتاج إلى تشغيل آثار جانبية عند تغيّر التبعيات {/*side-effects*/}
+### أحتاج إلى تشغيل side effects عند تغيّر الـ dependencies {/*side-effects*/}
 
-قد تحاول استخدام `useMemo` لتنفيذ آثار جانبية:
+قد تحاول استخدام `useMemo` لتنفيذ side effects:
 
 {/* TODO(@poteto) fix compiler validation to check for unassigned useMemos */}
 ```js {expectedErrors: {'react-compiler': [4]}}
@@ -65,7 +65,7 @@ function Component({user}) {
 }
 ```
 
-إذا كان يجب أن يحدث الأثر الجانبي استجابةً لتفاعل المستخدم، فمن الأفضل وضعه في المكان نفسه مع الحدث:
+إذا كان يجب أن يحدث الـ side effect استجابةً لتفاعل المستخدم، فمن الأفضل وضعه في المكان نفسه مع الحدث (event):
 
 ```js
 // ✅ Good: Side effects in event handlers
@@ -79,7 +79,7 @@ function Component({user}) {
 }
 ```
 
-وإذا كان الأثر الجانبي يزامن حالة React مع حالة خارجية (أو العكس)، فاستخدم `useEffect`:
+وإذا كان الـ side effect يزامن حالة (state) React مع حالة خارجية (أو العكس)، فاستخدم `useEffect`:
 
 ```js
 // ✅ Good: Synchronization in useEffect

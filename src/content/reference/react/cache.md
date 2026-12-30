@@ -4,13 +4,13 @@ title: cache
 
 <RSC>
 
-`cache` مخصصة للاستخدام مع [مكوّنات خادم React (React Server Components)](/reference/rsc/server-components) فقط.
+`cache` مخصصة للاستخدام مع [الـ Server Components في React](/reference/rsc/server-components) فقط.
 
 </RSC>
 
 <Intro>
 
-تتيح لك `cache` تخزين نتيجة جلب بيانات أو عملية حسابية في ذاكرة التخزين المؤقت.
+تتيح لك `cache` عمل cache لنتيجة جلب بيانات أو عملية حسابية.
 
 ```js
 const cachedFn = cache(fn);
@@ -26,7 +26,7 @@ const cachedFn = cache(fn);
 
 ### `cache(fn)` {/*cache*/}
 
-استدعِ `cache` خارج أي مكوّن لإنشاء نسخة من الدالة تدعم التخزين المؤقت.
+استدعِ `cache` خارج أي component لإنشاء نسخة من الدالة (function) يُعمل لها cache.
 
 ```js {4,7}
 import {cache} from 'react';
@@ -40,38 +40,38 @@ function Chart({data}) {
 }
 ```
 
-عند استدعاء `getMetrics` للمرة الأولى بالقيمة `data`، ستستدعي `calculateMetrics(data)` وتخزّن النتيجة في ذاكرة التخزين المؤقت. وإذا استُدعيت `getMetrics` مرة أخرى بالقيمة `data` نفسها، فستُرجع النتيجة المخزّنة بدلًا من استدعاء `calculateMetrics(data)` من جديد.
+عند استدعاء `getMetrics` للمرة الأولى بالقيمة `data`، ستستدعي `calculateMetrics(data)` وتخزّن النتيجة في الـ cache. وإذا استُدعيت `getMetrics` مرة أخرى بالقيمة `data` نفسها، فستُرجع النتيجة المحفوظة في الـ cache بدلًا من استدعاء `calculateMetrics(data)` من جديد.
 
 [شاهد المزيد من الأمثلة أدناه.](#usage)
 
 #### المعاملات {/*parameters*/}
 
-- `fn`: الدالة التي تريد تخزين نتائجها مؤقتًا. يمكن لـ `fn` أن تقبل أي وسائط وأن تُرجع أي قيمة.
+- `fn`: الدالة (function) التي تريد عمل cache لنتائجها. يمكن لـ `fn` أن تقبل أي وسائط (argument) وأن تُرجع أي قيمة.
 
 #### القيمة المُرجعة {/*returns*/}
 
-تُرجع `cache` نسخة من `fn` تدعم التخزين المؤقت ولها توقيع النوع نفسه. ولا تستدعي `fn` أثناء ذلك.
+تُرجع `cache` نسخة من `fn` يُعمل لها cache ولها توقيع النوع (type) نفسه. ولا تستدعي `fn` أثناء ذلك.
 
-عند استدعاء `cachedFn` بوسائط معينة، تتحقق أولًا من وجود نتيجة مخزّنة في ذاكرة التخزين المؤقت. فإذا وُجدت، تُرجعها. وإن لم توجد، تستدعي `fn` بالوسائط، وتخزّن النتيجة في الذاكرة المؤقتة، ثم تُرجعها. والحالة الوحيدة التي تُستدعى فيها `fn` هي عند غياب النتيجة من الذاكرة المؤقتة (cache miss).
+عند استدعاء `cachedFn` بوسائط (argument) معينة، تتحقق أولًا من وجود نتيجة محفوظة في الـ cache. فإذا وُجدت، تُرجعها. وإن لم توجد، تستدعي `fn` بالوسائط، وتخزّن النتيجة في الـ cache، ثم تُرجعها. والحالة الوحيدة التي تُستدعى فيها `fn` هي عند حدوث cache miss.
 
 <Note>
 
-تُعرف عملية تحسين الأداء بتخزين القيم المُرجعة اعتمادًا على المدخلات باسم [_حفظ النتائج (memoization)_](https://en.wikipedia.org/wiki/Memoization). ونسمّي الدالة المُرجعة من `cache` دالة تحفظ النتيجة.
+تُعرف عملية تحسين الأداء بعمل cache للقيم المُرجعة اعتمادًا على المدخلات باسم [_memoization_](https://en.wikipedia.org/wiki/Memoization). ونسمّي الدالة (function) المُرجعة من `cache` دالة memoized.
 
 </Note>
 
 #### محاذير {/*caveats*/}
 
-- سيُبطل React ذاكرة التخزين المؤقت لجميع الدوال التي تحفظ النتيجة مع كل طلب إلى الخادم.
-- كل استدعاء لـ `cache` ينشئ دالة جديدة. وهذا يعني أن استدعاء `cache` بالدالة نفسها عدة مرات سيُرجع دوالًا مختلفة تحفظ النتيجة ولا تتشارك الذاكرة المؤقتة نفسها.
-- ستخزّن `cachedFn` الأخطاء أيضًا. فإذا رمت `fn` خطأً مع وسائط معينة، فسيُخزَّن، ويُرمى الخطأ نفسه من جديد عند استدعاء `cachedFn` بالوسائط ذاتها.
-- `cache` مخصصة للاستخدام في [مكوّنات الخادم](/reference/rsc/server-components) فقط.
+- سيُبطل React الـ cache لجميع الدوال (function) التي عُمل لها memoize مع كل طلب (request) إلى الخادم (server).
+- كل استدعاء لـ `cache` ينشئ دالة جديدة. وهذا يعني أن استدعاء `cache` بالدالة نفسها عدة مرات سيُرجع دوالًا مختلفة عُمل لها memoize ولا تتشارك الـ cache نفسه.
+- ستعمل `cachedFn` cache للأخطاء أيضًا. فإذا رمت `fn` خطأً مع وسائط (argument) معينة، فسيُعمل له cache، ويُرمى الخطأ نفسه من جديد عند استدعاء `cachedFn` بالوسائط ذاتها.
+- `cache` مخصصة للاستخدام في [الـ Server Components](/reference/rsc/server-components) فقط.
 
 ---
 
 ## الاستخدام {/*usage*/}
 
-### تخزين عملية حسابية مكلفة مؤقتًا {/*cache-expensive-computation*/}
+### عمل cache لعملية حسابية مكلفة {/*cache-expensive-computation*/}
 
 استخدم `cache` لتجنب تكرار العمل.
 
@@ -95,19 +95,19 @@ function TeamReport({users}) {
 }
 ```
 
-إذا صُيّر الكائن `user` نفسه في كل من `Profile` و`TeamReport`، فيمكن للمكوّنين تقاسم العمل واستدعاء `calculateUserMetrics` مرة واحدة فقط لذلك `user`.
+إذا عُرض الكائن `user` نفسه في كل من `Profile` و`TeamReport`، فيمكن لكلا الـ components تقاسم العمل واستدعاء `calculateUserMetrics` مرة واحدة فقط لذلك `user`.
 
-افترض أن `Profile` صُيّر أولًا. سيستدعي <CodeStep step={1}>`getUserMetrics`</CodeStep> ويتحقق من وجود نتيجة مخزّنة. وبما أنها المرة الأولى التي تُستدعى فيها `getUserMetrics` مع ذلك `user`، فلن توجد نتيجة في الذاكرة المؤقتة (cache miss). عندها ستستدعي `getUserMetrics` الدالة `calculateUserMetrics` بذلك `user` وتكتب النتيجة في الذاكرة المؤقتة.
+افترض أن React يعمل render لـ `Profile` أولًا. سيستدعي <CodeStep step={1}>`getUserMetrics`</CodeStep> ويتحقق من وجود نتيجة محفوظة في الـ cache. وبما أنها المرة الأولى التي تُستدعى فيها `getUserMetrics` مع ذلك `user`، فسيحدث cache miss. عندها ستستدعي `getUserMetrics` الدالة `calculateUserMetrics` بذلك `user` وتكتب النتيجة في الـ cache.
 
-وعندما يصيّر `TeamReport` قائمة `users` ويصل إلى الكائن `user` نفسه، سيستدعي <CodeStep step={2}>`getUserMetrics`</CodeStep> ويقرأ النتيجة من الذاكرة المؤقتة.
+وعندما يعرض `TeamReport` قائمة `users` ويصل إلى الكائن `user` نفسه، سيستدعي <CodeStep step={2}>`getUserMetrics`</CodeStep> ويقرأ النتيجة من الـ cache.
 
-إذا كان بالإمكان إلغاء `calculateUserMetrics` بتمرير [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal)، فيمكنك استخدام [`cacheSignal()`](/reference/react/cacheSignal) لإلغاء العملية الحسابية المكلفة إذا انتهى React من التصيير. وقد تتولى `calculateUserMetrics` معالجة الإلغاء داخليًا باستخدام `cacheSignal` مباشرةً.
+إذا كان بالإمكان إلغاء `calculateUserMetrics` بتمرير [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal)، فيمكنك استخدام [`cacheSignal()`](/reference/react/cacheSignal) لإلغاء العملية الحسابية المكلفة إذا انتهى React من عمل render. وقد تتولى `calculateUserMetrics` معالجة الإلغاء داخليًا باستخدام `cacheSignal` مباشرةً.
 
 <Pitfall>
 
-##### استدعاء دوال مختلفة تحفظ النتيجة يعني القراءة من ذاكرات مؤقتة مختلفة. {/*pitfall-different-memoized-functions*/}
+##### استدعاء دوال مختلفة عُمل لها memoize يعني القراءة من caches مختلفة. {/*pitfall-different-memoized-functions*/}
 
-للوصول إلى الذاكرة المؤقتة نفسها، يجب أن تستدعي المكوّنات الدالة نفسها التي تحفظ النتيجة.
+للوصول إلى الـ cache نفسه، يجب أن تستدعي الـ components الدالة (function) نفسها التي عُمل لها memoize.
 
 ```js [[1, 7, "getWeekReport"], [1, 7, "cache(calculateWeekReport)"], [1, 8, "getWeekReport"]]
 // Temperature.js
@@ -136,11 +136,11 @@ export function Precipitation({cityData}) {
 }
 ```
 
-في المثال أعلاه، يستدعي كل من <CodeStep step={2}>`Precipitation`</CodeStep> و<CodeStep step={1}>`Temperature`</CodeStep> الدالة `cache` لإنشاء دالة جديدة تحفظ النتيجة، ولها بحثها الخاص في الذاكرة المؤقتة. وإذا صُيّر المكوّنان لـ `cityData` نفسها، فسيكرران العمل عند استدعاء `calculateWeekReport`.
+في المثال أعلاه، يستدعي كل من <CodeStep step={2}>`Precipitation`</CodeStep> و<CodeStep step={1}>`Temperature`</CodeStep> الدالة `cache` لإنشاء دالة جديدة عُمل لها memoize، ولها بحثها الخاص في الـ cache. وإذا عمل React render لكلا الـ components لـ `cityData` نفسها، فستكرر العمل عند استدعاء `calculateWeekReport`.
 
-إضافة إلى ذلك، ينشئ `Temperature` <CodeStep step={1}>دالة جديدة تحفظ النتيجة</CodeStep> في كل مرة يُصيَّر فيها المكوّن، مما لا يسمح بأي تشارك للذاكرة المؤقتة.
+إضافة إلى ذلك، ينشئ `Temperature` <CodeStep step={1}>دالة جديدة عُمل لها memoize</CodeStep> في كل مرة يعمل فيها React render للـ component، مما لا يسمح بأي تشارك للـ cache.
 
-ولزيادة إصابات الذاكرة المؤقتة (cache hits) وتقليل العمل، يجب أن يستدعي المكوّنان الدالة نفسها التي تحفظ النتيجة للوصول إلى الذاكرة المؤقتة نفسها. لذا عرّف الدالة التي تحفظ النتيجة في وحدة (module) مخصصة يمكن [استيرادها (`import`)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import) في المكوّنات المختلفة.
+ولزيادة الـ cache hits وتقليل العمل، يجب أن تستدعي كلا الـ components الدالة نفسها التي عُمل لها memoize للوصول إلى الـ cache نفسه. لذا عرّف الدالة التي عُمل لها memoize في module مخصص يمكن [استيراده (`import`)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import) في الـ components المختلفة.
 
 ```js [[3, 5, "export default cache(calculateWeekReport)"]]
 // getWeekReport.js
@@ -169,12 +169,12 @@ export default function Precipitation({cityData}) {
   // ...
 }
 ```
-هنا يستدعي كلا المكوّنين <CodeStep step={3}>الدالة نفسها التي تحفظ النتيجة</CodeStep> والمُصدَّرة من `./getWeekReport.js` للقراءة من الذاكرة المؤقتة نفسها والكتابة إليها.
+هنا تستدعي كلا الـ components <CodeStep step={3}>الدالة نفسها التي عُمل لها memoize</CodeStep> والمُصدَّرة من `./getWeekReport.js` للقراءة من الـ cache نفسه والكتابة إليه.
 </Pitfall>
 
 ### مشاركة لقطة من البيانات {/*take-and-share-snapshot-of-data*/}
 
-لمشاركة لقطة (snapshot) من البيانات بين المكوّنات، استدعِ `cache` مع دالة تجلب البيانات مثل `fetch`. فعندما تجري عدة مكوّنات عملية جلب البيانات نفسها، يُرسل طلب واحد فقط، وتُخزَّن البيانات المُرجعة مؤقتًا وتُشارك بين المكوّنات. وتشير جميع المكوّنات إلى اللقطة نفسها من البيانات طوال تصيير الخادم.
+لمشاركة لقطة (snapshot) من البيانات بين الـ components، استدعِ `cache` مع دالة (function) تجلب البيانات مثل `fetch`. فعندما تجري عدة components عملية جلب البيانات نفسها، يُرسل طلب (request) واحد فقط، ويُعمل cache للبيانات المُرجعة، ثم تُشارك بين الـ components. وتشير جميع الـ components إلى اللقطة نفسها من البيانات طوال الـ server rendering.
 
 ```js [[1, 4, "city"], [1, 5, "fetchTemperature(city)"], [2, 4, "getTemperature"], [2, 9, "getTemperature"], [1, 9, "city"], [2, 14, "getTemperature"], [1, 14, "city"]]
 import {cache} from 'react';
@@ -195,15 +195,15 @@ async function MinimalWeatherCard({city}) {
 }
 ```
 
-إذا صُيّر `AnimatedWeatherCard` و`MinimalWeatherCard` لـ <CodeStep step={1}>city</CodeStep> نفسها، فسيستلمان اللقطة نفسها من البيانات من <CodeStep step={2}>الدالة التي تحفظ النتيجة</CodeStep>.
+إذا عُمل render لكل من `AnimatedWeatherCard` و`MinimalWeatherCard` لـ <CodeStep step={1}>city</CodeStep> نفسها، فسيستلمان اللقطة نفسها من البيانات من <CodeStep step={2}>الدالة التي عُمل لها memoize</CodeStep>.
 
-أما إذا مرّر `AnimatedWeatherCard` و`MinimalWeatherCard` وسيطين مختلفين لـ <CodeStep step={1}>city</CodeStep> إلى <CodeStep step={2}>`getTemperature`</CodeStep>، فستُستدعى `fetchTemperature` مرتين، وسيستلم كل موضع استدعاء بيانات مختلفة.
+أما إذا مرّر `AnimatedWeatherCard` و`MinimalWeatherCard` وسيطين (argument) مختلفين لـ <CodeStep step={1}>city</CodeStep> إلى <CodeStep step={2}>`getTemperature`</CodeStep>، فستُستدعى `fetchTemperature` مرتين، وسيستلم كل موضع استدعاء بيانات مختلفة.
 
-وتعمل <CodeStep step={1}>city</CodeStep> بمثابة مفتاح (key) للذاكرة المؤقتة.
+وتعمل <CodeStep step={1}>city</CodeStep> بمثابة مفتاح (key) للـ cache.
 
 <Note>
 
-<CodeStep step={3}>التصيير غير المتزامن</CodeStep> مدعوم في مكوّنات الخادم فقط.
+<CodeStep step={3}>الـ render غير المتزامن (asynchronous)</CodeStep> مدعوم في الـ Server Components فقط.
 
 ```js [[3, 1, "async"], [3, 2, "await"]]
 async function AnimatedWeatherCard({city}) {
@@ -212,13 +212,13 @@ async function AnimatedWeatherCard({city}) {
 }
 ```
 
-لتصيير المكوّنات التي تستخدم بيانات غير متزامنة في مكوّنات العميل، راجع [توثيق `use()`](/reference/react/use).
+لعمل render للـ components التي تستخدم بيانات غير متزامنة في الـ Client Components، راجع [توثيق `use()`](/reference/react/use).
 
 </Note>
 
 ### التحميل المسبق للبيانات {/*preload-data*/}
 
-بتخزين عملية جلب بيانات طويلة مؤقتًا، يمكنك بدء العمل غير المتزامن قبل تصيير المكوّن.
+بعمل cache لعملية جلب بيانات طويلة، يمكنك بدء العمل غير المتزامن (asynchronous) قبل عمل render للـ component.
 
 ```jsx [[2, 6, "await getUser(id)"], [1, 17, "getUser(id)"]]
 const getUser = cache(async (id) => {
@@ -247,17 +247,17 @@ function Page({id}) {
 }
 ```
 
-عند تصيير `Page`، يستدعي المكوّن <CodeStep step={1}>`getUser`</CodeStep> لكن لاحظ أنه لا يستخدم البيانات المُرجعة. يبدأ هذا الاستدعاء المبكر لـ <CodeStep step={1}>`getUser`</CodeStep> استعلام قاعدة البيانات غير المتزامن الذي يجري بينما ينشغل `Page` بعمليات حسابية أخرى وبتصيير أبنائه.
+عند عمل render لـ `Page`، يستدعي الـ component <CodeStep step={1}>`getUser`</CodeStep> لكن لاحظ أنه لا يستخدم البيانات المُرجعة. يبدأ هذا الاستدعاء المبكر لـ <CodeStep step={1}>`getUser`</CodeStep> استعلام قاعدة البيانات غير المتزامن الذي يجري بينما ينشغل `Page` بعمليات حسابية أخرى وبعمل render للـ children.
 
-وعند تصيير `Profile` نستدعي <CodeStep step={2}>`getUser`</CodeStep> مرة أخرى. فإذا كان الاستدعاء الأول لـ <CodeStep step={1}>`getUser`</CodeStep> قد عاد وخزّن بيانات المستخدم مؤقتًا، فعندما <CodeStep step={2}>يطلب `Profile` هذه البيانات وينتظرها</CodeStep> يمكنه ببساطة القراءة من الذاكرة المؤقتة دون استدعاء إجراء بعيد (remote procedure call) آخر. وإذا لم يكتمل <CodeStep step={1}>طلب البيانات الأول</CodeStep> بعد، فإن التحميل المسبق للبيانات بهذا النمط يقلل التأخير في جلبها.
+وعند عمل render لـ `Profile` نستدعي <CodeStep step={2}>`getUser`</CodeStep> مرة أخرى. فإذا كان الاستدعاء الأول لـ <CodeStep step={1}>`getUser`</CodeStep> قد عاد وعمل cache لبيانات المستخدم، فعندما <CodeStep step={2}>يطلب `Profile` هذه البيانات وينتظرها</CodeStep> يمكنه ببساطة القراءة من الـ cache دون استدعاء إجراء بعيد (remote procedure call) آخر. وإذا لم يكتمل <CodeStep step={1}>طلب (request) البيانات الأول</CodeStep> بعد، فإن التحميل المسبق للبيانات بهذا النمط يقلل التأخير في جلبها.
 
 <DeepDive>
 
-#### تخزين العمل غير المتزامن مؤقتًا {/*caching-asynchronous-work*/}
+#### عمل cache للعمل غير المتزامن {/*caching-asynchronous-work*/}
 
-عند تنفيذ [دالة غير متزامنة](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function)، ستحصل على [وعد (Promise)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) لذلك العمل. ويحمل الوعد حالة العمل (_معلّق_، _منجز_، _فاشل_) ونتيجته المستقرة في النهاية.
+عند تنفيذ [دالة (function) غير متزامنة (asynchronous)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function)، ستحصل على [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) لذلك العمل. ويحمل الـ promise حالة (state) العمل (_معلّق_، _منجز_، _فاشل_) ونتيجته المستقرة في النهاية.
 
-في هذا المثال، تُرجع الدالة غير المتزامنة <CodeStep step={1}>`fetchData`</CodeStep> وعدًا ينتظر `fetch`.
+في هذا المثال، تُرجع الدالة غير المتزامنة <CodeStep step={1}>`fetchData`</CodeStep> promise ينتظر `fetch`.
 
 ```js [[1, 1, "fetchData()"], [2, 8, "getData()"], [3, 10, "getData()"]]
 async function fetchData() {
@@ -274,18 +274,18 @@ async function MyComponent() {
 }
 ```
 
-عند استدعاء <CodeStep step={2}>`getData`</CodeStep> أول مرة، يُخزَّن الوعد المُرجع من <CodeStep step={1}>`fetchData`</CodeStep> مؤقتًا. وستُرجع عمليات البحث اللاحقة الوعد نفسه.
+عند استدعاء <CodeStep step={2}>`getData`</CodeStep> أول مرة، يُعمل cache للـ promise المُرجع من <CodeStep step={1}>`fetchData`</CodeStep>. وستُرجع عمليات البحث اللاحقة الـ promise نفسه.
 
-لاحظ أن أول استدعاء لـ <CodeStep step={2}>`getData`</CodeStep> لا يستخدم `await` بينما <CodeStep step={3}>الاستدعاء الثاني</CodeStep> يستخدمه. [`await`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await) عامل في JavaScript ينتظر النتيجة المستقرة للوعد ويُرجعها. ولا يفعل أول استدعاء لـ <CodeStep step={2}>`getData`</CodeStep> سوى بدء `fetch` لتخزين الوعد مؤقتًا كي يبحث عنه استدعاء <CodeStep step={3}>`getData`</CodeStep> الثاني.
+لاحظ أن أول استدعاء لـ <CodeStep step={2}>`getData`</CodeStep> لا يستخدم `await` بينما <CodeStep step={3}>الاستدعاء الثاني</CodeStep> يستخدمه. [`await`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await) عامل في JavaScript ينتظر النتيجة المستقرة للـ promise ويُرجعها. ولا يفعل أول استدعاء لـ <CodeStep step={2}>`getData`</CodeStep> سوى بدء `fetch` لعمل cache للـ promise كي يبحث عنه استدعاء <CodeStep step={3}>`getData`</CodeStep> الثاني.
 
-فإذا كان الوعد ما زال _معلّقًا_ عند <CodeStep step={3}>الاستدعاء الثاني</CodeStep>، فسيتوقف `await` مؤقتًا بانتظار النتيجة. والتحسين هنا أنه أثناء انتظار `fetch` يستطيع React مواصلة العمل الحسابي، مما يقلل زمن الانتظار في <CodeStep step={3}>الاستدعاء الثاني</CodeStep>.
+فإذا كان الـ promise ما زال _معلّقًا_ عند <CodeStep step={3}>الاستدعاء الثاني</CodeStep>، فسيتوقف `await` مؤقتًا بانتظار النتيجة. والتحسين هنا أنه أثناء انتظار `fetch` يستطيع React مواصلة العمل الحسابي، مما يقلل زمن الانتظار في <CodeStep step={3}>الاستدعاء الثاني</CodeStep>.
 
-وإذا كان الوعد قد استقر بالفعل، سواء على خطأ أو على النتيجة _المنجزة_، فسيُرجع `await` تلك القيمة فورًا. وفي الحالتين هناك فائدة في الأداء.
+وإذا كان الـ promise قد استقر بالفعل، سواء على خطأ أو على النتيجة _المنجزة_، فسيُرجع `await` تلك القيمة فورًا. وفي الحالتين هناك فائدة في الأداء.
 </DeepDive>
 
 <Pitfall>
 
-##### استدعاء دالة تحفظ النتيجة خارج المكوّن لن يستخدم الذاكرة المؤقتة. {/*pitfall-memoized-call-outside-component*/}
+##### استدعاء دالة عُمل لها memoize خارج الـ component لن يستخدم الـ cache. {/*pitfall-memoized-call-outside-component*/}
 
 ```jsx [[1, 3, "getUser"]]
 import {cache} from 'react';
@@ -304,9 +304,9 @@ async function DemoProfile() {
 }
 ```
 
-لا يوفر React الوصول إلى الذاكرة المؤقتة للدالة التي تحفظ النتيجة إلا داخل المكوّن. وعند استدعاء <CodeStep step={1}>`getUser`</CodeStep> خارج المكوّن، ستُنفَّذ الدالة مع ذلك، لكنها لن تقرأ من الذاكرة المؤقتة ولن تحدّثها.
+لا يوفر React الوصول إلى الـ cache للدالة (function) التي عُمل لها memoize إلا داخل الـ component. وعند استدعاء <CodeStep step={1}>`getUser`</CodeStep> خارج الـ component، ستُنفَّذ الدالة مع ذلك، لكنها لن تقرأ من الـ cache ولن تحدّثه.
 
-والسبب أن الوصول إلى الذاكرة المؤقتة يتم عبر [سياق (context)](/learn/passing-data-deeply-with-context) لا يمكن الوصول إليه إلا من داخل مكوّن.
+والسبب أن الوصول إلى الـ cache يتم عبر [context](/learn/passing-data-deeply-with-context) لا يمكن الوصول إليه إلا من داخل component.
 
 </Pitfall>
 
@@ -314,11 +314,11 @@ async function DemoProfile() {
 
 #### متى أستخدم `cache` أو [`memo`](/reference/react/memo) أو [`useMemo`](/reference/react/useMemo)؟ {/*cache-memo-usememo*/}
 
-تقدم جميع الواجهات المذكورة حفظ النتائج، لكن الفرق في ما يُراد حفظه، ومن يستطيع الوصول إلى الذاكرة المؤقتة، ومتى تُبطَل.
+تقدم جميع الـ APIs المذكورة memoization، لكن الفرق في ما يُراد عمل memoize له، ومن يستطيع الوصول إلى الـ cache، ومتى يُبطَل الـ cache الخاص بكل منها.
 
 #### `useMemo` {/*deep-dive-use-memo*/}
 
-بوجه عام، ينبغي استخدام [`useMemo`](/reference/react/useMemo) لتخزين عملية حسابية مكلفة مؤقتًا في مكوّن عميل عبر عمليات التصيير. مثلًا لحفظ نتيجة تحويل بيانات داخل مكوّن.
+بوجه عام، ينبغي استخدام [`useMemo`](/reference/react/useMemo) لعمل cache لعملية حسابية مكلفة في الـ Client Component عبر عمليات الـ render. مثلًا لعمل memoize لنتيجة تحويل بيانات داخل component.
 
 ```jsx {expectedErrors: {'react-compiler': [4]}} {4}
 'use client';
@@ -338,13 +338,13 @@ function App() {
   );
 }
 ```
-في هذا المثال يصيّر `App` مكوّنين `WeatherReport` بالسجل نفسه. ورغم أن كليهما يؤدي العمل نفسه، فإنهما لا يستطيعان تقاسمه. فالذاكرة المؤقتة لـ `useMemo` محلية للمكوّن فقط.
+في هذا المثال يعرض `App` اثنين من الـ components `WeatherReport` بالسجل نفسه. ورغم أن كلا الـ components تؤدي العمل نفسه، فإنها لا تستطيع تقاسمه. فالـ cache الخاص بـ `useMemo` محلي للـ component فقط.
 
-لكن `useMemo` يضمن أنه إذا أُعيد تصيير `App` ولم يتغير الكائن `record`، فستتخطى كل نسخة من المكوّن العمل وتستخدم القيمة المحفوظة لـ `avgTemp`. ولا يخزّن `useMemo` مؤقتًا سوى آخر حساب لـ `avgTemp` مع التبعيات المعطاة.
+لكن `useMemo` يضمن أنه إذا حدث re-render لـ `App` ولم يتغير الكائن `record`، فستتخطى كل نسخة من الـ component العمل وتستخدم القيمة التي عُمل لها memoize لـ `avgTemp`. ولا يعمل `useMemo` cache سوى لآخر حساب لـ `avgTemp` مع الـ dependencies المعطاة.
 
 #### `cache` {/*deep-dive-cache*/}
 
-بوجه عام، ينبغي استخدام `cache` في مكوّنات الخادم لحفظ العمل الذي يمكن تقاسمه بين المكوّنات.
+بوجه عام، ينبغي استخدام `cache` في الـ Server Components لعمل memoize للعمل الذي يمكن تقاسمه بين الـ components.
 
 ```js [[1, 12, "<WeatherReport city={city} />"], [3, 13, "<WeatherReport city={city} />"], [2, 1, "cache(fetchReport)"]]
 const cachedFetchReport = cache(fetchReport);
@@ -364,13 +364,13 @@ function App() {
   );
 }
 ```
-بإعادة كتابة المثال السابق باستخدام `cache`، ستتمكن <CodeStep step={3}>النسخة الثانية من `WeatherReport`</CodeStep> من تخطي العمل المكرر والقراءة من الذاكرة المؤقتة نفسها التي يقرأ منها <CodeStep step={1}>`WeatherReport` الأول</CodeStep>. وثمة فرق آخر عن المثال السابق، وهو أن `cache` موصى بها أيضًا من أجل <CodeStep step={2}>حفظ نتائج جلب البيانات</CodeStep>، بخلاف `useMemo` الذي ينبغي استخدامه للعمليات الحسابية فقط.
+بإعادة كتابة المثال السابق باستخدام `cache`، ستتمكن <CodeStep step={3}>النسخة الثانية من `WeatherReport`</CodeStep> من تخطي العمل المكرر والقراءة من الـ cache نفسه الذي يقرأ منه <CodeStep step={1}>`WeatherReport` الأول</CodeStep>. وثمة فرق آخر عن المثال السابق، وهو أن `cache` موصى بها أيضًا من أجل <CodeStep step={2}>عمل memoize لعمليات جلب البيانات</CodeStep>، بخلاف `useMemo` الذي ينبغي استخدامه للعمليات الحسابية فقط.
 
-في الوقت الحالي، ينبغي استخدام `cache` في مكوّنات الخادم فقط، وستُبطَل الذاكرة المؤقتة بين طلبات الخادم.
+في الوقت الحالي، ينبغي استخدام `cache` في الـ Server Components فقط، وسيُبطَل الـ cache بين طلبات (request) الخادم (server).
 
 #### `memo` {/*deep-dive-memo*/}
 
-استخدم [`memo`](reference/react/memo) لمنع إعادة تصيير المكوّن إذا لم تتغير خصائصه (props).
+استخدم [`memo`](reference/react/memo) لمنع حدوث re-render للـ component إذا لم تتغير الـ props الخاصة به.
 
 ```js
 'use client';
@@ -393,9 +393,9 @@ function App() {
 }
 ```
 
-في هذا المثال سيستدعي المكوّنان `MemoWeatherReport` الدالة `calculateAvg` عند أول تصيير. لكن إذا أُعيد تصيير `App` دون تغيير في `record`، فلن تتغير أي من الخصائص ولن يُعاد تصيير `MemoWeatherReport`.
+في هذا المثال سيستدعي كلا الـ components `MemoWeatherReport` الدالة `calculateAvg` عند الـ render الأول. لكن إذا حدث re-render لـ `App` دون تغيير في `record`، فلن تتغير أي من الـ props ولن يحدث re-render لـ `MemoWeatherReport`.
 
-بالمقارنة مع `useMemo`، يحفظ `memo` نتيجة تصيير المكوّن اعتمادًا على الخصائص، لا على عمليات حسابية محددة. وكما في `useMemo`، لا يخزّن المكوّن المحفوظ سوى آخر تصيير بآخر قيم للخصائص. وبمجرد تغير الخصائص تُبطَل الذاكرة المؤقتة ويُعاد تصيير المكوّن.
+بالمقارنة مع `useMemo`، يعمل `memo` memoize لنتيجة الـ render الخاص بالـ component اعتمادًا على الـ props، لا على عمليات حسابية محددة. وكما في `useMemo`، لا يحتفظ الـ memoized component في الـ cache إلا بآخر render بآخر قيم للـ props. وبمجرد تغير الـ props يُبطَل الـ cache ويحدث re-render للـ component.
 
 </DeepDive>
 
@@ -403,17 +403,17 @@ function App() {
 
 ## استكشاف الأخطاء وإصلاحها {/*troubleshooting*/}
 
-### دالتي التي تحفظ النتيجة ما زالت تعمل رغم أنني استدعيتها بالوسائط نفسها {/*memoized-function-still-runs*/}
+### دالتي memoized ما زالت تعمل رغم أنني استدعيتها بالوسائط نفسها {/*memoized-function-still-runs*/}
 
 راجع المآزق المذكورة سابقًا
-* [استدعاء دوال مختلفة تحفظ النتيجة يعني القراءة من ذاكرات مؤقتة مختلفة.](#pitfall-different-memoized-functions)
-* [استدعاء دالة تحفظ النتيجة خارج المكوّن لن يستخدم الذاكرة المؤقتة.](#pitfall-memoized-call-outside-component)
+* [استدعاء دوال مختلفة عُمل لها memoize يعني القراءة من caches مختلفة.](#pitfall-different-memoized-functions)
+* [استدعاء دالة عُمل لها memoize خارج الـ component لن يستخدم الـ cache.](#pitfall-memoized-call-outside-component)
 
-إذا لم ينطبق أي مما سبق، فقد تكون المشكلة في الطريقة التي يتحقق بها React من وجود شيء في الذاكرة المؤقتة.
+إذا لم ينطبق أي مما سبق، فقد تكون المشكلة في الطريقة التي يتحقق بها React من وجود شيء في الـ cache.
 
-إذا كانت وسائطك ليست [قيمًا أولية (primitives)](https://developer.mozilla.org/en-US/docs/Glossary/Primitive) (مثل الكائنات والدوال والمصفوفات)، فتأكد من أنك تمرر مرجع الكائن نفسه.
+إذا كانت وسائطك (argument) ليست [قيمًا أولية (primitives)](https://developer.mozilla.org/en-US/docs/Glossary/Primitive) (مثل الكائنات (object) والدوال (function) والمصفوفات (array))، فتأكد من أنك تمرر مرجع الكائن نفسه.
 
-عند استدعاء دالة تحفظ النتيجة، يبحث React في وسائط الإدخال ليرى هل النتيجة مخزّنة بالفعل. ويستخدم React المساواة السطحية (shallow equality) للوسائط ليحدد وجود إصابة في الذاكرة المؤقتة.
+عند استدعاء دالة memoized، يبحث React في وسائط الإدخال ليرى هل عُمل cache للنتيجة بالفعل. ويستخدم React المساواة السطحية (shallow equality) للوسائط ليحدد وجود cache hit.
 
 ```js
 import {cache} from 'react';
@@ -438,9 +438,9 @@ function App() {
 }
 ```
 
-في هذه الحالة يبدو أن `MapMarker` الاثنين يؤديان العمل نفسه ويستدعيان `calculateNorm` بالقيمة نفسها `{x: 10, y: 10, z:10}`. ورغم أن الكائنين يحتويان على القيم نفسها، فإنهما ليسا مرجع الكائن نفسه، إذ ينشئ كل مكوّن كائن `props` الخاص به.
+في هذه الحالة يبدو أن اثنين من الـ components `MapMarker` يؤديان العمل نفسه ويستدعيان `calculateNorm` بالقيمة نفسها `{x: 10, y: 10, z:10}`. ورغم أن الكائنين يحتويان على القيم نفسها، فإنهما ليسا مرجع الكائن نفسه، إذ ينشئ كل component كائن `props` الخاص به.
 
-سيستدعي React الدالة [`Object.is`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is) على المدخلات للتحقق من وجود إصابة في الذاكرة المؤقتة.
+سيستدعي React الدالة [`Object.is`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is) على المدخلات للتحقق من وجود cache hit.
 
 ```js {3,9}
 import {cache} from 'react';
@@ -467,7 +467,7 @@ function App() {
 
 إحدى طرق معالجة ذلك أن تمرر أبعاد المتجه إلى `calculateNorm`. وهذا يعمل لأن الأبعاد نفسها قيم أولية.
 
-وثمة حل آخر وهو تمرير كائن المتجه نفسه كخاصية إلى المكوّن. وسنحتاج إلى تمرير الكائن نفسه إلى نسختي المكوّن.
+وثمة حل آخر وهو تمرير كائن المتجه نفسه كـ prop إلى الـ component. وسنحتاج إلى تمرير الكائن نفسه إلى نسختي الـ component.
 
 ```js {3,9,14}
 import {cache} from 'react';

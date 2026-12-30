@@ -1,31 +1,31 @@
 ---
-title: مكوّنات الخادم
+title: Server Components
 ---
 
 <Intro>
 
-مكوّنات الخادم (Server Components) نوع جديد من المكوّنات يُصيَّر مسبقًا، قبل التحزيم، في بيئة منفصلة عن تطبيق العميل أو خادم SSR.
+الـ Server Components نوع جديد من الـ components يعمل React render لها مسبقًا، قبل الـ bundling، في بيئة منفصلة عن تطبيق العميل (client) أو خادم SSR.
 
 </Intro>
 
-هذه البيئة المنفصلة هي «الخادم» في مكوّنات خادم React. يمكن تشغيل مكوّنات الخادم مرة واحدة وقت البناء على خادم CI لديك، أو تشغيلها عند كل طلب باستخدام خادم ويب.
+هذه البيئة المنفصلة هي «الخادم (server)» في الـ Server Components في React. يمكن تشغيل الـ Server Components مرة واحدة وقت البناء (build time) على خادم CI لديك، أو تشغيلها عند كل طلب (request) باستخدام خادم ويب.
 
 <InlineToc />
 
 <Note>
 
-#### كيف أبني دعمًا لمكوّنات الخادم؟ {/*how-do-i-build-support-for-server-components*/}
+#### كيف أبني دعمًا للـ Server Components؟ {/*how-do-i-build-support-for-server-components*/}
 
-مكوّنات خادم React في React 19 مستقرة ولن تتعطل بين الإصدارات الفرعية، لكن الواجهات البرمجية الداخلية المستخدمة لتنفيذ أداة تحزيم أو إطار عمل يدعم مكوّنات خادم React لا تتبع الإصدار الدلالي (semver) وقد تتعطل بين الإصدارات الفرعية في React 19.x.
+الـ Server Components في React 19 مستقرة ولن تتعطل بين الإصدارات الفرعية، لكن الـ APIs الداخلية المستخدمة لتنفيذ bundler أو إطار عمل (framework) يدعم الـ Server Components لا تتبع الإصدار الدلالي (semver) وقد تتعطل بين الإصدارات الفرعية في React 19.x.
 
-لدعم مكوّنات خادم React بصفتك أداة تحزيم أو إطار عمل، نوصي بتثبيت إصدار محدد من React، أو باستخدام إصدار Canary. وسنواصل العمل مع أدوات التحزيم وأطر العمل لتثبيت استقرار هذه الواجهات المستخدمة لتنفيذ مكوّنات خادم React مستقبلًا.
+لدعم الـ Server Components بصفتك bundler أو إطار عمل، نوصي بتثبيت إصدار محدد من React، أو باستخدام إصدار Canary. وسنواصل العمل مع الـ bundlers وأطر العمل لتثبيت استقرار هذه الـ APIs المستخدمة لتنفيذ الـ Server Components مستقبلًا.
 
 </Note>
 
-### مكوّنات الخادم بدون خادم {/*server-components-without-a-server*/}
-يمكن تشغيل مكوّنات الخادم وقت البناء لقراءة نظام الملفات أو جلب محتوى ثابت، فلا حاجة إلى خادم ويب. فمثلًا، قد ترغب في قراءة بيانات ثابتة من نظام إدارة محتوى.
+### الـ Server Components بدون خادم {/*server-components-without-a-server*/}
+يمكن تشغيل الـ Server Components وقت البناء (build time) لقراءة نظام الملفات أو جلب محتوى ثابت، فلا حاجة إلى خادم (server) ويب. فمثلًا، قد ترغب في قراءة بيانات ثابتة من نظام إدارة محتوى.
 
-بدون مكوّنات الخادم، من الشائع جلب البيانات الثابتة على العميل باستخدام تأثير (Effect):
+بدون الـ Server Components، من الشائع جلب البيانات الثابتة على العميل (client) باستخدام Effect:
 ```js
 // bundle.js
 import marked from 'marked'; // 35.9K (11.2K gzipped)
@@ -52,9 +52,9 @@ app.get(`/api/content/:page`, async (req, res) => {
 });
 ```
 
-يعني هذا النمط أن على المستخدمين تنزيل وتحليل مكتبات إضافية بحجم 75K (مضغوطة بـ gzip)، وانتظار طلب ثانٍ لجلب البيانات بعد تحميل الصفحة، فقط لتصيير محتوى ثابت لن يتغير طوال عمر الصفحة.
+يعني هذا النمط أن على المستخدمين تنزيل وتحليل مكتبات إضافية بحجم 75K (مضغوطة بـ gzip)، وانتظار طلب (request) ثانٍ لجلب البيانات بعد تحميل الصفحة، فقط لعمل render لمحتوى ثابت لن يتغير طوال عمر الصفحة.
 
-مع مكوّنات الخادم، يمكنك تصيير هذه المكوّنات مرة واحدة وقت البناء:
+مع الـ Server Components، يمكنك عمل render لهذه الـ components مرة واحدة وقت البناء:
 
 ```js
 import marked from 'marked'; // Not included in bundle
@@ -68,17 +68,17 @@ async function Page({page}) {
 }
 ```
 
-ثم يمكن تصيير الناتج من جهة الخادم (SSR) إلى HTML ورفعه إلى CDN. وعند تحميل التطبيق، لن يرى العميل المكوّن الأصلي `Page` ولا المكتبات الثقيلة المستخدمة لتصيير markdown. سيرى العميل الناتج المُصيَّر فقط:
+ثم يمكن تحويل ناتج الـ render إلى HTML عبر SSR ورفعه إلى CDN. وعند تحميل التطبيق، لن يرى العميل الـ component الأصلي `Page` ولا المكتبات الثقيلة المستخدمة لعمل render للـ markdown. سيرى العميل ناتج الـ render فقط:
 
 ```js
 <div><!-- html for markdown --></div>
 ```
 
-وهذا يعني أن المحتوى يظهر أثناء التحميل الأول للصفحة، وأن الحزمة لا تتضمن المكتبات الثقيلة اللازمة لتصيير المحتوى الثابت.
+وهذا يعني أن المحتوى يظهر أثناء التحميل الأول للصفحة، وأن الـ bundle لا يتضمن المكتبات الثقيلة اللازمة لعمل render للمحتوى الثابت.
 
 <Note>
 
-قد تلاحظ أن مكوّن الخادم أعلاه دالة غير متزامنة (async):
+قد تلاحظ أن الـ Server Component أعلاه دالة (function) غير متزامنة (async):
 
 ```js
 async function Page({page}) {
@@ -86,16 +86,16 @@ async function Page({page}) {
 }
 ```
 
-المكوّنات غير المتزامنة (Async Components) ميزة جديدة في مكوّنات الخادم تتيح لك استخدام `await` أثناء التصيير.
+الـ async components ميزة جديدة في الـ Server Components تتيح لك استخدام `await` أثناء الـ render.
 
-راجع [المكوّنات غير المتزامنة مع مكوّنات الخادم](#async-components-with-server-components) أدناه.
+راجع [الـ async components مع الـ Server Components](#async-components-with-server-components) أدناه.
 
 </Note>
 
-### مكوّنات الخادم مع خادم {/*server-components-with-a-server*/}
-يمكن أيضًا تشغيل مكوّنات الخادم على خادم ويب أثناء طلب صفحة، مما يتيح لك الوصول إلى طبقة البيانات لديك دون الحاجة إلى بناء API. تُصيَّر هذه المكوّنات قبل تحزيم تطبيقك، ويمكنها تمرير البيانات وJSX كخصائص (props) إلى مكوّنات العميل.
+### الـ Server Components مع خادم {/*server-components-with-a-server*/}
+يمكن أيضًا تشغيل الـ Server Components على خادم (server) ويب أثناء طلب (request) صفحة، مما يتيح لك الوصول إلى طبقة البيانات لديك دون الحاجة إلى بناء API. يعمل React render لها قبل عمل bundling لتطبيقك، ويمكنها تمرير البيانات وJSX كـ props إلى الـ Client Components.
 
-بدون مكوّنات الخادم، من الشائع جلب البيانات الديناميكية على العميل داخل تأثير (Effect):
+بدون الـ Server Components، من الشائع جلب البيانات الديناميكية على العميل (client) داخل Effect:
 
 ```js
 // bundle.js
@@ -148,7 +148,7 @@ app.get(`/api/authors/:id`, async (req, res) => {
 });
 ```
 
-مع مكوّنات الخادم، يمكنك قراءة البيانات وتصييرها في المكوّن:
+مع الـ Server Components، يمكنك قراءة البيانات وعمل render لها في الـ component:
 
 ```js
 import db from './database';
@@ -172,7 +172,7 @@ async function Author({id}) {
 }
 ```
 
-بعد ذلك تجمع أداة التحزيم البيانات ومكوّنات الخادم المُصيَّرة ومكوّنات العميل الديناميكية في حزمة واحدة. ويمكن اختياريًا تصيير تلك الحزمة من جهة الخادم (SSR) لإنشاء HTML الأولي للصفحة. وعند تحميل الصفحة، لا يرى المتصفح المكوّنين الأصليين `Note` و`Author`؛ بل يُرسَل الناتج المُصيَّر فقط إلى العميل:
+بعد ذلك يجمع الـ bundler البيانات والـ Server Components بعد عمل render لها، والـ Client Components الديناميكية، في bundle واحد. ويمكن اختياريًا عمل SSR لذلك الـ bundle لإنشاء HTML الأولي للصفحة. وعند تحميل الصفحة، لا يرى المتصفح الـ components الأصلية `Note` و`Author`؛ بل يُرسَل ناتج الـ render فقط إلى العميل:
 
 ```js
 <div>
@@ -181,13 +181,13 @@ async function Author({id}) {
 </div>
 ```
 
-يمكن جعل مكوّنات الخادم ديناميكية بإعادة جلبها من خادم، حيث يمكنها الوصول إلى البيانات وإعادة التصيير. وتجمع بنية التطبيق الجديدة هذه بين النموذج الذهني البسيط «طلب/استجابة» للتطبيقات متعددة الصفحات المرتكزة على الخادم، والتفاعلية السلسة للتطبيقات أحادية الصفحة المرتكزة على العميل، فتحصل على أفضل ما في العالمين.
+يمكن جعل الـ Server Components ديناميكية بإعادة جلبها من خادم، حيث يمكنها الوصول إلى البيانات وعمل re-render. وتجمع بنية التطبيق الجديدة هذه بين النموذج الذهني البسيط «طلب/استجابة (response)» للتطبيقات متعددة الصفحات المرتكزة على الخادم، والتفاعلية السلسة للتطبيقات أحادية الصفحة المرتكزة على العميل، فتحصل على أفضل ما في العالمين.
 
-### تصيير مزوّد سياق في مكوّن خادم {/*rendering-a-context-provider-in-a-server-component*/}
+### عرض context provider في Server Component {/*rendering-a-context-provider-in-a-server-component*/}
 
-لا تستطيع مكوّنات الخادم إنشاء سياق (context)، لكنها تستطيع تصيير مزوّد سياق مستورد من وحدة مكوّن عميل.
+لا تستطيع الـ Server Components إنشاء context، لكنها تستطيع عرض context provider مستورد من module تابع لـ Client Component.
 
-أنشئ السياق وصدّره من ملف يحتوي على التوجيه (directive) [`'use client'`](/reference/rsc/use-client):
+أنشئ الـ context وصدّره من ملف يحتوي على الـ directive [`'use client'`](/reference/rsc/use-client):
 
 ```js
 // user-context.js
@@ -197,7 +197,7 @@ import { createContext } from 'react';
 export const UserContext = createContext(null);
 ```
 
-ثم استورده وصيّره مباشرةً من مكوّن خادم:
+ثم استورد الـ context واعرضه مباشرةً من Server Component:
 
 ```js
 // server-component.js
@@ -214,24 +214,24 @@ export async function Layout({ children }) {
 }
 ```
 
-يمكن لمكوّنات العميل المُصيَّرة داخل هذا المزوّد قراءة قيمته باستخدام [`use`](/reference/react/use) أو [`useContext`](/reference/react/useContext).
+يمكن للـ Client Components المعروضة داخل هذا الـ provider قراءة قيمته باستخدام [`use`](/reference/react/use) أو [`useContext`](/reference/react/useContext).
 
-### إضافة التفاعلية إلى مكوّنات الخادم {/*adding-interactivity-to-server-components*/}
+### إضافة التفاعلية إلى الـ Server Components {/*adding-interactivity-to-server-components*/}
 
-لا تُرسَل مكوّنات الخادم إلى المتصفح، لذا لا تستطيع استخدام واجهات تفاعلية مثل `useState`. ولإضافة التفاعلية إلى مكوّنات الخادم، يمكنك دمجها مع مكوّن عميل باستخدام التوجيه `"use client"`.
+لا تُرسَل الـ Server Components إلى المتصفح، لذا لا تستطيع استخدام الـ APIs التفاعلية مثل `useState`. ولإضافة التفاعلية إلى الـ Server Components، يمكنك دمجها مع Client Component باستخدام الـ directive `"use client"`.
 
 <Note>
 
-#### لا يوجد توجيه لمكوّنات الخادم. {/*there-is-no-directive-for-server-components*/}
+#### لا يوجد directive للـ Server Components. {/*there-is-no-directive-for-server-components*/}
 
-من سوء الفهم الشائع الظن بأن مكوّنات الخادم تُحدَّد بـ`"use server"`، لكن لا يوجد توجيه لمكوّنات الخادم. أما التوجيه `"use server"` فيُستخدم لدوال الخادم (Server Functions).
+من سوء الفهم الشائع الظن بأن الـ Server Components تُحدَّد بـ`"use server"`، لكن لا يوجد directive للـ Server Components. أما الـ directive `"use server"` فيُستخدم للـ Server Functions.
 
-لمزيد من المعلومات، راجع وثائق [التوجيهات](/reference/rsc/directives).
+لمزيد من المعلومات، راجع وثائق [الـ Directives](/reference/rsc/directives).
 
 </Note>
 
 
-في المثال التالي، يستورد مكوّن الخادم `Notes` مكوّن العميل `Expandable` الذي يستخدم الحالة لتبديل حالته `expanded`:
+في المثال التالي، يستورد الـ Server Component `Notes` الـ Client Component `Expandable` الذي يستخدم الحالة (state) لتبديل حالته `expanded`:
 ```js
 // Server Component
 import Expandable from './Expandable';
@@ -268,7 +268,7 @@ export default function Expandable({children}) {
 }
 ```
 
-يعمل ذلك بتصيير `Notes` أولًا بصفته مكوّن خادم، ثم توجيه أداة التحزيم لإنشاء حزمة لمكوّن العميل `Expandable`. وفي المتصفح، سترى مكوّنات العميل ناتج مكوّنات الخادم ممرَّرًا إليها كخصائص (props):
+يعمل ذلك بعمل render لـ `Notes` أولًا بصفته Server Component، ثم توجيه الـ bundler لإنشاء bundle للـ Client Component `Expandable`. وفي المتصفح، سترى الـ Client Components ناتج الـ Server Components ممرَّرًا إليها كـ props:
 
 ```js
 <head>
@@ -288,11 +288,11 @@ export default function Expandable({children}) {
 </body>
 ```
 
-### المكوّنات غير المتزامنة مع مكوّنات الخادم {/*async-components-with-server-components*/}
+### الـ async components مع الـ Server Components {/*async-components-with-server-components*/}
 
-تقدّم مكوّنات الخادم طريقة جديدة لكتابة المكوّنات باستخدام async/await. عندما تستخدم `await` في مكوّن غير متزامن، يعلّق React التصيير وينتظر حتى يُحَلّ الوعد (promise) قبل أن يستأنفه. ويعمل ذلك عبر الحدود بين الخادم والعميل مع دعم البثّ لـ Suspense.
+تقدّم الـ Server Components طريقة جديدة لكتابة الـ components باستخدام async/await. عندما تستخدم `await` في async component، يعمل React suspend للـ component وينتظر حتى يُحَلّ الـ promise قبل أن يستأنف الـ render. ويعمل ذلك عبر الحدود بين الخادم (server) والعميل (client) مع دعم الـ streaming لـ Suspense.
 
-يمكنك حتى إنشاء وعد على الخادم وانتظاره على العميل:
+يمكنك حتى إنشاء promise على الخادم وانتظاره على العميل:
 
 ```js
 // Server Component
@@ -328,6 +328,6 @@ function Comments({commentsPromise}) {
 }
 ```
 
-محتوى `note` بيانات مهمة لتصيير الصفحة، لذا ننتظره بـ`await` على الخادم. أما التعليقات فهي أسفل الجزء المرئي من الصفحة وذات أولوية أقل، لذا نبدأ الوعد على الخادم وننتظره على العميل باستخدام واجهة `use`. سيعلّق هذا التصيير (Suspend) على العميل دون أن يمنع تصيير محتوى `note`.
+محتوى `note` بيانات مهمة لعمل render للصفحة، لذا ننتظره بـ`await` على الخادم. أما التعليقات فهي أسفل الجزء المرئي من الصفحة وذات أولوية أقل، لذا نبدأ الـ promise على الخادم وننتظره على العميل باستخدام الـ API `use`. سيعمل الـ component suspend على العميل دون أن يمنع عمل render لمحتوى `note`.
 
-ولأن المكوّنات غير المتزامنة غير مدعومة على العميل، ننتظر الوعد باستخدام `use`.
+ولأن الـ async components غير مدعومة على العميل، ننتظر الـ promise باستخدام `use`.

@@ -1,8 +1,8 @@
 ---
-title: اختبار بيئة RSC التجريبية
+title: اختبار RSC Sandbox
 ---
 
-## مكوّن خادم أساسي {/*basic-server-component*/}
+## الـ Server Component الأساسي {/*basic-server-component*/}
 
 <SandpackRSC>
 
@@ -14,7 +14,7 @@ export default function App() {
 
 </SandpackRSC>
 
-## مكوّنات الخادم + مكوّنات العميل {/*server-client*/}
+## الـ Server Components + الـ Client Components {/*server-client*/}
 
 <SandpackRSC>
 
@@ -48,7 +48,7 @@ export default function Counter() {
 
 </SandpackRSC>
 
-## مكوّن خادم غير متزامن مع Suspense {/*async-suspense*/}
+## الـ Server Component غير المتزامن مع Suspense {/*async-suspense*/}
 
 <SandpackRSC>
 
@@ -88,9 +88,9 @@ export default async function Albums() {
 
 </SandpackRSC>
 
-## إثبات البثّ {/*streaming-proof*/}
+## إثبات الـ streaming {/*streaming-proof*/}
 
-يثبت هذا العرض أن البثّ (streaming) يتم تدريجيًا. يُصيَّر الهيكل الخارجي فورًا مع المحتوى البديل (fallback) الخاص بـ `<Suspense>`. وبعد ثانيتين يصل المكوّن غير المتزامن عبر البثّ ويحل محله، دون إعادة تصيير المحتوى الخارجي. وتُظهر الطوابع الزمنية الفارق بينهما.
+يثبت هذا العرض أن الـ streaming يتم تدريجيًا. يعمل render للـ shell فورًا مع الـ fallback الخاص بـ `<Suspense>`. وبعد ثانيتين يصل الـ component غير المتزامن (asynchronous) عبر الـ streaming ويحل محله، دون عمل re-render للمحتوى الخارجي. وتُظهر الطوابع الزمنية الفارق بينهما.
 
 <SandpackRSC>
 
@@ -147,7 +147,7 @@ export default function Timestamp() {
 
 ## أنواع بيانات Flight {/*flight-data-types*/}
 
-يمرّر هذا العرض كلًّا من Map وSet وDate وBigInt من مكوّن خادم عبر تدفق Flight إلى مكوّن عميل، ما يثبت أن نظام أنواع بروتوكول Flight كاملًا يعمل من البداية إلى النهاية.
+يمرّر هذا العرض كلًّا من Map وSet وDate وBigInt من Server Component عبر الـ stream الخاص بـ Flight إلى Client Component، ما يثبت أن نظام أنواع (type) بروتوكول Flight كاملًا يعمل من البداية إلى النهاية.
 
 <SandpackRSC>
 
@@ -206,9 +206,9 @@ export default function DataViewer({ map, set, date, big }) {
 
 </SandpackRSC>
 
-## بثّ الـ Promise باستخدام use() {/*promise-streaming-use*/}
+## الـ streaming للـ promise باستخدام use() {/*promise-streaming-use*/}
 
-ينشئ الخادم Promise (يُحَلّ خلال ثانيتين) ويمرّره كخاصية (prop) عبر مكوّن أب غير متزامن يُعلَّق (suspend) لمدة 3 ثوانٍ. وحين يظهر المكوّن الأب عند الثانية 3 تقريبًا، يكون الـ Promise قد حُلّ بالفعل، فتُرجع `use()` القيمة فورًا دون أي محتوى بديل داخلي. يجب أن يكون الزمن المنقضي نحو 3000ms (تأخير المكوّن الأب)، لا نحو 5000ms (وهذا يعني أن الـ Promise أُعيد تشغيله على العميل).
+ينشئ الخادم (server) promise (يُحَلّ خلال ثانيتين) ويمرّره كـ prop عبر component أب (parent) غير متزامن (asynchronous) يعمل suspend لمدة 3 ثوانٍ. وحين يظهر الـ component الأب عند الثانية 3 تقريبًا، يكون الـ promise قد حُلّ بالفعل، فتُرجع `use()` القيمة فورًا دون أي fallback داخلي. يجب أن يكون الزمن المنقضي نحو 3000ms (تأخير الـ component الأب)، لا نحو 5000ms، وهذا يعني أن الـ promise أُعيد تشغيله على العميل (client).
 
 <SandpackRSC>
 
@@ -284,9 +284,9 @@ export default function UserCard({ userPromise, serverTime }) {
 
 </SandpackRSC>
 
-## أنواع بيانات Flight في إجراءات الخادم {/*flight-data-types-actions*/}
+## أنواع بيانات Flight في الـ Server Actions {/*flight-data-types-actions*/}
 
-يرسل هذا العرض كلًّا من Map وSet وDate وBigInt من مكوّن عميل *إلى* إجراء خادم (server action) عبر `encodeReply`/`decodeReply`، ثم يتحقق من أن الأنواع بقيت سليمة بعد الذهاب والإياب.
+يرسل هذا العرض كلًّا من Map وSet وDate وBigInt من Client Component *إلى* Server Action عبر `encodeReply`/`decodeReply`، ثم يتحقق من أن الأنواع (type) بقيت سليمة بعد الذهاب والإياب.
 
 <SandpackRSC>
 
@@ -388,9 +388,9 @@ export default function TestButton({ testTypes }) {
 
 </SandpackRSC>
 
-## تعديل بإجراء خادم + إعادة التصيير {/*action-mutation-rerender*/}
+## التعديل بـ Server Action + re-render {/*action-mutation-rerender*/}
 
-يعدّل إجراء الخادم بيانات على الخادم ويُرجع نصًّا للتأكيد. لا تظهر القائمة المحدّثة إلا لأن إطار العمل يعيد تلقائيًا تصيير شجرة مكوّنات الخادم بأكملها بعد اكتمال الإجراء؛ إذ يعيد مكوّن الخادم قراءة البيانات ويبثّ الواجهة الجديدة إلى العميل.
+يعدّل الـ Server Action بيانات على الخادم (server) ويُرجع سلسلة نصية (string) للتأكيد. لا تظهر القائمة المحدّثة إلا لأن إطار العمل (framework) يعمل re-render تلقائيًا لشجرة (tree) الـ Server Components بأكملها بعد اكتمال الـ Server Action؛ إذ يعيد الـ Server Component قراءة البيانات ويعمل stream للواجهة الجديدة إلى العميل (client).
 
 <SandpackRSC>
 
@@ -485,9 +485,9 @@ export default function AddTodo({ createTodo }) {
 
 </SandpackRSC>
 
-## إجراءات الخادم المضمّنة {/*inline-server-actions*/}
+## الـ Server Actions المضمّنة {/*inline-server-actions*/}
 
-إجراءات خادم معرَّفة تعريفًا مضمّنًا داخل مكوّن خادم مع `'use server'` في جسم الدالة. يلتقط الإجراء حالة على مستوى الوحدة (module) ويُمرَّر كخاصية (prop)، فلا حاجة إلى ملف `actions.js` منفصل.
+الـ Server Actions معرَّفة تعريفًا مضمّنًا (inline) داخل Server Component مع `'use server'` في جسم الدالة (function). يلتقط الـ Server Action حالة (state) على مستوى الـ module ويُمرَّر كـ prop، فلا حاجة إلى ملف `actions.js` منفصل.
 
 <SandpackRSC>
 
@@ -526,7 +526,7 @@ export default function LikeButton({ addLike }) {
 
 </SandpackRSC>
 
-## دوال الخادم {/*server-functions*/}
+## الـ Server Functions {/*server-functions*/}
 
 <SandpackRSC>
 

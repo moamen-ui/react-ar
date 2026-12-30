@@ -4,7 +4,7 @@ title: "<img>"
 
 <Intro>
 
-يتيح لك [المكوّن المدمج في المتصفح `<img>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img) تضمين صورة.
+يتيح لك [الـ component المدمج في المتصفح `<img>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img) تضمين صورة.
 
 ```js
 <img src="photo.jpg" alt="A person walking through a park" />
@@ -20,7 +20,7 @@ title: "<img>"
 
 ### `<img>` {/*img*/}
 
-لعرض صورة، صيّر [المكوّن المدمج في المتصفح `<img>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img).
+لعرض صورة، اعرض [الـ component المدمج في المتصفح `<img>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img).
 
 ```js
 <img src="photo.jpg" alt="A person walking through a park" />
@@ -28,30 +28,30 @@ title: "<img>"
 
 [شاهد المزيد من الأمثلة أدناه.](#usage)
 
-#### الخصائص {/*props*/}
+#### الـ props {/*props*/}
 
-يدعم `<img>` جميع [خصائص العناصر الشائعة.](/reference/react-dom/components/common#common-props)
+يدعم `<img>` جميع [الـ props الشائعة للعناصر (element).](/reference/react-dom/components/common#common-props)
 
-* `alt`: سلسلة نصية. تحدد نصًا بديلًا للصورة. استخدم سلسلة فارغة للصورة الزخرفية البحتة.
+* `alt`: سلسلة نصية (string). تحدد نصًا بديلًا للصورة. استخدم سلسلة فارغة للصورة الزخرفية البحتة.
 * `crossOrigin`: سلسلة نصية. تحدد [سياسة CORS](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/crossorigin) المستخدمة عند جلب الصورة. القيم الممكنة هي `anonymous` و`use-credentials`.
 * `decoding`: سلسلة نصية. تقترح ما إذا كان على المتصفح أن ينتظر فك ترميز الصورة قبل عرض المحتوى الآخر. القيم الممكنة هي `async` و`sync` و`auto` (الافتراضية).
-* `fetchPriority`: سلسلة نصية. تقترح أولوية نسبية لجلب الصورة. القيم الممكنة هي `high` و`low` و`auto` (الافتراضية). أثناء التصيير على الخادم، يمنع `fetchPriority="low"` أيضًا React من [التحميل المسبق التلقائي للصورة.](#controlling-image-preloading-during-server-rendering)
-* `height`: رقم أو سلسلة نصية. تحدد الارتفاع المصيَّر للصورة.
-* `loading`: سلسلة نصية. تحدد ما إذا كان على المتصفح تأجيل تحميل الصورة حتى تقترب من منفذ العرض (viewport). القيم الممكنة هي `eager` (الافتراضية) و`lazy`. ضبط `loading="lazy"` يمنع React من [التحميل المسبق التلقائي للصورة.](#controlling-image-preloading-during-server-rendering)
-* `onError`: دالة [معالج حدث](/reference/react-dom/components/common#event-handler). تُطلق عندما يفشل تحميل الصورة.
-* `onLoad`: دالة [معالج حدث](/reference/react-dom/components/common#event-handler). تُطلق عندما ينتهي تحميل الصورة. تمرير `onLoad` يمنع React من [انتظار الصورة أثناء تحديث انتقال العرض (View Transition) المصيَّر على العميل.](#waiting-for-an-image-during-a-view-transition)
+* `fetchPriority`: سلسلة نصية. تقترح أولوية نسبية لجلب الصورة. القيم الممكنة هي `high` و`low` و`auto` (الافتراضية). أثناء server rendering، يمنع `fetchPriority="low"` أيضًا React من [الـ preload التلقائي للصورة.](#controlling-image-preloading-during-server-rendering)
+* `height`: رقم أو سلسلة نصية. تحدد الارتفاع المعروض للصورة.
+* `loading`: سلسلة نصية. تحدد ما إذا كان على المتصفح تأجيل تحميل الصورة حتى تقترب من منفذ العرض (viewport). القيم الممكنة هي `eager` (الافتراضية) و`lazy`. ضبط `loading="lazy"` يمنع React من [الـ preload التلقائي للصورة.](#controlling-image-preloading-during-server-rendering)
+* `onError`: دالة (function) [معالج الحدث (event handler)](/reference/react-dom/components/common#event-handler). تُطلق عندما يفشل تحميل الصورة.
+* `onLoad`: دالة [معالج الحدث](/reference/react-dom/components/common#event-handler). تُطلق عندما ينتهي تحميل الصورة. تمرير `onLoad` يمنع React من [انتظار الصورة أثناء تحديث View Transition الذي يحدث عبر client rendering.](#waiting-for-an-image-during-a-view-transition)
 * `referrerPolicy`: سلسلة نصية. تحدد [معلومات المُحيل (referrer)](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#referrerpolicy) التي تُرسَل عند جلب الصورة.
 * `sizes`: سلسلة نصية. تحدد أحجام الصورة لتخطيطات الصفحة المختلفة. تُستخدم مع `srcSet`.
 * `src`: سلسلة نصية. تحدد عنوان URL للصورة.
 * `srcSet`: سلسلة نصية. تحدد مصدرًا مرشحًا واحدًا أو أكثر للصورة ليختار المتصفح من بينها.
-* `useMap`: سلسلة نصية. تربط الصورة بـ [خريطة صور من جهة العميل](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/map).
-* `width`: رقم أو سلسلة نصية. تحدد العرض المصيَّر للصورة.
+* `useMap`: سلسلة نصية. تربط الصورة بـ [خريطة صور من جهة العميل (client)](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/map).
+* `width`: رقم أو سلسلة نصية. تحدد العرض المعروض للصورة.
 
 #### محاذير {/*caveats*/}
 
-* لا تمرر سلسلة فارغة إلى `src`. فقد يتسبب ذلك في أن يطلب المتصفح الصفحة الحالية مرة أخرى. يحذّر React أثناء التطوير ويحذف السمة. ولعدم تصيير أي صورة، احذف `<img>` أو مرر `null` إلى `src`.
-* لا يمكن أن يكون لـ `<img>` أبناء (children) ولا أن يستخدم `dangerouslySetInnerHTML`. يرمي React خطأً إذا مررت أيًّا منهما.
-* لا يمنع `fetchPriority="low"` React من انتظار تحميل الصورة أثناء تحديث انتقال العرض (View Transition) المصيَّر على العميل. استخدم `loading="lazy"` أو معالج `onLoad` لتعطيل هذا السلوك.
+* لا تمرر سلسلة فارغة (string) إلى `src`. فقد يتسبب ذلك في أن يطلب المتصفح الصفحة الحالية مرة أخرى. يحذّر React أثناء التطوير ويحذف السمة (attribute). ولعدم عرض أي صورة، احذف `<img>` أو مرر `null` إلى `src`.
+* لا يمكن أن يحتوي `<img>` على children ولا أن يستخدم `dangerouslySetInnerHTML`. يرمي React خطأً إذا مررت أيًّا منهما.
+* لا يمنع `fetchPriority="low"` React من انتظار تحميل الصورة أثناء تحديث View Transition الذي يحدث عبر client rendering. استخدم `loading="lazy"` أو معالج `onLoad` لتعطيل هذا السلوك.
 
 ---
 
@@ -89,9 +89,9 @@ img {
 
 ---
 
-### التحكم في التحميل المسبق للصور أثناء التصيير على الخادم {/*controlling-image-preloading-during-server-rendering*/}
+### التحكم في preload الصور أثناء server rendering {/*controlling-image-preloading-during-server-rendering*/}
 
-أثناء التصيير على الخادم، يولّد React تلقائيًا تلميح تحميل مسبق (preload) لـ `<img>` افتراضيًا. قد يتيح ذلك للمتصفح أن يبدأ جلب الصورة قبل أن يصادف `<img>` في HTML المصيَّر.
+أثناء server rendering، يولّد React تلقائيًا تلميح preload لـ `<img>` افتراضيًا. قد يتيح ذلك للمتصفح أن يبدأ جلب الصورة قبل أن يصادف `<img>` في HTML الناتج.
 
 أضف `loading="lazy"` أو `fetchPriority="low"` إلى الصورة التي لا ينبغي أن تحصل على هذا التلميح:
 
@@ -107,25 +107,25 @@ function ProductPage() {
 }
 ```
 
-في هذا المثال، يولّد React تلميح تحميل مسبق لـ `hero.jpg` فقط. وبحسب واجهة الخادم البرمجية أو إطار العمل، قد يصيّر React ما يعادل هذا العنصر:
+في هذا المثال، يولّد React تلميح preload لـ `hero.jpg` فقط. وبحسب الـ API الخاص بالخادم (server) أو إطار العمل (framework)، قد يعرض React ما يعادل هذا العنصر (element):
 
 ```html
 <link rel="preload" as="image" href="hero.jpg" />
 ```
 
-وقد يوفر React التلميح نفسه بدلًا من ذلك في ترويسة الاستجابة `Link`. أما الصورتان الأخريان فتحتفظان بالخاصيتين `loading` و`fetchPriority` في HTML المصيَّر، لكن React لا يولّد لهما تلميحات تحميل مسبق. تطلب الخاصية `loading="lazy"` من المتصفح تأجيل تحميل الصورة حتى تقترب من منفذ العرض. أما الخاصية `fetchPriority="low"` فتسمح للصورة بالتحميل فورًا، لكنها تخبر المتصفح بجلبها بأولوية أقل.
+وقد يوفر React التلميح نفسه بدلًا من ذلك في ترويسة الاستجابة (response) `Link`. أما الصورتان الأخريان فتحتفظان بالـ props `loading` و`fetchPriority` في HTML الناتج، لكن React لا يولّد لهما تلميحات preload. يطلب الـ prop `loading="lazy"` من المتصفح تأجيل تحميل الصورة حتى تقترب من منفذ العرض. أما الـ prop `fetchPriority="low"` فيسمح للصورة بالتحميل فورًا، لكنه يخبر المتصفح بجلبها بأولوية أقل.
 
-كما لا يحمّل React الصورة مسبقًا تلقائيًا عندما تكون داخل عنصر `<picture>` أو `<noscript>`، أو عندما يكون `src` أو `srcSet` عنوان بيانات (data URL).
+كما لا يعمل React preload للصورة تلقائيًا عندما تكون داخل عنصر `<picture>` أو `<noscript>`، أو عندما يكون `src` أو `srcSet` عنوان بيانات (data URL).
 
-إذا صيّرت صورة عبر إطار عمل أو مكتبة مكوّنات، فراجع وثائقها لمعرفة السلوك الافتراضي. فـ React يقرر ما إذا كان سيولّد تحميلًا مسبقًا تلقائيًا بناءً على خصائص `<img>` الأساسي. فمثلًا، قد يضيف مكوّن الصورة `loading="lazy"` افتراضيًا ويوفر خيارًا منفصلًا للتحميل المسبق الصريح لصور مختارة.
+إذا عرضت صورة عبر إطار عمل أو مكتبة من الـ components، فراجع وثائقها لمعرفة السلوك الافتراضي. فـ React يقرر ما إذا كان سيولّد preload تلقائيًا بناءً على الـ props الخاصة بـ `<img>` الأساسي. فمثلًا، قد يضيف الـ component الخاص بالصور `loading="lazy"` افتراضيًا ويوفر خيارًا منفصلًا لعمل preload صريح لصور مختارة.
 
-لإنشاء تلميح تحميل مسبق صريح، استدعِ [`preload`](/reference/react-dom/preload).
+لإنشاء تلميح preload صريح، استدعِ [`preload`](/reference/react-dom/preload).
 
 ---
 
-### انتظار صورة أثناء انتقال العرض (View Transition) {/*waiting-for-an-image-during-a-view-transition*/}
+### انتظار صورة أثناء View Transition {/*waiting-for-an-image-during-a-view-transition*/}
 
-أثناء تحديث [`<ViewTransition>`](/reference/react/ViewTransition)، ينتظر React حتى 500 مللي ثانية لتحميل الصور المرئية قبل بدء الرسم المتحرك. ويشمل ذلك عناصر `<img>` المصيَّرة حديثًا والصور الموجودة التي يتغير `src` أو `srcSet` لها. ضبط `loading="lazy"` أو إضافة معالج `onLoad` يستثني الصورة من هذا السلوك.
+أثناء تحديث [`<ViewTransition>`](/reference/react/ViewTransition)، ينتظر React حتى 500 مللي ثانية لتحميل الصور المرئية قبل بدء الرسم المتحرك. ويشمل ذلك عناصر `<img>` المعروضة حديثًا والصور الموجودة التي يتغير `src` أو `srcSet` لها. ضبط `loading="lazy"` أو إضافة معالج `onLoad` يستثني الصورة من هذا السلوك.
 
 قارن كيف تظهر الصورة نفسها عندما يكشف حدّ Suspense محتواه داخل `<ViewTransition>` وخارجه:
 
@@ -252,4 +252,4 @@ hr {
 
 </Sandpack>
 
-مع `<ViewTransition>`، يُبقي React الهيكل الأولي (skeleton) ظاهرًا حتى 500 مللي ثانية أثناء تحميل الصورة، فيمكن كشف البطاقة وصورتها في مكانها بالفعل. وبدون `<ViewTransition>`، يتوقف Suspense عن عرض الهيكل الأولي بمجرد أن يُحَل الوعد (Promise). وإذا كانت الصورة لا تزال قيد التحميل، تظهر البطاقة أولًا ثم تظهر الصورة فجأة بعد ذلك.
+مع `<ViewTransition>`، يُبقي React الهيكل الأولي (skeleton) ظاهرًا حتى 500 مللي ثانية أثناء تحميل الصورة، فيمكن كشف البطاقة وصورتها في مكانها بالفعل. وبدون `<ViewTransition>`، يتوقف Suspense عن عرض الهيكل الأولي بمجرد أن يُحَل الـ Promise. وإذا كانت الصورة لا تزال قيد التحميل، تظهر البطاقة أولًا ثم تظهر الصورة فجأة بعد ذلك.

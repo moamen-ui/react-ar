@@ -73,7 +73,7 @@ export function Preview({
     } else {
       const {line, column, message} = lintErrors[0];
       return {
-        title: 'خطأ من أداة الفحص (lint)',
+        title: 'خطأ lint',
         message: `${line}:${column} - ${message}`,
       };
     }

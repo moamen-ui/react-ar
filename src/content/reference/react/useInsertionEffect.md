@@ -10,7 +10,7 @@ title: useInsertionEffect
 
 <Intro>
 
-يتيح `useInsertionEffect` إدراج عناصر في DOM قبل تشغيل أي تأثيرات تخطيط (layout Effects).
+يتيح `useInsertionEffect` إدراج عناصر (element) في الـ DOM قبل تشغيل أي layout Effects.
 
 ```js
 useInsertionEffect(setup, dependencies?)
@@ -26,7 +26,7 @@ useInsertionEffect(setup, dependencies?)
 
 ### `useInsertionEffect(setup, dependencies?)` {/*useinsertioneffect*/}
 
-استدعِ `useInsertionEffect` لإدراج الأنماط قبل تشغيل أي تأثيرات (Effects) قد تحتاج إلى قراءة التخطيط:
+استدعِ `useInsertionEffect` لإدراج الأنماط قبل تشغيل أي Effects قد تحتاج إلى قراءة التخطيط:
 
 ```js
 import { useInsertionEffect } from 'react';
@@ -44,9 +44,9 @@ function useCSS(rule) {
 
 #### المعاملات {/*parameters*/}
 
-* `setup`: الدالة التي تحتوي على منطق التأثير (Effect). يمكن لدالة الإعداد أن تُرجع اختياريًا دالة *تنظيف*. عندما يُضاف مكوّنك إلى DOM، وقبل تشغيل أي تأثيرات تخطيط، يشغّل React دالة الإعداد. وبعد كل إعادة تصيير تتغير فيها التبعيات، يشغّل React أولًا دالة التنظيف (إن وفّرتها) بالقيم القديمة، ثم يشغّل دالة الإعداد بالقيم الجديدة. وعندما يُزال مكوّنك من DOM، يشغّل React دالة التنظيف.
+* `setup`: الدالة (function) التي تحتوي على منطق الـ Effect. يمكن لدالة الإعداد (setup) أن تُرجع اختياريًا دالة *تنظيف* (cleanup). عندما يُضاف الـ component إلى الـ DOM، وقبل تشغيل أي layout Effects، يشغّل React دالة الإعداد. وبعد كل re-render تتغير فيه الـ dependencies، يشغّل React أولًا دالة التنظيف (إن وفّرتها) بالقيم القديمة، ثم يشغّل دالة الإعداد بالقيم الجديدة. وعندما يُزال الـ component من الـ DOM، يشغّل React دالة التنظيف.
 
-* `dependencies` **اختياري**: قائمة بجميع القيم التفاعلية (reactive values) المُشار إليها داخل شيفرة `setup`. تشمل القيم التفاعلية الخصائص (props) والحالة (state) وجميع المتغيرات والدوال المعرّفة مباشرةً داخل جسم مكوّنك. إذا كان المدقق (linter) لديك [مهيّأً لـ React](/learn/editor-setup#linting)، فسيتحقق من أن كل قيمة تفاعلية محددة بشكل صحيح كتبعية. يجب أن يكون عدد عناصر قائمة التبعيات ثابتًا وأن تُكتب مباشرةً بالصيغة `[dep1, dep2, dep3]`. يقارن React كل تبعية بقيمتها السابقة باستخدام خوارزمية المقارنة [`Object.is`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is). وإذا لم تحدد التبعيات إطلاقًا، فسيُعاد تشغيل التأثير بعد كل إعادة تصيير للمكوّن.
+* `dependencies` **اختياري**: قائمة بجميع القيم التفاعلية (reactive) المُشار إليها داخل شيفرة `setup`. تشمل القيم التفاعلية الـ props والحالة (state) وجميع المتغيرات (variable) والدوال المعرّفة مباشرةً داخل جسم الـ component. إذا كان الـ linter لديك [مهيّأً لـ React](/learn/editor-setup#linting)، فسيتحقق من أن كل قيمة تفاعلية محددة بشكل صحيح كـ dependency. يجب أن يكون عدد عناصر قائمة الـ dependencies ثابتًا وأن تُكتب بشكل مضمّن (inline) بالصيغة `[dep1, dep2, dep3]`. يقارن React كل dependency بقيمتها السابقة باستخدام خوارزمية المقارنة [`Object.is`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is). وإذا لم تحدد الـ dependencies إطلاقًا، فسيُعاد تشغيل الـ Effect بعد كل re-render للـ component.
 
 #### القيمة المُرجعة {/*returns*/}
 
@@ -54,18 +54,18 @@ function useCSS(rule) {
 
 #### محاذير {/*caveats*/}
 
-* تعمل التأثيرات (Effects) على العميل فقط. ولا تعمل أثناء التصيير على الخادم.
-* لا يمكنك تحديث الحالة من داخل `useInsertionEffect`.
-* عند تشغيل `useInsertionEffect`، لا تكون المراجع (refs) قد رُبطت بعد.
-* قد يعمل `useInsertionEffect` قبل تحديث DOM أو بعده. يجب ألا تعتمد على كون DOM محدَّثًا في وقت معيّن.
-* بخلاف أنواع التأثيرات الأخرى، التي تشغّل دالة التنظيف لكل تأثير ثم دالة الإعداد لكل تأثير، يشغّل `useInsertionEffect` دالتي التنظيف والإعداد معًا، مكوّنًا واحدًا في كل مرة. ينتج عن ذلك "تداخل" بين دوال التنظيف ودوال الإعداد.
+* تعمل الـ Effects على العميل (client) فقط. ولا تعمل أثناء الـ server rendering.
+* لا يمكنك تحديث الحالة (state) من داخل `useInsertionEffect`.
+* عند تشغيل `useInsertionEffect`، لا تكون الـ refs قد رُبطت بعد.
+* قد يعمل `useInsertionEffect` قبل تحديث الـ DOM أو بعده. يجب ألا تعتمد على كون الـ DOM محدَّثًا في وقت معيّن.
+* بخلاف أنواع الـ Effects الأخرى، التي تشغّل دالة التنظيف (cleanup) لكل Effect ثم دالة الإعداد (setup) لكل Effect، يشغّل `useInsertionEffect` دالتي التنظيف والإعداد معًا، component واحدًا في كل مرة. ينتج عن ذلك "تداخل" بين دوال التنظيف ودوال الإعداد.
 ---
 
 ## الاستخدام {/*usage*/}
 
 ### حقن الأنماط الديناميكية من مكتبات CSS-in-JS {/*injecting-dynamic-styles-from-css-in-js-libraries*/}
 
-تقليديًا، تُنسَّق مكوّنات React باستخدام CSS العادي.
+تقليديًا، تُنسَّق الـ components في React باستخدام CSS العادي.
 
 ```js
 // In your JS file:
@@ -77,18 +77,18 @@ function useCSS(rule) {
 
 يفضّل بعض الفرق كتابة الأنماط مباشرةً في شيفرة JavaScript بدلًا من كتابة ملفات CSS. يتطلب ذلك عادةً استخدام مكتبة أو أداة CSS-in-JS. وهناك ثلاث طرق شائعة لـ CSS-in-JS:
 
-1. الاستخراج الثابت إلى ملفات CSS بواسطة مصرِّف
-2. الأنماط المضمّنة، مثل `<div style={{ opacity: 1 }}>`
-3. حقن وسوم `<style>` وقت التشغيل
+1. الاستخراج الثابت إلى ملفات CSS بواسطة مصرّف (compiler)
+2. الأنماط المضمّنة (inline)، مثل `<div style={{ opacity: 1 }}>`
+3. حقن وسوم `<style>` وقت التشغيل (runtime)
 
 إذا كنت تستخدم CSS-in-JS، فننصحك بالجمع بين الطريقتين الأوليين (ملفات CSS للأنماط الثابتة، والأنماط المضمّنة للأنماط الديناميكية). **لا ننصح بحقن وسوم `<style>` وقت التشغيل لسببين:**
 
 1. يجبر الحقن وقت التشغيل المتصفح على إعادة حساب الأنماط بوتيرة أكبر بكثير.
-2. قد يكون الحقن وقت التشغيل بطيئًا جدًا إذا حدث في توقيت خاطئ من دورة حياة React.
+2. قد يكون الحقن وقت التشغيل بطيئًا جدًا إذا حدث في توقيت خاطئ من دورة حياة (lifecycle) React.
 
 المشكلة الأولى لا يمكن حلها، لكن `useInsertionEffect` يساعدك على حل المشكلة الثانية.
 
-استدعِ `useInsertionEffect` لإدراج الأنماط قبل تشغيل أي تأثيرات تخطيط:
+استدعِ `useInsertionEffect` لإدراج الأنماط قبل تشغيل أي layout Effects:
 
 ```js {4-11}
 // Inside your CSS-in-JS library
@@ -111,7 +111,7 @@ function Button() {
 }
 ```
 
-وكما هو الحال مع `useEffect`، لا يعمل `useInsertionEffect` على الخادم. وإذا احتجت إلى جمع قواعد CSS التي استُخدمت على الخادم، فيمكنك فعل ذلك أثناء التصيير:
+وكما هو الحال مع `useEffect`، لا يعمل `useInsertionEffect` على الخادم (server). وإذا احتجت إلى جمع قواعد CSS التي استُخدمت على الخادم، فيمكنك فعل ذلك أثناء الـ render:
 
 ```js {1,4-6}
 let collectedRulesSet = new Set();
@@ -131,10 +131,10 @@ function useCSS(rule) {
 
 <DeepDive>
 
-#### كيف يكون هذا أفضل من حقن الأنماط أثناء التصيير أو في useLayoutEffect؟ {/*how-is-this-better-than-injecting-styles-during-rendering-or-uselayouteffect*/}
+#### كيف يكون هذا أفضل من حقن الأنماط أثناء الـ render أو في useLayoutEffect؟ {/*how-is-this-better-than-injecting-styles-during-rendering-or-uselayouteffect*/}
 
-إذا أدرجت الأنماط أثناء التصيير وكان React يعالج [تحديثًا غير حاجب،](/reference/react/useTransition#perform-non-blocking-updates-with-actions) فسيعيد المتصفح حساب الأنماط في كل إطار أثناء تصيير شجرة المكوّنات، وقد يكون ذلك **بطيئًا للغاية.**
+إذا أدرجت الأنماط أثناء الـ render وكان React يعالج [تحديثًا غير حاجب،](/reference/react/useTransition#perform-non-blocking-updates-with-actions) فسيعيد المتصفح حساب الأنماط في كل إطار أثناء عمل render لشجرة (tree) الـ components، وقد يكون ذلك **بطيئًا للغاية.**
 
-`useInsertionEffect` أفضل من إدراج الأنماط أثناء [`useLayoutEffect`](/reference/react/useLayoutEffect) أو [`useEffect`](/reference/react/useEffect) لأنه يضمن أنه عند تشغيل التأثيرات الأخرى في مكوّناتك تكون وسوم `<style>` قد أُدرجت بالفعل. وإلا فستكون حسابات التخطيط في التأثيرات العادية خاطئة بسبب الأنماط القديمة.
+`useInsertionEffect` أفضل من إدراج الأنماط أثناء [`useLayoutEffect`](/reference/react/useLayoutEffect) أو [`useEffect`](/reference/react/useEffect) لأنه يضمن أنه عند تشغيل الـ Effects الأخرى في الـ components تكون وسوم `<style>` قد أُدرجت بالفعل. وإلا فستكون حسابات التخطيط في الـ Effects العادية خاطئة بسبب الأنماط القديمة.
 
 </DeepDive>

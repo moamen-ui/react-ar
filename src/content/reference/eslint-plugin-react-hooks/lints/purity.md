@@ -4,17 +4,17 @@ title: purity
 
 <Intro>
 
-يتحقق من أن [المكوّنات والخطّافات (Hooks) نقية](/reference/rules/components-and-hooks-must-be-pure) عبر التأكد من أنها لا تستدعي دوالَّ معروفة بأنها غير نقية.
+يتحقق من أن [الـ components والـ hooks نقية (pure)](/reference/rules/components-and-hooks-must-be-pure) عبر التأكد من أنها لا تستدعي دوالَّ (function) معروفة بأنها غير نقية (impure).
 
 </Intro>
 
 ## تفاصيل القاعدة {/*rule-details*/}
 
-يجب أن تكون مكوّنات React دوالَّ نقية؛ أي إنها إذا أُعطيت الخصائص (props) نفسها فعليها أن تُرجع JSX نفسه دائمًا. وعندما تستخدم المكوّنات دوالَّ مثل `Math.random()` أو `Date.now()` أثناء التصيير، فإنها تنتج مخرجات مختلفة في كل مرة، وهذا يخالف افتراضات React ويسبب أخطاء مثل عدم تطابق الترطيب (hydration)، وخطأ حفظ النتائج (memoization)، وسلوكًا لا يمكن التنبؤ به.
+يجب أن تكون الـ components في React دوالَّ نقية (pure function)؛ أي إنها إذا أُعطيت الـ props نفسها فعليها أن تُرجع JSX نفسه دائمًا. وعندما تستخدم الـ components دوالَّ مثل `Math.random()` أو `Date.now()` أثناء الـ render، فإنها تنتج مخرجات مختلفة في كل مرة، وهذا يخالف افتراضات React ويسبب أخطاء مثل عدم تطابق الـ hydration، وخطأ الـ memoization، وسلوكًا لا يمكن التنبؤ به.
 
 ## المخالفات الشائعة {/*common-violations*/}
 
-عمومًا، أي واجهة برمجية تُرجع قيمة مختلفة للمدخلات نفسها تخالف هذه القاعدة. ومن الأمثلة المعتادة:
+عمومًا، أي API يُرجع قيمة مختلفة للمدخلات نفسها يخالف هذه القاعدة. ومن الأمثلة المعتادة:
 
 - `Math.random()`
 - `Date.now()` / `new Date()`
@@ -55,7 +55,7 @@ function Component() {
 
 ### أحتاج إلى عرض الوقت الحالي {/*current-time*/}
 
-استدعاء `Date.now()` أثناء التصيير يجعل مكوّنك غير نقي:
+استدعاء `Date.now()` أثناء الـ render يجعل الـ component غير نقي (impure):
 
 ```js {expectedErrors: {'react-compiler': [3]}}
 // ❌ Wrong: Time changes every render
@@ -64,7 +64,7 @@ function Clock() {
 }
 ```
 
-بدلًا من ذلك، [انقل الدالة غير النقية خارج التصيير](/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent):
+بدلًا من ذلك، [انقل الدالة (function) غير النقية خارج الـ render](/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent):
 
 ```js
 function Clock() {

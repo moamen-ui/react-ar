@@ -4,7 +4,7 @@ title: resume
 
 <Intro>
 
-تبثّ `resume` شجرة React مُصيَّرة مسبقًا إلى [تدفق ويب قابل للقراءة (Readable Web Stream).](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream)
+تعمل `resume` stream لشجرة (tree) React سبق عمل prerender لها إلى [Readable Web Stream.](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream)
 
 ```js
 const stream = await resume(reactNode, postponedState, options?)
@@ -16,7 +16,7 @@ const stream = await resume(reactNode, postponedState, options?)
 
 <Note>
 
-تعتمد هذه الواجهة البرمجية (API) على [تدفقات الويب (Web Streams).](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API) أما في Node.js فاستخدم [`resumeToPipeableStream`](/reference/react-dom/server/resumeToPipeableStream) بدلًا منها.
+يعتمد هذا الـ API على [Web Streams.](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API) أما في Node.js فاستخدم [`resumeToPipeableStream`](/reference/react-dom/server/resumeToPipeableStream) بدلًا منها.
 
 </Note>
 
@@ -26,7 +26,7 @@ const stream = await resume(reactNode, postponedState, options?)
 
 ### `resume(node, postponedState, options?)` {/*resume*/}
 
-استدعِ `resume` لاستئناف تصيير شجرة React مُصيَّرة مسبقًا على هيئة HTML إلى [تدفق ويب قابل للقراءة (Readable Web Stream).](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream)
+استدعِ `resume` لاستئناف عمل render لشجرة (tree) React سبق عمل prerender لها على هيئة HTML إلى [Readable Web Stream.](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream)
 
 ```js
 import { resume } from 'react-dom/server';
@@ -43,36 +43,36 @@ async function handler(request, writable) {
 
 #### المعاملات {/*parameters*/}
 
-* `reactNode`: عقدة React التي استدعيت بها `prerender`. على سبيل المثال، عنصر JSX مثل `<App />`. ويُتوقع أن تمثّل المستند كاملًا، لذا ينبغي أن يصيّر المكوّن `App` الوسم `<html>`.
-* `postponedState`: كائن `postpone` المبهم الذي أرجعته [إحدى واجهات prerender](/reference/react-dom/static)، محمّلًا من المكان الذي خزّنته فيه (مثل redis أو ملف أو S3).
-* **اختياري** `options`: كائن يحوي خيارات البثّ.
-  * **اختياري** `nonce`: سلسلة [`nonce`](http://developer.mozilla.org/en-US/docs/Web/HTML/Element/script#nonce) للسماح بالسكربتات وفق [`script-src` في Content-Security-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/script-src).
-  * **اختياري** `signal`: [إشارة إلغاء (abort signal)](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal) تتيح لك [إلغاء التصيير على الخادم](#aborting-server-rendering) وتصيير الباقي على العميل.
-  * **اختياري** `onBrowserBailout`: دالة استدعاء يستدعيها React عندما يتعافى من [`browser()`](/reference/react-dom/browser) بترك محتوى Suspense البديل (fallback) ليستبدله المتصفح. تستقبل كائن `Error` يصف التصيير الخاص بالمتصفح فقط، وكائن `errorInfo` يحوي `componentStack`. وإذا مُرّر سبب إلى `browser` فهو متاح في `error.cause`. افتراضيًا لا يفعل React شيئًا. [تعرّف على كيفية الإبلاغ عن التصيير الخاص بالمتصفح فقط.](/reference/react-dom/browser#reporting-browser-only-rendering-on-the-server)
-  * **اختياري** `onError`: دالة استدعاء تُنفَّذ كلما حدث خطأ في الخادم، سواء كان [قابلًا للاسترداد](/reference/react-dom/server/renderToReadableStream#recovering-from-errors-outside-the-shell) أم [غير قابل له.](/reference/react-dom/server/renderToReadableStream#recovering-from-errors-inside-the-shell) افتراضيًا تستدعي `console.error` فقط. وإذا استبدلتها من أجل [تسجيل تقارير الأعطال،](/reference/react-dom/server/renderToReadableStream#logging-crashes-on-the-server) فتأكد من أنك ما زلت تستدعي `console.error`.
+* `reactNode`: عقدة (node) React التي استدعيت بها `prerender`. على سبيل المثال، عنصر (element) JSX مثل `<App />`. ويُتوقع أن تمثّل المستند كاملًا، لذا ينبغي أن يعرض الـ component `App` الوسم `<html>`.
+* `postponedState`: كائن (object) `postpone` المبهم الذي أرجعته [إحدى الـ APIs الخاصة بالـ prerender](/reference/react-dom/static)، محمّلًا من المكان الذي خزّنته فيه (مثل redis أو ملف أو S3).
+* **اختياري** `options`: كائن يحوي خيارات الـ streaming.
+  * **اختياري** `nonce`: سلسلة نصية (string) [`nonce`](http://developer.mozilla.org/en-US/docs/Web/HTML/Element/script#nonce) للسماح بالسكربتات وفق [`script-src` في Content-Security-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/script-src).
+  * **اختياري** `signal`: [إشارة إلغاء (abort signal)](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal) تتيح لك [إلغاء الـ server rendering](#aborting-server-rendering) وعمل render للباقي على العميل (client).
+  * **اختياري** `onBrowserBailout`: callback يستدعيه React عندما يتعافى من [`browser()`](/reference/react-dom/browser) بترك الـ fallback الخاص بـ Suspense ليستبدله المتصفح. يستقبل كائن `Error` يصف الـ render الخاص بالمتصفح فقط، وكائن `errorInfo` يحوي `componentStack`. وإذا مُرّر سبب إلى `browser` فهو متاح في `error.cause`. افتراضيًا لا يفعل React شيئًا. [تعرّف على كيفية الإبلاغ عن الـ render الخاص بالمتصفح فقط.](/reference/react-dom/browser#reporting-browser-only-rendering-on-the-server)
+  * **اختياري** `onError`: callback يُنفَّذ كلما حدث خطأ في الخادم (server)، سواء كان [قابلًا للاسترداد](/reference/react-dom/server/renderToReadableStream#recovering-from-errors-outside-the-shell) أم [غير قابل له.](/reference/react-dom/server/renderToReadableStream#recovering-from-errors-inside-the-shell) افتراضيًا يستدعي `console.error` فقط. وإذا استبدلته من أجل [تسجيل تقارير الأعطال،](/reference/react-dom/server/renderToReadableStream#logging-crashes-on-the-server) فتأكد من أنك ما زلت تستدعي `console.error`.
 
 
 #### القيمة المُرجعة {/*returns*/}
 
-تُرجع `resume` وعدًا (Promise):
+تُرجع `resume` Promise:
 
-- إذا أنتجت `resume` [الهيكل (shell)](/reference/react-dom/server/renderToReadableStream#specifying-what-goes-into-the-shell) بنجاح، فسيُحَلّ الوعد بـ [تدفق ويب قابل للقراءة (Readable Web Stream)](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream) يمكن تمريره إلى [تدفق ويب قابل للكتابة (Writable Web Stream).](https://developer.mozilla.org/en-US/docs/Web/API/WritableStream)
-- وإذا حدث خطأ في الهيكل، فسيُرفض الوعد مع ذلك الخطأ.
+- إذا أنتجت `resume` [الـ shell](/reference/react-dom/server/renderToReadableStream#specifying-what-goes-into-the-shell) بنجاح، فسيُحَلّ الـ Promise بـ [Readable Web Stream](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream) يمكن تمريره إلى [Writable Web Stream.](https://developer.mozilla.org/en-US/docs/Web/API/WritableStream)
+- وإذا حدث خطأ في الـ shell، فسيُرفض الـ Promise مع ذلك الخطأ.
 
-يملك التدفق المُرجَع خاصية إضافية:
+يملك الـ stream المُرجَع خاصية (property) إضافية:
 
-* `allReady`: وعد يُحَلّ عند اكتمال كل التصيير. يمكنك استخدام `await stream.allReady` قبل إرجاع الاستجابة [لزواحف محركات البحث والتوليد الثابت.](/reference/react-dom/server/renderToReadableStream#waiting-for-all-content-to-load-for-crawlers-and-static-generation) وإذا فعلت ذلك فلن تحصل على تحميل تدريجي، وسيحتوي التدفق على HTML النهائي.
+* `allReady`: Promise يُحَلّ عند اكتمال كل الـ render. يمكنك استخدام `await stream.allReady` قبل إرجاع الاستجابة (response) [لزواحف محركات البحث والتوليد الثابت.](/reference/react-dom/server/renderToReadableStream#waiting-for-all-content-to-load-for-crawlers-and-static-generation) وإذا فعلت ذلك فلن تحصل على تحميل تدريجي، وسيحتوي الـ stream على HTML النهائي.
 
 #### محاذير {/*caveats*/}
 
-- لا تقبل `resume` الخيارات `bootstrapScripts` أو `bootstrapScriptContent` أو `bootstrapModules`. بل عليك تمرير هذه الخيارات إلى استدعاء `prerender` الذي يولّد `postponedState`. ويمكنك أيضًا حقن محتوى التمهيد (bootstrap) يدويًا في التدفق القابل للكتابة.
+- لا تقبل `resume` الخيارات `bootstrapScripts` أو `bootstrapScriptContent` أو `bootstrapModules`. بل عليك تمرير هذه الخيارات إلى استدعاء `prerender` الذي يولّد `postponedState`. ويمكنك أيضًا حقن محتوى التمهيد (bootstrap) يدويًا في الـ stream القابل للكتابة.
 - لا تقبل `resume` الخيار `identifierPrefix` لأن البادئة يجب أن تكون نفسها في `prerender` و`resume` كليهما.
 - بما أن `nonce` لا يمكن تمريره إلى prerender، فينبغي ألا تمرره إلى `resume` إلا إذا كنت لا تمرر سكربتات إلى prerender.
-- تعيد `resume` التصيير من الجذر حتى تجد مكوّنًا لم يُصيَّر مسبقًا بالكامل. ولا يُتخطّى كليًا إلا المكوّنات التي صُيِّرت مسبقًا بالكامل (أي التي انتهى التصيير المسبق لها ولأبنائها).
+- تعيد `resume` عمل render من الـ root حتى تجد component لم يكتمل عمل prerender له. ولا تُتخطّى كليًا إلا الـ components التي اكتمل عمل prerender لها بالكامل، أي التي انتهى الـ prerender لها ولأبنائها (child).
 
 ## الاستخدام {/*usage*/}
 
-### استئناف تصيير مسبق {/*resuming-a-prerender*/}
+### استئناف prerender {/*resuming-a-prerender*/}
 
 <Sandpack>
 

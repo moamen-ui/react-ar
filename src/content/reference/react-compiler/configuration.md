@@ -31,9 +31,9 @@ module.exports = {
 
 ## التحكم في التصريف {/*compilation-control*/}
 
-تتحكم هذه الخيارات في *ما* يحسّنه المصرِّف (compiler) وفي *كيفية* اختياره للمكوّنات والخطّافات (Hooks) التي سيصرّفها.
+تتحكم هذه الخيارات في *ما* يحسّنه المصرّف (compiler) وفي *كيفية* اختياره للـ components والـ hooks التي سيصرّفها.
 
-* يتحكم [`compilationMode`](/reference/react-compiler/compilationMode) في استراتيجية اختيار الدوال المراد تصريفها (مثل: جميع الدوال، أو الدوال الموسومة فقط، أو الاكتشاف الذكي).
+* يتحكم [`compilationMode`](/reference/react-compiler/compilationMode) في استراتيجية اختيار الدوال (function) المراد تصريفها (مثل: جميع الدوال، أو الدوال الموسومة فقط، أو الاكتشاف الذكي).
 
 ```js
 {
@@ -45,7 +45,7 @@ module.exports = {
 
 ## توافق الإصدارات {/*version-compatibility*/}
 
-يضمن إعداد إصدار React أن يولّد المصرِّف شيفرة متوافقة مع إصدار React الذي تستخدمه.
+يضمن إعداد إصدار React أن يولّد المصرّف (compiler) شيفرة متوافقة مع إصدار React الذي تستخدمه.
 
 يحدد [`target`](/reference/react-compiler/target) إصدار React الذي تستخدمه (17 أو 18 أو 19).
 
@@ -60,9 +60,9 @@ module.exports = {
 
 ## معالجة الأخطاء {/*error-handling*/}
 
-تتحكم هذه الخيارات في كيفية استجابة المصرِّف للشيفرة التي لا تتبع [قواعد React](/reference/rules).
+تتحكم هذه الخيارات في كيفية استجابة المصرّف (compiler) للشيفرة التي لا تتبع [قواعد React](/reference/rules).
 
-يحدد [`panicThreshold`](/reference/react-compiler/panicThreshold) ما إذا كان البناء سيفشل أم ستُتجاوز المكوّنات التي بها مشكلات.
+يحدد [`panicThreshold`](/reference/react-compiler/panicThreshold) ما إذا كان البناء سيفشل أم ستُتجاوز الـ components التي بها مشكلات.
 
 ```js
 // Recommended for production
@@ -75,9 +75,9 @@ module.exports = {
 
 ## تصحيح الأخطاء {/*debugging*/}
 
-تساعدك خيارات التسجيل والتحليل على فهم ما يفعله المصرِّف.
+تساعدك خيارات التسجيل والتحليل على فهم ما يفعله المصرّف (compiler).
 
-يوفّر [`logger`](/reference/react-compiler/logger) تسجيلًا مخصصًا لأحداث التصريف.
+يوفّر [`logger`](/reference/react-compiler/logger) تسجيلًا مخصصًا لأحداث (event) التصريف.
 
 ```js
 {
@@ -93,11 +93,11 @@ module.exports = {
 
 ---
 
-## أعلام الميزات {/*feature-flags*/}
+## الـ feature flags {/*feature-flags*/}
 
 يتيح لك التصريف الشرطي التحكم في الوقت الذي تُستخدم فيه الشيفرة المحسَّنة.
 
-يفعّل [`gating`](/reference/react-compiler/gating) أعلام الميزات (feature flags) وقت التشغيل لاختبارات A/B أو الإطلاق التدريجي.
+يفعّل [`gating`](/reference/react-compiler/gating) الـ feature flags في وقت التشغيل (runtime) لاختبارات A/B أو الإطلاق التدريجي.
 
 ```js
 {
@@ -114,7 +114,7 @@ module.exports = {
 
 ### الإعداد الافتراضي {/*default-configuration*/}
 
-في معظم تطبيقات React 19، يعمل المصرِّف دون أي إعداد:
+في معظم تطبيقات React 19، يعمل المصرّف (compiler) دون أي إعداد:
 
 ```js
 // babel.config.js
@@ -127,7 +127,7 @@ module.exports = {
 
 ### مشاريع React 17/18 {/*react-17-18*/}
 
-تحتاج إصدارات React الأقدم إلى حزمة وقت التشغيل وإعداد target:
+تحتاج إصدارات React الأقدم إلى الـ package الخاص بوقت التشغيل (runtime) وإعداد target:
 
 ```bash
 npm install react-compiler-runtime@latest

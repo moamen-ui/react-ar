@@ -4,13 +4,13 @@ title: preserve-manual-memoization
 
 <Intro>
 
-تتحقق من أن المصرِّف يحافظ على حفظ النتائج اليدوي (memoization) الموجود. لن يصرّف React Compiler المكوّنات والخطّافات إلا إذا كان استنتاجه [يطابق حفظ النتائج اليدوي الموجود أو يتفوق عليه](/learn/react-compiler/introduction#what-should-i-do-about-usememo-usecallback-and-reactmemo).
+تتحقق من أن المصرّف (compiler) يحافظ على الـ memoization اليدوي الموجود. لن يصرّف React Compiler الـ components والـ hooks إلا إذا كان استنتاجه [يطابق الـ memoization اليدوي الموجود أو يتفوق عليه](/learn/react-compiler/introduction#what-should-i-do-about-usememo-usecallback-and-reactmemo).
 
 </Intro>
 
 ## تفاصيل القاعدة {/*rule-details*/}
 
-يحافظ React Compiler على استدعاءات `useMemo` و`useCallback` و`React.memo` الموجودة في شيفرتك. فإذا حفظتَ نتيجة شيء ما يدويًا، يفترض المصرِّف أن لديك سببًا وجيهًا، ولن يزيل ذلك. لكن التبعيات الناقصة تمنع المصرِّف من فهم تدفق البيانات في شيفرتك وتطبيق مزيد من التحسينات.
+يحافظ React Compiler على استدعاءات `useMemo` و`useCallback` و`React.memo` الموجودة في شيفرتك. فإذا عملتَ memoize لشيء ما يدويًا، يفترض المصرّف (compiler) أن لديك سببًا وجيهًا، ولن يزيله. لكن الـ dependencies الناقصة تمنع المصرّف من فهم تدفق البيانات في شيفرتك وتطبيق مزيد من التحسينات.
 
 ### غير صالح {/*invalid*/}
 
@@ -62,9 +62,9 @@ function Component({ data, filter }) {
 
 ## استكشاف الأخطاء وإصلاحها {/*troubleshooting*/}
 
-### هل يجب أن أزيل حفظ النتائج اليدوي؟ {/*remove-manual-memoization*/}
+### هل يجب أن أزيل الـ memoization اليدوي؟ {/*remove-manual-memoization*/}
 
-قد تتساءل عمّا إذا كان React Compiler يجعل حفظ النتائج اليدوي غير ضروري:
+قد تتساءل عمّا إذا كان React Compiler يجعل الـ memoization اليدوي غير ضروري:
 
 ```js
 // Do I still need this?

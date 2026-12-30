@@ -12,7 +12,7 @@
 import * as React from 'react';
 import Head from 'next/head';
 import {withRouter, Router} from 'next/router';
-import {asset, cleanPath, siteUrl} from 'utils/paths';
+import {asset, cleanPath, isOwnPage, siteUrl} from 'utils/paths';
 
 export interface SeoProps {
   title: string;
@@ -42,7 +42,7 @@ export const Seo = withRouter(
     // Twitter's meta parser is not very good.
     const twitterTitle = pageTitle.replace(/[<>]/g, '');
     let description = isHomePage
-      ? 'React هي مكتبة واجهات المستخدم للويب والتطبيقات الأصلية. ابنِ واجهات المستخدم من قطع مستقلة تُسمّى مكوّنات، مكتوبة بلغة JavaScript. صُمِّم React ليتيح لك أن تجمع بسلاسة مكوّنات كتبها أشخاص وفرق ومؤسسات مستقلة. ترجمة عربية غير رسمية.'
+      ? 'React هي مكتبة واجهات المستخدم للويب والتطبيقات الأصلية. ابنِ واجهات المستخدم من قطع مستقلة تُسمّى components، مكتوبة بلغة JavaScript. صُمِّم React ليتيح لك أن تجمع بسلاسة الـ components التي كتبها أشخاص وفرق ومؤسسات مستقلة. ترجمة عربية غير رسمية.'
       : 'مكتبة واجهات المستخدم للويب والتطبيقات الأصلية (ترجمة عربية غير رسمية)';
     return (
       <Head>
@@ -54,8 +54,12 @@ export const Seo = withRouter(
         )}
         <link rel="canonical" href={canonicalUrl} />
         <link rel="alternate" href={canonicalUrl} hrefLang="ar" />
-        <link rel="alternate" href={originalUrl} hrefLang="en" />
-        <link rel="alternate" href={originalUrl} hrefLang="x-default" />
+        {!isOwnPage(path) && (
+          <link rel="alternate" href={originalUrl} hrefLang="en" />
+        )}
+        {!isOwnPage(path) && (
+          <link rel="alternate" href={originalUrl} hrefLang="x-default" />
+        )}
         <meta property="og:type" key="og:type" content="website" />
         <meta property="og:url" key="og:url" content={canonicalUrl} />
         {title != null && (

@@ -24,3 +24,8 @@ export function cleanPath(asPath: string): string {
   const path = asPath.split(/[\?\#]/)[0];
   return path.length > 1 ? path.replace(/\/+$/, '') : path;
 }
+
+/** Pages of this site that react.dev does not have: no link to an English original. */
+export function isOwnPage(path: string): boolean {
+  return path === '/learn/glossary';
+}

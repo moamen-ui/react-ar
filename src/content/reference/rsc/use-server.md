@@ -1,18 +1,18 @@
 ---
 title: "'use server'"
-titleForTitleTag: "توجيه 'use server'"
+titleForTitleTag: "الـ directive 'use server'"
 ---
 
 <RSC>
 
-يُستخدم `'use server'` مع [مكوّنات خادم React (React Server Components)](/reference/rsc/server-components).
+يُستخدم `'use server'` مع [React Server Components](/reference/rsc/server-components).
 
 </RSC>
 
 
 <Intro>
 
-يُعلِّم `'use server'` الدوال التي تعمل على جهة الخادم ويمكن استدعاؤها من شيفرة جهة العميل.
+يُعلِّم `'use server'` الدوال (function) التي تعمل على جهة الخادم (server) ويمكن استدعاؤها من شيفرة جهة العميل (client).
 
 </Intro>
 
@@ -24,7 +24,7 @@ titleForTitleTag: "توجيه 'use server'"
 
 ### `'use server'` {/*use-server*/}
 
-أضف `'use server'` في أعلى متن دالة غير متزامنة (async) لتعليمها على أنها قابلة للاستدعاء من العميل. نسمي هذه الدوال [_دوال الخادم (Server Functions)_](/reference/rsc/server-functions).
+أضف `'use server'` في أعلى متن دالة (function) غير متزامنة (async) لتعليمها على أنها قابلة للاستدعاء من العميل (client). نسمي هذه الدوال [_Server Functions_](/reference/rsc/server-functions).
 
 ```js {2}
 async function addToCart(data) {
@@ -33,38 +33,38 @@ async function addToCart(data) {
 }
 ```
 
-عند استدعاء دالة خادم في العميل، يُرسَل طلب شبكة إلى الخادم يتضمن نسخة مُسلسَلة من أي وسائط مُمرَّرة. وإذا أرجعت دالة الخادم قيمة، فستُسلسَل هذه القيمة وتُرجَع إلى العميل.
+عند استدعاء Server Function في العميل، يُرسَل طلب شبكة (request) إلى الخادم (server) يتضمن نسخة serialized من أي وسائط (argument) مُمرَّرة. وإذا أرجعت الـ Server Function قيمة، فستخضع هذه القيمة لـ serialization وتُرجَع إلى العميل.
 
-بدلًا من تعليم كل دالة على حدة بـ `'use server'`، يمكنك إضافة التوجيه (directive) في أعلى الملف لتعليم جميع الصادرات (exports) في ذلك الملف على أنها دوال خادم يمكن استخدامها في أي مكان، بما في ذلك استيرادها في شيفرة العميل.
+بدلًا من تعليم كل دالة على حدة بـ `'use server'`، يمكنك إضافة الـ directive في أعلى الملف لتعليم جميع الصادرات (exports) في ذلك الملف على أنها Server Functions يمكن استخدامها في أي مكان، بما في ذلك استيرادها في شيفرة العميل.
 
 #### محاذير {/*caveats*/}
-* يجب أن يكون `'use server'` في بداية الدالة أو الوحدة تمامًا، فوق أي شيفرة أخرى بما فيها عبارات الاستيراد (يُسمح بالتعليقات فوق التوجيهات). ويجب كتابته بعلامات اقتباس مفردة أو مزدوجة، لا بعلامات الاقتباس المائلة (backticks).
-* لا يمكن استخدام `'use server'` إلا في الملفات التي تعمل على جهة الخادم. ويمكن تمرير دوال الخادم الناتجة إلى مكوّنات العميل عبر الخصائص (props). راجع [الأنواع المدعومة للتسلسل](#serializable-parameters-and-return-values).
-* لاستيراد دوال خادم من [شيفرة العميل](/reference/rsc/use-client)، يجب استخدام التوجيه على مستوى الوحدة.
+* يجب أن يكون `'use server'` في بداية الدالة (function) أو الـ module تمامًا، فوق أي شيفرة أخرى بما فيها عبارات الاستيراد (يُسمح بالتعليقات فوق الـ directives). ويجب كتابته بعلامات اقتباس مفردة أو مزدوجة، لا بعلامات الاقتباس المائلة (backticks).
+* لا يمكن استخدام `'use server'` إلا في الملفات التي تعمل على جهة الخادم (server). ويمكن تمرير Server Functions الناتجة إلى Client Components عبر الـ props. راجع [الأنواع المدعومة للـ serialization](#serializable-parameters-and-return-values).
+* لاستيراد Server Function من [شيفرة العميل (client)](/reference/rsc/use-client)، يجب استخدام الـ directive على مستوى الـ module.
 * ولأن استدعاءات الشبكة التي تجري في الخلفية غير متزامنة دائمًا، لا يمكن استخدام `'use server'` إلا مع الدوال غير المتزامنة (async).
-* تعامل دائمًا مع وسائط دوال الخادم على أنها مدخلات غير موثوقة، وتحقق من الصلاحيات قبل أي تعديل. راجع [اعتبارات الأمان](#security).
-* ينبغي استدعاء دوال الخادم داخل [انتقال (Transition)](/reference/react/useTransition). أما دوال الخادم المُمرَّرة إلى [`<form action>`](/reference/react-dom/components/form#props) أو [`formAction`](/reference/react-dom/components/input#props) فتُستدعى تلقائيًا داخل انتقال.
-* صُممت دوال الخادم للتعديلات التي تحدّث الحالة على جهة الخادم، ولا يُنصح بها لجلب البيانات. وبناءً على ذلك، تعالج أطر العمل التي تنفّذ دوال الخادم عادةً إجراءً واحدًا في كل مرة، وليست لديها طريقة لحفظ القيمة المُرجعة في ذاكرة التخزين المؤقت.
+* تعامل دائمًا مع وسائط (argument) Server Functions على أنها مدخلات غير موثوقة، وتحقق من الصلاحيات قبل أي تعديل. راجع [اعتبارات الأمان](#security).
+* ينبغي استدعاء Server Functions داخل [Transition](/reference/react/useTransition). أما Server Functions المُمرَّرة إلى [`<form action>`](/reference/react-dom/components/form#props) أو [`formAction`](/reference/react-dom/components/input#props) فتُستدعى تلقائيًا داخل Transition.
+* صُممت Server Functions للتعديلات التي تحدّث الحالة (state) على جهة الخادم، ولا يُنصح بها لجلب البيانات. وبناءً على ذلك، تعالج أطر العمل (framework) التي تنفّذ Server Functions عادةً action واحدًا في كل مرة، وليست لديها طريقة لحفظ القيمة المُرجعة في الـ cache.
 
 ### اعتبارات الأمان {/*security*/}
 
-وسائط دوال الخادم يتحكم فيها العميل بالكامل. لذلك، حفاظًا على الأمان، تعامل معها دائمًا على أنها مدخلات غير موثوقة، وتأكد من التحقق من صحة الوسائط وتهريبها (escape) بما يناسب.
+وسائط (argument) Server Functions يتحكم فيها العميل (client) بالكامل. لذلك، حفاظًا على الأمان، تعامل معها دائمًا على أنها مدخلات غير موثوقة، وتأكد من التحقق من صحة الوسائط وتهريبها (escape) بما يناسب.
 
-في أي دالة خادم، تأكد من التحقق من أن المستخدم المسجَّل دخوله مسموح له بتنفيذ ذلك الإجراء.
+في أي Server Function، تأكد من التحقق من أن المستخدم المسجَّل دخوله مسموح له بتنفيذ ذلك الإجراء.
 
 <Wip>
 
-لمنع إرسال بيانات حساسة من دالة خادم، توجد واجهات taint تجريبية تمنع تمرير قيم وكائنات فريدة إلى شيفرة العميل.
+لمنع إرسال بيانات حساسة من Server Function، توجد APIs تجريبية (experimental) لـ taint تمنع تمرير قيم وكائنات (object) فريدة إلى شيفرة العميل.
 
 راجع [experimental_taintUniqueValue](/reference/react/experimental_taintUniqueValue) و[experimental_taintObjectReference](/reference/react/experimental_taintObjectReference).
 
 </Wip>
 
-### الوسائط والقيم المُرجعة القابلة للتسلسل {/*serializable-parameters-and-return-values*/}
+### الوسائط والقيم المُرجعة الـ serializable {/*serializable-parameters-and-return-values*/}
 
-بما أن شيفرة العميل تستدعي دالة الخادم عبر الشبكة، يجب أن تكون أي وسائط مُمرَّرة قابلة للتسلسل (serializable).
+بما أن شيفرة العميل (client) تستدعي الـ Server Function عبر الشبكة، يجب أن تكون أي وسائط (argument) مُمرَّرة serializable.
 
-هذه هي الأنواع المدعومة لوسائط دالة الخادم:
+هذه هي الأنواع المدعومة لوسائط الـ Server Function:
 
 * القيم الأولية (Primitives)
 	* [string](https://developer.mozilla.org/en-US/docs/Glossary/String)
@@ -74,7 +74,7 @@ async function addToCart(data) {
 	* [undefined](https://developer.mozilla.org/en-US/docs/Glossary/Undefined)
 	* [null](https://developer.mozilla.org/en-US/docs/Glossary/Null)
 	* [symbol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol)، ويقتصر الدعم على الرموز المسجَّلة في سجل Symbol العام عبر [`Symbol.for`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol/for)
-* الكائنات القابلة للتكرار (Iterables) التي تحتوي على قيم قابلة للتسلسل
+* الكائنات القابلة للتكرار (Iterables) التي تحتوي على قيم serializable
 	* [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)
 	* [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
 	* [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)
@@ -82,27 +82,27 @@ async function addToCart(data) {
 	* [TypedArray](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray) و[ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer)
 * [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)
 * نسخ [FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData)
-* [كائنات](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) عادية: التي أُنشئت بـ [مُهيِّئات الكائنات](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer) وخصائصها قابلة للتسلسل
-* الدوال التي هي دوال خادم
+* [كائنات (object)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) عادية: التي أُنشئت بـ [مُهيِّئات الكائنات](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer) وخصائصها (property) serializable
+* الدوال (function) التي هي Server Functions
 * [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
 
 ومن الأنواع غير المدعومة تحديدًا:
-* عناصر React، أو [JSX](/learn/writing-markup-with-jsx)
-* الدوال، بما فيها دوال المكوّنات أو أي دالة أخرى ليست دالة خادم
-* [الأصناف (Classes)](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Classes_in_JavaScript)
+* عناصر (element) React، أو [JSX](/learn/writing-markup-with-jsx)
+* الدوال، بما فيها دوال الـ components أو أي دالة أخرى ليست Server Function
+* [الأصناف (Class)](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Classes_in_JavaScript)
 * الكائنات التي هي نسخ من أي صنف (عدا الأصناف المدمجة المذكورة) أو الكائنات ذات [نموذج أولي فارغ (null prototype)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object#null-prototype_objects)
 * الرموز (Symbols) غير المسجَّلة عالميًا، مثل `Symbol('my new symbol')`
-* الأحداث القادمة من معالجات الأحداث
+* الأحداث (event) القادمة من معالجات الأحداث (event handler)
 
 
-القيم المُرجعة المدعومة القابلة للتسلسل هي نفسها [الخصائص القابلة للتسلسل](/reference/rsc/use-client#serializable-types) لمكوّن عميل يقع على الحد.
+القيم المُرجعة الـ serializable المدعومة هي نفسها [الـ props الـ serializable](/reference/rsc/use-client#serializable-types) لـ Client Component يقع على الحد.
 
 
 ## الاستخدام {/*usage*/}
 
-### دوال الخادم في النماذج {/*server-functions-in-forms*/}
+### الـ Server Functions في النماذج {/*server-functions-in-forms*/}
 
-أكثر حالات استخدام دوال الخادم شيوعًا هي استدعاء دوال تعدّل البيانات. في المتصفح، يُعدّ [عنصر النموذج في HTML](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form) الأسلوب التقليدي ليرسل المستخدم تعديلًا. ومع مكوّنات خادم React، يقدّم React دعمًا من الدرجة الأولى لدوال الخادم بوصفها إجراءات (Actions) في [النماذج](/reference/react-dom/components/form).
+أكثر حالات استخدام Server Functions شيوعًا هي استدعاء دوال (function) تعدّل البيانات. في المتصفح، يُعدّ [عنصر (element) النموذج في HTML](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form) الأسلوب التقليدي ليرسل المستخدم تعديلًا. ومع React Server Components، يقدّم React دعمًا من الدرجة الأولى لـ Server Functions بوصفها Actions في [النماذج](/reference/react-dom/components/form).
 
 هذا نموذج يتيح للمستخدم طلب اسم مستخدم.
 
@@ -125,15 +125,15 @@ export default function App() {
 }
 ```
 
-في هذا المثال، `requestUsername` هي دالة خادم مُمرَّرة إلى `<form>`. وعندما يرسل المستخدم هذا النموذج، يُرسَل طلب شبكة إلى دالة الخادم `requestUsername`. وعند استدعاء دالة خادم في نموذج، يمرر React كائن <CodeStep step={1}>[FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData)</CodeStep> الخاص بالنموذج وسيطًا أول إلى دالة الخادم.
+في هذا المثال، `requestUsername` هي Server Function مُمرَّرة إلى `<form>`. وعندما يرسل المستخدم هذا النموذج، يُرسَل طلب شبكة (request) إلى الـ Server Function `requestUsername`. وعند استدعاء Server Function في نموذج، يمرر React كائن (object) <CodeStep step={1}>[FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData)</CodeStep> الخاص بالنموذج وسيطًا (argument) أول إلى الـ Server Function.
 
-وبتمرير دالة خادم إلى `action` الخاص بالنموذج، يستطيع React [تحسين النموذج تدريجيًا (progressive enhancement)](https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement). وهذا يعني أنه يمكن إرسال النماذج قبل تحميل حزمة JavaScript.
+وبتمرير Server Function إلى `action` الخاص بالنموذج، يستطيع React [تحسين النموذج تدريجيًا (progressive enhancement)](https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement). وهذا يعني أنه يمكن إرسال النماذج قبل تحميل الـ bundle الخاص بـ JavaScript.
 
 #### التعامل مع القيم المُرجعة في النماذج {/*handling-return-values*/}
 
-في نموذج طلب اسم المستخدم، قد لا يكون اسم المستخدم متاحًا. ينبغي أن تخبرنا `requestUsername` ما إذا كان الطلب قد فشل أم لا.
+في نموذج طلب (request) اسم المستخدم، قد لا يكون اسم المستخدم متاحًا. ينبغي أن تخبرنا `requestUsername` ما إذا كان الطلب قد فشل أم لا.
 
-لتحديث واجهة المستخدم بناءً على نتيجة دالة خادم مع دعم التحسين التدريجي، استخدم [`useActionState`](/reference/react/useActionState).
+لتحديث واجهة المستخدم بناءً على نتيجة Server Function مع دعم التحسين التدريجي، استخدم [`useActionState`](/reference/react/useActionState).
 
 ```js
 // requestUsername.js
@@ -171,13 +171,13 @@ function UsernameForm() {
 }
 ```
 
-لاحظ أن `useActionState`، مثل معظم الخطّافات (Hooks)، لا يمكن استدعاؤه إلا في <CodeStep step={1}>[شيفرة العميل](/reference/rsc/use-client)</CodeStep>.
+لاحظ أن `useActionState`، مثل معظم الـ Hooks، لا يمكن استدعاؤه إلا في <CodeStep step={1}>[شيفرة العميل (client)](/reference/rsc/use-client)</CodeStep>.
 
-### استدعاء دالة خادم خارج `<form>` {/*calling-a-server-function-outside-of-form*/}
+### استدعاء Server Function خارج `<form>` {/*calling-a-server-function-outside-of-form*/}
 
-دوال الخادم هي نقاط نهاية مكشوفة على الخادم ويمكن استدعاؤها في أي مكان في شيفرة العميل.
+الـ Server Functions هي نقاط نهاية مكشوفة على الخادم (server) ويمكن استدعاؤها في أي مكان في شيفرة العميل (client).
 
-عند استخدام دالة خادم خارج [نموذج](/reference/react-dom/components/form)، استدعِها داخل [انتقال (Transition)](/reference/react/useTransition)، فيتيح لك ذلك عرض مؤشر تحميل، وإظهار [التحديثات المتفائلة للحالة](/reference/react/useOptimistic)، والتعامل مع الأخطاء غير المتوقعة. أما النماذج فتغلّف دوال الخادم تلقائيًا داخل انتقالات.
+عند استخدام Server Function خارج [نموذج](/reference/react-dom/components/form)، استدعِها داخل [Transition](/reference/react/useTransition)، فيتيح لك ذلك عرض مؤشر تحميل، وإظهار [التحديثات المتفائلة للحالة (state)](/reference/react/useOptimistic)، والتعامل مع الأخطاء غير المتوقعة. أما النماذج فتغلّف Server Functions تلقائيًا داخل Transitions.
 
 ```js {9-14}
 import incrementLike from './actions';
@@ -216,4 +216,4 @@ export default async function incrementLike() {
 }
 ```
 
-لقراءة القيمة المُرجعة من دالة خادم، ستحتاج إلى استخدام `await` مع الوعد (promise) المُرجَع.
+لقراءة القيمة المُرجعة من Server Function، ستحتاج إلى استخدام `await` مع الـ promise المُرجَع.

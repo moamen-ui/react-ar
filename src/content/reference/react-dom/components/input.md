@@ -4,7 +4,7 @@ title: "<input>"
 
 <Intro>
 
-يتيح لك [المكوّن المدمج في المتصفح `<input>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input) تصيير أنواع مختلفة من حقول إدخال النماذج.
+يتيح لك [الـ component `<input>` المدمج في المتصفح](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input) عرض أنواع مختلفة من حقول إدخال النماذج.
 
 ```js
 <input />
@@ -20,7 +20,7 @@ title: "<input>"
 
 ### `<input>` {/*input*/}
 
-لعرض حقل إدخال، صيّر المكوّن [المدمج في المتصفح `<input>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input).
+لعرض حقل إدخال، اعمل render للـ component [المدمج في المتصفح `<input>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input).
 
 ```js
 <input name="myInput" />
@@ -28,34 +28,34 @@ title: "<input>"
 
 [شاهد المزيد من الأمثلة أدناه.](#usage)
 
-#### الخصائص {/*props*/}
+#### الـ props {/*props*/}
 
-يدعم `<input>` جميع [خصائص العناصر الشائعة.](/reference/react-dom/components/common#common-props)
+يدعم `<input>` جميع [الـ props الشائعة للعناصر (element).](/reference/react-dom/components/common#common-props)
 
-- [`formAction`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formaction): سلسلة نصية أو دالة. تتجاوز `<form action>` الأب في الحالتين `type="submit"` و`type="image"`. عندما يُمرَّر عنوان URL إلى `action` يتصرف النموذج كنموذج HTML عادي. وعندما تُمرَّر دالة إلى `formAction` تتولى الدالة معالجة إرسال النموذج. راجع [`<form action>`](/reference/react-dom/components/form#props).
+- [`formAction`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formaction): سلسلة نصية (string) أو دالة (function). تتجاوز `<form action>` الأب (parent) في الحالتين `type="submit"` و`type="image"`. عندما يُمرَّر عنوان URL إلى `action` يتصرف النموذج كنموذج HTML عادي. وعندما تُمرَّر دالة إلى `formAction` تتولى الدالة معالجة إرسال النموذج. راجع [`<form action>`](/reference/react-dom/components/form#props).
 
-يمكنك [جعل حقل الإدخال متحكَّمًا به](#controlling-an-input-with-a-state-variable) بتمرير إحدى هاتين الخاصيتين:
+يمكنك [جعل حقل الإدخال متحكَّمًا به (controlled)](#controlling-an-input-with-a-state-variable) بتمرير أحد هذه الـ props:
 
 * [`checked`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#checked): قيمة منطقية (boolean). في مربع الاختيار أو زر الراديو، تتحكم في ما إذا كان محددًا.
 * [`value`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#value): سلسلة نصية. في حقل النص، تتحكم في نصه. (وفي زر الراديو، تحدد بيانات النموذج الخاصة به.)
 
 عندما تمرر أيًّا منهما، يجب أن تمرر أيضًا معالج `onChange` يحدّث القيمة الممررة.
 
-خصائص `<input>` التالية ذات صلة بحقول الإدخال غير المتحكَّم بها فقط:
+الـ props التالية الخاصة بـ `<input>` ذات صلة بحقول الإدخال غير المتحكَّم بها (uncontrolled) فقط:
 
 * [`defaultChecked`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#defaultChecked): قيمة منطقية. تحدد [القيمة الأولية](#providing-an-initial-value-for-an-input) لحقول `type="checkbox"` و`type="radio"`.
 * [`defaultValue`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#defaultValue): سلسلة نصية. تحدد [القيمة الأولية](#providing-an-initial-value-for-an-input) لحقل النص.
 
-خصائص `<input>` التالية ذات صلة بحقول الإدخال المتحكَّم بها وغير المتحكَّم بها معًا:
+الـ props التالية الخاصة بـ `<input>` ذات صلة بحقول الإدخال المتحكَّم بها وغير المتحكَّم بها معًا:
 
 * [`accept`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#accept): سلسلة نصية. تحدد أنواع الملفات المقبولة في حقل `type="file"`.
 * [`alt`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#alt): سلسلة نصية. تحدد النص البديل للصورة في حقل `type="image"`.
 * [`capture`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#capture): سلسلة نصية. تحدد الوسائط (الميكروفون أو الفيديو أو الكاميرا) التي يلتقطها حقل `type="file"`.
 * [`autoComplete`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autocomplete): سلسلة نصية. تحدد أحد [سلوكيات الإكمال التلقائي](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete#values) الممكنة.
-* [`autoFocus`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autofocus): قيمة منطقية. إذا كانت `true`، فسينقل React التركيز إلى العنصر عند التركيب.
+* [`autoFocus`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autofocus): قيمة منطقية. إذا كانت `true`، فسينقل React التركيز إلى العنصر عند الـ mount.
 * [`dirname`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#dirname): سلسلة نصية. تحدد اسم حقل النموذج الخاص باتجاه كتابة العنصر.
 * [`disabled`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#disabled): قيمة منطقية. إذا كانت `true`، فلن يكون حقل الإدخال تفاعليًا وسيظهر باهتًا.
-* `children`: لا يقبل `<input>` أبناء.
+* `children`: لا يقبل `<input>` الـ children.
 * [`form`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#form): سلسلة نصية. تحدد `id` الخاص بالـ `<form>` الذي ينتمي إليه حقل الإدخال هذا. وإذا حُذفت، فهو أقرب نموذج أب.
 * [`formAction`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formaction): سلسلة نصية. تتجاوز `<form action>` الأب في الحالتين `type="submit"` و`type="image"`.
 * [`formEnctype`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formenctype): سلسلة نصية. تتجاوز `<form enctype>` الأب في الحالتين `type="submit"` و`type="image"`.
@@ -70,7 +70,7 @@ title: "<input>"
 * [`minLength`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#minlength): رقم. يحدد أدنى طول لحقول النص وغيرها من الحقول.
 * [`multiple`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#multiple): قيمة منطقية. تحدد ما إذا كانت القيم المتعددة مسموحًا بها في `<type="file"` و`type="email"`.
 * [`name`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#name): سلسلة نصية. تحدد اسم حقل الإدخال هذا الذي [يُرسَل مع النموذج.](#reading-the-input-values-when-submitting-a-form)
-* `onChange`: دالة [معالج حدث `Event`](/reference/react-dom/components/common#event-handler). مطلوبة لـ[حقول الإدخال المتحكَّم بها.](#controlling-an-input-with-a-state-variable) تُطلق فور أن يغيّر المستخدم قيمة الحقل (فمثلًا تُطلق مع كل ضغطة مفتاح). تتصرف مثل [حدث `input`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event) في المتصفح.
+* `onChange`: دالة [معالج حدث `Event`](/reference/react-dom/components/common#event-handler). مطلوبة لـ[حقول الإدخال المتحكَّم بها.](#controlling-an-input-with-a-state-variable) تُطلق فور أن يغيّر المستخدم قيمة الحقل (فمثلًا تُطلق مع كل ضغطة مفتاح). تتصرف مثل [حدث `input` (event)](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event) في المتصفح.
 * `onChangeCapture`: نسخة من `onChange` تُطلق في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
 * [`onInput`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event): دالة [معالج حدث `Event`](/reference/react-dom/components/common#event-handler). تُطلق فور أن يغيّر المستخدم القيمة. ولأسباب تاريخية، من المعتاد في React استخدام `onChange` بدلًا منها، وهي تعمل بشكل مشابه.
 * `onInputCapture`: نسخة من `onInput` تُطلق في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
@@ -85,17 +85,17 @@ title: "<input>"
 * [`size`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#size): رقم. يشبه ضبط العرض، لكن الوحدة تعتمد على عنصر التحكم.
 * [`src`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#src): سلسلة نصية. تحدد مصدر الصورة في حقل `type="image"`.
 * [`step`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#step): رقم موجب أو السلسلة `'any'`. تحدد المسافة بين القيم الصالحة.
-* [`type`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#type): سلسلة نصية. أحد [أنواع حقول الإدخال.](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types)
+* [`type`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#type): سلسلة نصية. أحد [أنواع (type) حقول الإدخال.](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types)
 * [`width`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#width):  سلسلة نصية. تحدد عرض الصورة في حقل `type="image"`.
 
 #### محاذير {/*caveats*/}
 
 - تحتاج مربعات الاختيار إلى `checked` (أو `defaultChecked`)، وليس `value` (أو `defaultValue`).
-- إذا استقبل حقل نص الخاصية `value` كسلسلة نصية، فسيُعامَل [كحقل متحكَّم به.](#controlling-an-input-with-a-state-variable)
-- إذا استقبل مربع اختيار أو زر راديو الخاصية `checked` كقيمة منطقية، فسيُعامَل [كحقل متحكَّم به.](#controlling-an-input-with-a-state-variable)
-- لا يمكن أن يكون حقل الإدخال متحكَّمًا به وغير متحكَّم به في الوقت نفسه.
+- إذا استقبل حقل نص الـ prop `value` كسلسلة نصية (string)، فسيُعامَل [كحقل متحكَّم به (controlled).](#controlling-an-input-with-a-state-variable)
+- إذا استقبل مربع اختيار أو زر راديو الـ prop `checked` كقيمة منطقية (boolean)، فسيُعامَل [كحقل متحكَّم به.](#controlling-an-input-with-a-state-variable)
+- لا يمكن أن يكون حقل الإدخال متحكَّمًا به وغير متحكَّم به (uncontrolled) في الوقت نفسه.
 - لا يمكن لحقل الإدخال أن يتحول بين كونه متحكَّمًا به وغير متحكَّم به طوال عمره.
-- يحتاج كل حقل إدخال متحكَّم به إلى معالج حدث `onChange` يحدّث القيمة التي يعتمد عليها بشكل متزامن.
+- يحتاج كل حقل إدخال متحكَّم به إلى معالج حدث `onChange` يحدّث القيمة التي يعتمد عليها بشكل متزامن (synchronous).
 
 ---
 
@@ -103,7 +103,7 @@ title: "<input>"
 
 ### عرض حقول إدخال من أنواع مختلفة {/*displaying-inputs-of-different-types*/}
 
-لعرض حقل إدخال، صيّر المكوّن `<input>`. وسيكون افتراضيًا حقل نص. يمكنك تمرير `type="checkbox"` لمربع اختيار، أو `type="radio"` لزر راديو، [أو أحد أنواع حقول الإدخال الأخرى.](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types)
+لعرض حقل إدخال، اعمل render للـ component `<input>`. وسيكون افتراضيًا حقل نص. يمكنك تمرير `type="checkbox"` لمربع اختيار، أو `type="radio"` لزر راديو، [أو أحد أنواع (type) حقول الإدخال الأخرى.](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types)
 
 <Sandpack>
 
@@ -152,7 +152,7 @@ input { margin: 5px; }
 
 عادةً ستضع كل `<input>` داخل وسم [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label). وهذا يخبر المتصفح أن هذه التسمية مرتبطة بحقل الإدخال ذاك. وعندما ينقر المستخدم على التسمية، سينقل المتصفح التركيز تلقائيًا إلى حقل الإدخال. وهذا ضروري أيضًا لإمكانية الوصول: فقارئ الشاشة سيعلن نص التسمية عندما ينقل المستخدم التركيز إلى حقل الإدخال المرتبط بها.
 
-إذا لم تستطع تضمين `<input>` داخل `<label>`، فاربط بينهما بتمرير المعرّف نفسه إلى `<input id>` و[`<label htmlFor>`.](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor) ولتجنب التعارض بين عدة نسخ من مكوّن واحد، أنشئ هذا المعرّف باستخدام [`useId`.](/reference/react/useId)
+إذا لم تستطع تضمين `<input>` داخل `<label>`، فاربط بينهما بتمرير المعرّف نفسه إلى `<input id>` و[`<label htmlFor>`.](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor) ولتجنب التعارض بين عدة نسخ من component واحد، أنشئ هذا المعرّف باستخدام [`useId`.](/reference/react/useId)
 
 <Sandpack>
 
@@ -185,7 +185,7 @@ input { margin: 5px; }
 
 ### تحديد قيمة أولية لحقل إدخال {/*providing-an-initial-value-for-an-input*/}
 
-يمكنك اختياريًا تحديد القيمة الأولية لأي حقل إدخال. مررها كسلسلة نصية في `defaultValue` لحقول النص. أما مربعات الاختيار وأزرار الراديو فينبغي أن تحدد القيمة الأولية بالقيمة المنطقية `defaultChecked` بدلًا من ذلك.
+يمكنك اختياريًا تحديد القيمة الأولية لأي حقل إدخال. مررها كسلسلة نصية (string) في `defaultValue` لحقول النص. أما مربعات الاختيار وأزرار الراديو فينبغي أن تحدد القيمة الأولية بالقيمة المنطقية `defaultChecked` بدلًا من ذلك.
 
 <Sandpack>
 
@@ -291,13 +291,13 @@ input { margin: 5px; }
 
 <Note>
 
-أعطِ `name` لكل `<input>`، مثل `<input name="firstName" defaultValue="Taylor" />`. سيُستخدم `name` الذي حددته كمفتاح في بيانات النموذج، مثل `{ firstName: "Taylor" }`.
+أعطِ `name` لكل `<input>`، مثل `<input name="firstName" defaultValue="Taylor" />`. سيُستخدم `name` الذي حددته كمفتاح (key) في بيانات النموذج، مثل `{ firstName: "Taylor" }`.
 
 </Note>
 
 <Pitfall>
 
-افتراضيًا، يرسل `<button>` داخل `<form>` دون سمة `type` النموذجَ. وقد يكون هذا مفاجئًا! إذا كان لديك مكوّن React مخصص باسم `Button`، ففكّر في استخدام [`<button type="button">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button) بدلًا من `<button>` (بدون نوع). ثم، لتكون صريحًا، استخدم `<button type="submit">` للأزرار التي *يُفترض* أن ترسل النموذج.
+افتراضيًا، يرسل `<button>` داخل `<form>` دون سمة (attribute) `type` النموذجَ. وقد يكون هذا مفاجئًا! إذا كان لديك React component مخصص باسم `Button`، ففكّر في استخدام [`<button type="button">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button) بدلًا من `<button>` (بدون نوع). ثم، لتكون صريحًا، استخدم `<button type="submit">` للأزرار التي *يُفترض* أن ترسل النموذج.
 
 </Pitfall>
 
@@ -305,9 +305,9 @@ input { margin: 5px; }
 
 ### التحكم في حقل إدخال بمتغير حالة {/*controlling-an-input-with-a-state-variable*/}
 
-حقل الإدخال مثل `<input />` *غير متحكَّم به.* حتى لو [مررت قيمة أولية](#providing-an-initial-value-for-an-input) مثل `<input defaultValue="Initial text" />`، فإن JSX لديك يحدد القيمة الأولية فقط. ولا يتحكم في القيمة التي ينبغي أن تكون للحقل الآن.
+حقل الإدخال مثل `<input />` *غير متحكَّم به (uncontrolled).* حتى لو [مررت قيمة أولية](#providing-an-initial-value-for-an-input) مثل `<input defaultValue="Initial text" />`، فإن JSX لديك يحدد القيمة الأولية فقط. ولا يتحكم في القيمة التي ينبغي أن تكون للحقل الآن.
 
-**لتصيير حقل إدخال _متحكَّم به_، مرر إليه الخاصية `value` (أو `checked` لمربعات الاختيار وأزرار الراديو).** سيُجبر React حقل الإدخال على أن تكون له دائمًا القيمة `value` التي مررتها. وعادةً ستفعل ذلك بتعريف [متغير حالة:](/reference/react/useState)
+**لعرض حقل إدخال _متحكَّم به (controlled)_، مرر إليه الـ prop `value` (أو `checked` لمربعات الاختيار وأزرار الراديو).** سيُجبر React حقل الإدخال على أن تكون له دائمًا القيمة `value` التي مررتها. وعادةً ستفعل ذلك بتعريف [متغير حالة (state variable):](/reference/react/useState)
 
 ```js {2,6,7}
 function Form() {
@@ -322,7 +322,7 @@ function Form() {
 }
 ```
 
-يكون حقل الإدخال المتحكَّم به منطقيًا إذا كنت تحتاج إلى الحالة على أي حال، مثلًا لإعادة تصيير واجهتك مع كل تعديل:
+يكون حقل الإدخال المتحكَّم به منطقيًا إذا كنت تحتاج إلى الحالة على أي حال، مثلًا لعمل re-render لواجهتك مع كل تعديل:
 
 ```js {2,9}
 function Form() {
@@ -358,7 +358,7 @@ function Form() {
         </button>
 ```
 
-ينبغي ألا تكون القيمة `value` التي تمررها إلى المكوّنات المتحكَّم بها `undefined` أو `null`. وإذا كنت تحتاج إلى أن تكون القيمة الأولية فارغة (كما في الحقل `firstName` أدناه)، فهيّئ متغير الحالة بسلسلة نصية فارغة (`''`).
+ينبغي ألا تكون القيمة `value` التي تمررها إلى الـ components المتحكَّم بها `undefined` أو `null`. وإذا كنت تحتاج إلى أن تكون القيمة الأولية فارغة (كما في الحقل `firstName` أدناه)، فهيّئ متغير الحالة بسلسلة نصية (string) فارغة (`''`).
 
 <Sandpack>
 
@@ -410,17 +410,17 @@ p { font-weight: bold; }
 
 <Pitfall>
 
-**إذا مررت `value` دون `onChange`، فستستحيل الكتابة في حقل الإدخال.** عندما تتحكم في حقل إدخال بتمرير `value` إليه، فإنك *تجبره* على أن تكون له دائمًا القيمة التي مررتها. لذا إذا مررت متغير حالة كقيمة `value` لكنك نسيت تحديث متغير الحالة هذا بشكل متزامن أثناء معالج الحدث `onChange`، فسيعيد React حقل الإدخال بعد كل ضغطة مفتاح إلى القيمة `value` التي حددتها.
+**إذا مررت `value` دون `onChange`، فستستحيل الكتابة في حقل الإدخال.** عندما تتحكم في حقل إدخال بتمرير `value` إليه، فإنك *تجبره* على أن تكون له دائمًا القيمة التي مررتها. لذا إذا مررت متغير حالة كقيمة `value` لكنك نسيت تحديث متغير الحالة هذا بشكل متزامن (synchronous) أثناء معالج الحدث `onChange`، فسيعيد React حقل الإدخال بعد كل ضغطة مفتاح إلى القيمة `value` التي حددتها.
 
 </Pitfall>
 
 ---
 
-### تحسين إعادة التصيير مع كل ضغطة مفتاح {/*optimizing-re-rendering-on-every-keystroke*/}
+### تحسين الـ re-render مع كل ضغطة مفتاح {/*optimizing-re-rendering-on-every-keystroke*/}
 
-عندما تستخدم حقل إدخال متحكَّمًا به، فإنك تضبط الحالة مع كل ضغطة مفتاح. وإذا كان المكوّن الذي يحتوي على حالتك يعيد تصيير شجرة كبيرة، فقد يصبح ذلك بطيئًا. هناك عدة طرق لتحسين أداء إعادة التصيير.
+عندما تستخدم حقل إدخال متحكَّمًا به (controlled)، فإنك تضبط الحالة (state) مع كل ضغطة مفتاح. وإذا كان الـ component الذي يحتوي على حالتك يعمل re-render لشجرة (tree) كبيرة، فقد يصبح ذلك بطيئًا. هناك عدة طرق لتحسين أداء الـ re-render.
 
-فمثلًا، افترض أنك تبدأ بنموذج يعيد تصيير محتوى الصفحة كله مع كل ضغطة مفتاح:
+فمثلًا، افترض أنك تبدأ بنموذج يعمل re-render لمحتوى الصفحة كله مع كل ضغطة مفتاح:
 
 ```js {5-8}
 function App() {
@@ -436,7 +436,7 @@ function App() {
 }
 ```
 
-وبما أن `<PageContent />` لا يعتمد على حالة حقل الإدخال، فيمكنك نقل حالة الحقل إلى مكوّن خاص بها:
+وبما أن `<PageContent />` لا يعتمد على حالة حقل الإدخال، فيمكنك نقل حالة الحقل إلى component خاص به:
 
 ```js {4,10-17}
 function App() {
@@ -458,9 +458,9 @@ function SignupForm() {
 }
 ```
 
-يحسّن هذا الأداء بشكل كبير، لأن `SignupForm` وحده هو الذي يُعاد تصييره الآن مع كل ضغطة مفتاح.
+يحسّن هذا الأداء بشكل كبير، لأن `SignupForm` وحده هو الذي يعمل re-render الآن مع كل ضغطة مفتاح.
 
-وإذا لم يكن هناك سبيل لتجنب إعادة التصيير (مثلًا إذا كان `PageContent` يعتمد على قيمة حقل البحث)، فإن [`useDeferredValue`](/reference/react/useDeferredValue#deferring-re-rendering-for-a-part-of-the-ui) يتيح لك إبقاء حقل الإدخال المتحكَّم به سريع الاستجابة حتى أثناء إعادة تصيير كبيرة.
+وإذا لم يكن هناك سبيل لتجنب الـ re-render (مثلًا إذا كان `PageContent` يعتمد على قيمة حقل البحث)، فإن [`useDeferredValue`](/reference/react/useDeferredValue#deferring-re-rendering-for-a-part-of-the-ui) يتيح لك إبقاء حقل الإدخال المتحكَّم به سريع الاستجابة حتى أثناء re-render كبير.
 
 ---
 
@@ -468,7 +468,7 @@ function SignupForm() {
 
 ### حقل النص لا يتغير عندما أكتب فيه {/*my-text-input-doesnt-update-when-i-type-into-it*/}
 
-إذا صيّرت حقل إدخال مع `value` دون `onChange`، فسترى خطأً في وحدة التحكم (console):
+إذا عرضت حقل إدخال مع `value` دون `onChange`، فسترى خطأً في وحدة التحكم (console):
 
 ```js
 // 🔴 Bug: controlled text input with no onChange handler
@@ -488,14 +488,14 @@ You provided a `value` prop to a form field without an `onChange` handler. This 
 <input defaultValue={something} />
 ```
 
-وإذا أردت [التحكم في حقل الإدخال هذا بمتغير حالة،](#controlling-an-input-with-a-state-variable) فحدد معالج `onChange`:
+وإذا أردت [التحكم في حقل الإدخال هذا بمتغير حالة (state variable)،](#controlling-an-input-with-a-state-variable) فحدد معالج `onChange`:
 
 ```js
 // ✅ Good: controlled input with onChange
 <input value={something} onChange={e => setSomething(e.target.value)} />
 ```
 
-وإذا كانت القيمة للقراءة فقط عن قصد، فأضف الخاصية `readOnly` لإخفاء الخطأ:
+وإذا كانت القيمة للقراءة فقط عن قصد، فأضف الـ prop `readOnly` لإخفاء الخطأ:
 
 ```js
 // ✅ Good: readonly controlled input without on change
@@ -506,7 +506,7 @@ You provided a `value` prop to a form field without an `onChange` handler. This 
 
 ### مربع الاختيار لا يتغير عندما أنقر عليه {/*my-checkbox-doesnt-update-when-i-click-on-it*/}
 
-إذا صيّرت مربع اختيار مع `checked` دون `onChange`، فسترى خطأً في وحدة التحكم:
+إذا عرضت مربع اختيار مع `checked` دون `onChange`، فسترى خطأً في وحدة التحكم (console):
 
 ```js
 // 🔴 Bug: controlled checkbox with no onChange handler
@@ -526,7 +526,7 @@ You provided a `checked` prop to a form field without an `onChange` handler. Thi
 <input type="checkbox" defaultChecked={something} />
 ```
 
-وإذا أردت [التحكم في مربع الاختيار هذا بمتغير حالة،](#controlling-an-input-with-a-state-variable) فحدد معالج `onChange`:
+وإذا أردت [التحكم في مربع الاختيار هذا بمتغير حالة (state variable)،](#controlling-an-input-with-a-state-variable) فحدد معالج `onChange`:
 
 ```js
 // ✅ Good: controlled checkbox with onChange
@@ -539,7 +539,7 @@ You provided a `checked` prop to a form field without an `onChange` handler. Thi
 
 </Pitfall>
 
-وإذا كان مربع الاختيار للقراءة فقط عن قصد، فأضف الخاصية `readOnly` لإخفاء الخطأ:
+وإذا كان مربع الاختيار للقراءة فقط عن قصد، فأضف الـ prop `readOnly` لإخفاء الخطأ:
 
 ```js
 // ✅ Good: readonly controlled input without on change
@@ -550,7 +550,7 @@ You provided a `checked` prop to a form field without an `onChange` handler. Thi
 
 ### مؤشر الكتابة في حقل الإدخال يقفز إلى البداية مع كل ضغطة مفتاح {/*my-input-caret-jumps-to-the-beginning-on-every-keystroke*/}
 
-إذا كنت [تتحكم في حقل إدخال،](#controlling-an-input-with-a-state-variable) فيجب أن تحدّث متغير حالته إلى قيمة الحقل القادمة من DOM أثناء `onChange`.
+إذا كنت [تتحكم في حقل إدخال،](#controlling-an-input-with-a-state-variable) فيجب أن تحدّث متغير حالته (state variable) إلى قيمة الحقل القادمة من الـ DOM أثناء `onChange`.
 
 ولا يمكنك تحديثه إلى شيء غير `e.target.value` (أو `e.target.checked` في مربعات الاختيار):
 
@@ -561,7 +561,7 @@ function handleChange(e) {
 }
 ```
 
-كما لا يمكنك تحديثه بشكل غير متزامن:
+كما لا يمكنك تحديثه بشكل غير متزامن (asynchronous):
 
 ```js
 function handleChange(e) {
@@ -572,7 +572,7 @@ function handleChange(e) {
 }
 ```
 
-ولإصلاح شيفرتك، حدّثه بشكل متزامن إلى `e.target.value`:
+ولإصلاح شيفرتك، حدّثه بشكل متزامن (synchronous) إلى `e.target.value`:
 
 ```js
 function handleChange(e) {
@@ -581,17 +581,17 @@ function handleChange(e) {
 }
 ```
 
-إذا لم يحل ذلك المشكلة، فمن الممكن أن يُزال حقل الإدخال من DOM ويُضاف من جديد مع كل ضغطة مفتاح. يمكن أن يحدث هذا إذا كنت [تعيد ضبط الحالة](/learn/preserving-and-resetting-state) عن غير قصد مع كل إعادة تصيير، مثلًا إذا كان حقل الإدخال أو أحد آبائه يستقبل دائمًا سمة `key` مختلفة، أو إذا كنت تضمّن تعريفات دوال المكوّنات داخل بعضها (وهذا غير مدعوم ويجعل المكوّن «الداخلي» يُعد دائمًا شجرة مختلفة).
+إذا لم يحل ذلك المشكلة، فمن الممكن أن يُزال حقل الإدخال من الـ DOM ويُضاف من جديد مع كل ضغطة مفتاح. يمكن أن يحدث هذا إذا كنت [تعيد ضبط الحالة](/learn/preserving-and-resetting-state) عن غير قصد مع كل re-render، مثلًا إذا كان حقل الإدخال أو أحد آبائه (parent) يستقبل دائمًا سمة (attribute) `key` مختلفة، أو إذا كنت تضمّن تعريفات دوال (function) الـ components داخل بعضها (وهذا غير مدعوم ويجعل الـ component «الداخلي» يُعد دائمًا شجرة (tree) مختلفة).
 
 ---
 
 ### تظهر لي رسالة الخطأ: "A component is changing an uncontrolled input to be controlled" {/*im-getting-an-error-a-component-is-changing-an-uncontrolled-input-to-be-controlled*/}
 
 
-إذا مررت `value` إلى المكوّن، فيجب أن تبقى سلسلة نصية طوال عمره.
+إذا مررت `value` إلى الـ component، فيجب أن تبقى سلسلة نصية (string) طوال عمره.
 
-لا يمكنك تمرير `value={undefined}` أولًا ثم تمرير `value="some string"` لاحقًا، لأن React لن يعرف هل تريد أن يكون المكوّن غير متحكَّم به أم متحكَّمًا به. ينبغي أن يستقبل المكوّن المتحكَّم به دائمًا `value` كسلسلة نصية، وليس `null` أو `undefined`.
+لا يمكنك تمرير `value={undefined}` أولًا ثم تمرير `value="some string"` لاحقًا، لأن React لن يعرف هل تريد أن يكون الـ component غير متحكَّم به (uncontrolled) أم متحكَّمًا به (controlled). ينبغي أن يستقبل الـ component المتحكَّم به دائمًا `value` كسلسلة نصية، وليس `null` أو `undefined`.
 
-إذا كانت `value` قادمة من واجهة برمجية (API) أو من متغير حالة، فقد تُهيَّأ إلى `null` أو `undefined`. في هذه الحالة، إما أن تضبطها في البداية على سلسلة نصية فارغة (`''`)، أو أن تمرر `value={someValue ?? ''}` لتضمن أن `value` سلسلة نصية.
+إذا كانت `value` قادمة من API أو من متغير حالة (state variable)، فقد تُهيَّأ إلى `null` أو `undefined`. في هذه الحالة، إما أن تضبطها في البداية على سلسلة نصية فارغة (`''`)، أو أن تمرر `value={someValue ?? ''}` لتضمن أن `value` سلسلة نصية.
 
-وبالمثل، إذا مررت `checked` إلى مربع اختيار، فتأكد من أنها دائمًا قيمة منطقية.
+وبالمثل، إذا مررت `checked` إلى مربع اختيار، فتأكد من أنها دائمًا قيمة منطقية (boolean).

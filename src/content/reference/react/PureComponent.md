@@ -4,13 +4,13 @@ title: PureComponent
 
 <Pitfall>
 
-نوصي بتعريف المكوّنات (components) على شكل دوال بدلًا من الأصناف (classes). [اطّلع على كيفية الترحيل.](#alternatives)
+نوصي بتعريف الـ components على شكل دوال (function) بدلًا من الأصناف (class). [اطّلع على كيفية الانتقال.](#alternatives)
 
 </Pitfall>
 
 <Intro>
 
-`PureComponent` يشبه [`Component`](/reference/react/Component) لكنه يتخطى إعادة التصيير عندما تبقى الخصائص (props) والحالة كما هي. ما زال React يدعم مكوّنات الأصناف، لكننا لا ننصح باستخدامها في الشيفرة الجديدة.
+`PureComponent` يشبه [`Component`](/reference/react/Component) لكنه يتخطى الـ re-render عندما تبقى الـ props والحالة (state) كما هي. ما زال React يدعم الـ class components، لكننا لا ننصح باستخدامها في الشيفرة الجديدة.
 
 ```js
 class Greeting extends PureComponent {
@@ -30,7 +30,7 @@ class Greeting extends PureComponent {
 
 ### `PureComponent` {/*purecomponent*/}
 
-لتخطي إعادة تصيير مكوّن صنف عندما تبقى الخصائص والحالة كما هي، اجعله يرث من `PureComponent` بدلًا من [`Component`:](/reference/react/Component)
+لتخطي عمل re-render للـ class component عندما تبقى الـ props والحالة (state) كما هي، اجعله يرث من `PureComponent` بدلًا من [`Component`:](/reference/react/Component)
 
 ```js
 import { PureComponent } from 'react';
@@ -42,7 +42,7 @@ class Greeting extends PureComponent {
 }
 ```
 
-`PureComponent` صنف فرعي من `Component` ويدعم [جميع واجهات `Component`.](/reference/react/Component#reference) والوراثة من `PureComponent` تعادل تعريف دالة [`shouldComponentUpdate`](/reference/react/Component#shouldcomponentupdate) مخصصة تقارن الخصائص والحالة مقارنة سطحية.
+`PureComponent` صنف (class) فرعي من `Component` ويدعم [جميع الـ APIs الخاصة بـ `Component`.](/reference/react/Component#reference) والوراثة من `PureComponent` تعادل تعريف دالة [`shouldComponentUpdate`](/reference/react/Component#shouldcomponentupdate) مخصصة تقارن الـ props والحالة مقارنة سطحية.
 
 
 [شاهد المزيد من الأمثلة أدناه.](#usage)
@@ -51,9 +51,9 @@ class Greeting extends PureComponent {
 
 ## الاستخدام {/*usage*/}
 
-### تخطي إعادة التصيير غير الضرورية في مكوّنات الأصناف {/*skipping-unnecessary-re-renders-for-class-components*/}
+### تخطي الـ re-render غير الضروري في الـ class components {/*skipping-unnecessary-re-renders-for-class-components*/}
 
-يعيد React عادةً تصيير المكوّن كلما أُعيد تصيير أبيه. وكتحسين للأداء، يمكنك إنشاء مكوّن لا يعيد React تصييره عند إعادة تصيير أبيه ما دامت خصائصه وحالته الجديدة مطابقة للقديمة. يمكن لـ[مكوّنات الأصناف](/reference/react/Component) تفعيل هذا السلوك بالوراثة من `PureComponent`:
+يعمل React عادةً re-render للـ component كلما عمل re-render لأبيه (parent). وكتحسين للأداء، يمكنك إنشاء component لا يعمل React re-render له عند عمل re-render لأبيه ما دامت الـ props والحالة (state) الجديدة مطابقة للقديمة. يمكن [للـ class components](/reference/react/Component) تفعيل هذا السلوك بالوراثة من `PureComponent`:
 
 ```js {1}
 class Greeting extends PureComponent {
@@ -63,9 +63,9 @@ class Greeting extends PureComponent {
 }
 ```
 
-ينبغي أن يكون لمكوّن React دائمًا [منطق تصيير نقي.](/learn/keeping-components-pure) أي أنه يجب أن يُرجع المخرجات نفسها إذا لم تتغير خصائصه وحالته وسياقه (context). وباستخدام `PureComponent` فإنك تخبر React بأن مكوّنك يلتزم بهذا الشرط، فلا يحتاج React إلى إعادة التصيير ما دامت خصائصه وحالته لم تتغير. لكن مكوّنك سيُعاد تصييره مع ذلك إذا تغيّر سياق يستخدمه.
+ينبغي أن يكون لـ component في React دائمًا [منطق render نقي (pure).](/learn/keeping-components-pure) أي أنه يجب أن يُرجع المخرجات نفسها إذا لم تتغير الـ props والحالة والـ context الخاصة به. وباستخدام `PureComponent` فإنك تخبر React بأن الـ component يلتزم بهذا الشرط، فلا يحتاج React إلى عمل re-render ما دامت الـ props والحالة الخاصة به لم تتغير. لكن الـ component سيعمل re-render مع ذلك إذا تغيّر الـ context الذي يستخدمه.
 
-في هذا المثال، لاحظ أن المكوّن `Greeting` يُعاد تصييره كلما تغيّر `name` (لأنه إحدى خصائصه)، لكن ليس عند تغيّر `address` (لأنه لا يُمرَّر إلى `Greeting` خاصيةً):
+في هذا المثال، لاحظ أن الـ component `Greeting` يعمل re-render كلما تغيّر `name` (لأنه أحد الـ props الخاصة به)، لكن ليس عند تغيّر `address` (لأنه لا يُمرَّر إلى `Greeting` كـ prop):
 
 <Sandpack>
 
@@ -109,7 +109,7 @@ label {
 
 <Pitfall>
 
-نوصي بتعريف المكوّنات على شكل دوال بدلًا من الأصناف. [اطّلع على كيفية الترحيل.](#alternatives)
+نوصي بتعريف الـ components على شكل دوال (function) بدلًا من الأصناف (class). [اطّلع على كيفية الانتقال.](#alternatives)
 
 </Pitfall>
 
@@ -117,9 +117,9 @@ label {
 
 ## البدائل {/*alternatives*/}
 
-### الترحيل من مكوّن صنف يستخدم `PureComponent` إلى دالة {/*migrating-from-a-purecomponent-class-component-to-a-function*/}
+### الانتقال من الـ class component الذي يستخدم `PureComponent` إلى دالة {/*migrating-from-a-purecomponent-class-component-to-a-function*/}
 
-نوصي باستخدام مكوّنات الدوال بدلًا من [مكوّنات الأصناف](/reference/react/Component) في الشيفرة الجديدة. إذا كانت لديك مكوّنات أصناف حالية تستخدم `PureComponent`، فإليك طريقة تحويلها. هذه هي الشيفرة الأصلية:
+نوصي باستخدام الـ function components بدلًا من [الـ class components](/reference/react/Component) في الشيفرة الجديدة. إذا كانت لديك class components حالية تستخدم `PureComponent`، فإليك طريقة تحويلها. هذه هي الشيفرة الأصلية:
 
 <Sandpack>
 
@@ -161,7 +161,7 @@ label {
 
 </Sandpack>
 
-عندما [تحوّل هذا المكوّن من صنف إلى دالة،](/reference/react/Component#alternatives) غلِّفه بـ[`memo`:](/reference/react/memo)
+عندما [تحوّل هذا الـ component من صنف (class) إلى دالة (function)،](/reference/react/Component#alternatives) غلِّفه بـ[`memo`:](/reference/react/memo)
 
 <Sandpack>
 
@@ -203,6 +203,6 @@ label {
 
 <Note>
 
-على عكس `PureComponent`، لا يقارن [`memo`](/reference/react/memo) بين الحالة الجديدة والقديمة. في مكوّنات الدوال، استدعاء [دالة `set`](/reference/react/useState#setstate) بالحالة نفسها [يمنع إعادة التصيير افتراضيًا أصلًا،](/reference/react/memo#updating-a-memoized-component-using-state) حتى بدون `memo`.
+على عكس `PureComponent`، لا يقارن [`memo`](/reference/react/memo) بين الحالة (state) الجديدة والقديمة. في الـ function components، استدعاء [دالة الضبط `set` (set function)](/reference/react/useState#setstate) بالحالة نفسها [يمنع الـ re-render افتراضيًا أصلًا،](/reference/react/memo#updating-a-memoized-component-using-state) حتى بدون `memo`.
 
 </Note>

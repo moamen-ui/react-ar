@@ -4,7 +4,7 @@ title: "<form>"
 
 <Intro>
 
-يتيح لك [مكوّن `<form>` المدمج في المتصفح](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form) إنشاء عناصر تحكم تفاعلية لإرسال المعلومات.
+يتيح لك [الـ component `<form>` المدمج في المتصفح](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form) إنشاء عناصر تحكم تفاعلية لإرسال المعلومات.
 
 ```js
 <form action={search}>
@@ -23,7 +23,7 @@ title: "<form>"
 
 ### `<form>` {/*form*/}
 
-لإنشاء عناصر تحكم تفاعلية لإرسال المعلومات، صيّر [مكوّن `<form>` المدمج في المتصفح](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form).
+لإنشاء عناصر تحكم تفاعلية لإرسال المعلومات، اعرض [الـ component `<form>` المدمج في المتصفح](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form).
 
 ```js
 <form action={search}>
@@ -34,29 +34,29 @@ title: "<form>"
 
 [شاهد مزيدًا من الأمثلة أدناه.](#usage)
 
-#### الخصائص {/*props*/}
+#### الـ props {/*props*/}
 
-يدعم `<form>` جميع [خصائص العناصر الشائعة (props).](/reference/react-dom/components/common#common-props)
+يدعم `<form>` جميع [الـ props الشائعة للعناصر (element).](/reference/react-dom/components/common#common-props)
 
-* [`action`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#action): سلسلة نصية تحتوي على عنوان URL، أو دالة. إذا مررت عنوان URL، فسيتصرف النموذج مثل نموذج HTML القياسي. وإذا مررت دالة، فهي التي تعالج الإرسال. راجع [التعامل مع إرسال النموذج باستخدام الخاصية action](#handle-form-submission-with-an-action-prop).
-  * إذا مررت دالة إلى `action`، فسينفّذها React داخل [انتقال (Transition)](/reference/react/useTransition) وفق [نمط خاصية Action](/reference/react/useTransition#exposing-action-props-from-components).
-  * يمكن أن تكون الدالة غير متزامنة. يستدعيها React بوسيط واحد يحتوي على [بيانات النموذج](https://developer.mozilla.org/en-US/docs/Web/API/FormData) المرسَل.
-  * الخاصية `formAction` على `<button>` أو `<input type="submit">` أو `<input type="image">` تتجاوز هذا `action`.
+* [`action`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#action): سلسلة نصية (string) تحتوي على عنوان URL، أو دالة (function). إذا مررت عنوان URL، فسيتصرف النموذج مثل نموذج HTML القياسي. وإذا مررت دالة، فهي التي تعالج الإرسال. راجع [التعامل مع إرسال النموذج باستخدام الـ prop action](#handle-form-submission-with-an-action-prop).
+  * إذا مررت دالة إلى `action`، فسينفّذها React داخل [Transition](/reference/react/useTransition) وفق [نمط الـ Action prop](/reference/react/useTransition#exposing-action-props-from-components).
+  * يمكن أن تكون الدالة غير متزامنة (asynchronous). يستدعيها React بوسيط (argument) واحد يحتوي على [بيانات النموذج](https://developer.mozilla.org/en-US/docs/Web/API/FormData) المرسَل.
+  * الـ prop `formAction` على `<button>` أو `<input type="submit">` أو `<input type="image">` تتجاوز هذا `action`.
 * [`method`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#method): سلسلة نصية تحدد طريقة HTTP المستخدمة عندما يكون `action` عنوان URL. والقيمة الافتراضية `get`.
-* `onSubmit`: دالة [معالج حدث `Event`](/reference/react-dom/components/common#react-event-object). تعمل عند إرسال النموذج. راجع [التعامل مع إرسال النموذج باستخدام معالج حدث](#handle-form-submission-with-an-event-handler).
+* `onSubmit`: دالة [معالج `Event`](/reference/react-dom/components/common#react-event-object). تعمل عند إرسال النموذج. راجع [التعامل مع إرسال النموذج باستخدام معالج الحدث (event handler)](#handle-form-submission-with-an-event-handler).
 
 #### محاذير {/*caveats*/}
 
-* إذا مررت دالة إلى `action` أو `formAction`، فستكون طريقة HTTP هي `POST` بغض النظر عن قيمة الخاصية `method`.
-* إذا مررت دالة إلى `action` أو `formAction`، فسيعيد React ضبط جميع عناصر الحقول [غير المتحكَّم بها](/reference/react-dom/components/input#reading-the-input-values-when-submitting-a-form) بعد نجاح الـ Action. راجع [الحفاظ على قيم النموذج بعد Action](#preserve-form-values-after-an-action).
+* إذا مررت دالة (function) إلى `action` أو `formAction`، فستكون طريقة HTTP هي `POST` بغض النظر عن قيمة الـ prop `method`.
+* إذا مررت دالة إلى `action` أو `formAction`، فسيعيد React ضبط جميع عناصر (element) الحقول [غير المتحكَّم بها (uncontrolled)](/reference/react-dom/components/input#reading-the-input-values-when-submitting-a-form) بعد نجاح الـ Action. راجع [الحفاظ على قيم النموذج بعد الـ Action](#preserve-form-values-after-an-action).
 
 ---
 
 ## الاستخدام {/*usage*/}
 
-### التعامل مع إرسال النموذج باستخدام معالج حدث {/*handle-form-submission-with-an-event-handler*/}
+### التعامل مع إرسال النموذج باستخدام معالج الحدث {/*handle-form-submission-with-an-event-handler*/}
 
-مرر دالة إلى معالج الحدث `onSubmit` لتنفيذ شيفرة عند إرسال النموذج. افتراضيًا يرسل المتصفح بيانات النموذج إلى عنوان URL الحالي ويحدّث الصفحة. واستدعاء [`e.preventDefault()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault) في معالج الحدث يتجاوز هذا السلوك.
+مرر دالة (function) إلى معالج الحدث `onSubmit` لتنفيذ شيفرة عند إرسال النموذج. افتراضيًا يرسل المتصفح بيانات النموذج إلى عنوان URL الحالي ويحدّث الصفحة. واستدعاء [`e.preventDefault()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault) في معالج الحدث (event handler) يتجاوز هذا السلوك.
 
 وإذا مررت دالة إلى `action` أيضًا، فسينفّذها React بعد `onSubmit` ما لم يستدعِ `onSubmit` الدالة `e.preventDefault()`.
 
@@ -86,26 +86,26 @@ export default function Search() {
 
 <Note>
 
-يعمل `onSubmit` في كل إصدارات React ويمنحك وصولًا مباشرًا إلى [حدث الإرسال](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event). ابتداءً من React 19، أصبحت [الخاصية `action`](#handle-form-submission-with-an-action-prop) هي الواجهة المفضلة لإرسال النماذج. ومع `action`، ينفّذ React الإرسال داخل [انتقال (Transition)](/reference/react/useTransition) ويدير حالة الانتظار والتزامن بين عدة عمليات إرسال. ويمكنك أيضًا استخدام التحديثات المتفائلة وحدود الأخطاء (Error Boundaries) و[دوال الخادم](/reference/rsc/server-functions).
+يعمل `onSubmit` في كل إصدارات React ويمنحك وصولًا مباشرًا إلى [حدث الإرسال](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event). ابتداءً من React 19، أصبحت [الـ prop `action`](#handle-form-submission-with-an-action-prop) هي الـ API المفضل لإرسال النماذج. ومع `action`، ينفّذ React الإرسال داخل [Transition](/reference/react/useTransition) ويدير حالة الانتظار (pending state) والتزامن بين عدة عمليات إرسال. ويمكنك أيضًا استخدام التحديثات المتفائلة (optimistic) والـ Error Boundaries و[الـ Server Functions](/reference/rsc/server-functions).
 
 </Note>
 
 ---
 
-### التعامل مع إرسال النموذج باستخدام الخاصية action {/*handle-form-submission-with-an-action-prop*/}
+### التعامل مع إرسال النموذج باستخدام الـ prop action {/*handle-form-submission-with-an-action-prop*/}
 
-مرر دالة إلى الخاصية `action` لتنفيذها عند إرسال النموذج. يستدعي React الدالة بكائن [`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) يحتوي على قيم كل حقل إدخال له السمة `name`. ويمكن أن تكون حقول الإدخال لديك [غير متحكَّم بها](/reference/react-dom/components/input#reading-the-input-values-when-submitting-a-form). فلا تحتاج إلى أزواج `value`/`onChange` ولا إلى معالج `onSubmit` ولا إلى `e.preventDefault()`.
+مرر دالة (function) إلى الـ prop `action` لتنفيذها عند إرسال النموذج. يستدعي React الدالة بكائن (object) [`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) يحتوي على قيم كل حقل إدخال له السمة `name`. ويمكن أن تكون حقول الإدخال لديك [غير متحكَّم بها (uncontrolled)](/reference/react-dom/components/input#reading-the-input-values-when-submitting-a-form). فلا تحتاج إلى أزواج `value`/`onChange` ولا إلى معالج `onSubmit` ولا إلى `e.preventDefault()`.
 
 عندما تمرر دالة إلى `action`، فإن React:
 
-* ينفّذ الدالة داخل [انتقال (Transition)](/reference/react/useTransition).
-* يتيح حالة الانتظار للمكوّنات الأبناء عبر [`useFormStatus`](/reference/react-dom/hooks/useFormStatus).
-* ينشر أي أخطاء إلى أقرب حدّ خطأ (Error Boundary).
-* يعيد ضبط الحقول غير المتحكَّم بها في النموذج عندما تنجح الدالة. وللاحتفاظ بقيمها، راجع [الحفاظ على قيم النموذج بعد Action](#preserve-form-values-after-an-action).
+* ينفّذ الدالة داخل [Transition](/reference/react/useTransition).
+* يتيح حالة الانتظار (pending state) للـ components الأبناء (child) عبر [`useFormStatus`](/reference/react-dom/hooks/useFormStatus).
+* ينشر أي أخطاء إلى أقرب Error Boundary.
+* يعيد ضبط الحقول غير المتحكَّم بها في النموذج عندما تنجح الدالة. وللاحتفاظ بقيمها، راجع [الحفاظ على قيم النموذج بعد الـ Action](#preserve-form-values-after-an-action).
 
 وإذا عالجت الإرسال يدويًا، فيمكنك [طلب سلوك إعادة الضبط نفسه باستخدام `requestFormReset`](/reference/react-dom/requestFormReset#requesting-a-reset-in-a-custom-form-action).
 
-ولأن الـ Action ينفَّذ داخل انتقال، يمكنك أيضًا استخدام [`useActionState`](/reference/react/useActionState) لإدارة حالة النموذج و[`useOptimistic`](/reference/react/useOptimistic) لواجهة مستخدم متفائلة. أما بالنسبة إلى [دوال الخادم](/reference/rsc/server-functions) والتحسين التدريجي، فراجع [التعامل مع إرسال النموذج باستخدام دالة خادم](#handle-form-submission-with-a-server-function).
+ولأن الـ Action ينفَّذ داخل Transition، يمكنك أيضًا استخدام [`useActionState`](/reference/react/useActionState) لإدارة حالة النموذج (state) و[`useOptimistic`](/reference/react/useOptimistic) لواجهة مستخدم متفائلة (optimistic). أما بالنسبة إلى [الـ Server Functions](/reference/rsc/server-functions) والتحسين التدريجي، فراجع [التعامل مع إرسال النموذج باستخدام Server Function](#handle-form-submission-with-a-server-function).
 
 <Sandpack>
 
@@ -128,11 +128,11 @@ export default function Search() {
 
 ---
 
-### التعامل مع إرسال النموذج باستخدام دالة خادم {/*handle-form-submission-with-a-server-function*/}
+### التعامل مع إرسال النموذج باستخدام Server Function {/*handle-form-submission-with-a-server-function*/}
 
-يمكن للخاصية `action` في `<form>` أن تشغّل دالة خادم (دالة معلَّمة بـ [`'use server'`](/reference/rsc/use-server)) عندما يرسل المستخدم النموذج. ويمكن للمستخدمين إرسال ذلك النموذج قبل تحميل JavaScript أو عندما تكون JavaScript معطّلة. وهذا يطابق سلوك النماذج عندما تمرر عنوان URL إلى `action`.
+يمكن للـ prop `action` في `<form>` أن تشغّل Server Function (دالة (function) معلَّمة بـ [`'use server'`](/reference/rsc/use-server)) عندما يرسل المستخدم النموذج. ويمكن للمستخدمين إرسال ذلك النموذج قبل تحميل JavaScript أو عندما تكون JavaScript معطّلة. وهذا يطابق سلوك النماذج عندما تمرر عنوان URL إلى `action`.
 
-يستدعي React دالة الخادم بكائن [`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) الخاص بالنموذج، ويتضمن كل حقل إدخال له السمة `name`. ولتمرير بيانات إضافية، مثل معرّف قادم من الخصائص (props)، راجع [تمرير بيانات إضافية إلى Action](#passing-extra-data-to-an-action).
+يستدعي React الـ Server Function بكائن (object) [`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) الخاص بالنموذج، ويتضمن كل حقل إدخال له السمة `name`. ولتمرير بيانات إضافية، مثل معرّف قادم من الـ props، راجع [تمرير بيانات إضافية إلى Action](#passing-extra-data-to-an-action).
 
 ```jsx
 import { addComment } from './actions.js';
@@ -161,17 +161,17 @@ export async function addComment(formData) {
 
 #### تمرير بيانات إضافية إلى Action {/*passing-extra-data-to-an-action*/}
 
-يستقبل الـ Action كائن [`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) المرسَل. ولتضمين بيانات لم يُدخلها المستخدم، مثل معرّف قادم من الخصائص، استخدم أحد هذه الأساليب:
+يستقبل الـ Action كائن (object) [`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) المرسَل. ولتضمين بيانات لم يُدخلها المستخدم، مثل معرّف قادم من الـ props، استخدم أحد هذه الأساليب:
 
-* **الحقول المخفية** تضيف القيمة إلى `FormData`. تظهر القيمة في HTML، ويُرجع `formData.get` سلسلة نصية. ويمكن للمستخدمين إرسال النموذج قبل تحميل JavaScript.
-* **الربط باستخدام `bind`** يمرر القيمة وسيطًا إلى دالة الخادم، قبل `formData`. يحتفظ الوسيط بنوعه، فيبقى الرقم رقمًا. ويجب أن يكون [قابلًا للتسلسل](/reference/rsc/use-server#serializable-parameters-and-return-values). ويمكن للمستخدمين إرسال النموذج قبل تحميل JavaScript.
-* **دالة داخل المكوّن** تقرأ الخصائص والحالة مباشرةً. تعمل بعد تحميل JavaScript، ثم تستدعي دالة خادم بتلك القيم.
+* **الحقول المخفية** تضيف القيمة إلى `FormData`. تظهر القيمة في HTML، ويُرجع `formData.get` سلسلة نصية (string). ويمكن للمستخدمين إرسال النموذج قبل تحميل JavaScript.
+* **الربط باستخدام `bind`** يمرر القيمة وسيطًا (argument) إلى الـ Server Function، قبل `formData`. يحتفظ الوسيط بنوعه (type)، فيبقى الرقم رقمًا. ويجب أن يكون [serializable](/reference/rsc/use-server#serializable-parameters-and-return-values). ويمكن للمستخدمين إرسال النموذج قبل تحميل JavaScript.
+* **دالة (function) داخل الـ component** تقرأ الـ props والحالة (state) مباشرةً. تعمل بعد تحميل JavaScript، ثم تستدعي Server Function بتلك القيم.
 
-يرسل العميل قيم الحقول المخفية والوسائط المربوطة. تحقق على الخادم من أن المستخدم المسجَّل دخوله مسموح له بتنفيذ الـ Action. راجع [اعتبارات الأمان](/reference/rsc/use-server#security).
+يرسل العميل (client) قيم الحقول المخفية والوسائط المربوطة. تحقق على الخادم (server) من أن المستخدم المسجَّل دخوله مسموح له بتنفيذ الـ Action. راجع [اعتبارات الأمان](/reference/rsc/use-server#security).
 
 #### الحقول المخفية {/*passing-extra-data-hidden-fields*/}
 
-في مكوّن خادم، صيّر `<input type="hidden">` له `name` و`value`. وسيضمّن React تلك القيمة في `FormData` المُمرَّر إلى الـ Action.
+في Server Component، اعرض `<input type="hidden">` له `name` و`value`. وسيضمّن React تلك القيمة في `FormData` المُمرَّر إلى الـ Action.
 
 ```jsx
 // Server Component
@@ -195,7 +195,7 @@ function AddToCart({ productId }) {
 
 #### الربط باستخدام `bind` {/*passing-extra-data-bind*/}
 
-في مكوّن خادم، استدعِ [`bind`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind) على دالة الخادم ومرر الدالة المربوطة إلى `action`. مرر `null` وسيطًا أول إلى `bind`. وكل وسيط بعد `null` يأتي قبل الوسيط `formData` الذي يمرره React عند إرسال النموذج.
+في Server Component، استدعِ [`bind`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind) على الـ Server Function ومرر الدالة (function) المربوطة إلى `action`. مرر `null` وسيطًا (argument) أول إلى `bind`. وكل وسيط بعد `null` يأتي قبل الوسيط `formData` الذي يمرره React عند إرسال النموذج.
 
 ```jsx
 // Server Component
@@ -217,11 +217,11 @@ function AddToCart({ productId }) {
 
 عند إرسال النموذج، يستدعي React الدالة `addProductToCart(formData)`، التي تستدعي بدورها `addToCart(productId, formData)`.
 
-وإذا استخدمت أيضًا [`useActionState`](/reference/react/useActionState)، فستستقبل دالة الخادم `productId` ثم `previousState` ثم `formData` بهذا الترتيب. عرّف تلك الدالة في ملف منفصل واربطها من مكوّن العميل.
+وإذا استخدمت أيضًا [`useActionState`](/reference/react/useActionState)، فستستقبل الـ Server Function `productId` ثم `previousState` ثم `formData` بهذا الترتيب. عرّف تلك الدالة في ملف منفصل واربطها من الـ Client Component.
 
-#### دالة داخل المكوّن {/*passing-extra-data-function*/}
+#### دالة داخل الـ component {/*passing-extra-data-function*/}
 
-عرّف الدالة المُمرَّرة إلى `action` في مكوّن العميل لتتمكن من قراءة خصائص المكوّن أو حالته. تمرر تلك الدالة هذه القيم إلى دالة خادم.
+عرّف الدالة (function) المُمرَّرة إلى `action` في الـ Client Component لتتمكن من قراءة الـ props أو الحالة (state) الخاصة بالـ component. تمرر تلك الدالة هذه القيم إلى Server Function.
 
 ```jsx
 // AddToCart.js
@@ -250,7 +250,7 @@ export async function updateCart(productId, formData) {
 }
 ```
 
-ولأن `addToCart` تعمل في المتصفح، يجب أن تُحمَّل شيفرة JavaScript الخاصة بالمكوّن قبل أن يصبح إرسال النموذج ممكنًا.
+ولأن `addToCart` تعمل في المتصفح، يجب أن تُحمَّل شيفرة JavaScript الخاصة بالـ component قبل أن يصبح إرسال النموذج ممكنًا.
 
 </DeepDive>
 
@@ -258,7 +258,7 @@ export async function updateCart(productId, formData) {
 
 ### عرض حالة الانتظار أثناء إرسال النموذج {/*display-a-pending-state-during-form-submission*/}
 
-لعرض حالة انتظار أثناء إرسال النموذج، يمكنك استدعاء الخطّاف (Hook) [`useFormStatus`](/reference/react-dom/hooks/useFormStatus) في مكوّن مصيَّر داخل `<form>` وقراءة الخاصية `pending` التي يُرجعها.
+لعرض حالة انتظار (pending state) أثناء إرسال النموذج، يمكنك استدعاء الـ Hook [`useFormStatus`](/reference/react-dom/hooks/useFormStatus) في component يُعرض داخل `<form>` وقراءة الخاصية `pending` التي يُرجعها.
 
 هنا نستخدم الخاصية `pending` للإشارة إلى أن النموذج قيد الإرسال.
 
@@ -298,15 +298,15 @@ export async function submitForm(formData) {
 
 </Sandpack>
 
-لمعرفة المزيد عن الخطّاف `useFormStatus`، راجع [وثائق المرجع](/reference/react-dom/hooks/useFormStatus).
+لمعرفة المزيد عن الـ Hook `useFormStatus`، راجع [وثائق المرجع](/reference/react-dom/hooks/useFormStatus).
 
 ---
 
 ### تحديث بيانات النموذج تحديثًا متفائلًا {/*optimistically-updating-form-data*/}
 
-يوفّر الخطّاف [`useOptimistic`](/reference/react/useOptimistic) طريقة لتحديث واجهة المستخدم تحديثًا متفائلًا قبل اكتمال عملية في الخلفية، مثل طلب شبكة. وفي سياق النماذج، تساعد هذه التقنية على جعل التطبيقات أكثر استجابة. فعندما يرسل المستخدم نموذجًا، بدلًا من انتظار استجابة الخادم لإظهار التغييرات، تُحدَّث الواجهة فورًا بالنتيجة المتوقعة.
+يوفّر الـ Hook [`useOptimistic`](/reference/react/useOptimistic) طريقة لتحديث واجهة المستخدم تحديثًا متفائلًا (optimistic) قبل اكتمال عملية في الخلفية، مثل طلب (request) شبكة. وفي سياق النماذج، تساعد هذه التقنية على جعل التطبيقات أكثر استجابة. فعندما يرسل المستخدم نموذجًا، بدلًا من انتظار استجابة (response) الخادم (server) لإظهار التغييرات، تُحدَّث الواجهة فورًا بالنتيجة المتوقعة.
 
-فمثلًا، عندما يكتب المستخدم رسالة في النموذج وينقر الزر "Send"، يتيح الخطّاف `useOptimistic` ظهور الرسالة فورًا في القائمة مع تسمية "Sending..."، حتى قبل أن تُرسل الرسالة فعليًا إلى الخادم. يعطي هذا الأسلوب "المتفائل" انطباعًا بالسرعة والاستجابة. ثم يحاول النموذج إرسال الرسالة فعليًا في الخلفية. وبمجرد أن يؤكد الخادم استلام الرسالة، تُزال تسمية "Sending...".
+فمثلًا، عندما يكتب المستخدم رسالة في النموذج وينقر الزر "Send"، يتيح الـ Hook `useOptimistic` ظهور الرسالة فورًا في القائمة مع تسمية "Sending..."، حتى قبل أن تُرسل الرسالة فعليًا إلى الخادم. يعطي هذا الأسلوب "المتفائل" انطباعًا بالسرعة والاستجابة. ثم يحاول النموذج إرسال الرسالة فعليًا في الخلفية. وبمجرد أن يؤكد الخادم استلام الرسالة، تُزال تسمية "Sending...".
 
 <Sandpack>
 
@@ -372,13 +372,13 @@ export async function deliverMessage(message) {
 
 </Sandpack>
 
-لمعرفة المزيد عن الخطّاف `useOptimistic`، راجع [وثائق المرجع](/reference/react/useOptimistic).
+لمعرفة المزيد عن الـ Hook `useOptimistic`، راجع [وثائق المرجع](/reference/react/useOptimistic).
 
 ---
 
 ### التعامل مع أخطاء إرسال النموذج {/*handling-form-submission-errors*/}
 
-للتعامل مع الأخطاء التي ترميها دالة مُمرَّرة إلى الخاصية `action` في `<form>`، غلّف النموذج بـ [حدّ خطأ (Error Boundary)](/reference/react/Component#catching-rendering-errors-with-an-error-boundary). يعرض React المحتوى البديل (fallback) للحدّ عندما ترمي الدالة خطأً.
+للتعامل مع الأخطاء التي ترميها دالة (function) مُمرَّرة إلى الـ prop `action` في `<form>`، غلّف النموذج بـ [Error Boundary](/reference/react/Component#catching-rendering-errors-with-an-error-boundary). يعرض React الـ fallback الخاص بالـ Error Boundary عندما ترمي الدالة خطأً.
 
 <Sandpack>
 
@@ -418,13 +418,13 @@ export default function Search() {
 
 #### التعامل مع أخطاء إرسال النموذج قبل تحميل JavaScript {/*display-a-form-submission-error-without-javascript*/}
 
-يتطلب عرض رسالة خطأ إرسال النموذج قبل تحميل حزمة JavaScript، من أجل التحسين التدريجي، ما يلي:
+يتطلب عرض رسالة خطأ إرسال النموذج قبل تحميل الـ JavaScript bundle، من أجل التحسين التدريجي، ما يلي:
 
-1. أن يُصيَّر `<form>` بواسطة [مكوّن عميل](/reference/rsc/use-client)
-1. أن تكون الدالة المُمرَّرة إلى الخاصية `action` في `<form>` [دالة خادم](/reference/rsc/server-functions)
-1. أن يُستخدم الخطّاف [`useActionState`](/reference/react/useActionState) لعرض رسالة الخطأ
+1. أن يعرض [Client Component](/reference/rsc/use-client) النموذج `<form>`
+1. أن تكون الدالة (function) المُمرَّرة إلى الـ prop `action` في `<form>` [Server Function](/reference/rsc/server-functions)
+1. أن يُستخدم الـ Hook [`useActionState`](/reference/react/useActionState) لعرض رسالة الخطأ
 
-عرّف دالة الخادم في ملف منفصل مع التوجيه (directive) [`'use server'`](/reference/rsc/use-server). تستقبل الحالة السابقة ثم `FormData` المرسَل:
+عرّف الـ Server Function في ملف منفصل مع الـ directive [`'use server'`](/reference/rsc/use-server). تستقبل الحالة (state) السابقة ثم `FormData` المرسَل:
 
 ```js
 // actions.js
@@ -443,7 +443,7 @@ export async function signup(previousState, formData) {
 }
 ```
 
-في مكوّن عميل، مرر دالة الخادم إلى `useActionState`. ومرر الـ Action المُرجَع إلى الخاصية `action` للنموذج وصيّر الحالة المُرجَعة:
+في Client Component، مرر الـ Server Function إلى `useActionState`. ومرر الـ Action المُرجَع إلى الـ prop `action` للنموذج واعرض الحالة المُرجَعة:
 
 ```js
 // Signup.js
@@ -465,17 +465,17 @@ export default function Signup() {
 }
 ```
 
-وإذا أُرسل النموذج قبل تحميل JavaScript، فسيضمّن React رسالة الخطأ التي أرجعتها دالة الخادم في الاستجابة المصيَّرة على الخادم.
+وإذا أُرسل النموذج قبل تحميل JavaScript، فسيضمّن React رسالة الخطأ التي أرجعتها الـ Server Function في الاستجابة (response) الناتجة عن الـ server rendering.
 
 ---
 
-### الحفاظ على قيم النموذج بعد Action {/*preserve-form-values-after-an-action*/}
+### الحفاظ على قيم النموذج بعد الـ Action {/*preserve-form-values-after-an-action*/}
 
-عندما تكتمل دالة مُمرَّرة إلى `action` أو `formAction` دون أن ترمي خطأً، يعيد React ضبط [الحقول غير المتحكَّم بها](/reference/react-dom/components/input#reading-the-input-values-when-submitting-a-form) في النموذج. وقد ترغب في الاحتفاظ بالقيم المرسَلة بعد حفظ التعديلات، أو عندما يُرجع الـ Action [خطأ تحقق](/reference/react/useActionState#displaying-validation-errors-and-preserving-form-values).
+عندما تكتمل دالة (function) مُمرَّرة إلى `action` أو `formAction` دون أن ترمي خطأً، يعيد React ضبط [الحقول غير المتحكَّم بها (uncontrolled)](/reference/react-dom/components/input#reading-the-input-values-when-submitting-a-form) في النموذج. وقد ترغب في الاحتفاظ بالقيم المرسَلة بعد حفظ التعديلات، أو عندما يُرجع الـ Action [خطأ تحقق](/reference/react/useActionState#displaying-validation-errors-and-preserving-form-values).
 
-للحفاظ على تلك القيم، يمكنك تخزينها باستخدام [`useState`](/reference/react/useState) وتمريرها إلى [`defaultValue`](/reference/react-dom/components/input#providing-an-initial-value-for-an-input) لكل حقل. حدّث الحالة عندما ينتهي الـ Action. يطبّق React القيم الافتراضية المحدَّثة قبل إعادة ضبط النموذج، فتحتفظ الحقول بتلك القيم.
+للحفاظ على تلك القيم، يمكنك تخزينها باستخدام [`useState`](/reference/react/useState) وتمريرها إلى [`defaultValue`](/reference/react-dom/components/input#providing-an-initial-value-for-an-input) لكل حقل. حدّث الحالة (state) عندما ينتهي الـ Action. يطبّق React القيم الافتراضية المحدَّثة قبل إعادة ضبط النموذج، فتحتفظ الحقول بتلك القيم.
 
-جرّب تغيير العنوان والنقر على **Save**. في هذا المثال، يعرض [`useFormStatus`](/reference/react-dom/hooks/useFormStatus) "Saving..." أثناء طلب محاكى مدته ثانية واحدة. ثم تحدّث `setTitle` العنوان المحفوظ وتُبقيه في حقل الإدخال.
+جرّب تغيير العنوان والنقر على **Save**. في هذا المثال، يعرض [`useFormStatus`](/reference/react-dom/hooks/useFormStatus) "Saving..." أثناء طلب (request) محاكى مدته ثانية واحدة. ثم تحدّث `setTitle` العنوان المحفوظ وتُبقيه في حقل الإدخال.
 
 <Sandpack>
 
@@ -518,9 +518,9 @@ export default function SaveButton() {
 
 </Sandpack>
 
-يحتاج استدعاء `setTitle` [بعد `await`](/reference/react/useTransition#react-doesnt-treat-my-state-update-after-await-as-a-transition) إلى استدعاء [`startTransition`](/reference/react/startTransition) آخر لتعليمه على أنه تحديث انتقال.
+يحتاج استدعاء `setTitle` [بعد `await`](/reference/react/useTransition#react-doesnt-treat-my-state-update-after-await-as-a-transition) إلى استدعاء [`startTransition`](/reference/react/startTransition) آخر لتعليمه على أنه تحديث Transition.
 
-ويمكن لـ `saveAction` أيضًا استدعاء [دالة خادم](/reference/rsc/server-functions) وتخزين قيمتها المُرجَعة:
+ويمكن لـ `saveAction` أيضًا استدعاء [Server Function](/reference/rsc/server-functions) وتخزين قيمتها المُرجَعة:
 
 ```js
 // actions.js
@@ -535,7 +535,7 @@ export async function submitTitle(formData) {
 }
 ```
 
-أضف [`'use client'`](/reference/rsc/use-client) في أعلى ملف المكوّن، واستورد `submitTitle`، واستبدل `saveAction`. ويبقى باقي النموذج كما هو:
+أضف [`'use client'`](/reference/rsc/use-client) في أعلى ملف الـ component، واستورد `submitTitle`، واستبدل `saveAction`. ويبقى باقي النموذج كما هو:
 
 ```js
 import { submitTitle } from './actions.js';
@@ -550,11 +550,11 @@ async function saveAction(formData) {
 
 #### الحفاظ على قيم النموذج قبل تحميل JavaScript {/*preserving-form-values-before-javascript-loads*/}
 
-مع [`useActionState`](/reference/react/useActionState)، يستطيع React عرض القيمة التي تُرجعها [دالة خادم](/reference/rsc/server-functions) قبل اكتمال الترطيب (hydration). ويمكن للنموذج استخدام تلك القيم قيمًا افتراضية جديدة. وفي [مكوّن عميل](/reference/rsc/use-client)، يستقبل `useActionState` دالة الخادم ويُرجع Action للخاصية `action` في النموذج.
+مع [`useActionState`](/reference/react/useActionState)، يستطيع React عرض القيمة التي تُرجعها [Server Function](/reference/rsc/server-functions) قبل اكتمال الـ hydration. ويمكن للنموذج استخدام تلك القيم قيمًا افتراضية جديدة. وفي [Client Component](/reference/rsc/use-client)، يستقبل `useActionState` الـ Server Function ويُرجع Action للـ prop `action` في النموذج.
 
 راجع [التعامل مع أخطاء إرسال النموذج قبل تحميل JavaScript](#display-a-form-submission-error-without-javascript) للاطلاع على السلوك نفسه مع الأخطاء.
 
-تستقبل دالة الخادم الحالة السابقة ثم `FormData` المرسَل. وفي هذا المثال، تحفظ `updateTitle` العنوان وتُرجع `{ title }` الذي يصبح الحالة الجديدة. وتمرير `state.title` إلى `defaultValue` يحافظ على العنوان المحفوظ بعد إعادة الضبط:
+تستقبل الـ Server Function الحالة (state) السابقة ثم `FormData` المرسَل. وفي هذا المثال، تحفظ `updateTitle` العنوان وتُرجع `{ title }` الذي يصبح الحالة الجديدة. وتمرير `state.title` إلى `defaultValue` يحافظ على العنوان المحفوظ بعد إعادة الضبط:
 
 ```js
 // actions.js
@@ -598,13 +598,13 @@ export default function EditForm() {
 
 تحتفظ الأمثلة أعلاه بكل قيمة مرسَلة عن طريق تخزينها قبل إعادة الضبط. ويمكنك أيضًا اختيار القيم التي تبقى، أو وقت تنفيذ إعادة الضبط:
 
-* **احتفظ بالقيم فقط عند فشل التحقق.** أرجع شكل الحالة نفسه من كل عملية إرسال. عند فشل التحقق، ضمّن `FormData` المرسَل واقرأ كل حقل بـ `state.submitted?.get('title') ?? ''`. وعند نجاح التحقق، اضبط ذلك `FormData` على `null` لتمسح إعادة الضبط تلك الحقول. يعرض [`useActionState`](/reference/react/useActionState#displaying-validation-errors-and-preserving-form-values) هذا النمط.
+* **احتفظ بالقيم فقط عند فشل التحقق.** أرجع شكل الحالة (state) نفسه من كل عملية إرسال. عند فشل التحقق، ضمّن `FormData` المرسَل واقرأ كل حقل بـ `state.submitted?.get('title') ?? ''`. وعند نجاح التحقق، اضبط ذلك `FormData` على `null` لتمسح إعادة الضبط تلك الحقول. يعرض [`useActionState`](/reference/react/useActionState#displaying-validation-errors-and-preserving-form-values) هذا النمط.
 
 * **تجاوز إعادة الضبط باستخدام `onSubmit`.** عالج الإرسال في `onSubmit`، واستدعِ `e.preventDefault()`، ونفّذ الـ Action داخل [`startTransition`](/reference/react/useTransition). ولأن `action` الخاص بالنموذج لا يعمل، لا يعيد React ضبط النموذج.
 
-* **أعد الضبط في لحظة محددة.** استدعِ الدالة [`reset()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/reset) الخاصة بعنصر النموذج لإعادة ضبط الحقول غير المتحكَّم بها إلى قيمها الافتراضية فورًا. ولجدولة إعادة ضبط ضمن Action أو انتقال، استدعِ [`requestFormReset`](/reference/react-dom/requestFormReset) من `react-dom` بدلًا من ذلك.
+* **أعد الضبط في لحظة محددة.** استدعِ الدالة [`reset()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/reset) الخاصة بعنصر (element) النموذج لإعادة ضبط الحقول غير المتحكَّم بها (uncontrolled) إلى قيمها الافتراضية فورًا. ولجدولة إعادة ضبط ضمن Action أو Transition، استدعِ [`requestFormReset`](/reference/react-dom/requestFormReset) من `react-dom` بدلًا من ذلك.
 
-* **أعد ضبط النموذج وحالة المكوّن معًا.** غيّر [`key`](/learn/preserving-and-resetting-state#resetting-a-form-with-a-key) للمكوّن الذي يصيّر النموذج. يعيد React إنشاء المكوّن وDOM الخاص به، فيُعاد ضبط الحقول وأي حالة محلية.
+* **أعد ضبط النموذج وحالة الـ component معًا.** غيّر [`key`](/learn/preserving-and-resetting-state#resetting-a-form-with-a-key) للـ component الذي يعرض النموذج. يعيد React إنشاء الـ component والـ DOM الخاص به، فيُعاد ضبط الحقول وأي حالة محلية.
 
 </DeepDive>
 
@@ -612,7 +612,7 @@ export default function EditForm() {
 
 ### التعامل مع أنواع إرسال متعددة {/*handling-multiple-submission-types*/}
 
-يمكن أن يحتوي النموذج على أكثر من زر إرسال، يشغّل كل منها Action مختلفًا. الزر الذي ليس له `formAction` يشغّل `action` الخاص بالنموذج؛ والزر الذي له `formAction` يشغّل الـ Action الخاص به بدلًا من ذلك. فمثلًا، ينشر النموذج أدناه مقالًا افتراضيًا، لكن زر **Save draft** فيه يخزّن المحتوى الحالي دون نشره. ويستخدم [`useActionState`](/reference/react/useActionState) للحفاظ على المسودة المحفوظة:
+يمكن أن يحتوي النموذج على أكثر من زر إرسال، يشغّل كل منها Action مختلفًا. الزر الذي ليس له `formAction` يشغّل `action` الخاص بالنموذج؛ والزر الذي له `formAction` يشغّل الـ Action الخاص به بدلًا من ذلك. فمثلًا، ينشر النموذج أدناه افتراضيًا مقالًا، لكن زر **Save draft** فيه يخزّن المحتوى الحالي دون نشره. ويستخدم [`useActionState`](/reference/react/useActionState) للحفاظ على المسودة المحفوظة:
 
 <Sandpack>
 
@@ -673,6 +673,6 @@ export default function ArticleForm() {
 
 ### حقول النموذج تُمسح بعد الإرسال {/*my-form-fields-are-cleared-after-submission*/}
 
-عندما تنجح دالة مُمرَّرة إلى `action` أو `formAction`، يعيد React ضبط الحقول غير المتحكَّم بها في النموذج إلى قيمها الافتراضية. فتصبح الحقول النصية التي ليس لها `defaultValue` فارغة. وإرجاع خطأ تحقق بدلًا من رمي خطأ يطلق إعادة الضبط هذه أيضًا.
+عندما تنجح دالة (function) مُمرَّرة إلى `action` أو `formAction`، يعيد React ضبط الحقول غير المتحكَّم بها (uncontrolled) في النموذج إلى قيمها الافتراضية. فتصبح الحقول النصية التي ليس لها `defaultValue` فارغة. وإرجاع خطأ تحقق بدلًا من رمي خطأ يطلق إعادة الضبط هذه أيضًا.
 
-للاحتفاظ بقيمة مرسَلة، خزّنها في الحالة ومررها إلى `defaultValue` للحقل. راجع [الحفاظ على قيم النموذج بعد Action](#preserve-form-values-after-an-action) للاطلاع على أمثلة، أو [الحفاظ على القيم عند فشل التحقق](/reference/react/useActionState#displaying-validation-errors-and-preserving-form-values).
+للاحتفاظ بقيمة مرسَلة، خزّنها في الحالة (state) ومررها إلى `defaultValue` للحقل. راجع [الحفاظ على قيم النموذج بعد الـ Action](#preserve-form-values-after-an-action) للاطلاع على أمثلة، أو [الحفاظ على القيم عند فشل التحقق](/reference/react/useActionState#displaying-validation-errors-and-preserving-form-values).

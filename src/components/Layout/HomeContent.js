@@ -153,20 +153,20 @@ export function HomeContent() {
               type="secondary"
               size="lg"
               className="w-full sm:w-auto justify-center"
-              label="مرجع الواجهات البرمجية">
-              مرجع الواجهات البرمجية
+              label="مرجع الـ API">
+              مرجع الـ API
             </ButtonLink>
           </div>
         </div>
 
         <Section background="left-card">
           <Center>
-            <Header>أنشئ واجهات المستخدم من مكوّنات</Header>
+            <Header>أنشئ واجهات المستخدم من الـ components</Header>
             <Para>
-              يتيح لك React بناء واجهات المستخدم من قطع مستقلة تُسمّى مكوّنات.
-              أنشئ مكوّنات React الخاصة بك مثل <Code>Thumbnail</Code> و
-              <Code>LikeButton</Code> و<Code>Video</Code>، ثم اجمعها في شاشات
-              وصفحات وتطبيقات كاملة.
+              يتيح لك React بناء واجهات المستخدم من قطع مستقلة تُسمّى
+              components. أنشئ الـ components الخاصة بك في React مثل{' '}
+              <Code>Thumbnail</Code> و<Code>LikeButton</Code> و
+              <Code>Video</Code>، ثم اجمعها في شاشات وصفحات وتطبيقات كاملة.
             </Para>
           </Center>
           <FullBleed>
@@ -175,20 +175,20 @@ export function HomeContent() {
           <Center>
             <Para>
               سواء كنت تعمل وحدك أو مع آلاف المطورين، فتجربة استخدام React
-              واحدة. فهو مصمَّم ليتيح لك أن تجمع بسلاسة مكوّنات كتبها أشخاص وفرق
-              ومؤسسات مستقلة.
+              واحدة. فهو مصمَّم ليتيح لك أن تجمع بسلاسة الـ components التي
+              كتبها أشخاص وفرق ومؤسسات مستقلة.
             </Para>
           </Center>
         </Section>
 
         <Section background="right-card">
           <Center>
-            <Header>اكتب المكوّنات بالشيفرة والترميز</Header>
+            <Header>اكتب الـ components بالشيفرة والترميز</Header>
             <Para>
-              مكوّنات React هي دوال JavaScript. هل تريد عرض محتوى بشرط معيّن؟
-              استخدم عبارة <Code>if</Code>. هل تعرض قائمة؟ جرّب الدالة{' '}
-              <Code>map()</Code> الخاصة بالمصفوفات. تعلُّم React هو تعلُّم
-              للبرمجة.
+              الـ components في React هي دوال (function) JavaScript. هل تريد عرض
+              محتوى بشرط معيّن؟ استخدم عبارة <Code>if</Code>. هل تعرض قائمة؟
+              جرّب الدالة <Code>map()</Code> الخاصة بالمصفوفات (array). تعلُّم
+              React هو تعلُّم للبرمجة.
             </Para>
           </Center>
           <FullBleed>
@@ -196,9 +196,10 @@ export function HomeContent() {
           </FullBleed>
           <Center>
             <Para>
-              تُسمّى صياغة الترميز هذه JSX، وهي امتداد لصياغة JavaScript اشتهر
-              بفضل React. وضع ترميز JSX قرب منطق التصيير المرتبط به يجعل مكوّنات
-              React سهلة الإنشاء والصيانة والحذف.
+              تُسمّى صياغة الترميز (markup syntax) هذه JSX، وهي امتداد لصياغة
+              JavaScript اشتهر بفضل React. وضع ترميز JSX قرب منطق الـ render
+              المرتبط به يجعل الـ components في React سهلة الإنشاء والصيانة
+              والحذف.
             </Para>
           </Center>
         </Section>
@@ -207,10 +208,10 @@ export function HomeContent() {
           <Center>
             <Header>أضف التفاعلية أينما احتجت إليها</Header>
             <Para>
-              تستقبل مكوّنات React البيانات وتُرجع ما يجب أن يظهر على الشاشة.
-              يمكنك تمرير بيانات جديدة إليها استجابةً لتفاعل ما، مثل كتابة
-              المستخدم في حقل إدخال. عندها يحدّث React الشاشة لتطابق البيانات
-              الجديدة.
+              تستقبل الـ components في React البيانات وتُرجع ما يجب أن يظهر على
+              الشاشة. يمكنك تمرير بيانات جديدة إليها استجابةً لتفاعل ما، مثل
+              كتابة المستخدم في حقل إدخال. عندها يحدّث React الشاشة لتطابق
+              البيانات الجديدة.
             </Para>
           </Center>
           <FullBleed>
@@ -219,7 +220,7 @@ export function HomeContent() {
           <Center>
             <Para>
               لست مضطرًا إلى بناء صفحتك كاملةً باستخدام React. أضف React إلى
-              صفحة HTML الموجودة لديك، وصيّر مكوّنات React تفاعلية في أي مكان
+              صفحة HTML الموجودة لديك، واعرض الـ components التفاعلية في أي مكان
               منها.
             </Para>
             <div className="flex justify-start w-full lg:justify-center">
@@ -240,9 +241,9 @@ export function HomeContent() {
               باستخدام إطار عمل
             </Header>
             <Para>
-              React مكتبة. يتيح لك تجميع المكوّنات معًا، لكنه لا يفرض طريقة
-              للتوجيه أو جلب البيانات. لبناء تطبيق كامل باستخدام React، ننصح
-              بإطار عمل متكامل (full-stack) لـ React مثل{' '}
+              React مكتبة. يتيح لك تجميع الـ components معًا، لكنه لا يفرض طريقة
+              للـ routing أو جلب البيانات. لبناء تطبيق كامل باستخدام React، ننصح
+              بإطار عمل (framework) متكامل (full-stack) لـ React مثل{' '}
               <Link href="https://nextjs.org">Next.js</Link> أو{' '}
               <Link href="https://reactrouter.com">React Router</Link>.
             </Para>
@@ -253,9 +254,9 @@ export function HomeContent() {
           <Center>
             <Para>
               React هو أيضًا بنية معمارية. تتيح لك أطر العمل التي تطبّقها جلب
-              البيانات في مكوّنات غير متزامنة تعمل على الخادم أو حتى أثناء
-              البناء. اقرأ البيانات من ملف أو قاعدة بيانات، ومرّرها إلى مكوّناتك
-              التفاعلية.
+              البيانات في components غير متزامنة (asynchronous) تعمل على الخادم
+              (server) أو حتى أثناء البناء. اقرأ البيانات من ملف أو قاعدة
+              بيانات، ومرّرها إلى الـ components التفاعلية.
             </Para>
             <div className="flex justify-start w-full lg:justify-center">
               <CTA
@@ -292,11 +293,11 @@ export function HomeContent() {
                       </h4>
                       <p className="lg:text-xl leading-normal text-secondary">
                         يتوقع الناس أن تُحمَّل صفحات تطبيقات الويب بسرعة. على
-                        الخادم، يتيح لك React بدء بثّ HTML بينما لا تزال تجلب
-                        البيانات، فيملأ المحتوى المتبقي تدريجيًا قبل تحميل أي
-                        شيفرة JavaScript. وعلى العميل، يمكن لـ React استخدام
-                        واجهات الويب القياسية لتبقى واجهتك مستجيبة حتى أثناء
-                        التصيير.
+                        الخادم (server)، يتيح لك React بدء streaming لـ HTML
+                        بينما لا تزال تجلب البيانات، فيملأ المحتوى المتبقي
+                        تدريجيًا قبل تحميل أي شيفرة JavaScript. وعلى العميل
+                        (client)، يمكن لـ React استخدام الـ APIs القياسية للويب
+                        لتبقى واجهتك مستجيبة حتى أثناء الـ render.
                       </p>
                     </div>
                   </div>
@@ -385,9 +386,9 @@ export function HomeContent() {
                           و<Link href="https://github.com/expo/expo">Expo</Link>{' '}
                           بناء تطبيقات باستخدام React لنظامي Android وiOS
                           وغيرهما. وهي تبدو أصلية لأن واجهاتها أصلية{' '}
-                          <i>فعلًا</i>. فهي ليست عرض ويب (web view)، بل تصيّر
-                          مكوّنات React لديك عناصر عرض حقيقية في Android وiOS
-                          توفرها المنصة.
+                          <i>فعلًا</i>. فهي ليست عرض ويب (web view)، بل تعرض الـ
+                          components لديك في React عناصر عرض حقيقية في Android
+                          وiOS توفرها المنصة.
                         </p>
                       </div>
                     </div>
@@ -417,10 +418,10 @@ export function HomeContent() {
               <div className="w-full lg:w-6/12 max-w-3xl flex flex-col items-start justify-start lg:ps-5 lg:pe-10">
                 <Header>رقِّ تطبيقك عندما يصبح المستقبل جاهزًا</Header>
                 <Para>
-                  يتعامل React مع التغييرات بعناية. يُختبر كل تعديل (commit) في
-                  React على واجهات بالغة الأهمية للأعمال يستخدمها أكثر من مليار
-                  مستخدم. ويساعد أكثر من 100,000 مكوّن React في Meta على التحقق
-                  من كل استراتيجية ترحيل.
+                  يتعامل React مع التغييرات بعناية. يُختبر كل commit في React
+                  على واجهات بالغة الأهمية للأعمال يستخدمها أكثر من مليار
+                  مستخدم. ويساعد أكثر من 100,000 React component في Meta على
+                  التحقق من كل استراتيجية migration.
                 </Para>
                 <div className="order-last pt-5">
                   <Para>

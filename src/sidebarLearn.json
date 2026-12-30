@@ -11,11 +11,11 @@
       "path": "/learn",
       "routes": [
         {
-          "title": "شرح تطبيقي لتنفيذ لعبة تيك تاك توو X-O",
+          "title": "درس تطبيقي: لعبة تيك تاك تو",
           "path": "/learn/tutorial-tic-tac-toe"
         },
         {
-          "title": "التفكير على طريقة React",
+          "title": "التفكير بطريقة React",
           "path": "/learn/thinking-in-react"
         }
       ]
@@ -43,7 +43,7 @@
       "path": "/learn/setup",
       "routes": [
         {
-          "title": "تجهيز محرر الأكواد",
+          "title": "إعداد المحرر",
           "path": "/learn/editor-setup"
         },
         {
@@ -57,7 +57,11 @@
       ]
     },
     {
-      "title": "مصرِّف React",
+      "title": "المصطلحات",
+      "path": "/learn/glossary"
+    },
+    {
+      "title": "React Compiler",
       "path": "/learn/react-compiler",
       "canary": true,
       "routes": [
@@ -84,20 +88,20 @@
       "sectionHeader": "تعلّم React"
     },
     {
-      "title": "وصف واجهات المستخدم (UI)",
+      "title": "وصف واجهة المستخدم",
       "tags": [],
       "path": "/learn/describing-the-ui",
       "routes": [
         {
-          "title": "مكوّنك الأول",
+          "title": "الـ component الأول",
           "path": "/learn/your-first-component"
         },
         {
-          "title": "استيراد وتصدير المكونات",
+          "title": "استيراد الـ components وتصديرها",
           "path": "/learn/importing-and-exporting-components"
         },
         {
-          "title": "كتابة ترميز البناء بـ JSX",
+          "title": "كتابة الترميز باستخدام JSX",
           "path": "/learn/writing-markup-with-jsx"
         },
         {
@@ -105,19 +109,19 @@
           "path": "/learn/javascript-in-jsx-with-curly-braces"
         },
         {
-          "title": "تمرير الخصائص إلى مكوّن",
+          "title": "تمرير الـ props إلى الـ component",
           "path": "/learn/passing-props-to-a-component"
         },
         {
-          "title": "التصيير الشرطي",
+          "title": "العرض الشرطي",
           "path": "/learn/conditional-rendering"
         },
         {
-          "title": "تصيير القوائم",
+          "title": "عرض القوائم",
           "path": "/learn/rendering-lists"
         },
         {
-          "title": "الحفاظ على نقاء المكوّنات",
+          "title": "الحفاظ على نقاء الـ components",
           "path": "/learn/keeping-components-pure"
         },
         {
@@ -136,11 +140,11 @@
           "path": "/learn/responding-to-events"
         },
         {
-          "title": "الحالة: ذاكرة المكوّن",
+          "title": "الحالة: ذاكرة الـ component",
           "path": "/learn/state-a-components-memory"
         },
         {
-          "title": "التصيير والتأكيد",
+          "title": "الـ render والـ commit",
           "path": "/learn/render-and-commit"
         },
         {
@@ -175,7 +179,7 @@
           "path": "/learn/choosing-the-state-structure"
         },
         {
-          "title": "مشاركة الحالة بين المكوّنات",
+          "title": "مشاركة الحالة بين الـ components",
           "path": "/learn/sharing-state-between-components"
         },
         {
@@ -183,54 +187,54 @@
           "path": "/learn/preserving-and-resetting-state"
         },
         {
-          "title": "استخراج منطق الحالة إلى مخفِّض (Reducer)",
+          "title": "استخراج منطق الحالة إلى reducer",
           "path": "/learn/extracting-state-logic-into-a-reducer"
         },
         {
-          "title": "تمرير البيانات بعمق باستخدام السياق",
+          "title": "تمرير البيانات بعمق باستخدام الـ context",
           "path": "/learn/passing-data-deeply-with-context"
         },
         {
-          "title": "التوسّع باستخدام المخفِّض والسياق",
+          "title": "التوسّع باستخدام الـ reducer والـ context",
           "path": "/learn/scaling-up-with-reducer-and-context"
         }
       ]
     },
     {
-      "title": "مخارج الطوارئ (Escape Hatches)",
+      "title": "مخارج الطوارئ",
       "path": "/learn/escape-hatches",
       "tags": ["advanced"],
       "routes": [
         {
-          "title": "الإشارة إلى القيم باستخدام المراجع",
+          "title": "الإشارة إلى القيم باستخدام الـ refs",
           "path": "/learn/referencing-values-with-refs"
         },
         {
-          "title": "التعامل مع DOM باستخدام المراجع",
+          "title": "التعامل مع الـ DOM باستخدام الـ refs",
           "path": "/learn/manipulating-the-dom-with-refs"
         },
         {
-          "title": "المزامنة باستخدام التأثيرات",
+          "title": "المزامنة باستخدام الـ Effects",
           "path": "/learn/synchronizing-with-effects"
         },
         {
-          "title": "قد لا تحتاج إلى تأثير (Effect)",
+          "title": "قد لا تحتاج إلى Effect",
           "path": "/learn/you-might-not-need-an-effect"
         },
         {
-          "title": "دورة حياة التأثيرات التفاعلية",
+          "title": "دورة حياة الـ Effects التفاعلية",
           "path": "/learn/lifecycle-of-reactive-effects"
         },
         {
-          "title": "فصل الأحداث عن التأثيرات",
+          "title": "فصل الأحداث عن الـ Effects",
           "path": "/learn/separating-events-from-effects"
         },
         {
-          "title": "إزالة تبعيات التأثير",
+          "title": "إزالة dependencies الـ Effect",
           "path": "/learn/removing-effect-dependencies"
         },
         {
-          "title": "إعادة استخدام المنطق باستخدام الخطّافات المخصصة",
+          "title": "إعادة استخدام المنطق باستخدام الـ custom Hooks",
           "path": "/learn/reusing-logic-with-custom-hooks"
         }
       ]

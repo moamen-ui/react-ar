@@ -51,7 +51,7 @@ title: "تعرّف على الفريق"
 </TeamMember>
 
 <TeamMember name="Hendrik Liebau" permalink="hendrik-liebau" photo="/images/team/hendrik.jpg" github="unstubbable" bsky="unstubbable.bsky.social" twitter="unstubbable" title="مهندس في Vercel" group="Server">
-    بدأت رحلة Hendrik في التقنية أواخر التسعينيات حين بنى أول مواقعه باستخدام Netscape Communicator. وبعد حصوله على دبلوم في علوم الحاسوب وعمله في وكالات رقمية، بنى أداة تحزيم ومكتبة لمكوّنات خادم React، مما مهّد الطريق لدوره في فريق Next.js. وخارج العمل، يستمتع بركوب الدراجات والعبث في ورشته.
+    بدأت رحلة Hendrik في التقنية أواخر التسعينيات حين بنى أول مواقعه باستخدام Netscape Communicator. وبعد حصوله على دبلوم في علوم الحاسوب وعمله في وكالات رقمية، بنى bundler ومكتبة لـ React Server Components، مما مهّد الطريق لدوره في فريق Next.js. وخارج العمل، يستمتع بركوب الدراجات والعبث في ورشته.
 </TeamMember>
 
 <TeamMember name="Jordan Eldredge" permalink="jordan-eldredge" photo="/images/team/gh-captbaritone.jpg" github="captbaritone" title="مهندس في Meta" group="Server" />
@@ -79,7 +79,7 @@ title: "تعرّف على الفريق"
 <TeamMember name="Michał Pierzchała" permalink="michal-pierzchala" photo="/images/team/gh-thymikee.jpg" github="thymikee" title="مهندس في Callstack" group="React Native" />
 
 <TeamMember name="Mike Vitousek" permalink="mike-vitousek" photo="/images/team/mike.jpg" github="mvitousek" title="مهندس في Meta" group="Compiler">
-    التحق Mike بالدراسات العليا حالمًا بأن يصبح أستاذًا جامعيًا، لكنه أدرك أنه يحب بناء الأشياء أكثر بكثير من كتابة طلبات المنح البحثية. وانضم Mike إلى Meta للعمل على البنية التحتية لـ JavaScript، مما قاده في النهاية إلى العمل على مصرِّف React (React Compiler). وحين لا ينشغل بالعمل على JavaScript أو OCaml، فغالبًا ما تجده يتنزه سيرًا على الأقدام أو يتزلج في منطقة شمال غرب الولايات المتحدة المطلة على المحيط الهادئ.
+    التحق Mike بالدراسات العليا حالمًا بأن يصبح أستاذًا جامعيًا، لكنه أدرك أنه يحب بناء الأشياء أكثر بكثير من كتابة طلبات المنح البحثية. وانضم Mike إلى Meta للعمل على البنية التحتية لـ JavaScript، مما قاده في النهاية إلى العمل على React Compiler. وحين لا ينشغل بالعمل على JavaScript أو OCaml، فغالبًا ما تجده يتنزه سيرًا على الأقدام أو يتزلج في منطقة شمال غرب الولايات المتحدة المطلة على المحيط الهادئ.
 </TeamMember>
 
 <TeamMember name="Pieter De Baets" permalink="pieter-de-baets" photo="/images/team/gh-javache.jpg" github="javache" title="مهندس في Meta" group="Compiler, Fiber, React Native" />
@@ -125,7 +125,7 @@ title: "تعرّف على الفريق"
 ## الفخريون {/*emeritus*/}
 
 <TeamMember name="Joe Savona" permalink="joe-savona" photo="/images/team/joe.jpg" github="josephsavona" twitter="en_JS" threads="joesavona" title="مهندس في Meta">
-    كان Joe يخطط لدراسة الرياضيات والفلسفة لكنه اتجه إلى علوم الحاسوب بعد كتابة محاكاة فيزيائية في Matlab. وقبل React، عمل على Relay وRSocket.js ولغة البرمجة Skip. وحين لا ينشغل ببناء نظام تفاعلي من نوع ما، يستمتع بالجري ودراسة اليابانية وقضاء الوقت مع عائلته.
+    كان Joe يخطط لدراسة الرياضيات والفلسفة لكنه اتجه إلى علوم الحاسوب بعد كتابة محاكاة فيزيائية في Matlab. وقبل React، عمل على Relay وRSocket.js ولغة البرمجة Skip. وحين لا ينشغل ببناء نظام تفاعلي (reactive) من نوع ما، يستمتع بالجري ودراسة اليابانية وقضاء الوقت مع عائلته.
 </TeamMember>
 
 <TeamMember name="Jordan Brown" permalink="jordan-brown" photo="/images/team/jordan.jpg" github="jbrown215" title="مهندس في Meta">
@@ -141,7 +141,7 @@ title: "تعرّف على الفريق"
 </TeamMember>
 
 <TeamMember name="Yuzhi Zheng" permalink="yuzhi-zheng" photo="/images/team/yuzhi.jpg" github="yuzhi" twitter="yuzhiz" threads="yuzhiz" title="مديرة هندسة في Meta">
-    درست Yuzhi علوم الحاسوب. أعجبها الرضا الفوري برؤية الشيفرة تدب فيها الحياة دون الحاجة إلى الوجود فعليًا في مختبر. وهي الآن مديرة في منظمة React. وقبل الإدارة، كانت تعمل على إطار جلب البيانات Relay. وفي أوقات فراغها، تستمتع Yuzhi بتحسين حياتها عبر البستنة ومشاريع تحسين المنزل.
+    درست Yuzhi علوم الحاسوب. أعجبها الرضا الفوري برؤية الشيفرة تدب فيها الحياة دون الحاجة إلى الوجود فعليًا في مختبر. وهي الآن مديرة في منظمة React. وقبل الإدارة، كانت تعمل على إطار العمل (framework) Relay لجلب البيانات. وفي أوقات فراغها، تستمتع Yuzhi بتحسين حياتها عبر البستنة ومشاريع تحسين المنزل.
 </TeamMember>
 
 يمكنك العثور على أعضاء الفريق السابقين وغيرهم ممن ساهموا في React مساهمة كبيرة على مر السنين في صفحة [الشكر والتقدير](/community/acknowledgements).

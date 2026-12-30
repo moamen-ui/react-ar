@@ -4,7 +4,7 @@ title: use
 
 <Intro>
 
-`use` واجهة برمجية في React تتيح لك قراءة مورد أثناء التصيير، مثل [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) أو [السياق (context)](/learn/passing-data-deeply-with-context).
+الـ API `use` في React يتيح لك قراءة مورد أثناء الـ render، مثل [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) أو [الـ context](/learn/passing-data-deeply-with-context).
 
 ```js
 const value = use(resource);
@@ -20,7 +20,7 @@ const value = use(resource);
 
 ### `use(context)` {/*use-context*/}
 
-استدعِ `use` مع [سياق (context)](/learn/passing-data-deeply-with-context) لقراءة قيمته. وعلى خلاف [`useContext`](/reference/react/useContext)، يمكن استدعاء `use` داخل الحلقات والعبارات الشرطية مثل `if`.
+استدعِ `use` مع [context](/learn/passing-data-deeply-with-context) لقراءة قيمته. وعلى خلاف [`useContext`](/reference/react/useContext)، يمكن استدعاء `use` داخل الحلقات والعبارات الشرطية مثل `if`.
 
 ```js
 import { use } from 'react';
@@ -34,22 +34,22 @@ function Button() {
 
 #### المعاملات {/*context-parameters*/}
 
-* `context`: [سياق](/learn/passing-data-deeply-with-context) أُنشئ بواسطة [`createContext`](/reference/react/createContext).
+* `context`: [context](/learn/passing-data-deeply-with-context) أُنشئ بواسطة [`createContext`](/reference/react/createContext).
 
 #### القيمة المُرجعة {/*context-returns*/}
 
-قيمة السياق الخاصة بالسياق الممرَّر، ويحدّدها أقرب مزوّد سياق فوق المكوّن المستدعي. وإذا لم يوجد مزوّد، فالقيمة المُرجعة هي `defaultValue` الممرَّرة إلى [`createContext`](/reference/react/createContext).
+قيمة الـ context الممرَّر، ويحدّدها أقرب provider للـ context فوق الـ component المستدعي. وإذا لم يوجد provider، فالقيمة المُرجعة هي `defaultValue` الممرَّرة إلى [`createContext`](/reference/react/createContext).
 
 #### محاذير {/*context-caveats*/}
 
-* يجب استدعاء `use` داخل مكوّن أو خطّاف.
-* قراءة السياق بواسطة `use` غير مدعومة في [مكوّنات الخادم](/reference/rsc/server-components).
+* يجب استدعاء `use` داخل component أو Hook.
+* قراءة الـ context بواسطة `use` غير مدعومة في [الـ Server Components](/reference/rsc/server-components).
 
 ---
 
 ### `use(promise)` {/*use-promise*/}
 
-استدعِ `use` مع [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) لقراءة قيمته المحلولة. *يُعلَّق* المكوّن المستدعي لـ `use` ما دام الـ Promise قيد الانتظار. ورغم اسمه، فإن `use` ليس خطّافًا. وعلى خلاف الخطّافات، يمكن استدعاؤه داخل الحلقات والعبارات الشرطية مثل `if`.
+استدعِ `use` مع [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) لقراءة قيمته المحلولة. يعمل الـ component المستدعي لـ `use` suspend ما دام الـ Promise قيد الانتظار. ورغم اسمه، فإن `use` ليس Hook. وعلى خلاف الـ Hooks، يمكن استدعاؤه داخل الحلقات والعبارات الشرطية مثل `if`.
 
 ```js
 import { use } from 'react';
@@ -59,13 +59,13 @@ function MessageComponent({ messagePromise }) {
   // ...
 ```
 
-إذا كان المكوّن المستدعي لـ `use` ملفوفًا داخل حدّ [Suspense](/reference/react/Suspense)، فسيُعرض المحتوى البديل (fallback) ما دام الـ Promise قيد الانتظار. وعندما يُحَل الـ Promise، يُستبدل المحتوى البديل الخاص بـ Suspense بالمكوّنات المصيَّرة باستخدام البيانات التي أرجعها `use`. وإذا رُفض الـ Promise، فسيُعرض المحتوى البديل لأقرب [حدّ خطأ (Error Boundary)](/reference/react/Component#catching-rendering-errors-with-an-error-boundary).
+إذا كان الـ component المستدعي لـ `use` ملفوفًا داخل حدّ [Suspense](/reference/react/Suspense)، فسيُعرض الـ fallback ما دام الـ Promise قيد الانتظار. وعندما يُحَل الـ Promise، يحلّ الـ component الذي عمل React render له باستخدام البيانات التي أرجعها `use` محلّ الـ fallback الخاص بـ Suspense. وإذا رُفض الـ Promise، فسيُعرض الـ fallback الخاص بأقرب [Error Boundary](/reference/react/Component#catching-rendering-errors-with-an-error-boundary).
 
 [شاهد المزيد من الأمثلة أدناه.](#usage-promises)
 
 #### المعاملات {/*promise-parameters*/}
 
-* `promise`: [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) تريد قراءة قيمته المحلولة. يجب أن يكون الـ Promise [مخزَّنًا مؤقتًا](#caching-promises-for-client-components) ليُعاد استخدام النسخة نفسها عبر إعادات التصيير.
+* `promise`: [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) تريد قراءة قيمته المحلولة. يجب أن يكون الـ Promise [مخزَّنًا في الـ cache](#caching-promises-for-client-components) ليُعاد استخدام النسخة نفسها عبر عمليات الـ re-render.
 
 #### القيمة المُرجعة {/*promise-returns*/}
 
@@ -73,16 +73,16 @@ function MessageComponent({ messagePromise }) {
 
 #### محاذير {/*promise-caveats*/}
 
-* يجب استدعاء `use` داخل مكوّن أو خطّاف.
-* لا يمكن استدعاء `use` داخل كتلة try-catch. بدلًا من ذلك، لفّ مكوّنك داخل [حدّ خطأ (Error Boundary)](#displaying-an-error-with-an-error-boundary) لالتقاط الخطأ وعرض محتوى بديل.
-* يجب أن تكون الـ Promises الممرَّرة إلى `use` مخزَّنة مؤقتًا ليُعاد استخدام نسخة الـ Promise نفسها عبر إعادات التصيير. [اطّلع على تخزين الـ Promises مؤقتًا أدناه.](#caching-promises-for-client-components)
-* عند تمرير Promise من مكوّن خادم إلى مكوّن عميل، يجب أن تكون قيمته المحلولة [قابلة للتسلسل (serializable)](/reference/rsc/use-client#serializable-types).
+* يجب استدعاء `use` داخل component أو Hook.
+* لا يمكن استدعاء `use` داخل كتلة try-catch. بدلًا من ذلك، لفّ الـ component داخل [Error Boundary](#displaying-an-error-with-an-error-boundary) لالتقاط الخطأ وعرض fallback.
+* يجب أن تكون الـ Promises الممرَّرة إلى `use` مخزَّنة في الـ cache ليُعاد استخدام نسخة الـ Promise نفسها عبر عمليات الـ re-render. [اطّلع على عمل cache للـ Promises أدناه.](#caching-promises-for-client-components)
+* عند تمرير Promise من Server Component إلى Client Component، يجب أن تكون قيمته المحلولة [serializable](/reference/rsc/use-client#serializable-types).
 
 ---
 
 ### `use(browser())` {/*use-browser*/}
 
-استدعِ `use` مع القيمة التي تُرجعها [`browser`](/reference/react-dom/browser) في مكوّن ينبغي ألّا يُصيَّر إلا في المتصفح:
+استدعِ `use` مع القيمة التي تُرجعها [`browser`](/reference/react-dom/browser) في component ينبغي ألّا يعمل React render له إلا في المتصفح:
 
 ```js
 import { use } from 'react';
@@ -94,7 +94,7 @@ function BrowserOnly() {
 }
 ```
 
-أثناء التصيير على الخادم، يُعلَّق المكوّن المستدعي لـ `use(browser())` ويضمّن React المحتوى البديل لأقرب حدّ [`<Suspense>`](/reference/react/Suspense) في HTML. وفي المتصفح، تُرجع `use(browser())` القيمة `undefined`، فيُصيَّر المكوّن بصورة طبيعية.
+أثناء الـ server rendering، يعمل الـ component المستدعي لـ `use(browser())` suspend ويضمّن React الـ fallback الخاص بأقرب حدّ [`<Suspense>`](/reference/react/Suspense) في HTML. وفي المتصفح، تُرجع `use(browser())` القيمة `undefined`، فيعمل الـ component بصورة طبيعية.
 
 [اطّلع على مثال أدناه.](#rendering-a-component-only-in-the-browser)
 
@@ -108,16 +108,16 @@ function BrowserOnly() {
 
 #### محاذير {/*browser-caveats*/}
 
-* يجب أن يكون المكوّن المستدعي لـ `use(browser())` داخل حدّ `<Suspense>` أثناء التصيير على الخادم. فبدونه يفشل التصيير على الخادم.
-* في تطبيق يستخدم مكوّنات الخادم في React، يجب استدعاء `use(browser())` من [مكوّن عميل](/reference/rsc/use-client)، لا من [مكوّن خادم](/reference/rsc/server-components).
+* يجب أن يكون الـ component المستدعي لـ `use(browser())` داخل حدّ `<Suspense>` أثناء الـ server rendering. فبدونه يفشل الـ server rendering.
+* في تطبيق يستخدم الـ Server Components في React، يجب استدعاء `use(browser())` من [Client Component](/reference/rsc/use-client)، لا من [Server Component](/reference/rsc/server-components).
 
 ---
 
-## الاستخدام (السياق) {/*usage-context*/}
+## الاستخدام (الـ Context) {/*usage-context*/}
 
-### قراءة السياق باستخدام `use` {/*reading-context-with-use*/}
+### قراءة الـ context باستخدام `use` {/*reading-context-with-use*/}
 
-عندما يُمرَّر [سياق](/learn/passing-data-deeply-with-context) إلى `use`، فإنه يعمل بصورة مشابهة لـ [`useContext`](/reference/react/useContext). وبينما يجب استدعاء `useContext` في المستوى الأعلى من مكوّنك، يمكن استدعاء `use` داخل الشروط مثل `if` والحلقات مثل `for`.
+عندما يُمرَّر [context](/learn/passing-data-deeply-with-context) إلى `use`، فإنه يعمل بصورة مشابهة لـ [`useContext`](/reference/react/useContext). وبينما يجب استدعاء `useContext` في المستوى الأعلى من الـ component، يمكن استدعاء `use` داخل الشروط مثل `if` والحلقات مثل `for`.
 
 ```js [[2, 4, "theme"], [1, 4, "ThemeContext"]]
 import { use } from 'react';
@@ -127,9 +127,9 @@ function Button() {
   // ...
 ```
 
-يُرجع `use` <CodeStep step={2}>قيمة السياق</CodeStep> الخاصة بـ<CodeStep step={1}>السياق</CodeStep> الذي مرّرته. ولتحديد قيمة السياق، يبحث React في شجرة المكوّنات ويجد **أقرب مزوّد سياق في الأعلى** لهذا السياق تحديدًا.
+يُرجع `use` <CodeStep step={2}>قيمة الـ context</CodeStep> الخاصة بالـ <CodeStep step={1}>context</CodeStep> الذي مرّرته. ولتحديد قيمة الـ context، يبحث React في شجرة (tree) الـ components ويجد **أقرب provider للـ context في الأعلى** لهذا الـ context تحديدًا.
 
-لتمرير السياق إلى `Button`، لُفّه هو أو أحد مكوّناته الأب داخل مزوّد السياق المناسب.
+لتمرير الـ context إلى `Button`، لُفّه هو أو أحد الـ components الأب (parent) له داخل الـ provider المناسب.
 
 ```js [[1, 3, "ThemeContext"], [2, 3, "\\"dark\\""], [1, 5, "ThemeContext"]]
 function MyPage() {
@@ -145,7 +145,7 @@ function Form() {
 }
 ```
 
-لا يهم عدد طبقات المكوّنات بين المزوّد و`Button`. فعندما يستدعي `Button` *في أي مكان* داخل `Form` الدالة `use(ThemeContext)`، سيتلقى `"dark"` قيمةً له.
+لا يهم عدد طبقات الـ components بين الـ provider و`Button`. فعندما يستدعي `Button` *في أي مكان* داخل `Form` الدالة `use(ThemeContext)`، سيتلقى `"dark"` قيمةً له.
 
 وعلى خلاف [`useContext`](/reference/react/useContext)، يمكن استدعاء <CodeStep step={2}>`use`</CodeStep> داخل الشروط والحلقات مثل <CodeStep step={1}>`if`</CodeStep>.
 
@@ -159,11 +159,11 @@ function HorizontalRule({ show }) {
 }
 ```
 
-يُستدعى <CodeStep step={2}>`use`</CodeStep> من داخل عبارة <CodeStep step={1}>`if`</CodeStep>، مما يتيح لك قراءة القيم من سياق قراءةً شرطية.
+يُستدعى <CodeStep step={2}>`use`</CodeStep> من داخل عبارة <CodeStep step={1}>`if`</CodeStep>، مما يتيح لك قراءة القيم من context قراءةً شرطية.
 
 <Pitfall>
 
-مثل `useContext`، تبحث `use(context)` دائمًا عن أقرب مزوّد سياق *فوق* المكوّن الذي يستدعيها. فهي تبحث إلى الأعلى و**لا** تأخذ في الاعتبار مزوّدي السياق داخل المكوّن الذي تستدعي منه `use(context)`.
+مثل `useContext`، تبحث `use(context)` دائمًا عن أقرب provider للـ context *فوق* الـ component الذي يستدعيها. فهي تبحث إلى الأعلى و**لا** تأخذ في الاعتبار الـ providers الموجودة داخل الـ component الذي تستدعي منه `use(context)`.
 
 </Pitfall>
 
@@ -254,9 +254,9 @@ function Button({ show, children }) {
 
 </Sandpack>
 
-### قراءة Promise من سياق {/*reading-a-promise-from-context*/}
+### قراءة Promise من context {/*reading-a-promise-from-context*/}
 
-لمشاركة بيانات غير متزامنة دون تمرير الخصائص عبر طبقات كثيرة (prop drilling)، اضبط Promise قيمةً للسياق، ثم اقرأه بـ `use(context)` وحُلّه بـ `use(promise)`:
+لمشاركة بيانات غير متزامنة (asynchronous) دون عمل prop drilling عبر طبقات كثيرة، اضبط Promise قيمةً للـ context، ثم اقرأه بـ `use(context)` وحُلّه بـ `use(promise)`:
 
 ```js
 import { use } from 'react';
@@ -269,23 +269,23 @@ function Profile() {
 }
 ```
 
-تتطلب قراءة القيمة استدعاءين لـ `use` لأن قيمة السياق نفسها لا يُنتظَر اكتمالها. راجع [قبل أن تستخدم السياق](/learn/passing-data-deeply-with-context#before-you-use-context) للاطلاع على بدائل ينبغي النظر فيها قبل اللجوء إلى السياق.
+تتطلب قراءة القيمة استدعاءين لـ `use` لأن قيمة الـ context نفسها لا يُنتظَر اكتمالها. راجع [قبل أن تستخدم الـ context](/learn/passing-data-deeply-with-context#before-you-use-context) للاطلاع على بدائل ينبغي النظر فيها قبل اللجوء إلى الـ context.
 
-لفّ المكوّنات التي تقرأ الـ Promise داخل حدّ [Suspense](/reference/react/Suspense) بحيث تُعلَّق تلك الشجرة الفرعية وحدها ما دام الـ Promise قيد الانتظار. راجع [الاستخدام (Promises)](#usage-promises) أدناه للمزيد عن قراءة الـ Promises باستخدام `use`.
+لفّ الـ components التي تقرأ الـ Promise داخل حدّ [Suspense](/reference/react/Suspense) بحيث تعمل تلك الشجرة الفرعية وحدها suspend ما دام الـ Promise قيد الانتظار. راجع [الاستخدام (الـ Promises)](#usage-promises) أدناه للمزيد عن قراءة الـ Promises باستخدام `use`.
 
 <Pitfall>
 
-عند استخدام هذا النمط مع [مكوّنات الخادم](/reference/rsc/server-components)، فإن إعادة جلب الـ Promise تتطلب إعادة جلب مكوّن الخادم الذي يضبط الـ Promise في السياق. تجنّب ضبط الـ Promise في السياق في مستوى مرتفع من الشجرة، لأن ذلك سيعيد جلب أجزاء كبيرة من التطبيق دون داعٍ.
+عند استخدام هذا النمط مع [الـ Server Components](/reference/rsc/server-components)، فإن إعادة جلب الـ Promise تتطلب إعادة جلب الـ Server Component الذي يضبط الـ Promise في الـ context. تجنّب ضبط الـ Promise في الـ context في مستوى مرتفع من الشجرة (tree)، لأن ذلك سيعيد جلب أجزاء كبيرة من التطبيق دون داعٍ.
 
 </Pitfall>
 
 ---
 
-## الاستخدام (Promises) {/*usage-promises*/}
+## الاستخدام (الـ Promises) {/*usage-promises*/}
 
 ### قراءة Promise باستخدام `use` {/*reading-a-promise-with-use*/}
 
-استدعِ `use` مع Promise لقراءة قيمته المحلولة. سيبقى المكوّن [معلَّقًا](/reference/react/Suspense) ما دام الـ Promise قيد الانتظار.
+استدعِ `use` مع Promise لقراءة قيمته المحلولة. سيعمل الـ component [suspend](/reference/react/Suspense) ما دام الـ Promise قيد الانتظار.
 
 ```js [[1, 4, "use(albumsPromise)"]]
 import { use } from 'react';
@@ -304,13 +304,13 @@ function Albums({ albumsPromise }) {
 }
 ```
 
-لفّ المكوّن الذي يستدعي <CodeStep step={1}>`use`</CodeStep> داخل حدّ [Suspense](/reference/react/Suspense) ليتمكن React من عرض محتوى بديل ما دام الـ Promise قيد الانتظار. ويعرض أقرب حدّ Suspense فوق المكوّن المعلَّق محتواه البديل. وبمجرد أن يُحَل الـ Promise، يقرأ React القيمة بواسطة `use` ويستبدل المحتوى البديل بالمكوّن المصيَّر.
+لفّ الـ component الذي يستدعي <CodeStep step={1}>`use`</CodeStep> داخل حدّ [Suspense](/reference/react/Suspense) ليتمكن React من عرض fallback ما دام الـ Promise قيد الانتظار. ويعرض أقرب حدّ Suspense فوق الـ component الذي يعمل suspend الـ fallback الخاص به. وبمجرد أن يُحَل الـ Promise، يقرأ React القيمة بواسطة `use` ويستبدل الـ fallback بالـ component الذي عمل render له.
 
-<Recipes titleText="قراءة Promise باستخدام use مقابل الجلب في تأثير (Effect)" titleId="examples-promise">
+<Recipes titleText="قراءة Promise باستخدام use مقابل الجلب في Effect" titleId="examples-promise">
 
 #### جلب البيانات باستخدام `use` {/*fetching-data-with-use*/}
 
-في هذا المثال، يستدعي `Albums` الدالة `use` مع Promise مخزَّن مؤقتًا. يُعلَّق المكوّن ما دام الـ Promise قيد الانتظار، ويعرض React المحتوى البديل لأقرب Suspense. وتنتقل الـ Promises المرفوضة إلى أقرب [حدّ خطأ (Error Boundary)](/reference/react/Component#catching-rendering-errors-with-an-error-boundary).
+في هذا المثال، يستدعي `Albums` الدالة `use` مع Promise مخزَّن في الـ cache. يعمل الـ component suspend ما دام الـ Promise قيد الانتظار، ويعرض React الـ fallback الخاص بأقرب Suspense. وتنتقل الـ Promises المرفوضة إلى أقرب [Error Boundary](/reference/react/Component#catching-rendering-errors-with-an-error-boundary).
 
 <Sandpack>
 
@@ -413,7 +413,7 @@ async function getAlbums() {
 
 #### جلب البيانات باستخدام `useEffect` {/*fetching-data-with-useeffect*/}
 
-قبل `use`، كان النهج الشائع هو جلب البيانات في تأثير (Effect) وتحديث الحالة عند وصول البيانات. وبالمقارنة مع `use`، يتطلب هذا النهج إدارة حالات التحميل والخطأ يدويًا. لمزيد من التفاصيل عن سبب عدم تشجيع الجلب داخل تأثير، راجع [قد لا تحتاج إلى تأثير (Effect)](/learn/you-might-not-need-an-effect#fetching-data).
+قبل `use`، كان النهج الشائع هو جلب البيانات في Effect وتحديث الحالة (state) عند وصول البيانات. وبالمقارنة مع `use`، يتطلب هذا النهج إدارة حالات التحميل والخطأ يدويًا. لمزيد من التفاصيل عن سبب عدم تشجيع الجلب داخل Effect، راجع [قد لا تحتاج إلى Effect](/learn/you-might-not-need-an-effect#fetching-data).
 
 <Sandpack>
 
@@ -493,9 +493,9 @@ export async function fetchAlbums() {
 
 <Pitfall>
 
-##### يجب أن تكون الـ Promises الممرَّرة إلى `use` مخزَّنة مؤقتًا {/*promises-must-cached*/}
+##### يجب أن تكون الـ Promises الممرَّرة إلى `use` مخزَّنة في الـ cache {/*promises-must-cached*/}
 
-يُعاد إنشاء الـ Promises المنشأة أثناء التصيير مع كل تصيير، مما يجعل React يعرض المحتوى البديل لـ Suspense مرارًا ويمنع ظهور المحتوى.
+يُعاد إنشاء الـ Promises المنشأة أثناء الـ render مع كل render، مما يجعل React يعرض الـ fallback الخاص بـ Suspense مرارًا ويمنع ظهور المحتوى.
 
 ```js
 function Albums() {
@@ -505,7 +505,7 @@ function Albums() {
 }
 ```
 
-بدلًا من ذلك، مرّر Promise من ذاكرة تخزين مؤقت، أو من [إطار عمل يدعم Suspense](/reference/react/Suspense#suspense-enabled-frameworks)، أو من مكوّن خادم:
+بدلًا من ذلك، مرّر Promise من cache، أو من [إطار عمل (framework) يدعم Suspense](/reference/react/Suspense#suspense-enabled-frameworks)، أو من Server Component:
 
 ```js
 // ✅ fetchData reads the Promise from a cache.
@@ -516,11 +516,11 @@ const albums = use(fetchData('/albums'));
 
 <DeepDive>
 
-#### لماذا يُعاد إنشاء الـ Promises مع كل تصيير؟ {/*why-promises-recreated*/}
+#### لماذا يُعاد إنشاء الـ Promises مع كل render؟ {/*why-promises-recreated*/}
 
-[لا يحافظ React على الحالة في عمليات التصيير التي عُلّقت قبل التركيب](/reference/react/Suspense#caveats). وبعد كل تعليق، يعيد React محاولة التصيير من البداية، لذا فإن أي Promise أُنشئ أثناء التصيير يُعاد إنشاؤه.
+[لا يحافظ React على الحالة (state) في عمليات الـ render التي عمل فيها الـ component suspend قبل الـ mount](/reference/react/Suspense#caveats). وبعد كل مرة يعمل فيها الـ component suspend، يعيد React محاولة الـ render من البداية، لذا فإن أي Promise أُنشئ أثناء الـ render يُعاد إنشاؤه.
 
-من الطرق الشائعة التي قد يُعاد بها إنشاء Promise أثناء التصيير دون قصد:
+من الطرق الشائعة التي قد يُعاد بها إنشاء Promise أثناء الـ render دون قصد:
 
 ```js
 function Albums() {
@@ -540,7 +540,7 @@ function Albums() {
 }
 ```
 
-والأفضل أن تُنشأ الـ Promises قبل التصيير، كأن تكون في معالج حدث أو محمّل مسار (route loader) أو مكوّن خادم، ثم تُمرَّر إلى المكوّن الذي يستدعي `use`. فالجلب الكسول أثناء التصيير يؤخّر طلبات الشبكة وقد يُنشئ شلالات (waterfalls).
+والأفضل أن تُنشأ الـ Promises قبل الـ render، كأن تكون في معالج حدث (event handler) أو route loader أو Server Component، ثم تُمرَّر إلى الـ component الذي يستدعي `use`. فالجلب بشكل lazy أثناء الـ render يؤخّر طلبات (request) الشبكة وقد يُنشئ waterfalls.
 
 ```js
 // ✅ fetchData reads the Promise from a cache.
@@ -551,9 +551,9 @@ const albums = use(fetchData('/albums'));
 
 ---
 
-### تخزين الـ Promises مؤقتًا لمكوّنات العميل {/*caching-promises-for-client-components*/}
+### عمل cache للـ Promises في الـ Client Components {/*caching-promises-for-client-components*/}
 
-يجب أن تكون الـ Promises الممرَّرة إلى `use` في مكوّنات العميل مخزَّنة مؤقتًا ليُعاد استخدام نسخة الـ Promise نفسها عبر إعادات التصيير. وإذا أُنشئ Promise جديد مباشرةً أثناء التصيير، فسيعرض React المحتوى البديل لـ Suspense مع كل إعادة تصيير.
+يجب أن تكون الـ Promises الممرَّرة إلى `use` في الـ Client Components مخزَّنة في الـ cache ليُعاد استخدام نسخة الـ Promise نفسها عبر عمليات الـ re-render. وإذا أُنشئ Promise جديد مباشرةً أثناء الـ render، فسيعرض React الـ fallback الخاص بـ Suspense مع كل re-render.
 
 ```js
 // ✅ Cache the Promise so the same one is reused across renders
@@ -567,15 +567,15 @@ export function fetchData(url) {
 }
 ```
 
-تُرجع الدالة `fetchData` الـ Promise نفسه في كل مرة تُستدعى فيها مع عنوان URL نفسه. وعندما يتلقى `use` الـ Promise نفسه في إعادة تصيير، فإنه يقرأ القيمة المحلولة بالفعل بصورة متزامنة دون تعليق.
+تُرجع الدالة `fetchData` الـ Promise نفسه في كل مرة تُستدعى فيها مع عنوان URL نفسه. وعندما يتلقى `use` الـ Promise نفسه في re-render، فإنه يقرأ القيمة المحلولة بالفعل بصورة متزامنة (synchronous) دون أن يعمل الـ component suspend.
 
 <Note>
 
-تعتمد طريقة تخزين الـ Promises مؤقتًا على إطار العمل الذي تستخدمه مع Suspense. وعادةً توفّر أُطر العمل آليات تخزين مؤقت مدمجة. وإذا كنت لا تستخدم إطار عمل، فيمكنك استخدام ذاكرة تخزين مؤقت بسيطة على مستوى الوحدة (module) مثل الواردة أعلاه، أو [مصدر بيانات يدعم Suspense](/reference/react/Suspense#what-activates-a-suspense-boundary).
+تعتمد طريقة عمل cache للـ Promises على إطار العمل (framework) الذي تستخدمه مع Suspense. وعادةً توفّر أُطر العمل آليات cache مدمجة. وإذا كنت لا تستخدم إطار عمل، فيمكنك استخدام cache بسيط على مستوى الـ module مثل الوارد أعلاه، أو [مصدر بيانات يدعم Suspense](/reference/react/Suspense#what-activates-a-suspense-boundary).
 
 </Note>
 
-في المثال أدناه، يؤدي النقر على "Re-render" إلى تحديث الحالة في `App` وتشغيل إعادة تصيير. ولأن `fetchData` تُرجع الـ Promise المخزَّن مؤقتًا نفسه، يقرأ `Albums` القيمة بصورة متزامنة بدلًا من عرض المحتوى البديل لـ Suspense مرة أخرى.
+في المثال أدناه، يؤدي النقر على "Re-render" إلى تحديث الحالة (state) في `App` وتشغيل re-render. ولأن `fetchData` تُرجع الـ Promise المخزَّن في الـ cache نفسه، يقرأ `Albums` القيمة بصورة متزامنة بدلًا من عرض الـ fallback الخاص بـ Suspense مرة أخرى.
 
 <Sandpack>
 
@@ -660,9 +660,9 @@ async function getAlbums() {
 
 <DeepDive>
 
-#### كيف تنفّذ ذاكرة تخزين مؤقت للـ Promises {/*how-to-implement-a-promise-cache*/}
+#### كيف تنفّذ cache للـ Promises {/*how-to-implement-a-promise-cache*/}
 
-تخزّن الذاكرة المؤقتة الأساسية الـ Promise بمفتاح هو عنوان URL ليُعاد استخدام النسخة نفسها عبر عمليات التصيير. ولتجنّب المحتويات البديلة غير الضرورية لـ Suspense أيضًا عندما تكون البيانات متاحة بالفعل، يمكنك ضبط الحقلين `status` و`value` (أو `reason`) على الـ Promise. يتحقق React من هذه الحقول عند استدعاء `use`: فإذا كانت `status` تساوي `'fulfilled'`، فإنه يقرأ `value` بصورة متزامنة دون تعليق. وإذا كانت `status` تساوي `'rejected'`، فإنه يرمي `reason`. وإذا كان الحقل مفقودًا أو `'pending'`، فإنه يُعلّق المكوّن.
+يخزّن الـ cache الأساسي الـ Promise بمفتاح (key) هو عنوان URL ليُعاد استخدام النسخة نفسها عبر عمليات الـ render. ولتجنّب الـ fallbacks غير الضرورية لـ Suspense أيضًا عندما تكون البيانات متاحة بالفعل، يمكنك ضبط الحقلين `status` و`value` (أو `reason`) على الـ Promise. يتحقق React من هذه الحقول عند استدعاء `use`: فإذا كانت `status` تساوي `'fulfilled'`، فإنه يقرأ `value` بصورة متزامنة دون أن يعمل الـ component suspend. وإذا كانت `status` تساوي `'rejected'`، فإنه يرمي `reason`. وإذا كان الحقل مفقودًا أو `'pending'`، فإنه يجعل الـ component يعمل suspend.
 
 ```js
 let cache = new Map();
@@ -687,9 +687,9 @@ function fetchData(url) {
 }
 ```
 
-هذا مفيد أساسًا لمؤلفي المكتبات الذين يبنون طبقات بيانات متوافقة مع Suspense. سيضبط React الحقل `status` بنفسه على الـ Promises التي لا تحتوي عليه، لكن ضبطه بنفسك يتجنّب تصييرًا إضافيًا عندما تكون البيانات متاحة بالفعل.
+هذا مفيد أساسًا لمؤلفي المكتبات الذين يبنون طبقات بيانات متوافقة مع Suspense. سيضبط React الحقل `status` بنفسه على الـ Promises التي لا تحتوي عليه، لكن ضبطه بنفسك يتجنّب render إضافيًا عندما تكون البيانات متاحة بالفعل.
 
-يشكّل نمط الذاكرة المؤقتة هذا الأساس لـ[إعادة جلب البيانات](#re-fetching-data-in-client-components) (حيث يؤدي تغيير مفتاح الذاكرة المؤقتة إلى جلب جديد) و[التحميل المسبق للبيانات عند التمرير بالمؤشر](#preloading-data-on-hover) (حيث يعني استدعاء `fetchData` مبكرًا أن الـ Promise قد يكون محلولًا بالفعل حين يقرؤه `use`).
+يشكّل نمط الـ cache هذا الأساس لـ[إعادة جلب البيانات](#re-fetching-data-in-client-components) (حيث يؤدي تغيير مفتاح الـ cache إلى جلب جديد) و[التحميل المسبق للبيانات عند التمرير بالمؤشر](#preloading-data-on-hover) (حيث يعني استدعاء `fetchData` مبكرًا أن الـ Promise قد يكون محلولًا بالفعل حين يقرؤه `use`).
 
 </DeepDive>
 
@@ -697,7 +697,7 @@ function fetchData(url) {
 
 ##### لا تتجاوز استدعاء `use` بناءً على ما إذا كان الـ Promise قد استقر بالفعل. {/*conditional-use*/}
 
-على خلاف الخطّافات الأخرى، يمكن استدعاء `use` داخل الشروط والحلقات، لكن يجب دائمًا استدعاؤه للـ Promise نفسه. لا تقرأ `promise.status` أو `promise.value` مباشرةً لتجاوز `use`؛ بل مرّر الـ Promise دائمًا إلى `use` ودع React يتعامل معه.
+على خلاف الـ Hooks الأخرى، يمكن استدعاء `use` داخل الشروط والحلقات، لكن يجب دائمًا استدعاؤه للـ Promise نفسه. لا تقرأ `promise.status` أو `promise.value` مباشرةً لتجاوز `use`؛ بل مرّر الـ Promise دائمًا إلى `use` ودع React يتعامل معه.
 
 
 ```js
@@ -719,9 +719,9 @@ const value = use(promise);
 
 ---
 
-### إعادة جلب البيانات في مكوّنات العميل {/*re-fetching-data-in-client-components*/}
+### إعادة جلب البيانات في الـ Client Components {/*re-fetching-data-in-client-components*/}
 
-لتحديث البيانات عند عنوان URL نفسه (مثلًا بزر "Refresh")، أبطِل إدخال الذاكرة المؤقتة وابدأ جلبًا جديدًا داخل [`startTransition`](/reference/react/startTransition). خزّن الـ Promise الناتج في الحالة لتشغيل إعادة تصيير. وما دام الـ Promise الجديد قيد الانتظار، يواصل React عرض المحتوى الحالي لأن التحديث داخل انتقال (Transition).
+لتحديث البيانات عند عنوان URL نفسه (مثلًا بزر "Refresh")، أبطِل إدخال الـ cache وابدأ جلبًا جديدًا داخل [`startTransition`](/reference/react/startTransition). خزّن الـ Promise الناتج في الحالة (state) لتشغيل re-render. وما دام الـ Promise الجديد قيد الانتظار، يواصل React عرض المحتوى الحالي لأن التحديث داخل Transition.
 
 ```js
 function App() {
@@ -737,7 +737,7 @@ function App() {
 }
 ```
 
-تمسح `refetchData` إدخال الذاكرة المؤقتة القديم وتبدأ جلبًا جديدًا عند عنوان URL نفسه. ويؤدي تخزين الـ Promise الناتج في الحالة إلى تشغيل إعادة تصيير داخل الانتقال. وعند إعادة التصيير، يتلقى `Albums` الـ Promise الجديد ويُعلَّق `use` عليه بينما يواصل React عرض المحتوى القديم.
+تمسح `refetchData` إدخال الـ cache القديم وتبدأ جلبًا جديدًا عند عنوان URL نفسه. ويؤدي تخزين الـ Promise الناتج في الحالة إلى تشغيل re-render داخل الـ Transition. وعند الـ re-render، يتلقى `Albums` الـ Promise الجديد ويعمل الـ component suspend عليه بسبب `use` بينما يواصل React عرض المحتوى القديم.
 
 <Sandpack>
 
@@ -858,7 +858,7 @@ button { margin-bottom: 10px; }
 
 <Note>
 
-عادةً توفّر أُطر العمل التي تدعم Suspense آليات تخزين مؤقت وإبطال خاصة بها. والذاكرة المؤقتة المخصصة أعلاه مفيدة لفهم النمط، لكن عمليًا فضّل حل جلب البيانات الذي يوفّره إطار عملك.
+عادةً توفّر أُطر العمل (framework) التي تدعم Suspense آليات cache وإبطال خاصة بها. والـ cache المخصص أعلاه مفيد لفهم النمط، لكن عمليًا فضّل حل جلب البيانات الذي يوفّره إطار عملك.
 
 </Note>
 
@@ -866,7 +866,7 @@ button { margin-bottom: 10px; }
 
 ### التحميل المسبق للبيانات عند التمرير بالمؤشر {/*preloading-data-on-hover*/}
 
-يمكنك بدء تحميل البيانات قبل الحاجة إليها باستدعاء `fetchData` أثناء حدث التمرير بالمؤشر (hover). وبما أن `fetchData` تخزّن الـ Promise مؤقتًا، فقد تكون البيانات متاحة بالفعل حين ينقر المستخدم. وإذا كان الـ Promise قد حُلّ حين يقرؤه `use`، فإن React يصيّر المكوّن فورًا دون عرض محتوى بديل لـ Suspense.
+يمكنك بدء تحميل البيانات قبل الحاجة إليها باستدعاء `fetchData` أثناء حدث (event) التمرير بالمؤشر (hover). وبما أن `fetchData` تخزّن الـ Promise في الـ cache، فقد تكون البيانات متاحة بالفعل حين ينقر المستخدم. وإذا كان الـ Promise قد حُلّ حين يقرؤه `use`، فإن React يعمل render للـ component فورًا دون عرض fallback لـ Suspense.
 
 ```js
 <button
@@ -879,7 +879,7 @@ button { margin-bottom: 10px; }
 >
 ```
 
-في هذا المثال، يؤدي التمرير بالمؤشر فوق زر فنان إلى بدء جلب ألبوماته في الخلفية. ودون التمرير أولًا، يعرض النقر محتوى بديلًا للتحميل. جرّب التمرير بالمؤشر فوق زر لحظة قبل النقر لترى الفرق.
+في هذا المثال، يؤدي التمرير بالمؤشر فوق زر فنان إلى بدء جلب ألبوماته في الخلفية. ودون التمرير أولًا، يعرض النقر fallback للتحميل. جرّب التمرير بالمؤشر فوق زر لحظة قبل النقر لترى الفرق.
 
 <Sandpack>
 
@@ -1044,9 +1044,9 @@ button { margin-right: 10px; }
 
 ---
 
-### بثّ البيانات من الخادم إلى العميل {/*streaming-data-from-server-to-client*/}
+### الـ streaming للبيانات من الخادم إلى العميل {/*streaming-data-from-server-to-client*/}
 
-يمكن بثّ البيانات من الخادم إلى العميل بتمرير Promise كخاصية (prop) من مكوّن خادم إلى مكوّن عميل.
+يمكن عمل stream للبيانات من الخادم (server) إلى العميل (client) بتمرير Promise كـ prop من Server Component إلى Client Component.
 
 ```js
 import { fetchMessage } from './lib.js';
@@ -1062,7 +1062,7 @@ export default function App() {
 }
 ```
 
-ثم يأخذ مكوّن العميل الـ Promise الذي تلقاه كخاصية ويمرّره إلى واجهة `use`. وهذا يتيح لمكوّن العميل قراءة القيمة من الـ Promise الذي أنشأه مكوّن الخادم في الأصل.
+ثم يأخذ الـ Client Component الـ Promise الذي تلقاه كـ prop ويمرّره إلى الـ API `use`. وهذا يتيح للـ Client Component قراءة القيمة من الـ Promise الذي أنشأه الـ Server Component في الأصل.
 
 ```js
 // message.js
@@ -1075,7 +1075,7 @@ export function Message({ messagePromise }) {
   return <p>Here is the message: {messageContent}</p>;
 }
 ```
-ولأن `Message` ملفوف داخل حدّ [Suspense](/reference/react/Suspense)، سيُعرض المحتوى البديل إلى أن يُحَل الـ Promise. وعندما يُحَل الـ Promise، ستقرأ واجهة `use` القيمة وسيحلّ المكوّن `Message` محل المحتوى البديل لـ Suspense.
+ولأن `Message` ملفوف داخل حدّ [Suspense](/reference/react/Suspense)، سيُعرض الـ fallback إلى أن يُحَل الـ Promise. وعندما يُحَل الـ Promise، سيقرأ الـ API `use` القيمة وسيحلّ الـ component `Message` محل الـ fallback الخاص بـ Suspense.
 
 <Sandpack>
 
@@ -1144,11 +1144,11 @@ root.render(
 
 <DeepDive>
 
-#### هل أحلّ الـ Promise في مكوّن خادم أم مكوّن عميل؟ {/*resolve-promise-in-server-or-client-component*/}
+#### هل أحلّ الـ Promise في Server Component أم Client Component؟ {/*resolve-promise-in-server-or-client-component*/}
 
-إذا كان لديك Promise، فعليك في مرحلة ما فكّه لقراءة قيمته. تفكّه بـ `await` في مكوّن الخادم، وبـ `use` في مكوّن العميل.
+إذا كان لديك Promise، فعليك في مرحلة ما فكّه لقراءة قيمته. تفكّه بـ `await` في الـ Server Component، وبـ `use` في الـ Client Component.
 
-وعادةً يكون أبسط خيار هو استخدام `await` على الـ Promise حيث تنشئه. يُعلَّق مكوّن الخادم إلى أن تصبح البيانات جاهزة، وينتظر كل ما تحته أيضًا:
+وعادةً يكون أبسط خيار هو استخدام `await` على الـ Promise حيث تنشئه. يعمل الـ Server Component suspend إلى أن تصبح البيانات جاهزة، وينتظر كل ما تحته أيضًا:
 
 ```js
 // Server Component
@@ -1158,9 +1158,9 @@ export default async function App() {
 }
 ```
 
-لكن لا يلزمك فكّه فورًا. يمكنك تمرير الـ Promise إلى الأسفل كخاصية، وفكّه في مستوى أعمق من الشجرة. سيظل المكوّن الذي يقرأ الـ Promise معلَّقًا، لكن ذلك الجزء من الشجرة وحده ينتظر البيانات. لفّ ذلك المكوّن داخل حدّ [`<Suspense>`](/reference/react/Suspense) لعرض محتوى بديل بينما تُصيَّر بقية الصفحة فورًا.
+لكن لا يلزمك فكّه فورًا. يمكنك تمرير الـ Promise إلى الأسفل كـ prop، وفكّه في مستوى أعمق من الشجرة (tree). سيظل الـ component الذي يقرأ الـ Promise يعمل suspend، لكن ذلك الجزء من الشجرة وحده ينتظر البيانات. لفّ ذلك الـ component داخل حدّ [`<Suspense>`](/reference/react/Suspense) لعرض fallback بينما يعمل render لبقية الصفحة فورًا.
 
-فمثلًا، يمكن لمكوّن خادم أعمق أن يستخدم `await` على الـ Promise الذي يتلقاه:
+فمثلًا، يمكن لـ Server Component أعمق أن يستخدم `await` على الـ Promise الذي يتلقاه:
 
 ```js
 import { Suspense } from 'react';
@@ -1182,7 +1182,7 @@ async function Message({ messagePromise }) {
 }
 ```
 
-أو، في ملف منفصل، يمكن لمكوّن عميل فكّ الـ Promise نفسه بـ `use`:
+أو، في ملف منفصل، يمكن لـ Client Component فكّ الـ Promise نفسه بـ `use`:
 
 ```js
 // Client Component
@@ -1196,7 +1196,7 @@ export function Message({ messagePromise }) {
 }
 ```
 
-يعمل تمرير الـ Promise إلى الأسفل بالطريقة نفسها في الحالتين. فكلاهما يُعلَّق حيث يُقرأ الـ Promise، وكلاهما يحرّر الواجهة الموجودة فوقه. والفرق الوحيد أن مكوّنات العميل لا تستطيع استخدام `await` أثناء التصيير، لذا تفكّ الـ Promise بـ `use`. وحالة شائعة لذلك هي المحتوى التفاعلي مثل النوافذ المنبثقة (popovers) وتلميحات الأدوات (tooltips)، حيث لا تُطلب البيانات إلا بعد التمرير بالمؤشر أو النقر.
+يعمل تمرير الـ Promise إلى الأسفل بالطريقة نفسها في الحالتين. فكلاهما يعمل suspend حيث يُقرأ الـ Promise، وكلاهما يحرّر الواجهة الموجودة فوقه. والفرق الوحيد أن الـ Client Components لا تستطيع استخدام `await` أثناء الـ render، لذا تفكّ الـ Promise بـ `use`. وحالة شائعة لذلك هي المحتوى التفاعلي مثل النوافذ المنبثقة (popovers) وتلميحات الأدوات (tooltips)، حيث لا تُطلب البيانات إلا بعد التمرير بالمؤشر أو النقر.
 
 راجع [إظهار المحتوى معًا دفعة واحدة](/reference/react/Suspense#revealing-content-together-at-once) للاطلاع على إرشادات حول مواضع حدود Suspense.
 
@@ -1204,11 +1204,11 @@ export function Message({ messagePromise }) {
 
 ---
 
-### عرض خطأ باستخدام حدّ خطأ (Error Boundary) {/*displaying-an-error-with-an-error-boundary*/}
+### عرض خطأ باستخدام Error Boundary {/*displaying-an-error-with-an-error-boundary*/}
 
-إذا رُفض الـ Promise الممرَّر إلى `use`، ينتقل الخطأ إلى أقرب [حدّ خطأ (Error Boundary)](/reference/react/Component#catching-rendering-errors-with-an-error-boundary). لفّ المكوّن الذي يستدعي `use` داخل حدّ خطأ لعرض محتوى بديل عند رفض الـ Promise.
+إذا رُفض الـ Promise الممرَّر إلى `use`، ينتقل الخطأ إلى أقرب [Error Boundary](/reference/react/Component#catching-rendering-errors-with-an-error-boundary). لفّ الـ component الذي يستدعي `use` داخل Error Boundary لعرض fallback عند رفض الـ Promise.
 
-في المثال أدناه، تفشل `fetchData` في المحاولة الأولى (reject) وتنجح عند إعادة المحاولة. يلتقط حدّ الخطأ الرفض ويعرض محتوى بديلًا مع زر "Try again".
+في المثال أدناه، تفشل `fetchData` في المحاولة الأولى (reject) وتنجح عند إعادة المحاولة. يلتقط الـ Error Boundary الرفض ويعرض fallback مع زر "Try again".
 
 <Sandpack>
 
@@ -1328,11 +1328,11 @@ async function getData(url) {
 
 ## الاستخدام (المتصفح) {/*usage-browser*/}
 
-### تصيير مكوّن في المتصفح فقط {/*rendering-a-component-only-in-the-browser*/}
+### عمل render لـ component في المتصفح فقط {/*rendering-a-component-only-in-the-browser*/}
 
-مرّر القيمة التي تُرجعها [`browser`](/reference/react-dom/browser) إلى `use` داخل مكوّن ينبغي ألّا يُصيَّر إلا في المتصفح.
+مرّر القيمة التي تُرجعها [`browser`](/reference/react-dom/browser) إلى `use` داخل component ينبغي ألّا يعمل React render له إلا في المتصفح.
 
-انقر **Reload** لترى المحتوى البديل للتحميل في HTML الأولي. وبعد الترطيب (hydration)، يعرض React المسودة المحمَّلة من `localStorage`.
+انقر **Reload** لترى الـ fallback للتحميل في HTML الأولي. وبعد الـ hydration، يعرض React المسودة المحمَّلة من `localStorage`.
 
 <Sandpack>
 
@@ -1476,7 +1476,7 @@ iframe {
 
 </Sandpack>
 
-أثناء التصيير على الخادم، تُعلّق `use(browser())` المكوّن ويضمّن React المحتوى البديل لأقرب حدّ Suspense في HTML. وفي المتصفح، تُرجع `use(browser())` القيمة `undefined` وتُصيَّر المسودة المحفوظة بصورة طبيعية.
+أثناء الـ server rendering، تجعل `use(browser())` الـ component يعمل suspend ويضمّن React الـ fallback الخاص بأقرب حدّ Suspense في HTML. وفي المتصفح، تُرجع `use(browser())` القيمة `undefined` ويعمل React render للمسودة المحفوظة بصورة طبيعية.
 
 ---
 
@@ -1484,7 +1484,7 @@ iframe {
 
 ### تظهر لي رسالة خطأ: "Suspense Exception: This is not a real error!" {/*suspense-exception-error*/}
 
-أنت تستدعي `use` داخل كتلة try-catch. يرمي `use` استثناءً داخليًا ليتكامل مع Suspense، لذا لا يمكن لفّه داخل try-catch. بدلًا من ذلك، لفّ المكوّن الذي يستدعي `use` داخل [حدّ خطأ (Error Boundary)](#displaying-an-error-with-an-error-boundary) للتعامل مع الأخطاء.
+أنت تستدعي `use` داخل كتلة try-catch. يرمي `use` استثناءً داخليًا ليتكامل مع Suspense، لذا لا يمكن لفّه داخل try-catch. بدلًا من ذلك، لفّ الـ component الذي يستدعي `use` داخل [Error Boundary](#displaying-an-error-with-an-error-boundary) للتعامل مع الأخطاء.
 
 ```jsx
 function Albums({ albumsPromise }) {
@@ -1497,7 +1497,7 @@ function Albums({ albumsPromise }) {
   // ...
 ```
 
-بدلًا من ذلك، لفّ المكوّن داخل حدّ خطأ:
+بدلًا من ذلك، لفّ الـ component داخل Error Boundary:
 
 ```jsx
 function Albums({ albumsPromise }) {
@@ -1517,9 +1517,9 @@ function Albums({ albumsPromise }) {
 
 ### يظهر لي التحذير: "A component was suspended by an uncached promise" {/*uncached-promise-error*/}
 
-الـ Promise الممرَّر إلى `use` غير مخزَّن مؤقتًا، لذا لا يستطيع React إعادة استخدامه عبر إعادات التصيير.
+الـ Promise الممرَّر إلى `use` غير مخزَّن في الـ cache، لذا لا يستطيع React إعادة استخدامه عبر عمليات الـ re-render.
 
-يحدث هذا عادةً عند استدعاء `fetch` أو دالة `async` مباشرةً أثناء التصيير:
+يحدث هذا عادةً عند استدعاء `fetch` أو دالة `async` مباشرةً أثناء الـ render:
 
 ```js
 function Albums() {
@@ -1529,11 +1529,11 @@ function Albums() {
 }
 ```
 
-لإصلاح ذلك، خزّن الـ Promise مؤقتًا ليُعاد استخدام النسخة نفسها:
+لإصلاح ذلك، خزّن الـ Promise في الـ cache ليُعاد استخدام النسخة نفسها:
 
 ```js
 // ✅ fetchData returns the same Promise for the same URL
 const albums = use(fetchData('/albums'));
 ```
 
-راجع [تخزين الـ Promises مؤقتًا لمكوّنات العميل](#caching-promises-for-client-components) لمزيد من التفاصيل.
+راجع [عمل cache للـ Promises في الـ Client Components](#caching-promises-for-client-components) لمزيد من التفاصيل.

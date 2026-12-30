@@ -4,31 +4,31 @@ title: rules-of-hooks
 
 <Intro>
 
-تتحقق من أن المكوّنات والخطّافات (Hooks) تتبع [قواعد الخطّافات](/reference/rules/rules-of-hooks).
+تتحقق من أن الـ components والـ hooks تتبع [قواعد الـ Hooks](/reference/rules/rules-of-hooks).
 
 </Intro>
 
 ## تفاصيل القاعدة {/*rule-details*/}
 
-يعتمد React على ترتيب استدعاء الخطّافات ليحافظ على الحالة بشكل صحيح بين عمليات التصيير. ففي كل مرة يُصيَّر فيها المكوّن، يتوقع React أن تُستدعى الخطّافات نفسها بالترتيب نفسه تمامًا. وعندما تُستدعى الخطّافات بشكل شرطي أو داخل حلقات، يفقد React القدرة على معرفة أي حالة تقابل أي استدعاء خطّاف، مما يؤدي إلى أخطاء مثل عدم تطابق الحالة ورسائل الخطأ "Rendered fewer/more hooks than expected".
+يعتمد React على ترتيب استدعاء الـ hooks ليحافظ على الحالة (state) بشكل صحيح بين عمليات الـ render. ففي كل مرة يعمل فيها React render للـ component، يتوقع أن تُستدعى الـ hooks نفسها بالترتيب نفسه تمامًا. وعندما تُستدعى الـ hooks بشكل شرطي أو داخل حلقات، يفقد React القدرة على معرفة أي حالة تقابل أي استدعاء hook، مما يؤدي إلى أخطاء مثل عدم تطابق الحالة ورسائل الخطأ "Rendered fewer/more hooks than expected".
 
 ## المخالفات الشائعة {/*common-violations*/}
 
-تخالف هذه الأنماط قواعد الخطّافات:
+تخالف هذه الأنماط قواعد الـ Hooks:
 
-- **الخطّافات داخل الشروط** (`if`/`else`، العامل الثلاثي، `&&`/`||`)
-- **الخطّافات داخل الحلقات** (`for`، `while`، `do-while`)
-- **الخطّافات بعد عبارة return مبكرة**
-- **الخطّافات داخل دوال الاستدعاء ومعالجات الأحداث**
-- **الخطّافات داخل الدوال غير المتزامنة**
-- **الخطّافات داخل دوال الأصناف (class)**
-- **الخطّافات على مستوى الوحدة (module)**
+- **الـ hooks داخل الشروط** (`if`/`else`، العامل الثلاثي، `&&`/`||`)
+- **الـ hooks داخل الحلقات** (`for`، `while`، `do-while`)
+- **الـ hooks بعد عبارة return مبكرة**
+- **الـ hooks داخل الـ callbacks ومعالجات الأحداث (event handler)**
+- **الـ hooks داخل الدوال (function) غير المتزامنة (asynchronous)**
+- **الـ hooks داخل دوال الأصناف (class)**
+- **الـ hooks على مستوى الـ module**
 
 <Note>
 
-### الخطّاف `use` {/*use-hook*/}
+### الـ hook `use` {/*use-hook*/}
 
-يختلف الخطّاف `use` عن بقية خطّافات React، إذ يمكنك استدعاؤه بشكل شرطي وداخل الحلقات:
+يختلف الـ hook `use` عن بقية الـ hooks في React، إذ يمكنك استدعاؤه بشكل شرطي وداخل الحلقات:
 
 ```js
 // ✅ `use` can be conditional
@@ -44,9 +44,9 @@ for (const promise of promises) {
 
 لكن ما زالت هناك قيود على `use`:
 - لا يمكن وضعه داخل try/catch
-- يجب استدعاؤه داخل مكوّن أو خطّاف
+- يجب استدعاؤه داخل component أو hook
 
-اقرأ المزيد: [مرجع واجهة `use`](/reference/react/use)
+اقرأ المزيد: [مرجع الـ API `use`](/reference/react/use)
 
 </Note>
 
@@ -119,7 +119,7 @@ if (isLoggedIn) {
 }
 ```
 
-استدعِ الخطّاف دائمًا دون شرط، وتحقق من الشرط في داخله:
+استدعِ الـ hook دائمًا دون شرط، وتحقق من الشرط في داخله:
 
 ```js
 // ✅ Condition inside hook
@@ -132,7 +132,7 @@ useEffect(() => {
 
 <Note>
 
-توجد طرق أفضل لجلب البيانات من استخدام useEffect. فكّر في استخدام TanStack Query أو useSWR أو React Router 6.4+ لجلب البيانات. تتولى هذه الحلول إزالة تكرار الطلبات، وتخزين الاستجابات مؤقتًا، وتجنّب سلاسل الطلبات المتتابعة على الشبكة (network waterfalls).
+توجد طرق أفضل لجلب البيانات من استخدام useEffect. فكّر في استخدام TanStack Query أو useSWR أو React Router 6.4+ لجلب البيانات. تتولى هذه الحلول إزالة تكرار الطلبات (request)، وتخزين الاستجابات (response) مؤقتًا، وتجنّب الـ waterfalls على الشبكة.
 
 اقرأ المزيد: [جلب البيانات](/learn/synchronizing-with-effects#fetching-data)
 
@@ -140,7 +140,7 @@ useEffect(() => {
 
 ### أحتاج إلى حالة مختلفة لسيناريوهات مختلفة {/*conditional-state-initialization*/}
 
-أنت تحاول تهيئة الحالة بشكل شرطي:
+أنت تحاول تهيئة الحالة (state) بشكل شرطي:
 
 ```js
 // ❌ Conditional state
@@ -162,7 +162,7 @@ const [permissions, setPermissions] = useState(
 
 ## الخيارات {/*options*/}
 
-يمكنك ضبط خطّافات تأثيرات (Effects) مخصصة باستخدام إعدادات ESLint المشتركة (متاحة في `eslint-plugin-react-hooks` الإصدار 6.1.1 وما بعده):
+يمكنك ضبط الـ custom hooks الخاصة بالـ Effects باستخدام إعدادات ESLint المشتركة (متاحة في `eslint-plugin-react-hooks` الإصدار 6.1.1 وما بعده):
 
 ```js
 {
@@ -174,6 +174,6 @@ const [permissions, setPermissions] = useState(
 }
 ```
 
-- `additionalEffectHooks`: تعبير نمطي (regex) يطابق الخطّافات المخصصة التي يجب التعامل معها على أنها تأثيرات. يتيح هذا استدعاء `useEffectEvent` ودوال الأحداث المشابهة من خطّافات التأثيرات المخصصة لديك.
+- `additionalEffectHooks`: تعبير نمطي (regex) يطابق الـ custom hooks التي يجب التعامل معها على أنها Effects. يتيح هذا استدعاء `useEffectEvent` ودوال (function) الأحداث (event) المشابهة من الـ custom hooks الخاصة بالـ Effects لديك.
 
-تستخدم قاعدتا `rules-of-hooks` و`exhaustive-deps` هذه الإعدادات المشتركة، مما يضمن سلوكًا متسقًا في كل عمليات الفحص المتعلقة بالخطّافات.
+تستخدم قاعدتا `rules-of-hooks` و`exhaustive-deps` هذه الإعدادات المشتركة، مما يضمن سلوكًا متسقًا في كل عمليات الفحص المتعلقة بالـ hooks.

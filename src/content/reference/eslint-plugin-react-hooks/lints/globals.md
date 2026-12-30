@@ -4,13 +4,13 @@ title: globals
 
 <Intro>
 
-تتحقق هذه القاعدة من عدم إسناد قيم إلى المتغيرات العامة (globals) أو تعديلها مباشرةً أثناء التصيير، وذلك جزء من ضمان أن [الآثار الجانبية يجب أن تعمل خارج التصيير](/reference/rules/components-and-hooks-must-be-pure#side-effects-must-run-outside-of-render).
+تتحقق هذه القاعدة من عدم إسناد قيم إلى المتغيرات العامة (globals) أو تعديل قيمها نفسها (mutation) أثناء الـ render، وذلك جزء من ضمان أن [الـ side effects يجب أن تعمل خارج الـ render](/reference/rules/components-and-hooks-must-be-pure#side-effects-must-run-outside-of-render).
 
 </Intro>
 
 ## تفاصيل القاعدة {/*rule-details*/}
 
-المتغيرات العامة (global variables) موجودة خارج نطاق تحكّم React. وعندما تعدّلها أثناء التصيير، فإنك تنقض افتراض React بأن التصيير نقي. وقد يؤدي ذلك إلى سلوك مختلف للمكوّنات بين التطوير والإنتاج، ويعطّل Fast Refresh، ويجعل من المستحيل تحسين تطبيقك بميزات مثل React Compiler.
+المتغيرات العامة (global variables) موجودة خارج نطاق تحكّم React. وعندما تعدّلها أثناء الـ render، فإنك تنقض افتراض React بأن الـ render نقي (pure). وقد يؤدي ذلك إلى سلوك مختلف للـ components بين التطوير والإنتاج، ويعطّل Fast Refresh، ويجعل من المستحيل تحسين تطبيقك بميزات مثل React Compiler.
 
 ### غير صالح {/*invalid*/}
 

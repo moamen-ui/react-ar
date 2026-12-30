@@ -4,7 +4,7 @@ title: <Suspense>
 
 <Intro>
 
-يتيح لك `<Suspense>` عرض محتوى بديل (fallback) إلى أن ينتهي أبناؤه من التحميل.
+يتيح لك `<Suspense>` عرض fallback إلى أن ينتهي تحميل الـ children الخاصة به.
 
 
 ```js
@@ -23,19 +23,19 @@ title: <Suspense>
 
 ### `<Suspense>` {/*suspense*/}
 
-#### الخصائص {/*props*/}
-* `children`: واجهة المستخدم الفعلية التي تنوي تصييرها. إذا علّق `children` التصيير (suspend) أثناء تصييره، فسينتقل حد Suspense إلى تصيير `fallback`.
-* `fallback`: واجهة بديلة تُصيَّر بدل الواجهة الفعلية إذا لم يكتمل تحميلها. تُقبل أي عقدة React صالحة، لكن عمليًا يكون المحتوى البديل عرضًا خفيفًا يشغل المكان، مثل مؤشر تحميل دوّار أو عنصر نائب هيكلي (skeleton). ينتقل Suspense تلقائيًا إلى `fallback` عندما يعلّق `children` التصيير، ويعود إلى `children` عندما تصبح البيانات جاهزة. وإذا علّق `fallback` نفسه التصيير أثناء تصييره، فسيفعّل أقرب حد Suspense أبٍ له.
-* <ExperimentalBadge /> **اختياري** `defer`: قيمة منطقية. عندما تكون `true`، قد يعرض React المحتوى البديل `fallback` أولًا ثم يصيّر `children` أو يبثّه لاحقًا، حتى لو لم يعلّق أي شيء فيه التصيير. استخدمها للمحتوى ذي التصيير المكلف. القيمة الافتراضية `false`.
+#### الـ props {/*props*/}
+* `children`: واجهة المستخدم الفعلية التي تنوي عمل render لها. إذا عمل `children` suspend أثناء الـ render، فسينتقل حد Suspense إلى عمل render لـ `fallback`.
+* `fallback`: واجهة بديلة تُعرض بدل الواجهة الفعلية إذا لم يكتمل تحميلها. تُقبل أي عقدة (node) React صالحة، لكن عمليًا يكون الـ fallback عرضًا خفيفًا يشغل المكان، مثل مؤشر تحميل دوّار أو عنصر نائب هيكلي (skeleton). ينتقل Suspense تلقائيًا إلى `fallback` عندما يعمل `children` suspend، ويعود إلى `children` عندما تصبح البيانات جاهزة. وإذا عمل `fallback` نفسه suspend أثناء الـ render، فسيفعّل أقرب حد Suspense أب (parent) له.
+* <ExperimentalBadge /> **اختياري** `defer`: قيمة منطقية (boolean). عندما تكون `true`، قد يعرض React الـ `fallback` أولًا ثم يعمل render أو stream لـ `children` لاحقًا، حتى لو لم يعمل أي شيء فيه suspend. استخدمها للمحتوى المكلف في الـ render. القيمة الافتراضية `false`.
 
 #### محاذير {/*caveats*/}
 
-- لا يكتشف Suspense متى تُجلب البيانات داخل تأثير (Effect) أو معالج حدث. ولا يُفعَّل إلا في [الحالات المذكورة أدناه.](#what-activates-a-suspense-boundary)
-- لا يحتفظ React بأي حالة لعمليات التصيير التي عُلّقت قبل أن تتمكن من التركيب (mount) للمرة الأولى. وعندما يكتمل تحميل المكوّن، سيعيد React محاولة تصيير الشجرة المعلّقة من الصفر.
-- إذا كان Suspense يعرض محتوى للشجرة، ثم علّق التصيير مرة أخرى، فسيُعرض `fallback` من جديد، ما لم يكن التحديث الذي تسبب في ذلك ناتجًا عن [`startTransition`](/reference/react/startTransition) أو [`useDeferredValue`](/reference/react/useDeferredValue).
-- يُظهر React المحتوى المعلّق مرة واحدة كحد أقصى كل 300ms، تُقاس من آخر إظهار. والحدود التي تصبح جاهزة خلال تلك المدة [تُظهَر معًا](/blog/2025/10/01/react-19-2#batching-suspense-boundaries-for-ssr) بدلًا من إظهارها واحدًا تلو الآخر.
-- إذا احتاج React إلى إخفاء المحتوى المرئي بالفعل لأنه علّق التصيير مرة أخرى، فسينظّف [تأثيرات التخطيط (layout Effects)](/reference/react/useLayoutEffect) في شجرة المحتوى. وعندما يصبح المحتوى جاهزًا للعرض مجددًا، سيشغّل React تأثيرات التخطيط مرة أخرى. وهذا يضمن ألا تحاول التأثيرات التي تقيس تخطيط DOM ذلك أثناء إخفاء المحتوى.
-- يتضمن React تحسينات داخلية مثل *التصيير على الخادم بالبث (Streaming Server Rendering)* و*الترطيب الانتقائي (Selective Hydration)* متكاملة مع Suspense. اقرأ [نظرة معمارية عامة](https://github.com/reactwg/react-18/discussions/37) وشاهد [محاضرة تقنية](https://www.youtube.com/watch?v=pj5N-Khihgc) لمعرفة المزيد.
+- لا يكتشف Suspense متى تُجلب البيانات داخل Effect أو معالج حدث (event handler). ولا يُفعَّل إلا في [الحالات المذكورة أدناه.](#what-activates-a-suspense-boundary)
+- لا يحتفظ React بأي حالة (state) لعمليات الـ render التي عمل الـ component فيها suspend قبل أن يتمكن من عمل mount للمرة الأولى. وعندما يكتمل تحميل الـ component، سيعيد React محاولة عمل render للشجرة (tree) التي حدث فيها suspend من الصفر.
+- إذا كان Suspense يعرض محتوى للشجرة، ثم حدث suspend مرة أخرى، فسيُعرض `fallback` من جديد، ما لم يكن التحديث الذي تسبب في ذلك ناتجًا عن [`startTransition`](/reference/react/startTransition) أو [`useDeferredValue`](/reference/react/useDeferredValue).
+- يُظهر React المحتوى الذي حدث فيه suspend مرة واحدة كحد أقصى كل 300ms، تُقاس من آخر إظهار. والحدود التي تصبح جاهزة خلال تلك المدة [تُظهَر معًا](/blog/2025/10/01/react-19-2#batching-suspense-boundaries-for-ssr) بدلًا من إظهارها واحدًا تلو الآخر.
+- إذا احتاج React إلى إخفاء المحتوى المرئي بالفعل لأنه عمل suspend مرة أخرى، فسينظّف [الـ layout Effects](/reference/react/useLayoutEffect) في شجرة المحتوى. وعندما يصبح المحتوى جاهزًا للعرض مجددًا، سيشغّل React الـ layout Effects مرة أخرى. وهذا يضمن ألا تحاول الـ Effects التي تقيس تخطيط الـ DOM ذلك أثناء إخفاء المحتوى.
+- يتضمن React تحسينات داخلية مثل *Streaming Server Rendering* و*Selective Hydration* متكاملة مع Suspense. اقرأ [نظرة معمارية عامة](https://github.com/reactwg/react-18/discussions/37) وشاهد [محاضرة تقنية](https://www.youtube.com/watch?v=pj5N-Khihgc) لمعرفة المزيد.
 
 ---
 
@@ -43,21 +43,21 @@ title: <Suspense>
 
 ينتظر حد Suspense حتى يصبح محتواه جاهزًا قبل أن يُظهره. وأي مما يلي يمنع الحد من إظهار محتواه:
 
-- التحميل الكسول لشيفرة مكوّن باستخدام [`lazy`](/reference/react/lazy).
-- قراءة وعد (Promise) باستخدام [`use`](/reference/react/use)، بما في ذلك البيانات المبثوثة من [مكوّنات الخادم](/reference/rsc/server-components) أو المحمَّلة عبر [إطار عمل يدعم Suspense](#suspense-enabled-frameworks).
-- تحميل ورقة أنماط تُصيَّر باستخدام [`<link rel="stylesheet">` مع الخاصية `precedence`.](/reference/react-dom/components/link#special-rendering-behavior) يحجب React الحد إلى أن تُحمَّل ورقة الأنماط أو تنقضي مهلة زمنية معينة. [اطّلع على مثال أدناه.](#waiting-for-a-stylesheet-to-load)
-- انتظار وصول HTML الخاص بحد كبير أثناء التصيير على الخادم بالبث. إرسال HTML يستغرق وقتًا، لذا فإن الحد الذي يحتوي محتوى كافيًا يُفعَّل حتى لو لم يعلّق أي شيء فيه التصيير. ويُظهر React المحتوى كلما وصل HTML.
+- عمل lazy loading لشيفرة الـ component باستخدام [`lazy`](/reference/react/lazy).
+- قراءة Promise باستخدام [`use`](/reference/react/use)، بما في ذلك البيانات التي تصل بالـ stream من [الـ Server Components](/reference/rsc/server-components) أو المحمَّلة عبر [إطار عمل (framework) يدعم Suspense](#suspense-enabled-frameworks).
+- تحميل ورقة أنماط تُعرض باستخدام [`<link rel="stylesheet">` مع الـ prop `precedence`.](/reference/react-dom/components/link#special-rendering-behavior) يحجب React الحد إلى أن تُحمَّل ورقة الأنماط أو تنقضي مهلة زمنية معينة. [اطّلع على مثال أدناه.](#waiting-for-a-stylesheet-to-load)
+- انتظار وصول HTML الخاص بحد كبير أثناء الـ streaming server rendering. إرسال HTML يستغرق وقتًا، لذا فإن الحد الذي يحتوي محتوى كافيًا يُفعَّل حتى لو لم يعمل أي شيء فيه suspend. ويُظهر React المحتوى كلما وصل HTML.
 - تحميل الخطوط. لا ينتظر Suspense الخطوط افتراضيًا، لكن عندما يحرّك [`<ViewTransition>`](/reference/react/ViewTransition) إظهار حد ما، ينتظر React حتى 500 ms لتحميل الخطوط الجديدة، حتى لا يومض النص بخط بديل. [اطّلع على مثال أدناه.](#waiting-for-a-font-to-load)
 - تحميل الصور. لا ينتظر Suspense الصور افتراضيًا، لكن عندما يحرّك [`<ViewTransition>`](/reference/react/ViewTransition) إظهار حد ما، ينتظر React حتى 500 ms لتحميل الصور المرئية قبل بدء الحركة. ويؤدي ضبط `loading="lazy"` أو إضافة معالج `onLoad` إلى استثناء صورة بعينها. [اطّلع على مثال أدناه.](#waiting-for-an-image-to-load)
-- <ExperimentalBadge /> تنفيذ عمل تصيير مرتبط بالمعالج (CPU-bound) داخل حد [`<Suspense defer>`](#props).
+- <ExperimentalBadge /> تنفيذ عمل الـ render المرتبط بالمعالج (CPU-bound) داخل حد [`<Suspense defer>`](#props).
 
 <Note>
 
 #### أطر العمل التي تدعم Suspense {/*suspense-enabled-frameworks*/}
 
-يوفر *إطار العمل الذي يدعم Suspense* طريقة لقراءة البيانات في مكوّنك بحيث يُفعَّل أقرب حد Suspense. وتعتمد الطريقة الدقيقة لتحميل بياناتك على إطار العمل لديك، وستجد التفاصيل في توثيقه. وفي الخلفية، يحتفظ إطار العمل الذي يدعم Suspense بذاكرة تخزين مؤقت للوعود، ويستدعي [`use`](/reference/react/use) لتعليق التصيير على وعد.
+يوفر *إطار العمل (framework) الذي يدعم Suspense* طريقة لقراءة البيانات في الـ component بحيث يُفعَّل أقرب حد Suspense. وتعتمد الطريقة الدقيقة لتحميل بياناتك على إطار العمل لديك، وستجد التفاصيل في توثيقه. وفي الخلفية، يحتفظ إطار العمل الذي يدعم Suspense بـ cache للـ Promises، ويستدعي [`use`](/reference/react/use) لعمل suspend على Promise.
 
-ومن دون إطار عمل، يمكنك قراءة وعد باستخدام `use` مباشرةً، بشرط أن يكون الوعد [مخزَّنًا مؤقتًا بحيث يُعاد استخدام النسخة نفسها بين عمليات التصيير.](/reference/react/use#caching-promises-for-client-components)
+ومن دون إطار عمل، يمكنك قراءة Promise باستخدام `use` مباشرةً، بشرط أن يكون الـ Promise [محفوظًا في cache بحيث يُعاد استخدام النسخة نفسها بين عمليات الـ render.](/reference/react/use#caching-promises-for-client-components)
 
 </Note>
 
@@ -65,7 +65,7 @@ title: <Suspense>
 
 ## الاستخدام {/*usage*/}
 
-### عرض محتوى بديل أثناء تحميل المحتوى {/*displaying-a-fallback-while-content-is-loading*/}
+### عرض fallback أثناء تحميل المحتوى {/*displaying-a-fallback-while-content-is-loading*/}
 
 يمكنك تغليف أي جزء من تطبيقك بحد Suspense:
 
@@ -75,9 +75,9 @@ title: <Suspense>
 </Suspense>
 ```
 
-سيعرض React <CodeStep step={1}>المحتوى البديل للتحميل</CodeStep> إلى أن تُحمَّل كل الشيفرة والبيانات التي يحتاج إليها <CodeStep step={2}>الأبناء</CodeStep>.
+سيعرض React <CodeStep step={1}>الـ fallback الخاص بالتحميل</CodeStep> إلى أن تُحمَّل كل الشيفرة والبيانات التي تحتاج إليها <CodeStep step={2}>الـ children</CodeStep>.
 
-في المثال أدناه، يعلّق المكوّن `Albums` التصيير (*suspends*) أثناء جلب قائمة الألبومات. وإلى أن يصبح جاهزًا للتصيير، ينتقل أقرب حد Suspense في الأعلى إلى عرض المحتوى البديل، أي مكوّنك `Loading`. ثم عندما تُحمَّل البيانات، يخفي React المحتوى البديل `Loading` ويصيّر المكوّن `Albums` مع بياناته.
+في المثال أدناه، يعمل الـ component `Albums` *suspend* أثناء جلب قائمة الألبومات. وإلى أن يصبح جاهزًا لعمل render، ينتقل أقرب حد Suspense في الأعلى إلى عرض الـ fallback، أي الـ component `Loading` الخاص بك. ثم عندما تُحمَّل البيانات، يخفي React الـ fallback `Loading` ويعمل render للـ component `Albums` مع بياناته.
 
 <Sandpack>
 
@@ -230,7 +230,7 @@ async function getAlbums() {
 
 </Sandpack>
 
-في المقابل، الشيفرة التي تجلب البيانات خارج `use`، مثل داخل تأثير (Effect)، لا تفعّل الحد:
+في المقابل، الشيفرة التي تجلب البيانات خارج `use`، مثل داخل Effect، لا تفعّل الحد:
 
 <Sandpack>
 
@@ -398,7 +398,7 @@ async function getAlbums() {
 
 </Sandpack>
 
-أثناء التصيير على الخادم بالبث، يُفعَّل الحد أيضًا ما دام HTML الخاص به لا يزال يُبَثّ. ومع أي واجهة برمجية للتصيير على الخادم بالبث، يرسل React [الغلاف (shell)](/reference/react-dom/server/renderToPipeableStream#specifying-what-goes-into-the-shell) مع `fallback` أولًا، ثم يبثّ HTML كل حد ويستبدل `fallback` الخاص به عند وصول ذلك المحتوى. اضغط "Render the page" لمشاهدة الصفحة وهي تُبَثّ:
+أثناء الـ streaming server rendering، يُفعَّل الحد أيضًا ما دام HTML الخاص به لا يزال يصل بالـ stream. ومع أي API خاص بالـ streaming server rendering، يرسل React [الـ shell](/reference/react-dom/server/renderToPipeableStream#specifying-what-goes-into-the-shell) مع `fallback` أولًا، ثم يعمل stream لـ HTML كل حد ويستبدل `fallback` الخاص به عند وصول ذلك المحتوى. اضغط "Render the page" لمشاهدة الصفحة وهي تصل بالـ stream:
 
 <Sandpack>
 
@@ -493,7 +493,7 @@ export async function flushReadableStreamToFrame(readable, frame) {
 
 ### إظهار المحتوى معًا دفعة واحدة {/*revealing-content-together-at-once*/}
 
-افتراضيًا، تُعامَل الشجرة كلها داخل Suspense على أنها وحدة واحدة. فمثلًا، حتى لو علّق *مكوّن واحد فقط* من هذه المكوّنات التصيير بانتظار بيانات ما، فسيحل مؤشر التحميل محلها *كلها* معًا:
+افتراضيًا، تُعامَل الشجرة (tree) كلها داخل Suspense على أنها وحدة واحدة. فمثلًا، حتى لو عمل *واحد فقط* من هذه الـ components suspend بانتظار بيانات ما، فسيحل مؤشر التحميل محلها *كلها* معًا:
 
 ```js {2-5}
 <Suspense fallback={<Loading />}>
@@ -506,7 +506,7 @@ export async function flushReadableStreamToFrame(readable, frame) {
 
 ثم، بعد أن تصبح كلها جاهزة للعرض، ستظهر كلها معًا دفعة واحدة.
 
-في المثال أدناه، يجلب كلٌّ من `Biography` و`Albums` بعض البيانات. لكن بما أنهما مجمّعان تحت حد Suspense واحد، فإن هذين المكوّنين "يظهران فجأة" دائمًا معًا في الوقت نفسه.
+في المثال أدناه، يجلب كلٌّ من `Biography` و`Albums` بعض البيانات. لكن بما أنهما مجمّعان تحت حد Suspense واحد، فإن هذه الـ components "تظهر فجأة" دائمًا معًا في الوقت نفسه.
 
 <Sandpack>
 
@@ -713,7 +713,7 @@ async function getAlbums() {
 
 </Sandpack>
 
-ليس من الضروري أن تكون المكوّنات التي تحمّل البيانات أبناءً مباشرين لحد Suspense. فمثلًا، يمكنك نقل `Biography` و`Albums` إلى مكوّن جديد `Details`. هذا لا يغيّر السلوك. فـ `Biography` و`Albums` يشتركان في أقرب حد Suspense أب، لذا يُنسَّق إظهارهما معًا.
+ليس من الضروري أن تكون الـ components التي تحمّل البيانات أبناءً مباشرين (child) لحد Suspense. فمثلًا، يمكنك نقل `Biography` و`Albums` إلى component جديد `Details`. هذا لا يغيّر السلوك. فـ `Biography` و`Albums` يشتركان في أقرب حد Suspense أب (parent)، لذا يُنسَّق إظهارهما معًا.
 
 ```js {2,8-11}
 <Suspense fallback={<Loading />}>
@@ -736,7 +736,7 @@ function Details({ artistId }) {
 
 ### إظهار المحتوى المتداخل أثناء تحميله {/*revealing-nested-content-as-it-loads*/}
 
-عندما يعلّق مكوّن التصيير، يعرض أقرب مكوّن Suspense أب المحتوى البديل. يتيح لك هذا وضع عدة مكوّنات Suspense بعضها داخل بعض لإنشاء تسلسل تحميل. ويُملأ المحتوى البديل لكل حد Suspense عندما يتوفر المستوى التالي من المحتوى. فمثلًا، يمكنك إعطاء قائمة الألبومات محتوى بديلًا خاصًا بها:
+عندما يعمل component suspend، يعرض أقرب component Suspense أب (parent) الـ fallback. يتيح لك هذا وضع عدة components Suspense بعضها داخل بعض لإنشاء تسلسل تحميل. ويُملأ الـ fallback الخاص بكل حد Suspense عندما يتوفر المستوى التالي من المحتوى. فمثلًا، يمكنك إعطاء قائمة الألبومات fallback خاصًا بها:
 
 ```js {3,7}
 <Suspense fallback={<BigSpinner />}>
@@ -992,15 +992,15 @@ async function getAlbums() {
 
 </Sandpack>
 
-تتيح لك حدود Suspense تحديد أي أجزاء من واجهتك يجب أن "تظهر فجأة" دائمًا معًا في الوقت نفسه، وأيها يجب أن تكشف المزيد من المحتوى تدريجيًا عبر سلسلة من حالات التحميل. ويمكنك إضافة حدود Suspense أو نقلها أو حذفها في أي مكان في الشجرة دون التأثير في سلوك بقية تطبيقك.
+تتيح لك حدود Suspense تحديد أي أجزاء من واجهتك يجب أن "تظهر فجأة" دائمًا معًا في الوقت نفسه، وأيها يجب أن تكشف المزيد من المحتوى تدريجيًا عبر سلسلة من حالات التحميل (loading state). ويمكنك إضافة حدود Suspense أو نقلها أو حذفها في أي مكان في الشجرة (tree) دون التأثير في سلوك بقية تطبيقك.
 
-لا تضع حد Suspense حول كل مكوّن. ينبغي ألا تكون حدود Suspense أدق من تسلسل التحميل الذي تريد أن يمر به المستخدم. وإذا كنت تعمل مع مصمّم، فاسأله أين ينبغي وضع حالات التحميل، فمن المرجح أنه أدرجها بالفعل في مخططاته التصميمية.
+لا تضع حد Suspense حول كل component. ينبغي ألا تكون حدود Suspense أدق من تسلسل التحميل الذي تريد أن يمر به المستخدم. وإذا كنت تعمل مع مصمّم، فاسأله أين ينبغي وضع حالات التحميل، فمن المرجح أنه أدرجها بالفعل في مخططاته التصميمية.
 
 ---
 
 ### عرض محتوى قديم أثناء تحميل المحتوى الجديد {/*showing-stale-content-while-fresh-content-is-loading*/}
 
-في هذا المثال، يعلّق المكوّن `SearchResults` التصيير أثناء جلب نتائج البحث. اكتب `"a"`، وانتظر النتائج، ثم عدّلها إلى `"ab"`. ستُستبدل نتائج `"a"` بالمحتوى البديل للتحميل.
+في هذا المثال، يعمل الـ component `SearchResults` suspend أثناء جلب نتائج البحث. اكتب `"a"`، وانتظر النتائج، ثم عدّلها إلى `"ab"`. ستُستبدل نتائج `"a"` بالـ fallback الخاص بالتحميل.
 
 <Sandpack>
 
@@ -1147,7 +1147,7 @@ input { margin: 10px; }
 
 </Sandpack>
 
-نمط واجهة شائع بديل هو *تأجيل* تحديث القائمة والاستمرار في عرض النتائج السابقة إلى أن تصبح النتائج الجديدة جاهزة. يتيح لك الخطّاف [`useDeferredValue`](/reference/react/useDeferredValue) تمرير نسخة مؤجَّلة من الاستعلام إلى الأسفل:
+نمط واجهة شائع بديل هو *تأجيل* تحديث القائمة والاستمرار في عرض النتائج السابقة إلى أن تصبح النتائج الجديدة جاهزة. يتيح لك الـ Hook [`useDeferredValue`](/reference/react/useDeferredValue) تمرير نسخة مؤجَّلة من الاستعلام إلى الأسفل:
 
 ```js {3,11}
 export default function App() {
@@ -1179,7 +1179,7 @@ export default function App() {
 </div>
 ```
 
-أدخل `"a"` في المثال أدناه، وانتظر تحميل النتائج، ثم عدّل الحقل إلى `"ab"`. لاحظ أنك بدلًا من المحتوى البديل لـ Suspense، ترى الآن قائمة النتائج القديمة باهتة إلى أن تُحمَّل النتائج الجديدة:
+أدخل `"a"` في المثال أدناه، وانتظر تحميل النتائج، ثم عدّل الحقل إلى `"ab"`. لاحظ أنك بدلًا من الـ fallback الخاص بـ Suspense، ترى الآن قائمة النتائج القديمة باهتة إلى أن تُحمَّل النتائج الجديدة:
 
 
 <Sandpack>
@@ -1333,7 +1333,7 @@ input { margin: 10px; }
 
 <Note>
 
-تتيح لك كلٌّ من القيم المؤجَّلة و[الانتقالات (Transitions)](#preventing-already-revealed-content-from-hiding) تجنب عرض المحتوى البديل لـ Suspense لصالح مؤشرات مضمّنة. تُعلِّم الانتقالات التحديث كله على أنه غير عاجل، ولذلك تستخدمها عادةً أطر العمل ومكتبات التوجيه (router) للتنقل. أما القيم المؤجَّلة فهي مفيدة غالبًا في شيفرة التطبيق حيث تريد تعليم جزء من الواجهة على أنه غير عاجل وجعله "يتأخر" عن بقية الواجهة.
+تتيح لك كلٌّ من القيم المؤجَّلة و[الـ Transitions](#preventing-already-revealed-content-from-hiding) تجنب عرض الـ fallback الخاص بـ Suspense لصالح مؤشرات مضمّنة (inline). تُعلِّم الـ Transitions التحديث كله على أنه غير عاجل، ولذلك تستخدمها عادةً أطر العمل (framework) ومكتبات الـ router للتنقل. أما القيم المؤجَّلة فهي مفيدة غالبًا في شيفرة التطبيق حيث تريد تعليم جزء من الواجهة على أنه غير عاجل وجعله "يتأخر" عن بقية الواجهة.
 
 </Note>
 
@@ -1341,7 +1341,7 @@ input { margin: 10px; }
 
 ### منع المحتوى الذي أُظهر بالفعل من الاختفاء {/*preventing-already-revealed-content-from-hiding*/}
 
-عندما يعلّق مكوّن التصيير، ينتقل أقرب حد Suspense أب إلى عرض المحتوى البديل. وقد يؤدي هذا إلى تجربة مستخدم مزعجة إذا كان يعرض بعض المحتوى بالفعل. جرّب الضغط على هذا الزر:
+عندما يعمل component suspend، ينتقل أقرب حد Suspense أب (parent) إلى عرض الـ fallback. وقد يؤدي هذا إلى تجربة مستخدم مزعجة إذا كان يعرض بعض المحتوى بالفعل. جرّب الضغط على هذا الزر:
 
 <Sandpack>
 
@@ -1635,9 +1635,9 @@ main {
 
 </Sandpack>
 
-عندما ضغطت على الزر، صيّر المكوّن `Router` المكوّن `ArtistPage` بدلًا من `IndexPage`. وعلّق مكوّن داخل `ArtistPage` التصيير، فبدأ أقرب حد Suspense بعرض المحتوى البديل. وكان أقرب حد Suspense قريبًا من الجذر، فاستُبدل تخطيط الموقع كله بـ `BigSpinner`.
+عندما ضغطت على الزر، عرض الـ component `Router` الـ component `ArtistPage` بدلًا من `IndexPage`. وعمل أحد الـ components داخل `ArtistPage` suspend، فبدأ أقرب حد Suspense بعرض الـ fallback. وكان أقرب حد Suspense قريبًا من الجذر (root)، فاستُبدل تخطيط الموقع كله بـ `BigSpinner`.
 
-لمنع ذلك، يمكنك تعليم تحديث حالة التنقل على أنه *انتقال (Transition)* باستخدام [`startTransition`:](/reference/react/startTransition)
+لمنع ذلك، يمكنك تعليم تحديث حالة (state) التنقل على أنه *Transition* باستخدام [`startTransition`:](/reference/react/startTransition)
 
 ```js {5,7}
 function Router() {
@@ -1947,19 +1947,19 @@ main {
 
 </Sandpack>
 
-لا ينتظر الانتقال تحميل *كل* المحتوى. بل ينتظر فقط بالقدر الكافي لتجنب إخفاء المحتوى الذي أُظهر بالفعل. فمثلًا، كان `Layout` الخاص بالموقع قد أُظهر بالفعل، لذا سيكون من السيئ إخفاؤه خلف مؤشر تحميل دوّار. أما حد `Suspense` المتداخل حول `Albums` فهو جديد، لذلك لا ينتظره الانتقال.
+لا ينتظر الـ Transition تحميل *كل* المحتوى. بل ينتظر فقط بالقدر الكافي لتجنب إخفاء المحتوى الذي أُظهر بالفعل. فمثلًا، كان `Layout` الخاص بالموقع قد أُظهر بالفعل، لذا سيكون من السيئ إخفاؤه خلف مؤشر تحميل دوّار. أما حد `Suspense` المتداخل (nested) حول `Albums` فهو جديد، لذلك لا ينتظره الـ Transition.
 
 <Note>
 
-يُتوقع من أدوات التوجيه التي تدعم Suspense أن تغلّف تحديثات التنقل في انتقالات افتراضيًا.
+يُتوقع من الـ routers التي تدعم Suspense أن تغلّف تحديثات التنقل في Transitions افتراضيًا.
 
 </Note>
 
 ---
 
-### الإشارة إلى أن انتقالًا يحدث {/*indicating-that-a-transition-is-happening*/}
+### الإشارة إلى أن Transition يحدث {/*indicating-that-a-transition-is-happening*/}
 
-في المثال أعلاه، بمجرد النقر على الزر لا توجد أي إشارة بصرية إلى أن تنقلًا قيد التنفيذ. ولإضافة مؤشر، يمكنك استبدال [`startTransition`](/reference/react/startTransition) بـ [`useTransition`](/reference/react/useTransition) الذي يعطيك قيمة منطقية `isPending`. وفي المثال أدناه تُستخدم لتغيير تنسيق ترويسة الموقع أثناء حدوث الانتقال:
+في المثال أعلاه، بمجرد النقر على الزر لا توجد أي إشارة بصرية إلى أن تنقلًا قيد التنفيذ. ولإضافة مؤشر، يمكنك استبدال [`startTransition`](/reference/react/startTransition) بـ [`useTransition`](/reference/react/useTransition) الذي يعطيك قيمة منطقية (boolean) `isPending`. وفي المثال أدناه تُستخدم لتغيير تنسيق ترويسة الموقع أثناء حدوث الـ Transition:
 
 <Sandpack>
 
@@ -2262,15 +2262,15 @@ main {
 
 ### إعادة ضبط حدود Suspense عند التنقل {/*resetting-suspense-boundaries-on-navigation*/}
 
-أثناء الانتقال، يتجنب React إخفاء المحتوى الذي أُظهر بالفعل. لكن عندما تتنقل إلى محتوى *مختلف*، مثل الملف الشخصي لمستخدم آخر، ستريد أن يعرض الحد المحتوى البديل بدلًا من المحتوى السابق. يمكنك التعبير عن ذلك باستخدام `key`:
+أثناء الـ Transition، يتجنب React إخفاء المحتوى الذي أُظهر بالفعل. لكن عندما تتنقل إلى محتوى *مختلف*، مثل الملف الشخصي لمستخدم آخر، ستريد أن يعرض الحد الـ fallback بدلًا من المحتوى السابق. يمكنك التعبير عن ذلك باستخدام `key`:
 
 ```js
 <ProfilePage key={queryParams.id} />
 ```
 
-مع `key` مختلف، يعامل React الملفات الشخصية على أنها محتوى مختلف ويعيد ضبط حد Suspense أثناء التنقل. يمكن وضع `key` على الحد نفسه أو على مكوّن فوقه. وينبغي لأدوات التوجيه المتكاملة مع Suspense أن تفعل ذلك تلقائيًا.
+مع `key` مختلف، يعامل React الملفات الشخصية على أنها محتوى مختلف ويعيد ضبط حد Suspense أثناء التنقل. يمكن وضع `key` على الحد نفسه أو على component فوقه. وينبغي للـ routers المتكاملة مع Suspense أن تفعل ذلك تلقائيًا.
 
-في المثال أدناه، يحمّل فتح صفحة الملف الشخصي الملف الأول. والضغط على "Bob" ينقلك إلى ملف شخصي مختلف، ويعيد `key` ضبط الحد، فيظهر المحتوى البديل بدلًا من نبذة المستخدم السابق. جرّب إزالة `key`: ستبقى النبذة السابقة ظاهرة أثناء تحميل التالية:
+في المثال أدناه، يحمّل فتح صفحة الملف الشخصي الملف الأول. والضغط على "Bob" ينقلك إلى ملف شخصي مختلف، ويعيد `key` ضبط الحد، فيظهر الـ fallback بدلًا من نبذة المستخدم السابق. جرّب إزالة `key`: ستبقى النبذة السابقة ظاهرة أثناء تحميل التالية:
 
 <Sandpack>
 
@@ -2357,13 +2357,13 @@ button {
 
 ---
 
-### توفير محتوى بديل لأخطاء الخادم والمحتوى الخاص بالعميل فقط {/*providing-a-fallback-for-server-errors-and-client-only-content*/}
+### توفير fallback لأخطاء الخادم والمحتوى الخاص بالعميل فقط {/*providing-a-fallback-for-server-errors-and-client-only-content*/}
 
-إذا استخدمت إحدى [الواجهات البرمجية للتصيير على الخادم بالبث](/reference/react-dom/server) (أو إطار عمل يعتمد عليها)، فسيستخدم React حدود `<Suspense>` لديك أيضًا لمعالجة الأخطاء على الخادم. فإذا رمى مكوّن خطأً على الخادم، فلن يلغي React التصيير على الخادم. بل سيبحث عن أقرب مكوّن `<Suspense>` فوقه ويضمّن محتواه البديل (مثل مؤشر تحميل دوّار) في HTML الذي يولّده الخادم. وسيرى المستخدم مؤشر التحميل في البداية.
+إذا استخدمت إحدى [الـ APIs الخاصة بالـ streaming server rendering](/reference/react-dom/server) (أو إطار عمل (framework) يعتمد عليها)، فسيستخدم React حدود `<Suspense>` لديك أيضًا لمعالجة الأخطاء على الخادم (server). فإذا رمى component خطأً على الخادم، فلن يلغي React الـ render على الخادم. بل سيبحث عن أقرب component `<Suspense>` فوقه ويضمّن الـ fallback الخاص به (مثل مؤشر تحميل دوّار) في HTML الذي يولّده الخادم. وسيرى المستخدم مؤشر التحميل في البداية.
 
-وعلى العميل، سيحاول React تصيير المكوّن نفسه مرة أخرى. فإذا حدث فيه خطأ على العميل أيضًا، فسيرمي React الخطأ ويعرض أقرب [حدّ خطأ (Error Boundary).](/reference/react/Component#static-getderivedstatefromerror) أما إذا لم يحدث خطأ على العميل، فلن يعرض React الخطأ للمستخدم لأن المحتوى عُرض في النهاية بنجاح.
+وعلى العميل (client)، سيحاول React عمل render للـ component نفسه مرة أخرى. فإذا حدث فيه خطأ على العميل أيضًا، فسيرمي React الخطأ ويعرض أقرب [Error Boundary.](/reference/react/Component#static-getderivedstatefromerror) أما إذا لم يحدث خطأ على العميل، فلن يعرض React الخطأ للمستخدم لأن المحتوى عُرض في النهاية بنجاح.
 
-يمكنك استخدام هذا لاستثناء بعض المكوّنات من التصيير على الخادم. للقيام بذلك، ارمِ خطأً في بيئة الخادم ثم غلّفها بحد `<Suspense>` لاستبدال HTML الخاص بها بمحتوى بديل:
+يمكنك استخدام هذا لاستثناء بعض الـ components من الـ render على الخادم. للقيام بذلك، ارمِ خطأً في بيئة الخادم ثم غلّفها بحد `<Suspense>` لاستبدال HTML الخاص بها بـ fallbacks:
 
 ```js
 <Suspense fallback={<Loading />}>
@@ -2378,15 +2378,15 @@ function Chat() {
 }
 ```
 
-سيتضمن HTML الذي يولّده الخادم مؤشر التحميل. وسيُستبدل بالمكوّن `Chat` على العميل.
+سيتضمن HTML الذي يولّده الخادم مؤشر التحميل. وسيُستبدل بالـ component `Chat` على العميل.
 
 ---
 
-### توفير محتوى بديل للمحتوى الخاص بالمتصفح فقط {/*providing-a-fallback-for-browser-only-content*/}
+### توفير fallback للمحتوى الخاص بالمتصفح فقط {/*providing-a-fallback-for-browser-only-content*/}
 
-يمكن لحد Suspense أن يوفر محتوى بديلًا لمكوّن يعمل في المتصفح فقط. غلّف المكوّن بـ `<Suspense>` واستدعِ [`use(browser())`](/reference/react/use#use-browser) بداخله.
+يمكن لحد Suspense أن يوفر fallback لـ component يعمل في المتصفح فقط. غلّف الـ component بـ `<Suspense>` واستدعِ [`use(browser())`](/reference/react/use#use-browser) بداخله.
 
-اضغط **Reload** لترى المحتوى البديل للتحميل في HTML الأولي. وبعد الترطيب (hydration)، يعرض React المسوّدة المحمَّلة من `localStorage`.
+اضغط **Reload** لترى الـ fallback الخاص بالتحميل في HTML الأولي. وبعد الـ hydration، يعرض React المسوّدة المحمَّلة من `localStorage`.
 
 <Sandpack>
 
@@ -2530,15 +2530,15 @@ iframe {
 
 </Sandpack>
 
-أثناء التصيير على الخادم، يضمّن React المحتوى البديل لحد Suspense في HTML. وفي المتصفح، يستبدل React المحتوى البديل بالمسوّدة المحفوظة.
+أثناء الـ server rendering، يضمّن React الـ fallback الخاص بحد Suspense في HTML. وفي المتصفح، يستبدل React الـ fallback بالمسوّدة المحفوظة.
 
 ---
 
 ### انتظار تحميل ورقة أنماط {/*waiting-for-a-stylesheet-to-load*/}
 
-ورقة الأنماط التي تُصيَّر باستخدام [`<link rel="stylesheet">` مع الخاصية `precedence`](/reference/react-dom/components/link#special-rendering-behavior) تحجب حد Suspense إلى أن تُحمَّل أو تنقضي مهلة زمنية معينة، كي لا يظهر المحتوى بلا تنسيق.
+ورقة الأنماط التي تُعرض باستخدام [`<link rel="stylesheet">` مع الـ prop `precedence`](/reference/react-dom/components/link#special-rendering-behavior) تحجب حد Suspense إلى أن تُحمَّل أو تنقضي مهلة زمنية معينة، كي لا يظهر المحتوى بلا تنسيق.
 
-في المثال أدناه، يصيّر المكوّن `Card` ورقة أنماط مع `precedence`. اضغط "Show card": يعرض React المحتوى البديل إلى أن تُحمَّل ورقة الأنماط، ثم يُظهر البطاقة مع تطبيق أنماطها.
+في المثال أدناه، يعرض الـ component `Card` ورقة أنماط مع `precedence`. اضغط "Show card": يعرض React الـ fallback إلى أن تُحمَّل ورقة الأنماط، ثم يُظهر البطاقة مع تطبيق أنماطها.
 
 وللمقارنة، ينفّذ الزر الثاني التحديث نفسه دون React، في مستند منفصل. لا شيء ينتظر ورقة الأنماط، فيظهر نص البطاقة أولًا بخط بديل ثم يتبدّل:
 
@@ -2663,7 +2663,7 @@ hr {
 
 ### تحريك محتوى Suspense {/*animating-from-suspense-content*/}
 
-يعمل Suspense مع [`<ViewTransition>`](/reference/react/ViewTransition) لتحريك التبديل من المحتوى البديل إلى المحتوى. غلّف الحد بـ `<ViewTransition>`، فيعامل React التبديل على أنه تحديث، ويمزج تدريجيًا (cross-fade) بين المحتوى البديل والمحتوى افتراضيًا:
+يعمل Suspense مع [`<ViewTransition>`](/reference/react/ViewTransition) لتحريك التبديل من الـ fallback إلى المحتوى. غلّف الحد بـ `<ViewTransition>`، فيعامل React التبديل على أنه تحديث، ويمزج تدريجيًا (cross-fade) بين الـ fallback والمحتوى افتراضيًا:
 
 <Sandpack>
 
@@ -2891,7 +2891,7 @@ button:hover {
 
 <Note>
 
-يحدد موضع `<ViewTransition>` بالنسبة إلى الحد ما إذا كان المحتوى البديل والمحتوى سيمتزجان تدريجيًا بوصفهما تحديثًا واحدًا، أم سيتحركان بحركتَي خروج ودخول منفصلتين. ويمكنك أيضًا [تخصيص الحركة](/reference/react/ViewTransition#customizing-animations) باستخدام أصناف View Transition.
+يحدد موضع `<ViewTransition>` بالنسبة إلى الحد ما إذا كان الـ fallback والمحتوى سيمتزجان تدريجيًا بوصفهما تحديثًا واحدًا، أم سيتحركان بحركتَي خروج ودخول منفصلتين. ويمكنك أيضًا [تخصيص الحركة](/reference/react/ViewTransition#customizing-animations) باستخدام أصناف (class) View Transition.
 
 [اعرف المزيد عن تحريك محتوى Suspense.](/reference/react/ViewTransition#animating-from-suspense-content)
 
@@ -2903,7 +2903,7 @@ button:hover {
 
 عندما يحرّك [`<ViewTransition>`](/reference/react/ViewTransition) إظهار حد Suspense، ينتظر React حتى 500 ms للخطوط الجديدة التي يُدخلها المحتوى، حتى لا يومض النص بخط بديل. يحدث هذا فقط أثناء تحديث `<ViewTransition>`.
 
-في المثال أدناه، حد Suspense مغلَّف بـ `<ViewTransition>`، ويعلّق المكوّن `Quote` التصيير أثناء تحميل بياناته. ويؤدي تصيير الاقتباس إلى تحميل ورقة أنماط تُدخل الخط. يُبقي React المحتوى البديل ظاهرًا أثناء تحميل ورقة الأنماط والخط. وإذا حُمّل الخط ضمن مهلة 500 ms، فسيظهر الاقتباس بخطه مباشرةً.
+في المثال أدناه، حد Suspense مغلَّف بـ `<ViewTransition>`، ويعمل الـ component `Quote` suspend أثناء تحميل بياناته. ويؤدي عمل render للاقتباس إلى تحميل ورقة أنماط تُدخل الخط. يُبقي React الـ fallback ظاهرًا أثناء تحميل ورقة الأنماط والخط. وإذا حُمّل الخط ضمن مهلة 500 ms، فسيظهر الاقتباس بخطه مباشرةً.
 
 وللمقارنة، ينفّذ الزر الثاني التحديث نفسه دون React. لا شيء ينتظر الخط، فيظهر النص أولًا بخط بديل ثم يتبدّل:
 
@@ -3068,7 +3068,7 @@ hr {
 
 عندما يُظهر حد Suspense محتوى داخل [`<ViewTransition>`](/reference/react/ViewTransition)، ينتظر React حتى 500 ms لتحميل الصور المرئية قبل بدء الحركة. ويؤدي ضبط `loading="lazy"` أو إضافة معالج `onLoad` إلى استثناء الصورة.
 
-قارن بين الحد نفسه داخل `<ViewTransition>` وخارجه. في الداخل، يُبقي React هيكل الملف الشخصي (skeleton) ظاهرًا لمدة تصل إلى 500 ms أثناء تحميل الصورة، فيمكن إظهار البطاقة وصورتها في مكانها بالفعل. وفي الخارج، يتوقف Suspense عن عرض الهيكل بمجرد أن يُحَلّ الوعد. فإذا كانت الصورة لا تزال تُحمَّل، فستظهر البطاقة أولًا ثم تظهر الصورة فجأة بعد ذلك:
+قارن بين الحد نفسه داخل `<ViewTransition>` وخارجه. في الداخل، يُبقي React هيكل الملف الشخصي (skeleton) ظاهرًا لمدة تصل إلى 500 ms أثناء تحميل الصورة، فيمكن إظهار البطاقة وصورتها في مكانها بالفعل. وفي الخارج، يتوقف Suspense عن عرض الهيكل بمجرد أن يُحَلّ الـ Promise. فإذا كانت الصورة لا تزال تُحمَّل، فستظهر البطاقة أولًا ثم تظهر الصورة فجأة بعد ذلك:
 
 <Sandpack>
 
@@ -3197,7 +3197,7 @@ hr {
 
 ### تنسيق الخطوط والصور وأوراق الأنماط {/*coordinating-fonts-images-and-stylesheets*/}
 
-يمكن لحد Suspense انتظار البيانات وأوراق الأنماط والخطوط والصور في آنٍ واحد. ولا يحدث انتظار الخطوط والصور إلا أثناء تحديث [`<ViewTransition>`](/reference/react/ViewTransition). في المثال أدناه، يعلّق المكوّن `ProfileCard` التصيير أثناء تحميل بياناته، ويصيّر ورقة أنماط مع `precedence`، ونصًا بخط جديد، وصورة شخصية. يُبقي React الهيكل (skeleton) ظاهرًا أثناء تحميل البيانات وورقة الأنماط. ثم ينتظر إظهار `<ViewTransition>` الخط والصورة، فتظهر البطاقة مكتملة.
+يمكن لحد Suspense انتظار البيانات وأوراق الأنماط والخطوط والصور في آنٍ واحد. ولا يحدث انتظار الخطوط والصور إلا أثناء تحديث [`<ViewTransition>`](/reference/react/ViewTransition). في المثال أدناه، يعمل الـ component `ProfileCard` suspend أثناء تحميل بياناته، ويعرض ورقة أنماط مع `precedence`، ونصًا بخط جديد، وصورة شخصية. يُبقي React الهيكل (skeleton) ظاهرًا أثناء تحميل البيانات وورقة الأنماط. ثم ينتظر إظهار `<ViewTransition>` الخط والصورة، فتظهر البطاقة مكتملة.
 
 وللمقارنة، تحمّل النسخة التي لا تستخدم React البيانات نفسها وتُظهر كيف يصل كل مورد في توقيته الخاص:
 
@@ -3431,11 +3431,11 @@ hr {
 
 ## استكشاف الأخطاء وإصلاحها {/*troubleshooting*/}
 
-### كيف أمنع استبدال الواجهة بمحتوى بديل أثناء تحديث؟ {/*preventing-unwanted-fallbacks*/}
+### كيف أمنع استبدال الواجهة بـ fallback أثناء تحديث؟ {/*preventing-unwanted-fallbacks*/}
 
-استبدال واجهة مرئية بمحتوى بديل يُنتج تجربة مستخدم مزعجة. قد يحدث هذا عندما يتسبب تحديث في تعليق مكوّن التصيير، بينما يعرض أقرب حد Suspense محتوى للمستخدم بالفعل.
+استبدال واجهة مرئية بـ fallback يُنتج تجربة مستخدم مزعجة. قد يحدث هذا عندما يتسبب تحديث في أن يعمل component suspend، بينما يعرض أقرب حد Suspense محتوى للمستخدم بالفعل.
 
-لمنع حدوث ذلك، [علّم التحديث على أنه غير عاجل باستخدام `startTransition`](#preventing-already-revealed-content-from-hiding). أثناء الانتقال، سينتظر React إلى أن تُحمَّل بيانات كافية لمنع ظهور محتوى بديل غير مرغوب فيه:
+لمنع حدوث ذلك، [علّم التحديث على أنه غير عاجل باستخدام `startTransition`](#preventing-already-revealed-content-from-hiding). أثناء الـ Transition، سينتظر React إلى أن تُحمَّل بيانات كافية لمنع ظهور fallback غير مرغوب فيه:
 
 ```js {2-3,5}
 function handleNextPageClick() {
@@ -3446,8 +3446,8 @@ function handleNextPageClick() {
 }
 ```
 
-سيتجنب هذا إخفاء المحتوى الموجود. لكن أي حدود `Suspense` جديدة تُصيَّر ستظل تعرض محتواها البديل فورًا، لتجنب حجب الواجهة ولتتيح للمستخدم رؤية المحتوى كلما توفر.
+سيتجنب هذا إخفاء المحتوى الموجود. لكن أي حدود `Suspense` جديدة يعمل React لها render ستظل تعرض الـ fallbacks فورًا، لتجنب حجب الواجهة ولتتيح للمستخدم رؤية المحتوى كلما توفر.
 
-**لن يمنع React المحتوى البديل غير المرغوب فيه إلا أثناء التحديثات غير العاجلة**. ولن يؤخر التصيير إذا كان ناتجًا عن تحديث عاجل. عليك الاشتراك صراحةً باستخدام واجهة مثل [`startTransition`](/reference/react/startTransition) أو [`useDeferredValue`](/reference/react/useDeferredValue).
+**لن يمنع React الـ fallbacks غير المرغوب فيها إلا أثناء التحديثات غير العاجلة**. ولن يؤخر الـ render إذا كان ناتجًا عن تحديث عاجل. عليك تفعيل ذلك صراحةً باستخدام API مثل [`startTransition`](/reference/react/startTransition) أو [`useDeferredValue`](/reference/react/useDeferredValue).
 
-إذا كانت أداة التوجيه لديك متكاملة مع Suspense، فيجب أن تغلّف تحديثاتها في [`startTransition`](/reference/react/startTransition) تلقائيًا.
+إذا كان الـ router لديك متكاملًا مع Suspense، فيجب أن يغلّف تحديثاته في [`startTransition`](/reference/react/startTransition) تلقائيًا.

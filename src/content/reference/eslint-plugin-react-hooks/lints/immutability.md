@@ -4,13 +4,13 @@ title: immutability
 
 <Intro>
 
-تتحقق من عدم التعديل المباشر للخصائص (props) والحالة (state) وغيرها من القيم [غير القابلة للتغيير](/reference/rules/components-and-hooks-must-be-pure#props-and-state-are-immutable).
+تتحقق من عدم تعديل القيمة نفسها (mutate) للـ props والحالة (state) وغيرها من القيم التي [هي immutable](/reference/rules/components-and-hooks-must-be-pure#props-and-state-are-immutable).
 
 </Intro>
 
 ## تفاصيل القاعدة {/*rule-details*/}
 
-خصائص المكوّن وحالته هي لقطات غير قابلة للتغيير. لا تعدّلها مباشرةً أبدًا. بدلًا من ذلك، مرّر خصائص جديدة للأسفل، واستخدم دالة الضبط الخاصة بـ `useState`.
+الـ props والحالة (state) الخاصة بالـ component هي لقطات (snapshots) immutable. لا تعدّل قيمها نفسها (mutate) مباشرةً أبدًا. بدلًا من ذلك، مرّر props جديدة للأسفل، واستخدم دالة الضبط (set function) الخاصة بـ `useState`.
 
 ## المخالفات الشائعة {/*common-violations*/}
 
@@ -73,7 +73,7 @@ function Component() {
 
 ### أحتاج إلى إضافة عناصر إلى مصفوفة {/*add-items-array*/}
 
-التعديل المباشر للمصفوفات بطرق مثل `push()` لن يؤدي إلى إعادة التصيير:
+تعديل القيمة نفسها (mutation) في المصفوفات (array) بطرق مثل `push()` لن يؤدي إلى حدوث re-render:
 
 ```js
 // ❌ Wrong: Mutating the array
@@ -115,7 +115,7 @@ function TodoList() {
 
 ### أحتاج إلى تحديث كائنات متداخلة {/*update-nested-objects*/}
 
-التعديل المباشر للخصائص المتداخلة لن يؤدي إلى إعادة التصيير:
+تعديل القيمة نفسها (mutation) في الخصائص (property) المتداخلة (nested) لن يؤدي إلى حدوث re-render:
 
 ```js
 // ❌ Wrong: Mutating nested object

@@ -39,8 +39,8 @@ export const LoadingOverlay = ({
     return (
       <div className="sp-overlay sp-error">
         <div className="sp-error-message" dir="rtl">
-          تعذّر الاتصال بأداة التحزيم Sandpack. تأكد من اتصالك بالإنترنت أو حاول
-          مرة أخرى لاحقًا. إذا استمرت المشكلة، فأبلغ عنها عبر{' '}
+          تعذّر الاتصال بالـ bundler الخاص بـ Sandpack. تأكد من اتصالك بالإنترنت
+          أو حاول مرة أخرى لاحقًا. إذا استمرت المشكلة، فأبلغ عنها عبر{' '}
           <a
             className="sp-error-message"
             href="mailto:hello@codesandbox.io?subject=Sandpack Timeout Error">

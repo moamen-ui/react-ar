@@ -40,9 +40,9 @@ module.exports = {
 
 إذا كانت مكتبتك تدعم إصدارات React الأقدم من 19، فستحتاج إلى إعداد إضافي:
 
-### 1. ثبّت حزمة وقت التشغيل {/*install-runtime-package*/}
+### 1. ثبّت الـ package الخاص بوقت التشغيل {/*install-runtime-package*/}
 
-ننصح بتثبيت react-compiler-runtime كتبعية مباشرة:
+ننصح بتثبيت react-compiler-runtime كـ dependency مباشرة:
 
 <TerminalBlock>
 npm install react-compiler-runtime@latest
@@ -71,7 +71,7 @@ npm install react-compiler-runtime@latest
 
 ## استراتيجية الاختبار {/*testing-strategy*/}
 
-اختبر مكتبتك مع التصريف وبدونه للتأكد من التوافق. شغّل مجموعة الاختبارات الحالية على الشيفرة المصرَّفة، وأنشئ أيضًا إعداد اختبار منفصلًا يتجاوز المصرِّف. يساعدك ذلك على اكتشاف أي مشكلات قد تنتج عن عملية التصريف، ويضمن أن مكتبتك تعمل بشكل صحيح في جميع الحالات.
+اختبر مكتبتك مع التصريف وبدونه للتأكد من التوافق. شغّل مجموعة الاختبارات الحالية على الشيفرة المصرَّفة، وأنشئ أيضًا إعداد اختبار منفصلًا يتجاوز المصرّف (compiler). يساعدك ذلك على اكتشاف أي مشكلات قد تنتج عن عملية التصريف، ويضمن أن مكتبتك تعمل بشكل صحيح في جميع الحالات.
 
 ## استكشاف الأخطاء وإصلاحها {/*troubleshooting*/}
 
@@ -79,28 +79,28 @@ npm install react-compiler-runtime@latest
 
 إذا كانت مكتبتك المصرَّفة ترمي أخطاءً في React 17 أو 18:
 
-1. تحقق من أنك ثبّتّ `react-compiler-runtime` كتبعية
+1. تحقق من أنك ثبّتّ `react-compiler-runtime` كـ dependency
 2. تحقق من أن إعداد `target` يطابق أقل إصدار من React تدعمه
-3. تأكد من أن حزمة وقت التشغيل مضمّنة في الحزمة التي تنشرها
+3. تأكد من أن الـ package الخاص بوقت التشغيل (runtime) مضمّن في الـ bundle الذي تنشره
 
-### تعارض التصريف مع إضافات Babel الأخرى {/*compilation-conflicts-with-other-babel-plugins*/}
+### تعارض التصريف مع الـ plugins الأخرى في Babel {/*compilation-conflicts-with-other-babel-plugins*/}
 
-قد تتعارض بعض إضافات Babel مع React Compiler:
+قد تتعارض بعض الـ plugins في Babel مع React Compiler:
 
-1. ضع `babel-plugin-react-compiler` في بداية قائمة الإضافات
-2. عطّل التحسينات المتعارضة في الإضافات الأخرى
+1. ضع `babel-plugin-react-compiler` في بداية قائمة الـ plugins
+2. عطّل التحسينات المتعارضة في الـ plugins الأخرى
 3. اختبر ناتج البناء جيدًا
 
-### تعذر العثور على وحدة وقت التشغيل {/*runtime-module-not-found*/}
+### تعذر العثور على الـ module الخاص بوقت التشغيل {/*runtime-module-not-found*/}
 
 إذا رأى المستخدمون الرسالة "Cannot find module 'react-compiler-runtime'":
 
-1. تأكد من أن حزمة وقت التشغيل مدرجة في `dependencies` لا في `devDependencies`
-2. تحقق من أن أداة التحزيم تضمّن حزمة وقت التشغيل في الناتج
-3. تحقق من أن الحزمة منشورة على npm مع مكتبتك
+1. تأكد من أن الـ package الخاص بوقت التشغيل (runtime) مدرج في `dependencies` لا في `devDependencies`
+2. تحقق من أن الـ bundler يضمّن الـ package الخاص بوقت التشغيل في الناتج
+3. تحقق من أن الـ package منشور على npm مع مكتبتك
 
 ## الخطوات التالية {/*next-steps*/}
 
 - تعرّف على [تقنيات تصحيح الأخطاء](/learn/react-compiler/debugging) للشيفرة المصرَّفة
-- اطّلع على [خيارات الإعداد](/reference/react-compiler/configuration) لمعرفة جميع خيارات المصرِّف
+- اطّلع على [خيارات الإعداد](/reference/react-compiler/configuration) لمعرفة جميع خيارات المصرّف (compiler)
 - استكشف [أوضاع التصريف](/reference/react-compiler/compilationMode) للتحسين الانتقائي

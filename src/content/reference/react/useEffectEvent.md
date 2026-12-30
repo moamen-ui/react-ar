@@ -4,7 +4,7 @@ title: useEffectEvent
 
 <Intro>
 
-`useEffectEvent` خطّاف (Hook) في React يتيح لك فصل الأحداث عن التأثيرات (Effects).
+`useEffectEvent` هو Hook في React يتيح لك فصل الأحداث (event) عن الـ Effects.
 
 ```js
 const onEvent = useEffectEvent(callback)
@@ -20,7 +20,7 @@ const onEvent = useEffectEvent(callback)
 
 ### `useEffectEvent(callback)` {/*useeffectevent*/}
 
-استدعِ `useEffectEvent` في المستوى الأعلى من المكوّن (component) لإنشاء حدث تأثير (Effect Event).
+استدعِ `useEffectEvent` في المستوى الأعلى من الـ component لإنشاء Effect Event.
 
 ```js {4,6}
 import { useEffectEvent, useEffect } from 'react';
@@ -32,32 +32,32 @@ function ChatRoom({ roomId, theme }) {
 }
 ```
 
-أحداث التأثير جزء من منطق التأثير، لكن سلوكها أقرب إلى معالج الحدث. فهي "ترى" دائمًا أحدث القيم من التصيير (مثل الخصائص (props) والحالة (state)) دون إعادة مزامنة التأثير، ولذلك تُستثنى من تبعيات التأثير. اطّلع على [فصل الأحداث عن التأثيرات](/learn/separating-events-from-effects#extracting-non-reactive-logic-out-of-effects) لمعرفة المزيد.
+تشكّل الـ Effect Events جزءًا من منطق الـ Effect، لكن سلوكها أقرب إلى معالج الحدث (event handler). فهي "ترى" دائمًا أحدث القيم من الـ render، مثل الـ props والحالة (state)، دون إعادة مزامنة الـ Effect، ولذلك تُستثنى من الـ dependencies الخاصة بالـ Effect. اطّلع على [فصل الأحداث عن الـ Effects](/learn/separating-events-from-effects#extracting-non-reactive-logic-out-of-effects) لمعرفة المزيد.
 
 [شاهد المزيد من الأمثلة أدناه.](#usage)
 
 #### المعاملات {/*parameters*/}
 
-* `callback`: دالة تحتوي على منطق حدث التأثير. يمكن للدالة أن تقبل أي عدد من الوسائط وأن تُرجع أي قيمة. وعند استدعاء دالة حدث التأثير المُرجعة، يصل `callback` دائمًا إلى أحدث القيم الملتزمة (committed) من التصيير وقت الاستدعاء.
+* `callback`: دالة (function) تحتوي على منطق الـ Effect Event. يمكن للدالة أن تقبل أي عدد من الوسائط (argument) وأن تُرجع أي قيمة. وعند استدعاء دالة الـ Effect Event المُرجعة، يصل `callback` دائمًا إلى أحدث قيم الـ render التي عمل React commit لها وقت الاستدعاء.
 
 #### القيمة المُرجعة {/*returns*/}
 
-يُرجع `useEffectEvent` دالة حدث تأثير لها توقيع النوع نفسه الخاص بـ `callback`.
+يُرجع `useEffectEvent` دالة (function) Effect Event لها توقيع النوع (type) نفسه الخاص بـ `callback`.
 
-يمكنك استدعاء هذه الدالة داخل `useEffect` أو `useLayoutEffect` أو `useInsertionEffect`، أو من داخل أحداث تأثير أخرى في المكوّن نفسه.
+يمكنك استدعاء هذه الدالة داخل `useEffect` أو `useLayoutEffect` أو `useInsertionEffect`، أو من داخل Effect Events أخرى في الـ component نفسه.
 
 #### محاذير {/*caveats*/}
 
-* `useEffectEvent` خطّاف، لذا لا يمكنك استدعاؤه إلا **في المستوى الأعلى من المكوّن** أو من خطّافاتك الخاصة. ولا يمكنك استدعاؤه داخل الحلقات أو الشروط. وإذا احتجت إلى ذلك، فاستخرج مكوّنًا جديدًا وانقل حدث التأثير إليه.
-* لا يمكن استدعاء أحداث التأثير إلا من داخل التأثيرات أو أحداث تأثير أخرى. لا تستدعها أثناء التصيير ولا تمررها إلى مكوّنات أو خطّافات أخرى. تفرض أداة الفحص [`eslint-plugin-react-hooks`](/reference/eslint-plugin-react-hooks) هذا القيد.
-* لا تستخدم `useEffectEvent` لتجنب ذكر التبعيات في مصفوفة تبعيات التأثير. فهذا يخفي الأخطاء ويجعل شيفرتك أصعب فهمًا. استخدمه فقط للمنطق الذي هو فعلًا حدث يُطلَق من التأثيرات.
-* دوال أحداث التأثير ليس لها هوية ثابتة. وتتغير هويتها عمدًا في كل تصيير.
+* `useEffectEvent` هو Hook، لذا لا يمكنك استدعاؤه إلا **في المستوى الأعلى من الـ component** أو من الـ Hooks الخاصة بك. ولا يمكنك استدعاؤه داخل الحلقات أو الشروط. وإذا احتجت إلى ذلك، فاستخرج component جديدًا وانقل الـ Effect Event إليه.
+* لا يمكن استدعاء الـ Effect Events إلا من داخل الـ Effects أو من Effect Events أخرى. لا تستدعها أثناء الـ render ولا تمررها إلى components أو Hooks أخرى. يفرض الـ linter [`eslint-plugin-react-hooks`](/reference/eslint-plugin-react-hooks) هذا القيد.
+* لا تستخدم `useEffectEvent` لتجنب ذكر الـ dependencies في مصفوفة الـ dependencies الخاصة بالـ Effect. فهذا يخفي الأخطاء ويجعل شيفرتك أصعب فهمًا. استخدمه فقط للمنطق الذي هو فعلًا حدث (event) يُطلَق من الـ Effects.
+* دوال (function) الـ Effect Events ليس لها هوية ثابتة. وتتغير هويتها عمدًا في كل render.
 
 <DeepDive>
 
-#### لماذا أحداث التأثير غير ثابتة؟ {/*why-are-effect-events-not-stable*/}
+#### لماذا الـ Effect Events غير ثابتة؟ {/*why-are-effect-events-not-stable*/}
 
-على عكس دوال الضبط `set` من `useState` أو المراجع (refs)، ليس لدوال أحداث التأثير هوية ثابتة. وتتغير هويتها عمدًا في كل تصيير:
+على عكس دوال الضبط (set function) `set` من `useState` أو الـ refs، ليس لدوال الـ Effect Events هوية ثابتة. وتتغير هويتها عمدًا في كل render:
 
 ```js
 // 🔴 Wrong: including Effect Event in dependencies
@@ -66,11 +66,11 @@ useEffect(() => {
 }, [onSomething]); // ESLint will warn about this
 ```
 
-هذا قرار تصميمي مقصود. فأحداث التأثير مخصصة لأن تُستدعى من داخل التأثيرات في المكوّن نفسه فقط. وبما أنه لا يمكنك استدعاؤها إلا محليًا، ولا يمكنك تمريرها إلى مكوّنات أخرى أو إدراجها في مصفوفات التبعيات، فلن تفيد الهوية الثابتة في شيء، بل ستُخفي الأخطاء فعليًا.
+هذا قرار تصميمي مقصود. فالـ Effect Events مخصصة لأن تُستدعى من داخل الـ Effects في الـ component نفسه فقط. وبما أنه لا يمكنك استدعاؤها إلا محليًا، ولا يمكنك تمريرها إلى components أخرى أو إدراجها في مصفوفات الـ dependencies، فلن تفيد الهوية الثابتة في شيء، بل ستُخفي الأخطاء فعليًا.
 
-تعمل الهوية غير الثابتة كتأكيد (assertion) وقت التشغيل: إذا اعتمدت شيفرتك على هوية الدالة بطريقة خاطئة، فسترى التأثير يُعاد تشغيله في كل تصيير، فيصبح الخطأ واضحًا.
+تعمل الهوية غير الثابتة كتأكيد (assertion) وقت التشغيل (runtime): إذا اعتمدت شيفرتك على هوية الدالة بطريقة خاطئة، فسترى الـ Effect يُعاد تشغيله في كل render، فيصبح الخطأ واضحًا.
 
-ويعزز هذا التصميم فكرة أن أحداث التأثير تنتمي مفاهيميًا إلى تأثير معيّن، وليست واجهة عامة الغرض للانسحاب من التفاعلية (reactivity).
+ويعزز هذا التصميم فكرة أن الـ Effect Events تنتمي مفاهيميًا إلى Effect معيّن، وليست API عامة الغرض للانسحاب من التفاعلية (reactivity).
 
 </DeepDive>
 
@@ -79,9 +79,9 @@ useEffect(() => {
 ## الاستخدام {/*usage*/}
 
 
-### استخدام حدث داخل تأثير {/*using-an-event-in-an-effect*/}
+### استخدام حدث داخل Effect {/*using-an-event-in-an-effect*/}
 
-استدعِ `useEffectEvent` في المستوى الأعلى من المكوّن لإنشاء *حدث تأثير (Effect Event)*:
+استدعِ `useEffectEvent` في المستوى الأعلى من الـ component لإنشاء *Effect Event*:
 
 
 ```js [[1, 1, "onConnected"]]
@@ -92,7 +92,7 @@ const onConnected = useEffectEvent(() => {
 });
 ```
 
-يقبل `useEffectEvent` دالة استدعاء للحدث (`event callback`) ويُرجع <CodeStep step={1}>حدث تأثير</CodeStep>. وحدث التأثير دالة يمكن استدعاؤها داخل التأثيرات دون أن يعيد التأثير الاتصال:
+يقبل `useEffectEvent` دالة `event callback` ويُرجع <CodeStep step={1}>Effect Event</CodeStep>. والـ Effect Event دالة (function) يمكن استدعاؤها داخل الـ Effects دون أن يعيد الـ Effect الاتصال:
 
 ```js [[1, 3, "onConnected"]]
 useEffect(() => {
@@ -105,13 +105,13 @@ useEffect(() => {
 }, [roomId]);
 ```
 
-بما أن `onConnected` <CodeStep step={1}>حدث تأثير</CodeStep>، فإن `muted` و`onConnected` ليسا ضمن تبعيات التأثير.
+بما أن `onConnected` <CodeStep step={1}>Effect Event</CodeStep>، فإن `muted` و`onConnected` ليسا ضمن الـ dependencies الخاصة بالـ Effect.
 
 <Pitfall>
 
-##### لا تستخدم أحداث التأثير لتخطي التبعيات {/*pitfall-skip-dependencies*/}
+##### لا تستخدم الـ Effect Events لتخطي الـ dependencies {/*pitfall-skip-dependencies*/}
 
-قد يغريك استخدام `useEffectEvent` لتجنب إدراج تبعيات تظنها "غير ضرورية". لكن هذا يخفي الأخطاء ويجعل شيفرتك أصعب فهمًا:
+قد يغريك استخدام `useEffectEvent` لتجنب إدراج dependencies تظنها "غير ضرورية". لكن هذا يخفي الأخطاء ويجعل شيفرتك أصعب فهمًا:
 
 ```js
 // 🔴 Wrong: Using Effect Events to hide dependencies
@@ -124,9 +124,9 @@ useEffect(() => {
 }, []); // Missing pageUrl means you miss logs
 ```
 
-إذا كان من المفترض أن تتسبب قيمة ما في إعادة تشغيل التأثير، فأبقها ضمن التبعيات. استخدم أحداث التأثير فقط للمنطق الذي لا ينبغي فعلًا أن يعيد تشغيل التأثير.
+إذا كان من المفترض أن تتسبب قيمة ما في إعادة تشغيل الـ Effect، فأبقها ضمن الـ dependencies. استخدم الـ Effect Events فقط للمنطق الذي لا ينبغي فعلًا أن يعيد تشغيل الـ Effect.
 
-اطّلع على [فصل الأحداث عن التأثيرات](/learn/separating-events-from-effects) لمعرفة المزيد.
+اطّلع على [فصل الأحداث (event) عن الـ Effects](/learn/separating-events-from-effects) لمعرفة المزيد.
 
 </Pitfall>
 
@@ -134,9 +134,9 @@ useEffect(() => {
 
 ### استخدام مؤقّت مع أحدث القيم {/*using-a-timer-with-latest-values*/}
 
-عند استخدام `setInterval` أو `setTimeout` في تأثير، كثيرًا ما تريد قراءة أحدث القيم من التصيير دون إعادة تشغيل المؤقّت كلما تغيرت تلك القيم.
+عند استخدام `setInterval` أو `setTimeout` في Effect، كثيرًا ما تريد قراءة أحدث القيم من الـ render دون إعادة تشغيل المؤقّت كلما تغيرت تلك القيم.
 
-يزيد هذا العدّاد `count` بقيمة `increment` الحالية كل ثانية. ويقرأ حدث التأثير `onTick` أحدث قيمتين لـ `count` و`increment` دون أن يتسبب في إعادة تشغيل الفاصل الزمني:
+يزيد هذا العدّاد `count` بقيمة `increment` الحالية كل ثانية. ويقرأ الـ Effect Event `onTick` أحدث قيمتين لـ `count` و`increment` دون أن يتسبب في إعادة تشغيل الفاصل الزمني:
 
 <Sandpack>
 
@@ -194,9 +194,9 @@ button { margin: 10px; }
 
 ### استخدام مستمع حدث مع أحدث القيم {/*using-an-event-listener-with-latest-values*/}
 
-عند إعداد مستمع حدث في تأثير، كثيرًا ما تحتاج إلى قراءة أحدث القيم من التصيير داخل دالة الاستدعاء. وبدون `useEffectEvent` ستضطر إلى إدراج هذه القيم في التبعيات، فيُزال المستمع ويُضاف من جديد عند كل تغيير.
+عند إعداد مستمع حدث (event listener) في Effect، كثيرًا ما تحتاج إلى قراءة أحدث القيم من الـ render داخل الـ callback. وبدون `useEffectEvent` ستضطر إلى إدراج هذه القيم في الـ dependencies، فيُزال المستمع ويُضاف من جديد عند كل تغيير.
 
-يعرض هذا المثال نقطة تتبع المؤشر، لكن فقط عند تفعيل "Can move". ويقرأ حدث التأثير `onMove` دائمًا أحدث قيمة لـ `canMove` دون إعادة تشغيل التأثير:
+يعرض هذا المثال نقطة تتبع المؤشر، لكن فقط عند تفعيل "Can move". ويقرأ الـ Effect Event `onMove` دائمًا أحدث قيمة لـ `canMove` دون إعادة تشغيل الـ Effect:
 
 <Sandpack>
 
@@ -254,15 +254,15 @@ body {
 
 </Sandpack>
 
-بدّل حالة مربع الاختيار وحرّك المؤشر. تستجيب النقطة فورًا لحالة مربع الاختيار، بينما يُعدّ مستمع الحدث مرة واحدة فقط عند تركيب (mount) المكوّن.
+بدّل حالة مربع الاختيار وحرّك المؤشر. تستجيب النقطة فورًا لحالة (state) مربع الاختيار، بينما يُعدّ مستمع الحدث مرة واحدة فقط عند عمل mount للـ component.
 
 ---
 
 ### تجنب إعادة الاتصال بالأنظمة الخارجية {/*showing-a-notification-without-reconnecting*/}
 
-من الحالات الشائعة لاستخدام `useEffectEvent` أن تريد فعل شيء استجابةً لتأثير، لكن هذا "الشيء" يعتمد على قيمة لا تريد التفاعل معها.
+من الحالات الشائعة لاستخدام `useEffectEvent` أن تريد فعل شيء استجابةً لـ Effect، لكن هذا "الشيء" يعتمد على قيمة لا تريد التفاعل معها.
 
-في هذا المثال يتصل مكوّن دردشة بغرفة ويعرض إشعارًا عند الاتصال. ويمكن للمستخدم كتم الإشعارات بمربع اختيار. لكنك لا تريد إعادة الاتصال بغرفة الدردشة كلما غيّر المستخدم الإعدادات:
+في هذا المثال يتصل component دردشة بغرفة ويعرض إشعارًا عند الاتصال. ويمكن للمستخدم كتم الإشعارات بمربع اختيار. لكنك لا تريد إعادة الاتصال بغرفة الدردشة كلما غيّر المستخدم الإعدادات:
 
 <Sandpack>
 
@@ -401,13 +401,13 @@ label { display: block; margin-top: 10px; }
 
 </Sandpack>
 
-جرّب تبديل الغرف. تعيد الدردشة الاتصال وتعرض إشعارًا. الآن اكتم الإشعارات. وبما أن `muted` تُقرأ داخل حدث التأثير لا داخل التأثير نفسه، تبقى الدردشة متصلة.
+جرّب تبديل الغرف. تعيد الدردشة الاتصال وتعرض إشعارًا. الآن اكتم الإشعارات. وبما أن `muted` تُقرأ داخل الـ Effect Event لا داخل الـ Effect نفسه، تبقى الدردشة متصلة.
 
 ---
 
-### استخدام أحداث التأثير في الخطّافات المخصصة {/*using-effect-events-in-custom-hooks*/}
+### استخدام الـ Effect Events في الـ custom Hooks {/*using-effect-events-in-custom-hooks*/}
 
-يمكنك استخدام `useEffectEvent` داخل خطّافاتك المخصصة (custom Hooks). وهذا يتيح لك إنشاء خطّافات قابلة لإعادة الاستخدام تغلّف التأثيرات مع إبقاء بعض القيم غير تفاعلية:
+يمكنك استخدام `useEffectEvent` داخل الـ custom Hooks الخاصة بك. وهذا يتيح لك إنشاء Hooks قابلة لإعادة الاستخدام تغلّف الـ Effects مع إبقاء بعض القيم غير تفاعلية (reactive):
 
 <Sandpack>
 
@@ -472,7 +472,7 @@ label { display: block; margin-bottom: 8px; }
 
 </Sandpack>
 
-في هذا المثال، `useInterval` خطّاف مخصص ينشئ فاصلًا زمنيًا. والدالة `callback` الممررة إليه مغلّفة بحدث تأثير، لذلك لا يُعاد ضبط الفاصل الزمني حتى لو مُررت `callback` جديدة في كل تصيير.
+في هذا المثال، `useInterval` هو custom Hook ينشئ فاصلًا زمنيًا. والـ `callback` الممرر إليه مغلّف بـ Effect Event، لذلك لا يُعاد ضبط الفاصل الزمني حتى لو مُرر `callback` جديد في كل render.
 
 ---
 
@@ -480,7 +480,7 @@ label { display: block; margin-bottom: 8px; }
 
 ### تظهر لي رسالة خطأ: "A function wrapped in useEffectEvent can't be called during rendering" {/*cant-call-during-rendering*/}
 
-يعني هذا الخطأ أنك تستدعي دالة حدث تأثير أثناء مرحلة تصيير المكوّن. لا يمكن استدعاء أحداث التأثير إلا من داخل التأثيرات أو أحداث تأثير أخرى.
+يعني هذا الخطأ أنك تستدعي دالة (function) Effect Event أثناء مرحلة الـ render للـ component. لا يمكن استدعاء الـ Effect Events إلا من داخل الـ Effects أو من Effect Events أخرى.
 
 ```js
 function MyComponent({ data }) {
@@ -500,13 +500,13 @@ function MyComponent({ data }) {
 }
 ```
 
-إذا احتجت إلى تشغيل منطق أثناء التصيير، فلا تغلّفه بـ `useEffectEvent`. استدعِ المنطق مباشرةً أو انقله إلى تأثير.
+إذا احتجت إلى تشغيل منطق أثناء الـ render، فلا تغلّفه بـ `useEffectEvent`. استدعِ المنطق مباشرةً أو انقله إلى Effect.
 
 ---
 
-### تظهر لي رسالة خطأ من أداة الفحص: "Functions returned from useEffectEvent must not be included in the dependency array" {/*effect-event-in-deps*/}
+### تظهر لي رسالة خطأ lint: "Functions returned from useEffectEvent must not be included in the dependency array" {/*effect-event-in-deps*/}
 
-إذا ظهر لك تحذير مثل "Functions returned from `useEffectEvent` must not be included in the dependency array"، فأزل حدث التأثير من تبعياتك:
+إذا ظهر لك تحذير مثل "Functions returned from `useEffectEvent` must not be included in the dependency array"، فأزل الـ Effect Event من الـ dependencies:
 
 ```js
 const onSomething = useEffectEvent(() => {
@@ -524,13 +524,13 @@ useEffect(() => {
 }, []);
 ```
 
-صُممت أحداث التأثير لتُستدعى من التأثيرات دون إدراجها في التبعيات. وتفرض أداة الفحص ذلك لأن هوية الدالة [غير ثابتة عمدًا](#why-are-effect-events-not-stable). وإدراجها سيجعل التأثير يُعاد تشغيله في كل تصيير.
+صُممت الـ Effect Events لتُستدعى من الـ Effects دون إدراجها في الـ dependencies. ويفرض الـ linter ذلك لأن هوية الدالة (function) [غير ثابتة عمدًا](#why-are-effect-events-not-stable). وإدراجها سيجعل الـ Effect يُعاد تشغيله في كل render.
 
 ---
 
-### تظهر لي رسالة خطأ من أداة الفحص: "... is a function created with useEffectEvent, and can only be called from Effects" {/*effect-event-called-outside-effect*/}
+### تظهر لي رسالة خطأ lint: "... is a function created with useEffectEvent, and can only be called from Effects" {/*effect-event-called-outside-effect*/}
 
-إذا ظهر لك تحذير مثل "... is a function created with React Hook `useEffectEvent`, and can only be called from Effects and Effect Events"، فأنت تستدعي الدالة من المكان الخطأ:
+إذا ظهر لك تحذير مثل "... is a function created with React Hook `useEffectEvent`, and can only be called from Effects and Effect Events"، فأنت تستدعي الدالة (function) من المكان الخطأ:
 
 ```js
 const onSomething = useEffectEvent(() => {
@@ -551,4 +551,4 @@ useEffect(() => {
 }, []);
 ```
 
-صُممت أحداث التأثير خصيصًا لتُستخدم في التأثيرات المحلية للمكوّن الذي عُرّفت فيه. وإذا احتجت إلى دالة استدعاء لمعالجات الأحداث أو لتمريرها إلى المكوّنات الأبناء، فاستخدم دالة عادية أو `useCallback` بدلًا من ذلك.
+صُممت الـ Effect Events خصيصًا لتُستخدم في الـ Effects المحلية للـ component الذي عُرّفت فيه. وإذا احتجت إلى callback لمعالجات الأحداث (event handler) أو لتمريرها إلى الـ children، فاستخدم دالة عادية أو `useCallback` بدلًا من ذلك.

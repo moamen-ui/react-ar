@@ -4,7 +4,7 @@ title: إضافة React إلى مشروع موجود بالفعل
 
 <Intro>
 
-إذا أردت إضافة بعض التفاعلية إلى مشروعك الحالي، فليس عليك إعادة كتابته باستخدام React. أضف React إلى مجموعة تقنياتك الحالية، وصيّر مكوّنات (components) React تفاعلية في أي مكان.
+إذا أردت إضافة بعض التفاعلية إلى مشروعك الحالي، فليس عليك إعادة كتابته باستخدام React. أضف React إلى مجموعة تقنياتك الحالية، واعمل render للـ components التفاعلية في أي مكان.
 
 </Intro>
 
@@ -16,13 +16,13 @@ title: إضافة React إلى مشروع موجود بالفعل
 
 ## استخدام React لمسار فرعي كامل من موقعك الحالي {/*using-react-for-an-entire-subroute-of-your-existing-website*/}
 
-لنفترض أن لديك تطبيق ويب موجودًا على `example.com` مبنيًا بتقنية خادم أخرى (مثل Rails)، وتريد تنفيذ جميع المسارات التي تبدأ بـ `example.com/some-app/` بالكامل باستخدام React.
+لنفترض أن لديك تطبيق ويب موجودًا على `example.com` مبنيًا بتقنية خادم (server) أخرى (مثل Rails)، وتريد تنفيذ جميع المسارات التي تبدأ بـ `example.com/some-app/` بالكامل باستخدام React.
 
 إليك طريقة الإعداد التي نوصي بها:
 
-1. **ابنِ جزء React من تطبيقك** باستخدام أحد [أطر العمل المبنية على React](/learn/creating-a-react-app).
+1. **ابنِ جزء React من تطبيقك** باستخدام أحد [أطر العمل (framework) المبنية على React](/learn/creating-a-react-app).
 2. **حدّد `/some-app` بوصفه *المسار الأساسي (base path)*** في إعدادات إطار العمل لديك (إليك الطريقة في: [Next.js](https://nextjs.org/docs/app/api-reference/config/next-config-js/basePath)، [Gatsby](https://www.gatsbyjs.com/docs/how-to/previews-deploys-hosting/path-prefix/)).
-3. **اضبط خادمك أو وكيلًا (proxy)** بحيث يتولى تطبيق React معالجة جميع الطلبات تحت `/some-app/`.
+3. **اضبط خادمك أو وكيلًا (proxy)** بحيث يتولى تطبيق React معالجة جميع الطلبات (request) تحت `/some-app/`.
 
 يضمن هذا أن جزء React من تطبيقك يمكنه [الاستفادة من أفضل الممارسات](/learn/build-a-react-app-from-scratch#consider-using-a-framework) المدمجة في أطر العمل تلك.
 
@@ -30,24 +30,24 @@ title: إضافة React إلى مشروع موجود بالفعل
 
 ## استخدام React لجزء من صفحتك الحالية {/*using-react-for-a-part-of-your-existing-page*/}
 
-لنفترض أن لديك صفحة موجودة مبنية بتقنية أخرى (إما تقنية خادم مثل Rails، أو تقنية عميل مثل Backbone)، وتريد تصيير مكوّنات React تفاعلية في مكان ما من تلك الصفحة. هذه طريقة شائعة لدمج React، بل هكذا كان معظم استخدام React في Meta لسنوات عديدة!
+لنفترض أن لديك صفحة موجودة مبنية بتقنية أخرى (إما تقنية خادم (server) مثل Rails، أو تقنية عميل (client) مثل Backbone)، وتريد عمل render للـ components التفاعلية في React في مكان ما من تلك الصفحة. هذه طريقة شائعة لدمج React، بل هكذا كان معظم استخدام React في Meta لسنوات عديدة!
 
 يمكنك فعل ذلك في خطوتين:
 
-1. **جهّز بيئة JavaScript** تتيح لك استخدام [صياغة JSX](/learn/writing-markup-with-jsx)، وتقسيم شيفرتك إلى وحدات باستخدام صياغة [`import`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import) / [`export`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export)، واستخدام الحزم (مثل React) من سجل الحزم [npm](https://www.npmjs.com/).
-2. **صيّر مكوّنات React** حيث تريد رؤيتها في الصفحة.
+1. **جهّز بيئة JavaScript** تتيح لك استخدام [صياغة JSX (syntax)](/learn/writing-markup-with-jsx)، وتقسيم شيفرتك إلى modules باستخدام صياغة [`import`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import) / [`export`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export)، واستخدام الـ packages (مثل React) من سجل الـ packages [npm](https://www.npmjs.com/).
+2. **اعمل render للـ components** حيث تريد رؤيتها في الصفحة.
 
 يعتمد النهج الدقيق على إعداد صفحتك الحالية، لذا دعنا نستعرض بعض التفاصيل.
 
-### الخطوة 1: جهّز بيئة JavaScript معيارية (modular) {/*step-1-set-up-a-modular-javascript-environment*/}
+### الخطوة 1: جهّز بيئة JavaScript معيارية {/*step-1-set-up-a-modular-javascript-environment*/}
 
-تتيح لك بيئة JavaScript المعيارية كتابة مكوّنات React في ملفات منفصلة، بدلًا من كتابة كل شيفرتك في ملف واحد. كما تتيح لك استخدام جميع الحزم الرائعة التي نشرها مطورون آخرون في سجل [npm](https://www.npmjs.com/)، بما فيها React نفسه! وتعتمد طريقة فعل ذلك على إعدادك الحالي:
+تتيح لك بيئة JavaScript المعيارية (modular) كتابة الـ components في ملفات منفصلة، بدلًا من كتابة كل شيفرتك في ملف واحد. كما تتيح لك استخدام جميع الـ packages الرائعة التي نشرها مطورون آخرون في سجل [npm](https://www.npmjs.com/)، بما فيها React نفسه! وتعتمد طريقة فعل ذلك على إعدادك الحالي:
 
-* **إذا كان تطبيقك مقسّمًا بالفعل إلى ملفات تستخدم عبارات `import`،** فحاول استخدام الإعداد الموجود لديك. تحقق مما إذا كانت كتابة `<div />` في شيفرة JS تسبّب خطأ في الصياغة. فإن سبّبت خطأ في الصياغة، فقد تحتاج إلى [تحويل شيفرة JavaScript باستخدام Babel](https://babeljs.io/setup)، وتفعيل [إعداد Babel المسبق لـ React](https://babeljs.io/docs/babel-preset-react) لاستخدام JSX.
+* **إذا كان تطبيقك مقسّمًا بالفعل إلى ملفات تستخدم عبارات `import`،** فحاول استخدام الإعداد الموجود لديك. تحقق مما إذا كانت كتابة `<div />` في شيفرة JS تسبّب خطأ في الصياغة (syntax). فإن سبّبت خطأ في الصياغة، فقد تحتاج إلى [تحويل شيفرة JavaScript باستخدام Babel](https://babeljs.io/setup)، وتفعيل [إعداد Babel المسبق لـ React](https://babeljs.io/docs/babel-preset-react) لاستخدام JSX.
 
-* **إذا لم يكن في تطبيقك إعداد لتصريف وحدات JavaScript،** فجهّزه باستخدام [Vite](https://vite.dev/). يشرف مجتمع Vite على [العديد من عمليات التكامل مع أطر عمل الواجهة الخلفية](https://github.com/vitejs/awesome-vite#integrations-with-backends)، ومنها Rails وDjango وLaravel. وإذا لم يكن إطار عمل الواجهة الخلفية لديك مدرجًا، [فاتبع هذا الدليل](https://vite.dev/guide/backend-integration.html) لدمج عمليات بناء Vite مع الواجهة الخلفية يدويًا.
+* **إذا لم يكن في تطبيقك إعداد لتصريف الـ modules في JavaScript،** فجهّزه باستخدام [Vite](https://vite.dev/). يشرف مجتمع Vite على [العديد من عمليات التكامل مع أطر عمل (framework) الـ backend](https://github.com/vitejs/awesome-vite#integrations-with-backends)، ومنها Rails وDjango وLaravel. وإذا لم يكن إطار عمل الـ backend لديك مدرجًا، [فاتبع هذا الدليل](https://vite.dev/guide/backend-integration.html) لدمج عمليات بناء Vite مع الـ backend يدويًا.
 
-للتحقق من أن إعدادك يعمل، شغّل هذا الأمر في مجلد مشروعك:
+للتحقق من أن إعدادك يعمل، شغّل هذا الأمر (command) في مجلد مشروعك:
 
 <TerminalBlock>
 npm install react react-dom
@@ -89,7 +89,7 @@ root.render(<h1>Hello, world</h1>);
 
 </Note>
 
-### الخطوة 2: صيّر مكوّنات React في أي مكان من الصفحة {/*step-2-render-react-components-anywhere-on-the-page*/}
+### الخطوة 2: اعمل render للـ components في أي مكان من الصفحة {/*step-2-render-react-components-anywhere-on-the-page*/}
 
 في الخطوة السابقة، وضعت هذه الشيفرة في أعلى ملفك الرئيسي:
 
@@ -108,7 +108,7 @@ root.render(<h1>Hello, world</h1>);
 
 احذف هذه الشيفرة.
 
-بدلًا من ذلك، تريد على الأرجح تصيير مكوّنات React في أماكن محددة من HTML. افتح صفحة HTML (أو قوالب الخادم التي تولّدها) وأضف سمة [`id`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id) فريدة إلى أي وسم، على سبيل المثال:
+بدلًا من ذلك، تريد على الأرجح عمل render للـ components في أماكن محددة من HTML. افتح صفحة HTML أو قوالب الخادم (server) التي تولّدها، وأضف سمة [`id`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id) فريدة إلى أي وسم، على سبيل المثال:
 
 ```html
 <!-- ... somewhere in your html ... -->
@@ -116,7 +116,7 @@ root.render(<h1>Hello, world</h1>);
 <!-- ... more html ... -->
 ```
 
-يتيح لك هذا العثور على عنصر HTML ذاك باستخدام [`document.getElementById`](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById) وتمريره إلى [`createRoot`](/reference/react-dom/client/createRoot) لتتمكن من تصيير مكوّن React الخاص بك داخله:
+يتيح لك هذا العثور على عنصر (element) HTML ذاك باستخدام [`document.getElementById`](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById) وتمريره إلى [`createRoot`](/reference/react-dom/client/createRoot) لتتمكن من عمل render للـ component داخله:
 
 <Sandpack>
 
@@ -147,9 +147,9 @@ root.render(<NavigationBar />);
 
 </Sandpack>
 
-لاحظ أن محتوى HTML الأصلي من `index.html` بقي محفوظًا، لكن مكوّن React الخاص بك `NavigationBar` يظهر الآن داخل `<nav id="navigation">` من HTML. اقرأ [توثيق استخدام `createRoot`](/reference/react-dom/client/createRoot#rendering-a-page-partially-built-with-react) لمعرفة المزيد عن تصيير مكوّنات React داخل صفحة HTML موجودة.
+لاحظ أن محتوى HTML الأصلي من `index.html` بقي محفوظًا، لكن الـ component `NavigationBar` يظهر الآن داخل `<nav id="navigation">` من HTML. اقرأ [توثيق استخدام `createRoot`](/reference/react-dom/client/createRoot#rendering-a-page-partially-built-with-react) لمعرفة المزيد عن عمل render للـ components داخل صفحة HTML موجودة.
 
-عندما تعتمد React في مشروع موجود، من الشائع أن تبدأ بمكوّنات تفاعلية صغيرة (مثل الأزرار)، ثم تواصل "الصعود" تدريجيًا حتى تصبح صفحتك كلها مبنية باستخدام React. وإذا وصلت إلى تلك المرحلة، فإننا نوصي بالانتقال بعدها مباشرةً إلى [إطار عمل React](/learn/creating-a-react-app) لتحقيق أقصى استفادة من React.
+عندما تعتمد React في مشروع موجود، من الشائع أن تبدأ بـ components تفاعلية صغيرة (مثل الأزرار)، ثم تواصل "الصعود" تدريجيًا حتى تصبح صفحتك كلها مبنية باستخدام React. وإذا وصلت إلى تلك المرحلة، فإننا نوصي بالانتقال بعدها مباشرةً إلى [إطار عمل (framework) React](/learn/creating-a-react-app) لتحقيق أقصى استفادة من React.
 
 ## استخدام React Native في تطبيق محمول أصلي موجود {/*using-react-native-in-an-existing-native-mobile-app*/}
 

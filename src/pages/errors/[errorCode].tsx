@@ -38,8 +38,8 @@ export default function ErrorDecoderPage({
         toc={[]}
         meta={{
           title: errorCode
-            ? `خطأ React المصغّر رقم ${errorCode}`
-            : 'مفسّر أخطاء React المصغّرة',
+            ? `خطأ minified في React رقم ${errorCode}`
+            : 'مفسّر أخطاء React الـ minified',
         }}
         routeTree={sidebarLearn as RouteItem}
         section="unknown">

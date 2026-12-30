@@ -47,9 +47,9 @@ function Tooltip() {
 
 #### المعاملات {/*parameters*/}
 
-* `setup`: الدالة التي تحتوي على منطق التأثير (Effect). يمكن لدالة الإعداد أن تُرجع اختياريًا دالة *تنظيف*. بعد أن [يلتزم مكوّنك (commit)](/learn/render-and-commit#step-3-react-commits-changes-to-the-dom) بالتغييرات في DOM وقبل أن يعيد المتصفح رسم الشاشة، سينفّذ React دالة الإعداد. وبعد كل التزام تتغير فيه التبعيات، سينفّذ React أولًا دالة التنظيف (إن وفّرتها) بالقيم القديمة، ثم ينفّذ دالة الإعداد بالقيم الجديدة. وقبل إزالة مكوّنك من DOM، سينفّذ React دالة التنظيف.
+* `setup`: الدالة (function) التي تحتوي على منطق الـ Effect. يمكن لدالة الإعداد (setup) أن تُرجع اختياريًا دالة *تنظيف* (cleanup). بعد أن [يعمل الـ component commit](/learn/render-and-commit#step-3-react-commits-changes-to-the-dom) للتغييرات في الـ DOM وقبل أن يعيد المتصفح رسم الشاشة، سينفّذ React دالة الإعداد. وبعد كل commit تتغير فيه الـ dependencies، سينفّذ React أولًا دالة التنظيف (إن وفّرتها) بالقيم القديمة، ثم ينفّذ دالة الإعداد بالقيم الجديدة. وقبل إزالة الـ component من الـ DOM، سينفّذ React دالة التنظيف.
 
-* **اختياري** `dependencies`: قائمة بجميع القيم التفاعلية المشار إليها داخل شيفرة `setup`. تشمل القيم التفاعلية الخصائص (props) والحالة وجميع المتغيرات والدوال المعلنة مباشرةً في جسم المكوّن. إذا كان المدقق (linter) [مهيّأً لـ React](/learn/editor-setup#linting)، فسيتحقق من أن كل قيمة تفاعلية محددة بشكل صحيح كتبعية. يجب أن يكون عدد عناصر قائمة التبعيات ثابتًا وأن تُكتب مباشرةً بالصيغة `[dep1, dep2, dep3]`. سيقارن React كل تبعية بقيمتها السابقة باستخدام المقارنة [`Object.is`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is). وإذا حذفت هذا الوسيط، فسيُعاد تنفيذ التأثير بعد كل التزام للمكوّن.
+* **اختياري** `dependencies`: قائمة بجميع القيم التفاعلية (reactive) المشار إليها داخل شيفرة `setup`. تشمل القيم التفاعلية الـ props والحالة (state) وجميع المتغيرات (variable) والدوال المصرَّح عنها مباشرةً في جسم الـ component. إذا كان الـ linter [مهيّأً لـ React](/learn/editor-setup#linting)، فسيتحقق من أن كل قيمة تفاعلية محددة بشكل صحيح بوصفها dependency. يجب أن يكون عدد عناصر قائمة الـ dependencies ثابتًا وأن تُكتب مضمّنةً (inline) بالصيغة `[dep1, dep2, dep3]`. سيقارن React كل dependency بقيمتها السابقة باستخدام المقارنة [`Object.is`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is). وإذا حذفت هذا الوسيط (argument)، فسيُعاد تنفيذ الـ Effect بعد كل commit للـ component.
 
 #### القيمة المُرجعة {/*returns*/}
 
@@ -57,17 +57,17 @@ function Tooltip() {
 
 #### محاذير {/*caveats*/}
 
-* `useLayoutEffect` خطّاف (Hook)، لذا يمكنك استدعاؤه فقط **في المستوى الأعلى من مكوّنك** أو في خطّافاتك الخاصة. ولا يمكنك استدعاؤه داخل حلقات أو شروط. وإذا احتجت إلى ذلك، فاستخرج مكوّنًا وانقل التأثير إليه.
+* يُعدّ `useLayoutEffect` من الـ Hooks، لذا يمكنك استدعاؤه فقط **في المستوى الأعلى من الـ component** أو في الـ Hooks الخاصة بك. ولا يمكنك استدعاؤه داخل حلقات أو شروط. وإذا احتجت إلى ذلك، فاستخرج component وانقل الـ Effect إليه.
 
-* عندما يكون الوضع الصارم (Strict Mode) مفعّلًا، سينفّذ React **دورة إضافية واحدة من الإعداد والتنظيف في التطوير فقط** قبل أول إعداد حقيقي. هذا اختبار ضغط يضمن أن منطق التنظيف "يعكس" منطق الإعداد وأنه يوقف كل ما يفعله الإعداد أو يتراجع عنه. وإذا سبّب ذلك مشكلة، فـ[اكتب دالة التنظيف.](/learn/synchronizing-with-effects#how-to-handle-the-effect-firing-twice-in-development)
+* عندما يكون الـ Strict Mode مفعّلًا، سينفّذ React **دورة إضافية واحدة من الإعداد والتنظيف في التطوير فقط** قبل أول إعداد حقيقي. هذا اختبار ضغط يضمن أن منطق التنظيف "يعكس" منطق الإعداد وأنه يوقف كل ما يفعله الإعداد أو يتراجع عنه. وإذا سبّب ذلك مشكلة، فـ[اكتب دالة التنظيف (cleanup).](/learn/synchronizing-with-effects#how-to-handle-the-effect-firing-twice-in-development)
 
-* إذا كانت بعض تبعياتك كائنات أو دوالًا معرّفة داخل المكوّن، فهناك خطر أن **تتسبب في إعادة تنفيذ التأثير أكثر من اللازم.** ولإصلاح ذلك، أزل تبعيات [الكائنات](/reference/react/useEffect#removing-unnecessary-object-dependencies) و[الدوال](/reference/react/useEffect#removing-unnecessary-function-dependencies) غير الضرورية. ويمكنك أيضًا [استخراج تحديثات الحالة](/reference/react/useEffect#updating-state-based-on-previous-state-from-an-effect) و[المنطق غير التفاعلي](/reference/react/useEffect#reading-the-latest-props-and-state-from-an-effect) إلى خارج التأثير.
+* إذا كانت بعض الـ dependencies كائنات (object) أو دوالًا (function) معرّفة داخل الـ component، فهناك خطر أن **تتسبب في إعادة تنفيذ الـ Effect أكثر من اللازم.** ولإصلاح ذلك، أزل الـ dependencies غير الضرورية الخاصة بـ[الكائنات](/reference/react/useEffect#removing-unnecessary-object-dependencies) و[الدوال](/reference/react/useEffect#removing-unnecessary-function-dependencies). ويمكنك أيضًا [استخراج تحديثات الحالة (state)](/reference/react/useEffect#updating-state-based-on-previous-state-from-an-effect) و[المنطق غير التفاعلي (non-reactive)](/reference/react/useEffect#reading-the-latest-props-and-state-from-an-effect) إلى خارج الـ Effect.
 
-* التأثيرات **تعمل في العميل فقط.** ولا تعمل أثناء التصيير على الخادم.
+* الـ Effects **تعمل في العميل (client) فقط.** ولا تعمل أثناء الـ server rendering.
 
 * الشيفرة داخل `useLayoutEffect` وجميع تحديثات الحالة المجدولة منه **تمنع المتصفح من إعادة رسم الشاشة.** وعند الإفراط في استخدامه يصبح تطبيقك بطيئًا. فضّل [`useEffect`](/reference/react/useEffect) كلما أمكن.
 
-* إذا أطلقت تحديثًا للحالة داخل `useLayoutEffect`، فسينفّذ React جميع التأثيرات المتبقية فورًا، بما فيها `useEffect`.
+* إذا أطلقت تحديثًا للحالة داخل `useLayoutEffect`، فسينفّذ React جميع الـ Effects المتبقية فورًا، بما فيها `useEffect`.
 
 ---
 
@@ -75,15 +75,15 @@ function Tooltip() {
 
 ### قياس التخطيط قبل أن يعيد المتصفح رسم الشاشة {/*measuring-layout-before-the-browser-repaints-the-screen*/}
 
-معظم المكوّنات لا تحتاج إلى معرفة موضعها وحجمها على الشاشة لتقرر ما ستصيّره. فهي تُرجع بعض JSX فقط. ثم يحسب المتصفح *تخطيطها* (الموضع والحجم) ويعيد رسم الشاشة.
+معظم الـ components لا تحتاج إلى معرفة موضعها وحجمها على الشاشة لتقرر ما ستعرضه. فهي تُرجع بعض JSX فقط. ثم يحسب المتصفح *تخطيطها* (الموضع والحجم) ويعيد رسم الشاشة.
 
-أحيانًا لا يكفي ذلك. تخيّل تلميحًا (tooltip) يظهر بجانب عنصر ما عند تمرير المؤشر فوقه. إذا كانت المساحة كافية، فينبغي أن يظهر التلميح فوق العنصر، وإذا لم يتسع فينبغي أن يظهر تحته. ولتصيير التلميح في موضعه النهائي الصحيح، تحتاج إلى معرفة ارتفاعه (أي هل يتسع في الأعلى).
+أحيانًا لا يكفي ذلك. تخيّل تلميحًا (tooltip) يظهر بجانب عنصر (element) ما عند تمرير المؤشر فوقه. إذا كانت المساحة كافية، فينبغي أن يظهر التلميح فوق العنصر، وإذا لم يتسع فينبغي أن يظهر تحته. ولعمل render للتلميح في موضعه النهائي الصحيح، تحتاج إلى معرفة ارتفاعه (أي هل يتسع في الأعلى).
 
-لفعل ذلك، تحتاج إلى التصيير على مرحلتين:
+لفعل ذلك، تحتاج إلى عمل render على مرحلتين:
 
-1. صيّر التلميح في أي مكان (حتى لو كان موضعه خاطئًا).
+1. اعمل render للتلميح في أي مكان (حتى لو كان موضعه خاطئًا).
 2. قِس ارتفاعه وقرر أين تضعه.
-3. صيّر التلميح *مرة أخرى* في المكان الصحيح.
+3. اعمل render للتلميح *مرة أخرى* في المكان الصحيح.
 
 **يجب أن يحدث كل هذا قبل أن يعيد المتصفح رسم الشاشة.** فأنت لا تريد أن يرى المستخدم التلميح وهو يتحرك. استدعِ `useLayoutEffect` لإجراء قياسات التخطيط قبل أن يعيد المتصفح رسم الشاشة:
 
@@ -103,11 +103,11 @@ function Tooltip() {
 
 وهكذا يعمل الأمر خطوة بخطوة:
 
-1. يُصيَّر `Tooltip` بالقيمة الأولية `tooltipHeight = 0` (فقد يكون موضع التلميح خاطئًا).
-2. يضعه React في DOM وينفّذ الشيفرة الموجودة في `useLayoutEffect`.
-3. `useLayoutEffect` لديك [يقيس ارتفاع](https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect) محتوى التلميح ويطلق إعادة تصيير فورية.
-4. يُصيَّر `Tooltip` مرة أخرى بالقيمة الحقيقية لـ `tooltipHeight` (فيكون التلميح في موضعه الصحيح).
-5. يحدّثه React في DOM، ثم يعرض المتصفح التلميح أخيرًا.
+1. يعمل الـ component `Tooltip` render بالقيمة الأولية `tooltipHeight = 0` (فقد يكون موضع التلميح خاطئًا).
+2. يضعه React في الـ DOM وينفّذ الشيفرة الموجودة في `useLayoutEffect`.
+3. يقيس `useLayoutEffect` لديك [ارتفاع](https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect) محتوى التلميح ويؤدي إلى re-render فوري.
+4. يعمل الـ component `Tooltip` render مرة أخرى بالقيمة الحقيقية لـ `tooltipHeight` (فيكون التلميح في موضعه الصحيح).
+5. يحدّثه React في الـ DOM، ثم يعرض المتصفح التلميح أخيرًا.
 
 مرّر المؤشر فوق الأزرار أدناه وشاهد كيف يعدّل التلميح موضعه بحسب اتساع المكان:
 
@@ -253,13 +253,13 @@ export default function TooltipContainer({ children, x, y, contentRef }) {
 
 </Sandpack>
 
-لاحظ أنه رغم أن المكوّن `Tooltip` يجب أن يُصيَّر على مرحلتين (أولًا بقيمة `tooltipHeight` الأولية `0`، ثم بالارتفاع الحقيقي المقيس)، فإنك لا ترى إلا النتيجة النهائية. ولهذا تحتاج إلى `useLayoutEffect` بدلًا من [`useEffect`](/reference/react/useEffect) في هذا المثال. لننظر إلى الفرق بالتفصيل أدناه.
+لاحظ أنه رغم أن الـ component `Tooltip` يجب أن يعمل render على مرحلتين (أولًا بقيمة `tooltipHeight` الأولية `0`، ثم بالارتفاع الحقيقي المقيس)، فإنك لا ترى إلا النتيجة النهائية. ولهذا تحتاج إلى `useLayoutEffect` بدلًا من [`useEffect`](/reference/react/useEffect) في هذا المثال. لننظر إلى الفرق بالتفصيل أدناه.
 
 <Recipes titleText="useLayoutEffect مقابل useEffect" titleId="examples">
 
 #### يمنع `useLayoutEffect` المتصفح من إعادة الرسم {/*uselayouteffect-blocks-the-browser-from-repainting*/}
 
-يضمن React أن الشيفرة داخل `useLayoutEffect` وأي تحديثات للحالة مجدولة داخلها ستُعالَج **قبل أن يعيد المتصفح رسم الشاشة.** وهذا يتيح لك تصيير التلميح وقياسه ثم إعادة تصييره دون أن يلاحظ المستخدم التصيير الإضافي الأول. بعبارة أخرى، يمنع `useLayoutEffect` المتصفح من الرسم.
+يضمن React أن الشيفرة داخل `useLayoutEffect` وأي تحديثات للحالة (state) مجدولة داخلها ستُعالَج **قبل أن يعيد المتصفح رسم الشاشة.** وهذا يتيح لك عمل render للتلميح وقياسه ثم عمل re-render له دون أن يلاحظ المستخدم الـ render الإضافي الأول. بعبارة أخرى، يمنع `useLayoutEffect` المتصفح من الرسم.
 
 <Sandpack>
 
@@ -549,7 +549,7 @@ export default function TooltipContainer({ children, x, y, contentRef }) {
 
 </Sandpack>
 
-ولتسهيل إعادة إنتاج الخلل، تضيف هذه النسخة تأخيرًا مصطنعًا أثناء التصيير. سيسمح React للمتصفح برسم الشاشة قبل أن يعالج تحديث الحالة داخل `useEffect`. ونتيجة لذلك، يومض التلميح:
+ولتسهيل إعادة إنتاج الخلل، تضيف هذه النسخة تأخيرًا مصطنعًا أثناء الـ render. سيسمح React للمتصفح برسم الشاشة قبل أن يعالج تحديث الحالة (state) داخل `useEffect`. ونتيجة لذلك، يومض التلميح:
 
 <Sandpack>
 
@@ -698,7 +698,7 @@ export default function TooltipContainer({ children, x, y, contentRef }) {
 
 </Sandpack>
 
-عدّل هذا المثال إلى `useLayoutEffect` ولاحظ أنه يمنع الرسم حتى لو أُبطئ التصيير.
+عدّل هذا المثال إلى `useLayoutEffect` ولاحظ أنه يمنع الرسم حتى لو أُبطئ الـ render.
 
 <Solution />
 
@@ -706,7 +706,7 @@ export default function TooltipContainer({ children, x, y, contentRef }) {
 
 <Note>
 
-التصيير على مرحلتين ومنع المتصفح يضرّان بالأداء. حاول تجنب ذلك عندما تستطيع.
+عمل render على مرحلتين ومنع المتصفح يضرّان بالأداء. حاول تجنب ذلك عندما تستطيع.
 
 </Note>
 
@@ -716,28 +716,28 @@ export default function TooltipContainer({ children, x, y, contentRef }) {
 
 ### يظهر لي خطأ: "`useLayoutEffect` does nothing on the server" {/*im-getting-an-error-uselayouteffect-does-nothing-on-the-server*/}
 
-الغرض من `useLayoutEffect` هو أن يتيح لمكوّنك [استخدام معلومات التخطيط في التصيير:](#measuring-layout-before-the-browser-repaints-the-screen)
+الغرض من `useLayoutEffect` هو أن يتيح للـ component [استخدام معلومات التخطيط في الـ render:](#measuring-layout-before-the-browser-repaints-the-screen)
 
-1. صيّر المحتوى الأولي.
+1. اعمل render للمحتوى الأولي.
 2. قِس التخطيط *قبل أن يعيد المتصفح رسم الشاشة.*
-3. صيّر المحتوى النهائي باستخدام معلومات التخطيط التي قرأتها.
+3. اعمل render للمحتوى النهائي باستخدام معلومات التخطيط التي قرأتها.
 
-عندما تستخدم أنت أو إطار العمل لديك [التصيير على الخادم](/reference/react-dom/server)، يُصيَّر تطبيق React إلى HTML على الخادم في التصيير الأول. وهذا يتيح لك عرض HTML الأولي قبل تحميل شيفرة JavaScript.
+عندما تستخدم أنت أو إطار العمل (framework) لديك [الـ server rendering](/reference/react-dom/server)، يعمل React render لتطبيقك إلى HTML على الخادم (server) في الـ render الأول. وهذا يتيح لك عرض HTML الأولي قبل تحميل شيفرة JavaScript.
 
 المشكلة أنه لا توجد معلومات تخطيط على الخادم.
 
-في [المثال السابق](#measuring-layout-before-the-browser-repaints-the-screen)، يتيح استدعاء `useLayoutEffect` في المكوّن `Tooltip` أن يضع نفسه في الموضع الصحيح (فوق المحتوى أو تحته) بحسب ارتفاع المحتوى. ولو حاولت تصيير `Tooltip` ضمن HTML الأولي القادم من الخادم، لاستحال تحديد ذلك. فلا يوجد تخطيط بعدُ على الخادم! لذا حتى لو صيّرته على الخادم، فسيقفز موضعه في العميل بعد تحميل JavaScript وتشغيلها.
+في [المثال السابق](#measuring-layout-before-the-browser-repaints-the-screen)، يتيح استدعاء `useLayoutEffect` في الـ component `Tooltip` أن يضع نفسه في الموضع الصحيح (فوق المحتوى أو تحته) بحسب ارتفاع المحتوى. ولو حاولت عمل render لـ `Tooltip` ضمن HTML الأولي القادم من الخادم، لاستحال تحديد ذلك. فلا يوجد تخطيط بعدُ على الخادم! لذا حتى لو عملت له render على الخادم، فسيقفز موضعه في العميل (client) بعد تحميل JavaScript وتشغيلها.
 
-وعادةً لا تحتاج المكوّنات التي تعتمد على معلومات التخطيط إلى التصيير على الخادم أصلًا. فمثلًا، ربما لا معنى لإظهار `Tooltip` في التصيير الأول، لأنه يُطلَق بتفاعل من العميل.
+وعادةً لا تحتاج الـ components التي تعتمد على معلومات التخطيط إلى عمل render على الخادم أصلًا. فمثلًا، ربما لا معنى لإظهار `Tooltip` في الـ render الأول، لأنه يُطلَق بتفاعل من العميل.
 
 ومع ذلك، إذا واجهت هذه المشكلة، فلديك عدة خيارات:
 
-- استبدل `useLayoutEffect` بـ [`useEffect`.](/reference/react/useEffect) وهذا يخبر React أنه لا بأس بعرض نتيجة التصيير الأول دون منع الرسم (لأن HTML الأصلي سيصبح مرئيًا قبل تشغيل التأثير).
+- استبدل `useLayoutEffect` بـ [`useEffect`.](/reference/react/useEffect) وهذا يخبر React أنه لا بأس بعرض نتيجة الـ render الأول دون منع الرسم (لأن HTML الأصلي سيصبح مرئيًا قبل تشغيل الـ Effect).
 
-- أو استدعِ [`use(browser())`](/reference/react/use#use-browser) لتعليم المكوّن على أنه للمتصفح فقط. وسيستبدل React محتواه حتى أقرب حدّ [`<Suspense>`](/reference/react/Suspense) بمحتوى بديل (fallback) للتحميل (مثل مؤشر دوّار أو هيكل متوهّج) أثناء التصيير على الخادم.
+- أو استدعِ [`use(browser())`](/reference/react/use#use-browser) لتعليم الـ component على أنه للمتصفح فقط. وسيستبدل React محتواه حتى أقرب حدّ [`<Suspense>`](/reference/react/Suspense) بـ fallback للتحميل (مثل مؤشر دوّار أو هيكل متوهّج) أثناء الـ server rendering.
 
-- أو [علّم مكوّنك على أنه للعميل فقط.](/reference/react/Suspense#providing-a-fallback-for-server-errors-and-client-only-content) وهذا يخبر React أن يستبدل محتواه حتى أقرب حدّ `<Suspense>` بمحتوى بديل للتحميل أثناء التصيير على الخادم.
+- أو [علّم الـ component على أنه للعميل فقط.](/reference/react/Suspense#providing-a-fallback-for-server-errors-and-client-only-content) وهذا يخبر React أن يستبدل محتواه حتى أقرب حدّ `<Suspense>` بـ fallback للتحميل أثناء الـ server rendering.
 
-- أو يمكنك تصيير مكوّن يستخدم `useLayoutEffect` بعد الترطيب (hydration) فقط. احتفظ بحالة منطقية `isMounted` قيمتها الأولية `false`، واضبطها على `true` داخل استدعاء `useEffect`. ويمكن حينها أن يكون منطق التصيير لديك مثل `return isMounted ? <RealContent /> : <FallbackContent />`. وعلى الخادم وأثناء الترطيب، سيرى المستخدم `FallbackContent` الذي ينبغي ألا يستدعي `useLayoutEffect`. ثم يستبدله React بـ `RealContent` الذي يعمل في العميل فقط ويمكن أن يتضمن استدعاءات `useLayoutEffect`.
+- أو يمكنك عمل render لـ component يستخدم `useLayoutEffect` بعد الـ hydration فقط. احتفظ بحالة (state) منطقية (boolean) `isMounted` قيمتها الأولية `false`، واضبطها على `true` داخل استدعاء `useEffect`. ويمكن حينها أن يكون منطق الـ render لديك مثل `return isMounted ? <RealContent /> : <FallbackContent />`. وعلى الخادم وأثناء الـ hydration، سيرى المستخدم `FallbackContent` الذي ينبغي ألا يستدعي `useLayoutEffect`. ثم يستبدله React بـ `RealContent` الذي يعمل في العميل فقط ويمكن أن يتضمن استدعاءات `useLayoutEffect`.
 
-- إذا كنت تزامن مكوّنك مع مخزن بيانات خارجي وتعتمد على `useLayoutEffect` لأسباب غير قياس التخطيط، ففكّر في استخدام [`useSyncExternalStore`](/reference/react/useSyncExternalStore) بدلًا منه، فهو [يدعم التصيير على الخادم.](/reference/react/useSyncExternalStore#adding-support-for-server-rendering)
+- إذا كنت تزامن الـ component مع مخزن بيانات خارجي وتعتمد على `useLayoutEffect` لأسباب غير قياس التخطيط، ففكّر في استخدام [`useSyncExternalStore`](/reference/react/useSyncExternalStore) بدلًا منه، فهو [يدعم الـ server rendering.](/reference/react/useSyncExternalStore#adding-support-for-server-rendering)

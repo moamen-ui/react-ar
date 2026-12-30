@@ -3,7 +3,7 @@ title: الإعداد
 ---
 <Intro>
 
-يتكامل React مع أدوات مثل المحررات وTypeScript وإضافات المتصفح والمصرِّفات. سيساعدك هذا القسم على إعداد بيئة عملك.
+يتكامل React مع أدوات مثل المحررات وTypeScript وإضافات المتصفح والمصرّفات (compiler). سيساعدك هذا القسم على إعداد بيئة عملك.
 
 </Intro>
 
@@ -13,11 +13,11 @@ title: الإعداد
 
 ## استخدام TypeScript {/*using-typescript*/}
 
-تُعد TypeScript طريقة شائعة لإضافة تعريفات الأنواع إلى قواعد الشيفرة المكتوبة بـ JavaScript. [تعلّم كيف تدمج TypeScript في مشاريع React الخاصة بك](/learn/typescript).
+تُعد TypeScript طريقة شائعة لإضافة تعريفات الأنواع (type) إلى قواعد الشيفرة المكتوبة بـ JavaScript. [تعلّم كيف تدمج TypeScript في مشاريع React الخاصة بك](/learn/typescript).
 
 ## React Developer Tools {/*react-developer-tools*/}
 
-React Developer Tools إضافة للمتصفح يمكنها فحص مكوّنات (components) React، وتعديل الخصائص (props) والحالة (state)، وتحديد مشكلات الأداء. تعرّف على طريقة تثبيتها [هنا](/learn/react-developer-tools).
+React Developer Tools إضافة للمتصفح يمكنها فحص الـ components في React، وتعديل الـ props والحالة (state)، وتحديد مشكلات الأداء. تعرّف على طريقة تثبيتها [هنا](/learn/react-developer-tools).
 
 ## React Compiler {/*react-compiler*/}
 

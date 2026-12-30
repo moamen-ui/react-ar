@@ -10,7 +10,7 @@ title: التثبيت
 
 ## جرّب React {/*try-react*/}
 
-لا تحتاج إلى تثبيت أي شيء لتجربة React. جرّب تعديل بيئة التجربة (sandbox) هذه!
+لا تحتاج إلى تثبيت أي شيء لتجربة React. جرّب تعديل هذا الـ sandbox!
 
 <Sandpack>
 
@@ -28,17 +28,17 @@ export default function App() {
 
 يمكنك تعديلها مباشرةً أو فتحها في علامة تبويب جديدة بالضغط على زر "Fork" في الزاوية العلوية اليمنى.
 
-تحتوي معظم صفحات توثيق React على بيئات تجربة مثل هذه. وخارج توثيق React، توجد بيئات تجربة كثيرة على الإنترنت تدعم React، مثل [CodeSandbox](https://codesandbox.io/s/new) أو [StackBlitz](https://stackblitz.com/fork/react) أو [CodePen.](https://codepen.io/pen?template=QWYVwWN)
+تحتوي معظم صفحات توثيق React على sandboxes مثل هذه. وخارج توثيق React، توجد sandboxes كثيرة على الإنترنت تدعم React، مثل [CodeSandbox](https://codesandbox.io/s/new) أو [StackBlitz](https://stackblitz.com/fork/react) أو [CodePen.](https://codepen.io/pen?template=QWYVwWN)
 
 لتجربة React محليًا على حاسوبك، [نزّل صفحة HTML هذه.](https://gist.githubusercontent.com/gaearon/0275b1e1518599bbeafcde4722e79ed1/raw/db72dcbf3384ee1708c4a07d3be79860db04bff0/example.html) افتحها في محررك وفي متصفحك!
 
 ## إنشاء تطبيق React {/*creating-a-react-app*/}
 
-إذا أردت بدء تطبيق React جديد، يمكنك [إنشاء تطبيق React](/learn/creating-a-react-app) باستخدام أحد أطر العمل الموصى بها.
+إذا أردت بدء تطبيق React جديد، يمكنك [إنشاء تطبيق React](/learn/creating-a-react-app) باستخدام أحد أطر العمل (framework) الموصى بها.
 
 ## بناء تطبيق React من الصفر {/*build-a-react-app-from-scratch*/}
 
-إذا لم يكن إطار العمل مناسبًا لمشروعك، أو كنت تفضّل بناء إطار عمل خاص بك، أو أردت فقط أن تتعلم أساسيات تطبيق React، يمكنك [بناء تطبيق React من الصفر](/learn/build-a-react-app-from-scratch).
+إذا لم يكن إطار العمل (framework) مناسبًا لمشروعك، أو كنت تفضّل بناء إطار عمل خاص بك، أو أردت فقط أن تتعلم أساسيات تطبيق React، يمكنك [بناء تطبيق React من الصفر](/learn/build-a-react-app-from-scratch).
 
 ## إضافة React إلى مشروع موجود بالفعل {/*add-react-to-an-existing-project*/}
 

@@ -4,13 +4,13 @@ title: createRef
 
 <Pitfall>
 
-يُستخدم `createRef` في الغالب مع [مكوّنات الأصناف (class components).](/reference/react/Component) أما مكوّنات الدوال فتعتمد عادةً على [`useRef`](/reference/react/useRef) بدلًا منه.
+يُستخدم `createRef` في الغالب مع [الـ class components.](/reference/react/Component) أما الـ function components فتعتمد عادةً على [`useRef`](/reference/react/useRef) بدلًا منه.
 
 </Pitfall>
 
 <Intro>
 
-ينشئ `createRef` كائن [مرجع (ref)](/learn/referencing-values-with-refs) يمكنه أن يحتوي على أي قيمة.
+ينشئ `createRef` كائن (object) [ref](/learn/referencing-values-with-refs) يمكنه أن يحتوي على أي قيمة.
 
 ```js
 class MyInput extends Component {
@@ -29,7 +29,7 @@ class MyInput extends Component {
 
 ### `createRef()` {/*createref*/}
 
-استدعِ `createRef` لتعريف [مرجع](/learn/referencing-values-with-refs) داخل [مكوّن صنف.](/reference/react/Component)
+استدعِ `createRef` لتعريف [ref](/learn/referencing-values-with-refs) داخل [الـ class component.](/reference/react/Component)
 
 ```js
 import { createRef, Component } from 'react';
@@ -44,27 +44,27 @@ class MyComponent extends Component {
 
 #### المعاملات {/*parameters*/}
 
-لا يأخذ `createRef` أي معاملات.
+لا يأخذ `createRef` أي معاملات (parameter).
 
 #### القيمة المُرجعة {/*returns*/}
 
-يُرجع `createRef` كائنًا له خاصية واحدة:
+يُرجع `createRef` كائنًا (object) له خاصية (property) واحدة:
 
-* `current`: تكون قيمتها في البداية `null`. يمكنك لاحقًا ضبطها على شيء آخر. وإذا مرّرت كائن المرجع إلى React بوصفه السمة `ref` لعقدة JSX، فسيضبط React خاصيته `current`.
+* `current`: تكون قيمتها في البداية `null`. يمكنك لاحقًا ضبطها على شيء آخر. وإذا مرّرت كائن الـ ref إلى React بوصفه السمة `ref` لعقدة (node) JSX، فسيضبط React خاصيته `current`.
 
 #### محاذير {/*caveats*/}
 
-* يُرجع `createRef` دائمًا كائنًا *مختلفًا*. وهو يعادل كتابة `{ current: null }` بنفسك.
-* في مكوّن الدالة، ربما تريد استخدام [`useRef`](/reference/react/useRef) بدلًا منه، فهو يُرجع دائمًا الكائن نفسه.
+* يُرجع `createRef` دائمًا كائنًا (object) *مختلفًا*. وهو يعادل كتابة `{ current: null }` بنفسك.
+* في الـ function component، ربما تريد استخدام [`useRef`](/reference/react/useRef) بدلًا منه، فهو يُرجع دائمًا الكائن نفسه.
 * الشيفرة `const ref = useRef()` تعادل `const [ref, _] = useState(() => createRef(null))`.
 
 ---
 
 ## الاستخدام {/*usage*/}
 
-### تعريف مرجع في مكوّن صنف {/*declaring-a-ref-in-a-class-component*/}
+### تعريف ref في الـ class component {/*declaring-a-ref-in-a-class-component*/}
 
-لتعريف مرجع داخل [مكوّن صنف،](/reference/react/Component) استدعِ `createRef` وأسند نتيجته إلى حقل في الصنف:
+لتعريف ref داخل [الـ class component،](/reference/react/Component) استدعِ `createRef` وأسند نتيجته إلى حقل في الصنف (class):
 
 ```js {4}
 import { Component, createRef } from 'react';
@@ -76,7 +76,7 @@ class Form extends Component {
 }
 ```
 
-إذا مرّرت الآن `ref={this.inputRef}` إلى عنصر `<input>` في JSX، فسيملأ React الخاصية `this.inputRef.current` بعقدة DOM الخاصة بحقل الإدخال. فمثلًا، إليك طريقة بناء زر ينقل التركيز إلى حقل الإدخال:
+إذا مرّرت الآن `ref={this.inputRef}` إلى عنصر `<input>` في JSX، فسيملأ React الخاصية `this.inputRef.current` بعقدة DOM (DOM node) الخاصة بحقل الإدخال. فمثلًا، إليك طريقة بناء زر ينقل التركيز إلى حقل الإدخال:
 
 <Sandpack>
 
@@ -107,7 +107,7 @@ export default class Form extends Component {
 
 <Pitfall>
 
-يُستخدم `createRef` في الغالب مع [مكوّنات الأصناف.](/reference/react/Component) أما مكوّنات الدوال فتعتمد عادةً على [`useRef`](/reference/react/useRef) بدلًا منه.
+يُستخدم `createRef` في الغالب مع [الـ class components.](/reference/react/Component) أما الـ function components فتعتمد عادةً على [`useRef`](/reference/react/useRef) بدلًا منه.
 
 </Pitfall>
 
@@ -117,7 +117,7 @@ export default class Form extends Component {
 
 ### الانتقال من صنف يستخدم `createRef` إلى دالة تستخدم `useRef` {/*migrating-from-a-class-with-createref-to-a-function-with-useref*/}
 
-نوصي باستخدام مكوّنات الدوال بدلًا من [مكوّنات الأصناف](/reference/react/Component) في الشيفرة الجديدة. وإذا كانت لديك مكوّنات أصناف قائمة تستخدم `createRef`، فإليك طريقة تحويلها. هذه هي الشيفرة الأصلية:
+نوصي باستخدام الـ function components بدلًا من [الـ class components](/reference/react/Component) في الشيفرة الجديدة. وإذا كانت لديك بعض الـ class components القائمة التي تستخدم `createRef`، فإليك طريقة تحويلها. هذه هي الشيفرة الأصلية:
 
 <Sandpack>
 
@@ -146,7 +146,7 @@ export default class Form extends Component {
 
 </Sandpack>
 
-عندما [تحوّل هذا المكوّن من صنف إلى دالة،](/reference/react/Component#alternatives) استبدل استدعاءات `createRef` باستدعاءات [`useRef`:](/reference/react/useRef)
+عندما [تحوّل هذا الـ component من صنف (class) إلى دالة (function)،](/reference/react/Component#alternatives) استبدل استدعاءات `createRef` باستدعاءات [`useRef`:](/reference/react/useRef)
 
 <Sandpack>
 

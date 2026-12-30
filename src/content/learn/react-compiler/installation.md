@@ -40,12 +40,12 @@ pnpm install -D babel-plugin-react-compiler@latest
 
 ## الإعداد الأساسي {/*basic-setup*/}
 
-صُمم React Compiler ليعمل افتراضيًا دون أي إعداد. ومع ذلك، إذا احتجت إلى ضبطه في ظروف خاصة (مثل استهداف إصدارات React الأقدم من 19)، فارجع إلى [مرجع خيارات المصرِّف](/reference/react-compiler/configuration).
+صُمم React Compiler ليعمل افتراضيًا دون أي إعداد. ومع ذلك، إذا احتجت إلى ضبطه في ظروف خاصة (مثل استهداف إصدارات React الأقدم من 19)، فارجع إلى [مرجع خيارات المصرّف (compiler)](/reference/react-compiler/configuration).
 
-تعتمد عملية الإعداد على أداة البناء التي تستخدمها. يتضمن React Compiler إضافة Babel (Babel plugin) تتكامل مع مسار البناء لديك.
+تعتمد عملية الإعداد على أداة البناء التي تستخدمها. يتضمن React Compiler plugin لـ Babel يتكامل مع مسار البناء لديك.
 
 <Pitfall>
-يجب أن يعمل React Compiler **أولًا** في مسار إضافات Babel لديك. يحتاج المصرِّف إلى معلومات الشيفرة المصدرية الأصلية ليحلّلها تحليلًا صحيحًا، لذا يجب أن يعالج شيفرتك قبل التحويلات الأخرى.
+يجب أن يعمل React Compiler **أولًا** في مسار الـ plugins الخاص بـ Babel لديك. يحتاج المصرّف إلى معلومات الشيفرة المصدرية الأصلية ليحلّلها تحليلًا صحيحًا، لذا يجب أن يعالج شيفرتك قبل التحويلات الأخرى.
 </Pitfall>
 
 ### Babel {/*babel*/}
@@ -106,7 +106,7 @@ export default defineConfig({
 ```
 </Note>
 
-وبدلًا من ذلك، يمكنك استخدام إضافة Babel مباشرةً مع `@rolldown/plugin-babel`:
+وبدلًا من ذلك، يمكنك استخدام plugin Babel مباشرةً مع `@rolldown/plugin-babel`:
 
 ```js {3,9}
 // vite.config.js
@@ -129,7 +129,7 @@ export default defineConfig({
 يُرجى الرجوع إلى [وثائق Next.js](https://nextjs.org/docs/app/api-reference/next-config-js/reactCompiler) لمزيد من المعلومات.
 
 ### React Router {/*usage-with-react-router*/}
-ثبّت `vite-plugin-babel`، وأضف إليه إضافة Babel الخاصة بالمصرِّف:
+ثبّت `vite-plugin-babel`، وأضف إليه plugin Babel الخاص بالمصرّف (compiler):
 
 <TerminalBlock>
 npm install vite-plugin-babel
@@ -182,19 +182,19 @@ export default defineConfig({
 
 ## التكامل مع ESLint {/*eslint-integration*/}
 
-يتضمن React Compiler قاعدة ESLint تساعد على تحديد الشيفرة التي لا يمكن تحسينها. وعندما تُبلغ قاعدة ESLint عن خطأ، فهذا يعني أن المصرِّف سيتخطى تحسين ذلك المكوّن أو الخطّاف تحديدًا. وهذا آمن: سيواصل المصرِّف تحسين الأجزاء الأخرى من قاعدة الشيفرة. لست مضطرًا إلى إصلاح جميع المخالفات فورًا. عالجها وفق وتيرتك الخاصة لتزيد تدريجيًا عدد المكوّنات المحسَّنة.
+يتضمن React Compiler قاعدة ESLint تساعد على تحديد الشيفرة التي لا يمكن تحسينها. وعندما تُبلغ قاعدة ESLint عن خطأ، فهذا يعني أن المصرّف (compiler) سيتخطى تحسين ذلك الـ component أو الـ Hook تحديدًا. وهذا آمن: سيواصل المصرّف تحسين الأجزاء الأخرى من قاعدة الشيفرة. لست مضطرًا إلى إصلاح جميع المخالفات فورًا. عالجها وفق وتيرتك الخاصة لتزيد تدريجيًا عدد الـ components المحسَّنة.
 
-ثبّت إضافة ESLint:
+ثبّت plugin ESLint:
 
 <TerminalBlock>
 npm install -D eslint-plugin-react-hooks@latest
 </TerminalBlock>
 
-إذا لم تكن قد أعددت eslint-plugin-react-hooks بعد، فاتبع [تعليمات التثبيت في ملف readme](https://github.com/react/react/blob/main/packages/eslint-plugin-react-hooks/README.md#installation). تتوفر قواعد المصرِّف في الإعداد المسبق `recommended-latest`.
+إذا لم تكن قد أعددت eslint-plugin-react-hooks بعد، فاتبع [تعليمات التثبيت في ملف readme](https://github.com/react/react/blob/main/packages/eslint-plugin-react-hooks/README.md#installation). تتوفر قواعد المصرّف في الإعداد المسبق `recommended-latest`.
 
 ستقوم قاعدة ESLint بما يلي:
 - تحديد مخالفات [قواعد React](/reference/rules)
-- توضيح المكوّنات التي لا يمكن تحسينها
+- توضيح الـ components التي لا يمكن تحسينها
 - تقديم رسائل خطأ مفيدة لإصلاح المشكلات
 
 ## تحقق من إعدادك {/*verify-your-setup*/}
@@ -203,21 +203,21 @@ npm install -D eslint-plugin-react-hooks@latest
 
 ### افحص React DevTools {/*check-react-devtools*/}
 
-ستعرض React DevTools شارة "Memo ✨" على المكوّنات التي حسّنها React Compiler:
+ستعرض React DevTools شارة "Memo ✨" على الـ components التي حسّنها React Compiler:
 
 1. ثبّت إضافة المتصفح [React Developer Tools](/learn/react-developer-tools)
 2. افتح تطبيقك في وضع التطوير
 3. افتح React DevTools
-4. ابحث عن الرمز ✨ بجانب أسماء المكوّنات
+4. ابحث عن الرمز ✨ بجانب أسماء الـ components
 
-إذا كان المصرِّف يعمل:
-- ستعرض React DevTools شارة "Memo ✨" على المكوّنات
-- ستُحفظ نتائج العمليات الحسابية المكلفة تلقائيًا (memoization)
+إذا كان المصرّف (compiler) يعمل:
+- ستعرض React DevTools شارة "Memo ✨" على الـ components
+- سيعمل المصرّف memoize للعمليات الحسابية المكلفة تلقائيًا
 - لا حاجة إلى كتابة `useMemo` يدويًا
 
 ### افحص ناتج البناء {/*check-build-output*/}
 
-يمكنك أيضًا التحقق من أن المصرِّف يعمل بفحص ناتج البناء. ستتضمن الشيفرة المصرَّفة منطق حفظ النتائج التلقائي الذي يضيفه المصرِّف تلقائيًا.
+يمكنك أيضًا التحقق من أن المصرّف (compiler) يعمل بفحص ناتج البناء. ستتضمن الشيفرة المصرَّفة منطق memoization التلقائي الذي يضيفه المصرّف تلقائيًا.
 
 ```js
 import { c as _c } from "react/compiler-runtime";
@@ -237,9 +237,9 @@ export default function MyApp() {
 
 ## استكشاف الأخطاء وإصلاحها {/*troubleshooting*/}
 
-### استثناء مكوّنات محددة {/*opting-out-specific-components*/}
+### استثناء components محددة {/*opting-out-specific-components*/}
 
-إذا كان أحد المكوّنات يسبب مشكلات بعد التصريف، فيمكنك استثناؤه مؤقتًا باستخدام التوجيه (directive) `"use no memo"`:
+إذا كان أحد الـ components يسبب مشكلات بعد التصريف، فيمكنك استثناؤه مؤقتًا باستخدام الـ directive `"use no memo"`:
 
 ```js
 function ProblematicComponent() {
@@ -248,7 +248,7 @@ function ProblematicComponent() {
 }
 ```
 
-يطلب هذا من المصرِّف تخطي التحسين لهذا المكوّن تحديدًا. وينبغي أن تُصلح المشكلة الأساسية وتزيل التوجيه بعد حلّها.
+يطلب هذا من المصرّف (compiler) تخطي التحسين لهذا الـ component تحديدًا. وينبغي أن تُصلح المشكلة الأساسية وتزيل الـ directive بعد حلّها.
 
 لمزيد من المساعدة في استكشاف الأخطاء وإصلاحها، راجع [دليل تصحيح الأخطاء](/learn/react-compiler/debugging).
 
@@ -257,7 +257,7 @@ function ProblematicComponent() {
 بعد أن ثبّتّ React Compiler، اعرف المزيد عن:
 
 - [توافق إصدارات React](/reference/react-compiler/target) مع React 17 و18
-- [خيارات الإعداد](/reference/react-compiler/configuration) لتخصيص المصرِّف
+- [خيارات الإعداد](/reference/react-compiler/configuration) لتخصيص المصرّف (compiler)
 - [استراتيجيات التبنّي التدريجي](/learn/react-compiler/incremental-adoption) لقواعد الشيفرة الحالية
 - [تقنيات تصحيح الأخطاء](/learn/react-compiler/debugging) لاستكشاف المشكلات وإصلاحها
 - [دليل تصريف المكتبات](/reference/react-compiler/compiling-libraries) لتصريف مكتبة React الخاصة بك

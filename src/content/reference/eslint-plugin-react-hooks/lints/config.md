@@ -4,13 +4,13 @@ title: config
 
 <Intro>
 
-تتحقق من صحة [خيارات الإعداد](/reference/react-compiler/configuration) الخاصة بالمصرِّف.
+تتحقق من صحة [خيارات الإعداد](/reference/react-compiler/configuration) الخاصة بالمصرّف (compiler).
 
 </Intro>
 
 ## تفاصيل القاعدة {/*rule-details*/}
 
-يقبل المصرِّف React Compiler [خيارات إعداد](/reference/react-compiler/configuration) متنوعة للتحكم في سلوكه. تتحقق هذه القاعدة من أن إعدادك يستخدم أسماء الخيارات وأنواع القيم الصحيحة، فتمنع الإخفاقات الصامتة الناتجة عن أخطاء إملائية أو إعدادات خاطئة.
+يقبل React Compiler [خيارات إعداد](/reference/react-compiler/configuration) متنوعة للتحكم في سلوكه. تتحقق هذه القاعدة من أن إعدادك يستخدم أسماء الخيارات وأنواع القيم الصحيحة، فتمنع الإخفاقات الصامتة الناتجة عن أخطاء إملائية أو إعدادات خاطئة.
 
 ### غير صالح {/*invalid*/}
 
@@ -56,7 +56,7 @@ module.exports = {
 
 ### الإعداد لا يعمل كما هو متوقع {/*config-not-working*/}
 
-قد يحتوي إعداد المصرِّف على أخطاء إملائية أو قيم غير صحيحة:
+قد يحتوي إعداد المصرّف (compiler) على أخطاء إملائية أو قيم غير صحيحة:
 
 ```js
 // ❌ Wrong: Common configuration mistakes

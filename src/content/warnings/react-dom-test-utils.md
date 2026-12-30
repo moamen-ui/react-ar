@@ -18,11 +18,11 @@ import {act} from 'react-dom/test-utils';
 import {act} from 'react';
 ```
 
-## بقية واجهات ReactDOMTestUtils البرمجية {/*rest-of-reactdomtestutils-apis*/}
+## بقية الـ APIs في ReactDOMTestUtils {/*rest-of-reactdomtestutils-apis*/}
 
-أُزيلت جميع الواجهات البرمجية باستثناء `act`.
+أُزيلت جميع الـ APIs باستثناء `act`.
 
-يوصي فريق React بنقل اختباراتك إلى [@testing-library/react](https://testing-library.com/docs/react-testing-library/intro/) للحصول على تجربة اختبار حديثة وجيدة الدعم.
+يوصي فريق React بأن تنتقل في اختباراتك إلى [@testing-library/react](https://testing-library.com/docs/react-testing-library/intro/) للحصول على تجربة اختبار حديثة وجيدة الدعم.
 
 ### ReactDOMTestUtils.renderIntoDocument {/*reactdomtestutilsrenderintodocument*/}
 
@@ -66,9 +66,9 @@ const element = document.querySelector('button');
 fireEvent.click(element);
 ```
 
-انتبه إلى أن `fireEvent` يُطلق حدثًا فعليًا على العنصر، ولا يكتفي باستدعاء معالج الحدث بصورة مصطنعة.
+انتبه إلى أن `fireEvent` يُطلق حدثًا (event) فعليًا على العنصر (element)، ولا يكتفي باستدعاء معالج الحدث (event handler) بصورة مصطنعة.
 
-### قائمة جميع الواجهات البرمجية المُزالة {/*list-of-all-removed-apis-list-of-all-removed-apis*/}
+### قائمة جميع الـ APIs المُزالة {/*list-of-all-removed-apis-list-of-all-removed-apis*/}
 
 - `mockComponent()`
 - `isElement()`

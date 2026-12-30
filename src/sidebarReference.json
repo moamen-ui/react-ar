@@ -1,5 +1,5 @@
 {
-  "title": "مرجع الواجهات البرمجية",
+  "title": "مرجع الـ API",
   "path": "/reference/react",
   "routes": [
     {
@@ -11,7 +11,7 @@
       "path": "/reference/react"
     },
     {
-      "title": "الخطّافات",
+      "title": "الـ Hooks",
       "path": "/reference/react/hooks",
       "routes": [
         {
@@ -89,7 +89,7 @@
       ]
     },
     {
-      "title": "المكوّنات",
+      "title": "الـ components",
       "path": "/reference/react/components",
       "routes": [
         {
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "title": "الواجهات البرمجية",
+      "title": "الـ APIs",
       "path": "/reference/react/apis",
       "routes": [
         {
@@ -179,7 +179,7 @@
       "sectionHeader": "react-dom@{{version}}"
     },
     {
-      "title": "الخطّافات",
+      "title": "الـ Hooks",
       "path": "/reference/react-dom/hooks",
       "routes": [
         {
@@ -189,11 +189,11 @@
       ]
     },
     {
-      "title": "المكوّنات",
+      "title": "الـ components",
       "path": "/reference/react-dom/components",
       "routes": [
         {
-          "title": "المكوّنات الشائعة (مثل <div>)",
+          "title": "الـ components الشائعة (مثل <div>)",
           "path": "/reference/react-dom/components/common"
         },
         {
@@ -247,7 +247,7 @@
       ]
     },
     {
-      "title": "الواجهات البرمجية",
+      "title": "الـ APIs",
       "path": "/reference/react-dom",
       "routes": [
         {
@@ -293,7 +293,7 @@
       ]
     },
     {
-      "title": "واجهات العميل",
+      "title": "الـ APIs الخاصة بالعميل",
       "path": "/reference/react-dom/client",
       "routes": [
         {
@@ -307,7 +307,7 @@
       ]
     },
     {
-      "title": "واجهات الخادم",
+      "title": "الـ APIs الخاصة بالخادم",
       "path": "/reference/react-dom/server",
       "routes": [
         {
@@ -337,7 +337,7 @@
       ]
     },
     {
-      "title": "الواجهات الثابتة",
+      "title": "الـ APIs الثابتة",
       "path": "/reference/react-dom/static",
       "routes": [
         {
@@ -360,7 +360,7 @@
     },
     {
       "hasSectionHeader": true,
-      "sectionHeader": "مصرِّف React"
+      "sectionHeader": "React Compiler"
     },
     {
       "title": "الإعدادات",
@@ -389,7 +389,7 @@
       ]
     },
     {
-      "title": "التوجيهات",
+      "title": "الـ directives",
       "path": "/reference/react-compiler/directives",
       "routes": [
         {
@@ -408,7 +408,7 @@
     },
     {
       "hasSectionHeader": true,
-      "sectionHeader": "أدوات مطوري React"
+      "sectionHeader": "React Developer Tools"
     },
     {
       "title": "مسارات أداء React",
@@ -424,7 +424,7 @@
       "sectionHeader": "eslint-plugin-react-hooks"
     },
     {
-      "title": "قواعد الفحص (Lints)",
+      "title": "قواعد lint",
       "path": "/reference/eslint-plugin-react-hooks",
       "routes": [
         {
@@ -506,33 +506,33 @@
       "path": "/reference/rules",
       "routes": [
         {
-          "title": "يجب أن تكون المكوّنات والخطّافات نقية",
+          "title": "يجب أن تكون الـ components والـ Hooks نقية",
           "path": "/reference/rules/components-and-hooks-must-be-pure"
         },
         {
-          "title": "React يستدعي المكوّنات والخطّافات",
+          "title": "React يستدعي الـ components والـ Hooks",
           "path": "/reference/rules/react-calls-components-and-hooks"
         },
         {
-          "title": "قواعد الخطّافات",
+          "title": "قواعد الـ Hooks",
           "path": "/reference/rules/rules-of-hooks"
         }
       ]
     },
     {
       "hasSectionHeader": true,
-      "sectionHeader": "مكوّنات خادم React"
+      "sectionHeader": "React Server Components"
     },
     {
-      "title": "مكوّنات الخادم",
+      "title": "Server Components",
       "path": "/reference/rsc/server-components"
     },
     {
-      "title": "دوال الخادم (Server Functions)",
+      "title": "Server Functions",
       "path": "/reference/rsc/server-functions"
     },
     {
-      "title": "التوجيهات (Directives)",
+      "title": "الـ Directives",
       "path": "/reference/rsc/directives",
       "routes": [
         {
@@ -547,10 +547,10 @@
     },
     {
       "hasSectionHeader": true,
-      "sectionHeader": "الواجهات القديمة"
+      "sectionHeader": "الـ APIs القديمة"
     },
     {
-      "title": "واجهات React القديمة",
+      "title": "الـ APIs القديمة في React",
       "path": "/reference/react/legacy",
       "routes": [
         {

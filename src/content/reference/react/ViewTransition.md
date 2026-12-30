@@ -4,7 +4,7 @@ title: <ViewTransition>
 
 <Intro>
 
-يتيح لك `<ViewTransition>` تحريك شجرة مكوّنات باستخدام الانتقالات (Transitions) وSuspense.
+يتيح لك `<ViewTransition>` تحريك شجرة (tree) الـ components باستخدام الـ Transitions وSuspense.
 
 ```js
 import {ViewTransition} from 'react';
@@ -24,7 +24,7 @@ import {ViewTransition} from 'react';
 
 ### `<ViewTransition>` {/*viewtransition*/}
 
-غلّف شجرة مكوّنات بـ `<ViewTransition>` لتحريكها:
+غلّف شجرة (tree) الـ components بـ `<ViewTransition>` لتحريكها:
 
 ```js
 <ViewTransition>
@@ -38,55 +38,55 @@ import {ViewTransition} from 'react';
 
 #### كيف يعمل `<ViewTransition>`؟ {/*how-does-viewtransition-work*/}
 
-في الخلفية، يطبّق React الخاصية `view-transition-name` على الأنماط المضمّنة (inline styles) لأقرب عقدة DOM متداخلة داخل المكوّن `<ViewTransition>`. وإذا وُجدت عدة عقد DOM شقيقة مثل `<ViewTransition><div /><div /></ViewTransition>` فسيضيف React لاحقة إلى الاسم لجعل كل واحدة فريدة، لكنها مفاهيميًا جزء من الانتقال نفسه. ولا يطبّق React هذه الأسماء مبكرًا، بل فقط في الوقت الذي ينبغي فيه أن تشارك تلك الحدود في حركة.
+في الخلفية، يطبّق React الخاصية `view-transition-name` على الأنماط المضمّنة (inline) لأقرب عقدة DOM (DOM node) متداخلة داخل الـ component `<ViewTransition>`. وإذا وُجدت عدة عقد DOM شقيقة مثل `<ViewTransition><div /><div /></ViewTransition>` فسيضيف React لاحقة إلى الاسم لجعل كل واحدة فريدة، لكنها مفاهيميًا جزء من الانتقال نفسه. ولا يطبّق React هذه الأسماء مبكرًا، بل فقط في الوقت الذي ينبغي فيه أن تشارك تلك الحدود في حركة.
 
 يستدعي React الدالة `startViewTransition` تلقائيًا في الخلفية، لذا ينبغي ألا تفعل ذلك بنفسك أبدًا. بل إذا كان هناك شيء آخر في الصفحة يشغّل ViewTransition فسيقاطعه React. لذلك يُنصح باستخدام React نفسه للتنسيق بينها. وإذا كانت لديك في الماضي طرق أخرى لتشغيل ViewTransitions فنوصي بالانتقال إلى الطريقة المدمجة.
 
 إذا كانت هناك ViewTransitions أخرى في React تعمل بالفعل، فسينتظر React انتهاءها قبل بدء الانتقال التالي. لكن الأهم أنه إذا حدثت تحديثات متعددة أثناء عمل الأول، فستُجمَّع كلها في تحديث واحد. فإذا بدأت الانتقال A->B، ثم وصل في الأثناء تحديث للانتقال إلى C ثم D، فعندما تنتهي حركة A->B الأولى ستنتقل الحركة التالية من B->D.
 
-ستُستدعى دالة دورة الحياة `getSnapshotBeforeUpdate` قبل `startViewTransition`، وستتحدّث بعض قيم `view-transition-name` في الوقت نفسه.
+ستُستدعى دالة دورة الحياة (lifecycle) `getSnapshotBeforeUpdate` قبل `startViewTransition`، وستتحدّث بعض قيم `view-transition-name` في الوقت نفسه.
 
 ثم يستدعي React الدالة `startViewTransition`. وداخل `updateCallback`، سيقوم React بما يلي:
 
-- تطبيق تعديلاته على DOM واستدعاء `useInsertionEffect`.
+- تطبيق تعديلاته على الـ DOM واستدعاء `useInsertionEffect`.
 - انتظار تحميل الخطوط.
-- استدعاء `componentDidMount` و`componentDidUpdate` و`useLayoutEffect` والمراجع (refs).
+- استدعاء `componentDidMount` و`componentDidUpdate` و`useLayoutEffect` والـ refs.
 - انتظار انتهاء أي تنقّل (Navigation) معلّق.
 - ثم يقيس React أي تغييرات في التخطيط ليعرف أي الحدود تحتاج إلى حركة.
 
-بعد حلّ وعد (Promise) `ready` الخاص بـ `startViewTransition`، يعيد React قيمة `view-transition-name` إلى ما كانت عليه. ثم يستدعي React الدوال `onEnter` و`onExit` و`onUpdate` و`onShare` للسماح بتحكم برمجي يدوي في الحركات. ويكون ذلك بعد أن تكون الحركات الافتراضية المدمجة قد حُسبت بالفعل.
+بعد حلّ الـ Promise `ready` الخاص بـ `startViewTransition`، يعيد React قيمة `view-transition-name` إلى ما كانت عليه. ثم يستدعي React الـ callbacks `onEnter` و`onExit` و`onUpdate` و`onShare` للسماح بتحكم برمجي يدوي في الحركات. ويكون ذلك بعد أن تكون الحركات الافتراضية المدمجة قد حُسبت بالفعل.
 
-إذا صادف أن وقع `flushSync` في منتصف هذا التسلسل، فسيتخطى React الانتقال لأنه يعتمد على إمكانية الاكتمال بشكل متزامن.
+إذا صادف أن وقع `flushSync` في منتصف هذا التسلسل، فسيتخطى React الـ Transition لأنه يعتمد على إمكانية الاكتمال بشكل متزامن.
 
-بعد حلّ وعد `finished` الخاص بـ `startViewTransition`، يستدعي React الدالة `useEffect`. وهذا يمنع التأثيرات من الإضرار بأداء الحركة. لكن هذا ليس مضمونًا، فإذا حدث `setState` آخر أثناء عمل الحركة فسيضطر إلى استدعاء `useEffect` مبكرًا للحفاظ على ضمانات التسلسل.
+بعد حلّ الـ Promise `finished` الخاص بـ `startViewTransition`، يستدعي React الدالة `useEffect`. وهذا يمنع التأثيرات من الإضرار بأداء الحركة. لكن هذا ليس مضمونًا، فإذا حدث `setState` آخر أثناء عمل الحركة فسيضطر إلى استدعاء `useEffect` مبكرًا للحفاظ على ضمانات التسلسل.
 
 </DeepDive>
 
-#### الخصائص {/*props*/}
+#### الـ props {/*props*/}
 
-- `name` **اختياري**: سلسلة نصية أو كائن. اسم انتقال العرض (View Transition) المستخدم في انتقالات العناصر المشتركة. وإذا لم يُوفَّر، فسيستخدم React اسمًا فريدًا لكل انتقال عرض لمنع الحركات غير المتوقعة.
-- خصائص [صنف انتقال العرض (View Transition Class)](#view-transition-class).
-- خصائص [أحداث انتقال العرض (View Transition Event)](#view-transition-event).
+- `name` **اختياري**: سلسلة نصية (string) أو كائن (object). اسم الـ View Transition المستخدم في انتقالات العناصر (element) المشتركة (transition). وإذا لم يُوفَّر، فسيستخدم React اسمًا فريدًا لكل View Transition لمنع الحركات غير المتوقعة.
+- الـ props الخاصة بـ [صنف (class) الـ View Transition](#view-transition-class).
+- الـ props الخاصة بـ [أحداث (event) الـ View Transition](#view-transition-event).
 
 #### محاذير {/*caveats*/}
 
-- لا تستخدم `name` إلا في [انتقالات العناصر المشتركة](#animating-a-shared-element). أما في كل الحركات الأخرى، فيولّد React اسمًا فريدًا تلقائيًا لمنع الحركات غير المتوقعة.
-- افتراضيًا، يحدّث `setState` فورًا ولا يفعّل `<ViewTransition>`؛ فالتحديثات المغلّفة بـ[انتقال (Transition)](/reference/react/useTransition) أو [`<Suspense>`](/reference/react/Suspense) أو `useDeferredValue` وحدها هي التي تفعّل ViewTransition.
+- لا تستخدم `name` إلا في [انتقالات العناصر (element) المشتركة](#animating-a-shared-element). أما في كل الحركات الأخرى، فيولّد React اسمًا فريدًا تلقائيًا لمنع الحركات غير المتوقعة.
+- افتراضيًا، يحدّث `setState` فورًا ولا يفعّل `<ViewTransition>`؛ فالتحديثات المغلّفة بـ[Transition](/reference/react/useTransition) أو [`<Suspense>`](/reference/react/Suspense) أو `useDeferredValue` وحدها هي التي تفعّل ViewTransition.
 - ينشئ `<ViewTransition>` صورة يمكن تحريكها وتكبيرها وتصغيرها وإجراء تلاشٍ متقاطع بينها. وعلى عكس حركات التخطيط (Layout Animations) التي ربما رأيتها في React Native أو Motion، فهذا يعني أن موضع كل عنصر داخلي لا يتحرك على حدة. وقد يعطي هذا أداءً أفضل وإحساسًا أكثر استمرارية وسلاسة مقارنةً بتحريك كل جزء على حدة. لكنه قد يفقد الاستمرارية في أشياء ينبغي أن تتحرك من تلقاء نفسها. لذا قد تضطر إلى إضافة حدود `<ViewTransition>` أخرى يدويًا.
-- حاليًا، يعمل `<ViewTransition>` في DOM فقط. ونعمل على إضافة دعم لـ React Native ومنصات أخرى.
+- حاليًا، يعمل `<ViewTransition>` في الـ DOM فقط. ونعمل على إضافة دعم لـ React Native ومنصات أخرى.
 
 #### مُحفِّزات الحركة {/*animation-triggers*/}
 
-يقرر React تلقائيًا نوع حركة انتقال العرض التي ستُفعَّل:
+يقرر React تلقائيًا نوع حركة الـ View Transition التي ستُفعَّل:
 
-- `enter`: إذا كان `ViewTransition` هو أول مكوّن يُدرَج في هذا الانتقال، فستُفعَّل هذه الحركة.
-- `exit`: إذا كان `ViewTransition` هو أول مكوّن يُحذَف في هذا الانتقال، فستُفعَّل هذه الحركة.
-- `update`: إذا كان في `ViewTransition` أي تعديلات على DOM يجريها React (مثل تغيّر خاصية)، أو إذا تغيّر حجم حدود `ViewTransition` نفسها أو موضعها بسبب شقيق مجاور مباشرةً. وإذا وُجدت `ViewTransition` متداخلة فإن التعديل ينطبق عليها لا على الأب.
-- `share`: إذا كان `ViewTransition` مسمّى داخل شجرة فرعية محذوفة، وكان `ViewTransition` آخر يحمل الاسم نفسه جزءًا من شجرة فرعية مُدرَجة في الانتقال نفسه، فإنهما يشكّلان انتقال عنصر مشترك (Shared Element Transition)، وتنتقل الحركة من المحذوف إلى المُدرَج.
+- `enter`: إذا كان `ViewTransition` هو أول component يُدرَج في هذا الـ Transition، فستُفعَّل هذه الحركة.
+- `exit`: إذا كان `ViewTransition` هو أول component يُحذَف في هذا الـ Transition، فستُفعَّل هذه الحركة.
+- `update`: إذا كان في `ViewTransition` أي تعديلات على الـ DOM يجريها React (مثل تغيّر prop)، أو إذا تغيّر حجم حدود `ViewTransition` نفسها أو موضعها بسبب شقيق مجاور مباشرةً. وإذا وُجدت `ViewTransition` متداخلة فإن التعديل ينطبق عليها لا على الأب (parent).
+- `share`: إذا كان `ViewTransition` مسمّى داخل شجرة فرعية محذوفة، وكان `ViewTransition` آخر يحمل الاسم نفسه جزءًا من شجرة فرعية مُدرَجة في الـ Transition نفسه، فإنهما يشكّلان انتقال عنصر (element) مشترك (transition)، وتنتقل الحركة من المحذوف إلى المُدرَج.
 
-افتراضيًا، يتحرك `<ViewTransition>` بتلاشٍ متقاطع سلس (انتقال العرض الافتراضي في المتصفح).
+افتراضيًا، يتحرك `<ViewTransition>` بتلاشٍ متقاطع سلس (الـ View Transition الافتراضي في المتصفح).
 
-يمكنك تخصيص الحركة بتوفير [صنف انتقال العرض (View Transition Class)](#view-transition-class) للمكوّن `<ViewTransition>` لكل نوع من المحفِّزات (انظر [تنسيق انتقالات العرض](#styling-view-transitions))، أو باستخدام [أحداث ViewTransition](#view-transition-events) للتحكم في الحركة بواسطة JavaScript عبر [واجهة Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API).
+يمكنك تخصيص الحركة بتوفير [صنف (class) الـ View Transition](#view-transition-class) للـ component `<ViewTransition>` لكل نوع من المحفِّزات (انظر [تنسيق الـ View Transitions](#styling-view-transitions))، أو باستخدام [أحداث (event) ViewTransition](#view-transition-events) للتحكم في الحركة بواسطة JavaScript عبر [الـ Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API).
 
 <Note>
 
@@ -100,9 +100,9 @@ import {ViewTransition} from 'react';
 
 </Note>
 
-### صنف انتقال العرض (View Transition Class) {/*view-transition-class*/}
+### صنف الـ View Transition {/*view-transition-class*/}
 
-يوفّر `<ViewTransition>` خصائص لتحديد الحركات التي تُفعَّل:
+يوفّر `<ViewTransition>` props لتحديد الحركات التي تُفعَّل:
 
 ```js
 <ViewTransition
@@ -112,9 +112,9 @@ import {ViewTransition} from 'react';
 />
 ```
 
-#### الخصائص {/*view-transition-class-props*/}
+#### الـ props {/*view-transition-class-props*/}
 
-- `enter` **اختياري**: `"auto"` أو `"none"` أو سلسلة نصية أو كائن.
+- `enter` **اختياري**: `"auto"` أو `"none"` أو سلسلة نصية (string) أو كائن (object).
 - `exit` **اختياري**: `"auto"` أو `"none"` أو سلسلة نصية أو كائن.
 - `update` **اختياري**: `"auto"` أو `"none"` أو سلسلة نصية أو كائن.
 - `share` **اختياري**: `"auto"` أو `"none"` أو سلسلة نصية أو كائن.
@@ -126,14 +126,14 @@ import {ViewTransition} from 'react';
 
 #### القيم {/*view-transition-values*/}
 
-يمكن أن تكون قيم صنف انتقال العرض:
+يمكن أن تكون قيم صنف (class) الـ View Transition:
 - `auto`: الافتراضي. يستخدم حركة المتصفح الافتراضية.
 - `none`: يعطّل الحركات لهذا النوع.
-- `<classname>`: اسم صنف CSS مخصص يُستخدم لـ[تخصيص انتقالات العرض](#styling-view-transitions).
+- `<classname>`: اسم صنف CSS مخصص يُستخدم لـ[تخصيص الـ View Transitions](#styling-view-transitions).
 
-ويمكن أن تكون القيمة كائنًا مفاتيحه سلاسل نصية وقيمه `auto` أو `none` أو اسم صنف مخصص:
-- `{[type]: value}`: تطبّق `value` إذا طابقت الحركةُ [نوع الانتقال (Transition Type)](/reference/react/addTransitionType).
-- `{default: value}`: القيمة الافتراضية التي تُطبَّق إذا لم يُطابَق أي [نوع انتقال (Transition Type)](/reference/react/addTransitionType).
+ويمكن أن تكون القيمة كائنًا (object) مفاتيحه (key) سلاسل نصية (string) وقيمه `auto` أو `none` أو اسم صنف مخصص:
+- `{[type]: value}`: تطبّق `value` إذا طابقت الحركةُ [نوع الـ Transition](/reference/react/addTransitionType).
+- `{default: value}`: القيمة الافتراضية التي تُطبَّق إذا لم يُطابَق أي [نوع الـ Transition](/reference/react/addTransitionType).
 
 فمثلًا، يمكنك تعريف ViewTransition هكذا:
 
@@ -154,13 +154,13 @@ import {ViewTransition} from 'react';
 >
 ```
 
-انظر [تنسيق انتقالات العرض](#styling-view-transitions) لمعرفة كيفية تعريف أصناف CSS للحركات المخصصة.
+انظر [تنسيق الـ View Transitions](#styling-view-transitions) لمعرفة كيفية تعريف أصناف CSS للحركات المخصصة.
 
 ---
 
-### أحداث انتقال العرض (View Transition Event) {/*view-transition-event*/}
+### أحداث الـ View Transition {/*view-transition-event*/}
 
-تتيح لك أحداث انتقال العرض التحكم في الحركة بواسطة JavaScript عبر [واجهة Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API):
+تتيح لك أحداث (event) الـ View Transition التحكم في الحركة بواسطة JavaScript عبر [الـ Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API):
 
 ```js
 <ViewTransition
@@ -169,7 +169,7 @@ import {ViewTransition} from 'react';
 />
 ```
 
-#### الخصائص {/*view-transition-event-props*/}
+#### الـ props {/*view-transition-event-props*/}
 
 - `onEnter` **اختياري**: تُستدعى عند تفعيل حركة "enter".
 - `onExit` **اختياري**: تُستدعى عند تفعيل حركة "exit".
@@ -178,20 +178,20 @@ import {ViewTransition} from 'react';
 
 
 #### محاذير {/*view-transition-event-caveats*/}
-- يُطلَق حدث واحد فقط لكل `<ViewTransition>` في كل انتقال (Transition). وللحدث `onShare` الأولوية على `onEnter` و`onExit`.
-- ينبغي أن يُرجع كل حدث **دالة تنظيف (cleanup function)**. تُستدعى دالة التنظيف عند انتهاء انتقال العرض، مما يتيح لك إلغاء أي حركات أو تنظيفها.
+- يُطلَق حدث (event) واحد فقط لكل `<ViewTransition>` في كل Transition. وللحدث `onShare` الأولوية على `onEnter` و`onExit`.
+- ينبغي أن يُرجع كل حدث **دالة تنظيف (cleanup function)**. تُستدعى دالة التنظيف عند انتهاء الـ View Transition، مما يتيح لك إلغاء أي حركات أو تنظيفها.
 
 #### الوسائط {/*view-transition-event-arguments*/}
 
-يستلم كل حدث وسيطين:
+يستلم كل حدث (event) وسيطين (argument):
 
-- `instance`: نسخة انتقال عرض توفّر الوصول إلى [العناصر الزائفة (pseudo-elements)](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using#the_view_transition_process) الخاصة بانتقال العرض
+- `instance`: نسخة من الـ View Transition توفّر الوصول إلى [العناصر الزائفة (pseudo-element)](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using#the_view_transition_process) الخاصة بالـ View Transition
   - `old`: العنصر الزائف `::view-transition-old`.
   - `new`: العنصر الزائف `::view-transition-new`.
   - `name`: سلسلة `view-transition-name` النصية لهذه الحدود.
   - `group`: العنصر الزائف `::view-transition-group`.
   - `imagePair`: العنصر الزائف `::view-transition-image-pair`.
-- `types`: مصفوفة `Array<string>` من [أنواع الانتقال (Transition Types)](/reference/react/addTransitionType) المضمّنة في الحركة. وهي مصفوفة فارغة إذا لم تُحدَّد أي أنواع.
+- `types`: مصفوفة (array) `Array<string>` من [أنواع الـ Transition](/reference/react/addTransitionType) المضمّنة في الحركة. وهي مصفوفة فارغة إذا لم تُحدَّد أي أنواع.
 
 فمثلًا، يمكنك تعريف حدث `onEnter` يقود الحركة بواسطة JavaScript:
 
@@ -211,23 +211,23 @@ import {ViewTransition} from 'react';
 
 ---
 
-## تنسيق انتقالات العرض {/*styling-view-transitions*/}
+## تنسيق الـ View Transitions {/*styling-view-transitions*/}
 
 <Note>
 
-في كثير من الأمثلة المبكرة لانتقالات العرض على الويب، ستكون قد رأيت استخدام [`view-transition-name`](https://developer.mozilla.org/en-US/docs/Web/CSS/view-transition-name) ثم تنسيقه بمحددات `::view-transition-...(my-name)`. لا نوصي بذلك للتنسيق. وبدلًا من ذلك، نوصي عادةً باستخدام صنف انتقال العرض (View Transition Class).
+في كثير من الأمثلة المبكرة للـ View Transitions على الويب، ستكون قد رأيت استخدام [`view-transition-name`](https://developer.mozilla.org/en-US/docs/Web/CSS/view-transition-name) ثم تنسيقه بمحددات `::view-transition-...(my-name)`. لا نوصي بذلك للتنسيق. وبدلًا من ذلك، نوصي عادةً باستخدام صنف (class) الـ View Transition.
 
 </Note>
 
-لتخصيص حركة `<ViewTransition>` يمكنك توفير صنف انتقال عرض لإحدى خصائص التفعيل. صنف انتقال العرض هو اسم صنف CSS يطبّقه React على العناصر الابنة عند تفعيل ViewTransition.
+لتخصيص حركة `<ViewTransition>` يمكنك توفير صنف الـ View Transition لإحدى الـ props الخاصة بالتفعيل. صنف الـ View Transition هو اسم صنف CSS يطبّقه React على العناصر (element) الابنة (child) عند تفعيل ViewTransition.
 
-فمثلًا، لتخصيص حركة "enter" وفّر اسم صنف للخاصية `enter`:
+فمثلًا، لتخصيص حركة "enter" وفّر اسم صنف للـ prop `enter`:
 
 ```js
 <ViewTransition enter="slide-in">
 ```
 
-عندما يفعّل `<ViewTransition>` حركة "enter"، سيضيف React اسم الصنف `slide-in`. بعدها يمكنك الإشارة إلى هذا الصنف باستخدام [محددات انتقال العرض الزائفة](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API#pseudo-elements) لبناء حركات قابلة لإعادة الاستخدام:
+عندما يفعّل `<ViewTransition>` حركة "enter"، سيضيف React اسم الصنف `slide-in`. بعدها يمكنك الإشارة إلى هذا الصنف باستخدام [محددات الـ View Transition الزائفة](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API#pseudo-elements) لبناء حركات قابلة لإعادة الاستخدام:
 
 ```css
 ::view-transition-group(.slide-in) {
@@ -238,7 +238,7 @@ import {ViewTransition} from 'react';
 }
 ```
 
-وفي المستقبل، قد تضيف مكتبات CSS حركات مدمجة تستخدم أصناف انتقال العرض لتسهيل الاستخدام.
+وفي المستقبل، قد تضيف مكتبات CSS حركات مدمجة تستخدم أصناف الـ View Transition لتسهيل الاستخدام.
 
 ---
 
@@ -246,7 +246,7 @@ import {ViewTransition} from 'react';
 
 ### تحريك عنصر عند الدخول/الخروج {/*animating-an-element-on-enter*/}
 
-تُفعَّل انتقالات الدخول/الخروج عندما يضيف مكوّنٌ `<ViewTransition>` أو يزيله داخل انتقال (transition):
+تُفعَّل الـ Transitions الخاصة بالدخول/الخروج عندما يضيف component ما `<ViewTransition>` أو يزيله داخل Transition:
 
 ```js {3}
 function Child() {
@@ -266,7 +266,7 @@ function Parent() {
 }
 ```
 
-عند استدعاء `setShow`، تتحول `show` إلى `true` ويُصيَّر المكوّن `Child`. وعندما يُستدعى `setShow` داخل `startTransition`، ويصيّر `Child` عنصر `ViewTransition` قبل أي عقد DOM أخرى، تُفعَّل حركة `enter`.
+عند استدعاء `setShow`، تتحول `show` إلى `true` ويعمل React render للـ component `Child`. وعندما يُستدعى `setShow` داخل `startTransition`، ويعرض `Child` عنصر `ViewTransition` قبل أي عقد DOM (DOM node) أخرى، تُفعَّل حركة `enter`.
 
 وعندما تعود `show` إلى `false`، تُفعَّل حركة `exit`.
 
@@ -438,7 +438,7 @@ button:hover {
 
 #### لا تتحرك عند الخروج/الدخول إلا ViewTransitions التي في المستوى الأعلى {/*only-top-level-viewtransition-animates-on-exit-enter*/}
 
-لا يفعّل `<ViewTransition>` حركة الخروج/الدخول إلا إذا وُضع _قبل_ أي عقد DOM.
+لا يفعّل `<ViewTransition>` حركة الخروج/الدخول إلا إذا وُضع _قبل_ أي عقد DOM (DOM node).
 
 إذا وُجد `<div>` فوق `<ViewTransition>` فلن تُفعَّل أي حركات خروج/دخول:
 
@@ -462,7 +462,7 @@ function Item() {
 
 ### تحريك الدخول/الخروج باستخدام Activity {/*animating-enter-exit-with-activity*/}
 
-إذا أردت تحريك مكوّن عند دخوله وخروجه مع الحفاظ على حالته، أو تصيير المحتوى مسبقًا من أجل حركة، فيمكنك استخدام [`<Activity>`](/reference/react/Activity). عندما يصبح `<ViewTransition>` داخل `<Activity>` مرئيًا تُفعَّل حركة `enter`. وعندما يصبح مخفيًا تُفعَّل حركة `exit`:
+إذا أردت تحريك component عند دخوله وخروجه مع الحفاظ على حالته (state)، أو عمل render مسبق للمحتوى من أجل حركة، فيمكنك استخدام [`<Activity>`](/reference/react/Activity). عندما يصبح `<ViewTransition>` داخل `<Activity>` مرئيًا تُفعَّل حركة `enter`. وعندما يصبح مخفيًا تُفعَّل حركة `exit`:
 
 ```js
 <Activity mode={isVisible ? 'visible' : 'hidden'}>
@@ -580,7 +580,7 @@ function Counter() {
 
 ### تحريك عنصر مشترك {/*animating-a-shared-element*/}
 
-عادةً لا نوصي بإعطاء `<ViewTransition>` اسمًا، بل نترك React يعيّن له اسمًا تلقائيًا. والسبب الذي قد يدفعك إلى تعيين اسم هو التحريك بين مكوّنات مختلفة تمامًا عندما تُزال شجرة وتُركَّب أخرى في الوقت نفسه، للحفاظ على الاستمرارية.
+عادةً لا نوصي بإعطاء `<ViewTransition>` اسمًا، بل نترك React يعيّن له اسمًا تلقائيًا. والسبب الذي قد يدفعك إلى تعيين اسم هو التحريك بين components مختلفة تمامًا عندما يحدث unmount لشجرة (tree) ويحدث mount لأخرى في الوقت نفسه، للحفاظ على الاستمرارية.
 
 ```js
 <ViewTransition name={UNIQUE_NAME}>
@@ -588,11 +588,11 @@ function Counter() {
 </ViewTransition>
 ```
 
-عندما تُزال شجرة وتُركَّب أخرى، إذا وُجد زوج يحمل الاسم نفسه في الشجرة التي تُزال والشجرة التي تُركَّب، فإنهما يفعّلان حركة "share" على الجانبين. وتتحرك من جانب الإزالة إلى جانب التركيب.
+عندما يحدث unmount لشجرة ويحدث mount لأخرى، إذا وُجد زوج يحمل الاسم نفسه في الشجرة التي يحدث لها unmount والشجرة التي يحدث لها mount، فإنهما يفعّلان حركة "share" على الجانبين. وتتحرك من جانب الـ unmount إلى جانب الـ mount.
 
-وعلى عكس حركة الخروج/الدخول، يمكن أن يكون هذا في عمق الشجرة المحذوفة/المركَّبة. وإذا كان `<ViewTransition>` مؤهلًا أيضًا لحركة خروج/دخول، فإن لحركة "share" الأولوية.
+وعلى عكس حركة الخروج/الدخول، يمكن أن يكون هذا في عمق الشجرة المحذوفة أو الشجرة التي حدث لها mount. وإذا كان `<ViewTransition>` مؤهلًا أيضًا لحركة خروج/دخول، فإن لحركة "share" الأولوية.
 
-وإذا أزال الانتقال (Transition) جانبًا أولًا، ثم أدى إلى ظهور المحتوى البديل (fallback) لـ `<Suspense>` قبل أن يُركَّب الاسم الجديد في النهاية، فلن يحدث انتقال عنصر مشترك.
+وإذا عمل الـ Transition unmount لأحد الجانبين أولًا، ثم أدى إلى ظهور الـ fallback لـ `<Suspense>` قبل أن يحدث mount للاسم الجديد في النهاية، فلن يحدث انتقال عنصر (element) مشترك.
 
 <Sandpack>
 
@@ -800,17 +800,17 @@ button:hover {
 
 <Note>
 
-إذا كان أحد جانبي الزوج، المركَّب أو المُزال، خارج منفذ العرض (viewport)، فلا يتشكّل زوج. هذا يضمن ألا يطير العنصر داخلًا أو خارجًا من منفذ العرض عند تمرير الصفحة. وبدلًا من ذلك يُعامل كحركة دخول/خروج عادية بمفرده.
+إذا كان أحد جانبي الزوج، جانب الـ mount أو جانب الـ unmount، خارج منفذ العرض (viewport)، فلا يتشكّل زوج. هذا يضمن ألا يطير العنصر داخلًا أو خارجًا من منفذ العرض عند تمرير الصفحة. وبدلًا من ذلك يُعامل كحركة دخول/خروج عادية بمفرده.
 
-ولا يحدث هذا إذا غيّرت نسخة المكوّن نفسها موضعها، فهذا يفعّل حركة "update". وتتحرك هذه الحركات سواء أكان أحد الموضعين خارج منفذ العرض أم لا.
+ولا يحدث هذا إذا غيّرت نسخة الـ component نفسها موضعها، فهذا يفعّل حركة "update". وتتحرك هذه الحركات سواء أكان أحد الموضعين خارج منفذ العرض أم لا.
 
-وهناك حالة معروفة: إذا وُجد `<ViewTransition>` مُزال ومتداخل بعمق داخل منفذ العرض بينما الجانب المركَّب ليس داخله، فسيتحرك الجانب المُزال بحركة "exit" خاصة به حتى لو كان متداخلًا بعمق، بدلًا من أن يكون جزءًا من حركة الأب.
+وهناك حالة معروفة: إذا وُجد `<ViewTransition>` حدث له unmount ومتداخل بعمق داخل منفذ العرض بينما جانب الـ mount ليس داخله، فسيتحرك جانب الـ unmount بحركة "exit" خاصة به حتى لو كان متداخلًا بعمق، بدلًا من أن يكون جزءًا من حركة الأب (parent).
 
 </Note>
 
 <Pitfall>
 
-من المهم ألا يكون هناك في التطبيق كله أكثر من شيء واحد يحمل الاسم نفسه مركَّبًا في الوقت نفسه. لذلك من المهم استخدام مساحات أسماء فريدة للاسم لتجنّب التعارض. ولضمان ذلك قد ترغب في إضافة ثابت في وحدة منفصلة تستوردها.
+من المهم ألا يكون هناك في التطبيق كله أكثر من شيء واحد يحمل الاسم نفسه في حالة mount في الوقت نفسه. لذلك من المهم استخدام مساحات أسماء فريدة للاسم لتجنّب التعارض. ولضمان ذلك قد ترغب في إضافة ثابت (constant) في module منفصل تستورده.
 
 ```js
 export const MY_NAME = "my-globally-unique-name";
@@ -829,7 +829,7 @@ import {MY_NAME} from './shared-name';
 items.map((item) => <Component key={item.id} item={item} />);
 ```
 
-عند إعادة ترتيب قائمة دون تحديث المحتوى، تُفعَّل حركة "update" على كل `<ViewTransition>` في القائمة إذا كانت خارج عقدة DOM، على غرار حركات الدخول/الخروج.
+عند إعادة ترتيب قائمة دون تحديث المحتوى، تُفعَّل حركة "update" على كل `<ViewTransition>` في القائمة إذا كانت خارج عقدة DOM (DOM node)، على غرار حركات الدخول/الخروج.
 
 أي إن ما يلي سيفعّل الحركة على `<ViewTransition>` هذا:
 
@@ -1032,7 +1032,7 @@ button:hover {
 
 </Sandpack>
 
-لكن هذا لن يحرّك كل عنصر على حدة:
+لكن هذا لن يحرّك كل عنصر (element) على حدة:
 
 ```js
 function Component() {
@@ -1044,7 +1044,7 @@ function Component() {
 }
 ```
 
-بدلًا من ذلك، سيجري أي `<ViewTransition>` أب تلاشيًا متقاطعًا. وإذا لم يوجد `<ViewTransition>` أب فلا توجد حركة في هذه الحالة.
+بدلًا من ذلك، سيجري أي `<ViewTransition>` أب (parent) تلاشيًا متقاطعًا. وإذا لم يوجد `<ViewTransition>` أب فلا توجد حركة في هذه الحالة.
 
 <Sandpack>
 
@@ -1233,7 +1233,7 @@ button:hover {
 
 </Sandpack>
 
-هذا يعني أنك قد ترغب في تجنّب العناصر المغلِّفة في القوائم التي تريد فيها أن تتحكم المكوّنات بحركة إعادة ترتيبها بنفسها:
+هذا يعني أنك قد ترغب في تجنّب عناصر الـ wrapper في القوائم التي تريد فيها أن تتحكم الـ components بحركة إعادة ترتيبها بنفسها:
 
 ```
 items.map(item => <div><Component key={item.id} item={item} /></div>)
@@ -1245,7 +1245,7 @@ items.map(item => <div><Component key={item.id} item={item} /></div>)
 
 <Pitfall>
 
-من المهم استخدام المفاتيح (keys) بشكل صحيح للحفاظ على الهوية عند إعادة ترتيب القوائم. قد يبدو أنه يمكنك استخدام "name"، أي انتقالات العناصر المشتركة، لتحريك إعادة الترتيب، لكنها لن تُفعَّل إذا كان أحد الجانبين خارج منفذ العرض. ولتحريك إعادة ترتيب غالبًا ما تريد أن تُظهر أن العنصر انتقل إلى موضع خارج منفذ العرض.
+من المهم استخدام المفاتيح (key) بشكل صحيح للحفاظ على الهوية عند إعادة ترتيب القوائم. قد يبدو أنه يمكنك استخدام "name"، أي انتقالات العناصر المشتركة، لتحريك إعادة الترتيب، لكنها لن تُفعَّل إذا كان أحد الجانبين خارج منفذ العرض. ولتحريك إعادة ترتيب غالبًا ما تريد أن تُظهر أن العنصر انتقل إلى موضع خارج منفذ العرض.
 
 </Pitfall>
 
@@ -1253,9 +1253,9 @@ items.map(item => <div><Component key={item.id} item={item} /></div>)
 
 ### التحريك من محتوى Suspense {/*animating-from-suspense-content*/}
 
-مثل أي انتقال (Transition)، ينتظر React البيانات وملفات CSS الجديدة (`<link rel="stylesheet" precedence="...">`) قبل تشغيل الحركة. وينتظر `<ViewTransition>` أيضًا حتى 500 مللي ثانية لتحميل الخطوط والصور المرئية الجديدة كي لا تومض بعد بدء الحركة. شاهد أمثلة على [انتظار خط](/reference/react/Suspense#waiting-for-a-font-to-load) و[انتظار صورة](/reference/react/Suspense#waiting-for-an-image-to-load) في صفحة Suspense.
+مثل أي Transition، ينتظر React البيانات وملفات CSS الجديدة (`<link rel="stylesheet" precedence="...">`) قبل تشغيل الحركة. وينتظر `<ViewTransition>` أيضًا حتى 500 مللي ثانية لتحميل الخطوط والصور المرئية الجديدة كي لا تومض بعد بدء الحركة. شاهد أمثلة على [انتظار خط](/reference/react/Suspense#waiting-for-a-font-to-load) و[انتظار صورة](/reference/react/Suspense#waiting-for-an-image-to-load) في صفحة Suspense.
 
-إذا كان المحتوى داخل حدود Suspense جديدة، فيعرض React المحتوى البديل (fallback) أولًا. وبعد انتهاء تحميل الحدود، يحرّك `<ViewTransition>` ظهور المحتوى.
+إذا كان المحتوى داخل حدود Suspense جديدة، فيعرض React الـ fallback أولًا. وبعد انتهاء تحميل الحدود، يحرّك `<ViewTransition>` ظهور المحتوى.
 
 هناك طريقتان لتحريك حدود Suspense بحسب المكان الذي تضع فيه `<ViewTransition>`:
 
@@ -1269,7 +1269,7 @@ items.map(item => <div><Component key={item.id} item={item} /></div>)
 </ViewTransition>
 ```
 
-في هذا السيناريو، عندما ينتقل المحتوى من A إلى B، سيُعامل كـ"update" ويُطبَّق ذلك الصنف عند الاقتضاء. وسيحصل كل من A وB على قيمة view-transition-name نفسها، ولذلك يعملان افتراضيًا كتلاشٍ متقاطع.
+في هذا السيناريو، عندما ينتقل المحتوى من A إلى B، سيُعامل كـ"update" ويُطبَّق ذلك الصنف (class) عند الاقتضاء. وسيحصل كل من A وB على قيمة view-transition-name نفسها، ولذلك يعملان افتراضيًا كتلاشٍ متقاطع.
 
 <Sandpack>
 
@@ -1506,9 +1506,9 @@ button:hover {
 
 ### الانسحاب من حركة {/*opting-out-of-an-animation*/}
 
-أحيانًا تغلّف مكوّنًا كبيرًا موجودًا، مثل صفحة كاملة، وتريد تحريك بعض التحديثات، مثل تغيير السمة (theme). لكنك لا تريد أن تشترك كل التحديثات داخل الصفحة كلها في التلاشي المتقاطع عند تحديثها. خصوصًا إذا كنت تضيف حركات أكثر تدريجيًا.
+أحيانًا تغلّف component كبيرًا موجودًا، مثل صفحة كاملة، وتريد تحريك بعض التحديثات، مثل تغيير السمة (theme). لكنك لا تريد أن تشترك كل التحديثات داخل الصفحة كلها في التلاشي المتقاطع عند تحديثها. خصوصًا إذا كنت تضيف حركات أكثر تدريجيًا.
 
-يمكنك استخدام الصنف "none" للانسحاب من حركة. فبتغليف أبنائك بـ "none" يمكنك تعطيل الحركات لتحديثاتهم بينما يظل الأب يفعّل حركته.
+يمكنك استخدام الصنف (class) "none" للانسحاب من حركة. فبتغليف أبنائك (child) بـ "none" يمكنك تعطيل الحركات لتحديثاتهم بينما يظل الأب (parent) يفعّل حركته.
 
 ```js
 <ViewTransition>
@@ -1526,7 +1526,7 @@ button:hover {
 
 افتراضيًا، يتضمن `<ViewTransition>` التلاشي المتقاطع الافتراضي من المتصفح.
 
-لتخصيص الحركات، يمكنك تمرير خصائص إلى المكوّن `<ViewTransition>` لتحديد الحركات المستخدمة، بحسب كيفية تفعيل `<ViewTransition>`.
+لتخصيص الحركات، يمكنك تمرير props إلى الـ component `<ViewTransition>` لتحديد الحركات المستخدمة، بحسب كيفية تفعيل `<ViewTransition>`.
 
 فمثلًا، يمكننا إبطاء حركة التلاشي المتقاطع الافتراضية:
 
@@ -1536,7 +1536,7 @@ button:hover {
 </ViewTransition>
 ```
 
-ونعرّف slow-fade في CSS باستخدام أصناف انتقال العرض:
+ونعرّف slow-fade في CSS باستخدام أصناف (class) الـ View Transition:
 
 ```css
 ::view-transition-old(.slow-fade) {
@@ -1971,7 +1971,7 @@ button:hover {
 
 ### تخصيص الحركات باستخدام الأنواع {/*customizing-animations-with-types*/}
 
-يمكنك استخدام واجهة [`addTransitionType`](/reference/react/addTransitionType) لإضافة اسم صنف إلى العناصر الابنة عندما يُفعَّل نوع انتقال محدد لمحفِّز تفعيل محدد. هذا يتيح لك تخصيص الحركة لكل نوع من الانتقالات.
+يمكنك استخدام الـ API [`addTransitionType`](/reference/react/addTransitionType) لإضافة اسم صنف (class) إلى العناصر (element) الابنة (child) عندما يُفعَّل نوع Transition محدد لمحفِّز تفعيل محدد. هذا يتيح لك تخصيص الحركة لكل نوع من الـ Transitions.
 
 فمثلًا، لتخصيص الحركة لكل عمليات التنقل للأمام وللخلف:
 
@@ -1992,7 +1992,7 @@ startTransition(() => {
 
 عندما يفعّل ViewTransition حركة "navigation-back"، سيضيف React اسم الصنف "slide-right". وعندما يفعّل ViewTransition حركة "navigation-forward"، سيضيف React اسم الصنف "slide-left".
 
-وفي المستقبل، قد تضيف أدوات التوجيه (routers) والمكتبات الأخرى دعمًا لأنواع وأنماط انتقال العرض القياسية.
+وفي المستقبل، قد تضيف الـ routers والمكتبات الأخرى دعمًا لأنواع وأنماط الـ View Transition القياسية.
 
 <Sandpack>
 
@@ -2300,9 +2300,9 @@ button:hover {
 
 ### التحريك باستخدام JavaScript {/*animating-with-javascript*/}
 
-بينما تتيح لك [أصناف انتقال العرض](#view-transition-class) تعريف الحركات بـ CSS، تحتاج أحيانًا إلى تحكم أمري في الحركة. تمنحك الدوال `onEnter` و`onExit` و`onUpdate` و`onShare` وصولًا مباشرًا إلى العناصر الزائفة لانتقال العرض كي تحرّكها باستخدام [واجهة Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API).
+بينما تتيح لك [أصناف (class) الـ View Transition](#view-transition-class) تعريف الحركات بـ CSS، تحتاج أحيانًا إلى تحكم أمري في الحركة. تمنحك الـ callbacks `onEnter` و`onExit` و`onUpdate` و`onShare` وصولًا مباشرًا إلى العناصر الزائفة (pseudo-element) للـ View Transition كي تحرّكها باستخدام [الـ Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API).
 
-تستلم كل دالة `instance` فيها الخاصيتان `.old` و`.new` اللتان تمثلان العناصر الزائفة لانتقال العرض. ويمكنك استدعاء `.animate()` عليهما كما تفعل مع عنصر DOM:
+يستلم كل callback `instance` فيه الخاصيتان `.old` و`.new` اللتان تمثلان العناصر الزائفة للـ View Transition. ويمكنك استدعاء `.animate()` عليهما كما تفعل مع عنصر DOM:
 
 ```js
 <ViewTransition
@@ -2524,9 +2524,9 @@ button:hover {
 
 <Note>
 
-#### نظّف أحداث انتقال العرض دائمًا {/*always-clean-up-view-transition-events*/}
+#### نظّف أحداث الـ View Transition دائمًا {/*always-clean-up-view-transition-events*/}
 
-ينبغي أن تُرجع أحداث انتقال العرض دائمًا دالة تنظيف:
+ينبغي أن تُرجع أحداث (event) الـ View Transition دائمًا دالة تنظيف (cleanup function):
 
 ```js {7}
 <ViewTransition
@@ -2540,15 +2540,15 @@ button:hover {
 >
 ```
 
-هذا يتيح للمتصفح إلغاء الحركة عند مقاطعة انتقال العرض.
+هذا يتيح للمتصفح إلغاء الحركة عند مقاطعة الـ View Transition.
 
 </Note>
 
 ---
 
-### تحريك أنواع الانتقال باستخدام JavaScript {/*animating-transition-types-with-javascript*/}
+### تحريك أنواع الـ Transition باستخدام JavaScript {/*animating-transition-types-with-javascript*/}
 
-يمكنك استخدام `types` الممرَّرة إلى أحداث `ViewTransition` لتطبيق حركات مختلفة بشكل شرطي بحسب كيفية تفعيل الانتقال (Transition).
+يمكنك استخدام `types` الممرَّرة إلى أحداث `ViewTransition` لتطبيق حركات مختلفة بشكل شرطي بحسب كيفية تفعيل الـ Transition.
 
 ```js {3}
  <ViewTransition
@@ -2563,7 +2563,7 @@ button:hover {
 >
 ```
 
-يستدعي هذا المثال [`addTransitionType`](/reference/react/addTransitionType) ليعلّم انتقالًا بأنه "fast" ثم يضبط مدة الحركة:
+يستدعي هذا المثال [`addTransitionType`](/reference/react/addTransitionType) ليعلّم Transition بأنه "fast" ثم يضبط مدة الحركة:
 
 <Sandpack>
 
@@ -2769,11 +2769,11 @@ button:hover {
 
 ---
 
-### بناء أدوات توجيه تدعم انتقالات العرض {/*building-view-transition-enabled-routers*/}
+### بناء routers تدعم الـ View Transitions {/*building-view-transition-enabled-routers*/}
 
-ينتظر React انتهاء أي تنقّل (Navigation) معلّق ليضمن أن استعادة موضع التمرير تحدث داخل الحركة. وإذا كان التنقّل محجوبًا بانتظار React، فيجب أن تفك أداة التوجيه الحجب في `useLayoutEffect` لأن `useEffect` سيؤدي إلى توقف تام (deadlock).
+ينتظر React انتهاء أي تنقّل (Navigation) معلّق ليضمن أن استعادة موضع التمرير تحدث داخل الحركة. وإذا كان التنقّل محجوبًا بانتظار React، فيجب أن يفك الـ router الحجب في `useLayoutEffect` لأن `useEffect` سيؤدي إلى توقف تام (deadlock).
 
-وإذا بدأ `startTransition` من حدث popstate القديم، مثل أثناء التنقّل "للخلف"، فيجب أن ينتهي بشكل متزامن لضمان عمل استعادة التمرير والنماذج بشكل صحيح. وهذا يتعارض مع تشغيل حركة انتقال عرض. لذلك سيتخطى React الحركات الناتجة عن popstate ولن تعمل الحركات عند زر الرجوع. ويمكنك إصلاح ذلك بترقية أداة التوجيه لاستخدام واجهة Navigation API.
+وإذا بدأ `startTransition` من حدث (event) popstate القديم، مثل أثناء التنقّل "للخلف"، فيجب أن ينتهي بشكل متزامن لضمان عمل استعادة التمرير والنماذج بشكل صحيح. وهذا يتعارض مع تشغيل حركة View Transition. لذلك سيتخطى React الحركات الناتجة عن popstate ولن تعمل الحركات عند زر الرجوع. ويمكنك إصلاح ذلك بترقية الـ router لاستخدام الـ Navigation API.
 
 ---
 
@@ -2781,7 +2781,7 @@ button:hover {
 
 ### `<ViewTransition>` الخاص بي لا يُفعَّل {/*my-viewtransition-is-not-activating*/}
 
-لا يُفعَّل `<ViewTransition>` إلا إذا وُضع قبل أي عقدة DOM:
+لا يُفعَّل `<ViewTransition>` إلا إذا وُضع قبل أي عقدة DOM (DOM node):
 
 ```js [3, 5]
 function Component() {
@@ -2807,7 +2807,7 @@ function Component() {
 
 ### تظهر لي رسالة خطأ: "There are two `<ViewTransition name=%s>` components with the same name mounted at the same time." {/*two-viewtransition-with-same-name*/}
 
-يحدث هذا الخطأ عندما يُركَّب مكوّنان `<ViewTransition>` بالاسم `name` نفسه في الوقت نفسه:
+يحدث هذا الخطأ عندما يحدث mount لاثنين من الـ components `<ViewTransition>` بالاسم `name` نفسه في الوقت نفسه:
 
 ```js [3]
 function Item() {
@@ -2826,7 +2826,7 @@ function ItemList({items}) {
 }
 ```
 
-سيؤدي هذا إلى فشل انتقال العرض بخطأ. وفي بيئة التطوير، يكتشف React هذه المشكلة ليُظهرها ويسجّل خطأين:
+سيؤدي هذا إلى فشل الـ View Transition بخطأ. وفي بيئة التطوير، يكتشف React هذه المشكلة ليُظهرها ويسجّل خطأين:
 
 <ConsoleBlockMulti>
 <ConsoleLogLine level="error">
@@ -2846,7 +2846,7 @@ The existing `<ViewTransition name=%s>` duplicate has this stack trace.
 </ConsoleLogLine>
 </ConsoleBlockMulti>
 
-للإصلاح، تأكد من وجود `<ViewTransition>` واحد فقط بالاسم نفسه مركَّبًا في الوقت نفسه في التطبيق كله، بجعل `name` فريدًا أو بإضافة `id` إلى الاسم:
+للإصلاح، تأكد من وجود `<ViewTransition>` واحد فقط بالاسم نفسه في حالة mount في الوقت نفسه في التطبيق كله، بجعل `name` فريدًا أو بإضافة `id` إلى الاسم:
 
 ```js [3]
 function Item({id}) {

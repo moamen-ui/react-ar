@@ -1,10 +1,10 @@
 ---
-title: "المكوّنات الشائعة (مثل <div>)"
+title: "الـ components الشائعة (مثل <div>)"
 ---
 
 <Intro>
 
-تدعم جميع مكوّنات المتصفح المدمجة، مثل [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div)، مجموعة من الخصائص (props) والأحداث المشتركة.
+تدعم جميع الـ components المدمجة في المتصفح، مثل [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div)، مجموعة من الـ props والأحداث (event) المشتركة.
 
 </Intro>
 
@@ -14,7 +14,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 ## المرجع {/*reference*/}
 
-### المكوّنات الشائعة (مثل `<div>`) {/*common*/}
+### الـ components الشائعة (مثل `<div>`) {/*common*/}
 
 ```js
 <div className="wrapper">Some content</div>
@@ -22,41 +22,41 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 [شاهد المزيد من الأمثلة أدناه.](#usage)
 
-#### الخصائص {/*common-props*/}
+#### الـ props {/*common-props*/}
 
-تدعم جميع المكوّنات المدمجة خصائص React الخاصة التالية:
+تدعم جميع الـ components المدمجة الـ props الخاصة بـ React التالية:
 
-* `children`: عقدة React (عنصر، أو نص، أو رقم، أو [بوابة (portal)،](/reference/react-dom/createPortal) أو عقدة فارغة مثل `null` و`undefined` والقيم المنطقية، أو مصفوفة من عقد React الأخرى). تحدد المحتوى داخل المكوّن. عند استخدام JSX، ستحدد الخاصية `children` عادةً بشكل ضمني بتداخل الوسوم، مثل `<div><span /></div>`.
+* `children`: عقدة (node) React (عنصر، أو نص، أو رقم، أو [portal،](/reference/react-dom/createPortal) أو عقدة فارغة مثل `null` و`undefined` والقيم المنطقية، أو مصفوفة (array) من عقد React الأخرى). تحدد المحتوى داخل الـ component. عند استخدام JSX، ستحدد الـ prop `children` عادةً بشكل ضمني بتداخل الوسوم، مثل `<div><span /></div>`.
 
-* `dangerouslySetInnerHTML`: كائن بالشكل `{ __html: '<p>some html</p>' }` يحتوي على سلسلة HTML خام أو قيمة [`TrustedHTML`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedHTML). تتجاوز الخاصية [`innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) في عقدة DOM وتعرض شيفرة HTML الممرَّرة داخلها. يجب استخدامها بحذر شديد! إذا لم يكن HTML الموجود فيها موثوقًا (مثلًا إذا كان مبنيًا على بيانات المستخدم)، فإنك تعرّض تطبيقك لثغرة [XSS](https://en.wikipedia.org/wiki/Cross-site_scripting). [اقرأ المزيد عن استخدام `dangerouslySetInnerHTML`.](#dangerously-setting-the-inner-html)
+* `dangerouslySetInnerHTML`: كائن (object) بالشكل `{ __html: '<p>some html</p>' }` يحتوي على سلسلة (string) HTML خام أو قيمة [`TrustedHTML`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedHTML). تتجاوز الخاصية [`innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) في عقدة DOM (DOM node) وتعرض شيفرة HTML الممرَّرة داخلها. يجب استخدامها بحذر شديد! إذا لم يكن HTML الموجود فيها موثوقًا (مثلًا إذا كان مبنيًا على بيانات المستخدم)، فإنك تعرّض تطبيقك لثغرة [XSS](https://en.wikipedia.org/wiki/Cross-site_scripting). [اقرأ المزيد عن استخدام `dangerouslySetInnerHTML`.](#dangerously-setting-the-inner-html)
 
-* `ref`: كائن مرجع (ref) من [`useRef`](/reference/react/useRef) أو [`createRef`](/reference/react/createRef)، أو [دالة `ref` من نوع callback،](#ref-callback) أو سلسلة نصية لـ[المراجع القديمة.](https://reactjs.org/docs/refs-and-the-dom.html#legacy-api-string-refs) سيمتلئ المرجع بعنصر DOM الخاص بهذه العقدة. [اقرأ المزيد عن التعامل مع DOM باستخدام المراجع.](#manipulating-a-dom-node-with-a-ref)
+* `ref`: كائن ref من [`useRef`](/reference/react/useRef) أو [`createRef`](/reference/react/createRef)، أو [دالة `ref` من نوع callback،](#ref-callback) أو سلسلة نصية لـ[الـ refs القديمة.](https://reactjs.org/docs/refs-and-the-dom.html#legacy-api-string-refs) سيمتلئ الـ ref بعنصر (element) DOM الخاص بهذه العقدة. [اقرأ المزيد عن التعامل مع الـ DOM باستخدام الـ refs.](#manipulating-a-dom-node-with-a-ref)
 
-* `suppressContentEditableWarning`: قيمة منطقية. إذا كانت `true`، فإنها تخفي التحذير الذي يعرضه React للعناصر التي لها `children` وفي الوقت نفسه `contentEditable={true}` (وهما لا يعملان معًا عادةً). استخدمها إذا كنت تبني مكتبة لإدخال النصوص تدير محتوى `contentEditable` يدويًا.
+* `suppressContentEditableWarning`: قيمة منطقية (boolean). إذا كانت `true`، فإنها تخفي التحذير الذي يعرضه React للعناصر التي لها `children` وفي الوقت نفسه `contentEditable={true}` (وهما لا يعملان معًا عادةً). استخدمها إذا كنت تبني مكتبة لإدخال النصوص تدير محتوى `contentEditable` يدويًا.
 
-* `suppressHydrationWarning`: قيمة منطقية. إذا كنت تستخدم [التصيير على الخادم،](/reference/react-dom/server) فعادةً يظهر تحذير عندما يصيّر الخادم والعميل محتوى مختلفًا. في بعض الحالات النادرة (مثل الطوابع الزمنية) يكون من الصعب جدًا أو المستحيل ضمان تطابق تام. إذا ضبطت `suppressHydrationWarning` على `true`، فلن يحذرك React من عدم التطابق في سمات هذا العنصر ومحتواه. وهي تعمل على مستوى واحد فقط، ومخصصة لتكون مخرج طوارئ. لا تفرط في استخدامها. [اقرأ عن إخفاء أخطاء الترطيب (hydration).](/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors)
+* `suppressHydrationWarning`: قيمة منطقية. إذا كنت تستخدم [server rendering،](/reference/react-dom/server) فعادةً يظهر تحذير عندما يعمل الخادم (server) والعميل (client) render لمحتوى مختلف. في بعض الحالات النادرة (مثل الطوابع الزمنية) يكون من الصعب جدًا أو المستحيل ضمان تطابق تام. إذا ضبطت `suppressHydrationWarning` على `true`، فلن يحذرك React من عدم التطابق في سمات هذا العنصر ومحتواه. وهي تعمل على مستوى واحد فقط، ومخصصة لتكون مخرج طوارئ (escape hatch). لا تفرط في استخدامها. [اقرأ عن إخفاء أخطاء الـ hydration.](/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors)
 
-* `style`: كائن يحتوي على أنماط CSS، مثل `{ fontWeight: 'bold', margin: 20 }`. على غرار الخاصية [`style`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) في DOM، يجب كتابة أسماء خصائص CSS بصيغة `camelCase`، مثل `fontWeight` بدلًا من `font-weight`. يمكنك تمرير سلاسل نصية أو أرقام كقيم. إذا مررت رقمًا، مثل `width: 100`، فسيضيف React تلقائيًا `px` ("بكسل") إلى القيمة ما لم تكن [خاصية بلا وحدة.](https://github.com/react/react/blob/81d4ee9ca5c405dce62f64e61506b8e155f38d8d/packages/react-dom-bindings/src/shared/CSSProperty.js#L8-L57) نوصي باستخدام `style` فقط للأنماط الديناميكية التي لا تعرف قيمها مسبقًا. في الحالات الأخرى، يكون تطبيق فئات CSS العادية باستخدام `className` أكثر كفاءة. [اقرأ المزيد عن `className` و`style`.](#applying-css-styles)
+* `style`: كائن يحتوي على أنماط CSS، مثل `{ fontWeight: 'bold', margin: 20 }`. على غرار الخاصية [`style`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) في الـ DOM، يجب كتابة أسماء خصائص (property) CSS بصيغة `camelCase`، مثل `fontWeight` بدلًا من `font-weight`. يمكنك تمرير سلاسل نصية أو أرقام كقيم. إذا مررت رقمًا، مثل `width: 100`، فسيضيف React تلقائيًا `px` ("بكسل") إلى القيمة ما لم تكن [خاصية بلا وحدة.](https://github.com/react/react/blob/81d4ee9ca5c405dce62f64e61506b8e155f38d8d/packages/react-dom-bindings/src/shared/CSSProperty.js#L8-L57) نوصي باستخدام `style` فقط للأنماط الديناميكية التي لا تعرف قيمها مسبقًا. في الحالات الأخرى، يكون تطبيق فئات CSS العادية باستخدام `className` أكثر كفاءة. [اقرأ المزيد عن `className` و`style`.](#applying-css-styles)
 
-تدعم جميع المكوّنات المدمجة أيضًا خصائص DOM القياسية التالية:
+تدعم جميع الـ components المدمجة أيضًا الـ props القياسية التالية في الـ DOM:
 
 * [`accessKey`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/accesskey): سلسلة نصية. تحدد اختصار لوحة مفاتيح للعنصر. [لا يُنصح به عمومًا.](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/accesskey#accessibility_concerns)
-* [`aria-*`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes): تتيح لك سمات ARIA تحديد معلومات شجرة إمكانية الوصول لهذا العنصر. راجع [سمات ARIA](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes) للحصول على مرجع كامل. في React، تتطابق أسماء جميع سمات ARIA تمامًا مع HTML.
+* [`aria-*`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes): تتيح لك سمات (attribute) ARIA تحديد معلومات شجرة (tree) إمكانية الوصول لهذا العنصر. راجع [سمات ARIA](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes) للحصول على مرجع كامل. في React، تتطابق أسماء جميع سمات ARIA تمامًا مع HTML.
 * [`autoCapitalize`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/autocapitalize): سلسلة نصية. تحدد ما إذا كان إدخال المستخدم يُكتب بأحرف كبيرة وكيفية ذلك.
 * [`className`](https://developer.mozilla.org/en-US/docs/Web/API/Element/className): سلسلة نصية. تحدد اسم فئة CSS للعنصر. [اقرأ المزيد عن تطبيق أنماط CSS.](#applying-css-styles)
-* [`contentEditable`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/contenteditable): قيمة منطقية. إذا كانت `true`، يتيح المتصفح للمستخدم تحرير العنصر المصيَّر مباشرةً. يُستخدم هذا لبناء مكتبات إدخال النصوص المنسقة مثل [Lexical.](https://lexical.dev/) يحذّرك React إذا حاولت تمرير أبناء React إلى عنصر له `contentEditable={true}`، لأن React لن يستطيع تحديث محتواه بعد تعديلات المستخدم.
-* [`data-*`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/data-*): تتيح لك سمات البيانات إرفاق بعض البيانات النصية بالعنصر، مثل `data-fruit="banana"`. في React لا تُستخدم كثيرًا، لأنك عادةً تقرأ البيانات من الخصائص أو الحالة.
+* [`contentEditable`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/contenteditable): قيمة منطقية. إذا كانت `true`، يتيح المتصفح للمستخدم تحرير العنصر المعروض مباشرةً. يُستخدم هذا لبناء مكتبات إدخال النصوص المنسقة مثل [Lexical.](https://lexical.dev/) يحذّرك React إذا حاولت تمرير React children إلى عنصر له `contentEditable={true}`، لأن React لن يستطيع تحديث محتواه بعد تعديلات المستخدم.
+* [`data-*`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/data-*): تتيح لك سمات البيانات إرفاق بعض البيانات النصية بالعنصر، مثل `data-fruit="banana"`. في React لا تُستخدم كثيرًا، لأنك عادةً تقرأ البيانات من الـ props أو الحالة (state).
 * [`dir`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/dir): إما `'ltr'` أو `'rtl'`. تحدد اتجاه النص في العنصر.
-* [`draggable`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/draggable): قيمة منطقية. تحدد ما إذا كان العنصر قابلًا للسحب. جزء من [واجهة السحب والإفلات في HTML.](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API)
+* [`draggable`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/draggable): قيمة منطقية. تحدد ما إذا كان العنصر قابلًا للسحب. جزء من [HTML Drag and Drop API.](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API)
 * [`enterKeyHint`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/enterKeyHint): سلسلة نصية. تحدد الإجراء الذي يُعرض لمفتاح Enter في لوحات المفاتيح الافتراضية.
 * [`htmlFor`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor): سلسلة نصية. للعنصرين [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label) و[`<output>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/output)، تتيح لك [ربط التسمية بعنصر تحكم.](/reference/react-dom/components/input#providing-a-label-for-an-input) تماثل [السمة `for` في HTML.](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/for) يستخدم React أسماء خصائص DOM القياسية (`htmlFor`) بدلًا من أسماء سمات HTML.
 * [`hidden`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/hidden): قيمة منطقية أو سلسلة نصية. تحدد ما إذا كان العنصر مخفيًا.
-* [`id`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id): سلسلة نصية. تحدد معرّفًا فريدًا لهذا العنصر، يمكن استخدامه للعثور عليه لاحقًا أو ربطه بعناصر أخرى. أنشئه باستخدام [`useId`](/reference/react/useId) لتجنب التعارض بين نسخ متعددة من المكوّن نفسه.
-* [`is`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/is): سلسلة نصية. إذا حُددت، فسيتصرف المكوّن كـ[عنصر مخصص.](/reference/react-dom/components#custom-html-elements)
+* [`id`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id): سلسلة نصية. تحدد معرّفًا فريدًا لهذا العنصر، يمكن استخدامه للعثور عليه لاحقًا أو ربطه بعناصر أخرى. أنشئه باستخدام [`useId`](/reference/react/useId) لتجنب التعارض بين نسخ متعددة من الـ component نفسه.
+* [`is`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/is): سلسلة نصية. إذا حُددت، فسيتصرف الـ component كـ[عنصر مخصص.](/reference/react-dom/components#custom-html-elements)
 * [`inputMode`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inputmode): سلسلة نصية. تحدد نوع لوحة المفاتيح المعروضة (مثل النص أو الأرقام أو الهاتف).
 * [`itemProp`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/itemprop): سلسلة نصية. تحدد الخاصية التي يمثلها العنصر لزواحف البيانات المنظّمة.
 * [`lang`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/lang): سلسلة نصية. تحدد لغة العنصر.
-* [`onAnimationEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animationend_event): دالة [معالج `AnimationEvent`](#animationevent-handler). تُطلَق عند اكتمال حركة CSS.
+* [`onAnimationEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animationend_event): دالة (function) [معالج `AnimationEvent`](#animationevent-handler). تُطلَق عند اكتمال حركة CSS.
 * `onAnimationEndCapture`: نسخة من `onAnimationEnd` تُطلَق في [مرحلة الالتقاط (capture phase).](/learn/responding-to-events#capture-phase-events)
 * [`onAnimationIteration`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animationiteration_event): دالة [معالج `AnimationEvent`](#animationevent-handler). تُطلَق عند انتهاء تكرار من حركة CSS وبدء تكرار آخر.
 * `onAnimationIterationCapture`: نسخة من `onAnimationIteration` تُطلَق في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
@@ -64,7 +64,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 * `onAnimationStartCapture`: هي `onAnimationStart`، لكنها تُطلَق في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
 * [`onAuxClick`](https://developer.mozilla.org/en-US/docs/Web/API/Element/auxclick_event): دالة [معالج `MouseEvent`](#mouseevent-handler). تُطلَق عند النقر على زر غير أساسي في جهاز التأشير.
 * `onAuxClickCapture`: نسخة من `onAuxClick` تُطلَق في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
-* `onBeforeInput`: دالة [معالج `InputEvent`](#inputevent-handler). تُطلَق قبل تعديل قيمة عنصر قابل للتحرير. لا يستخدم React الحدث الأصلي [`beforeinput`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/beforeinput_event) حتى الآن، بل يحاول محاكاته باستخدام أحداث أخرى.
+* `onBeforeInput`: دالة [معالج `InputEvent`](#inputevent-handler). تُطلَق قبل تعديل قيمة عنصر قابل للتحرير. لا يستخدم React الحدث (event) الأصلي [`beforeinput`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/beforeinput_event) حتى الآن، بل يحاول عمل polyfill له باستخدام أحداث أخرى.
 * `onBeforeInputCapture`: نسخة من `onBeforeInput` تُطلَق في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
 * `onBlur`: دالة [معالج `FocusEvent`](#focusevent-handler). تُطلَق عندما يفقد العنصر التركيز. على عكس حدث المتصفح المدمج [`blur`](https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event)، فإن الحدث `onBlur` في React ينتشر صعودًا (bubbles).
 * `onBlurCapture`: نسخة من `onBlur` تُطلَق في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
@@ -114,7 +114,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 * [`onMouseLeave`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseleave_event): دالة [معالج `MouseEvent`](#mouseevent-handler). تُطلَق عندما يتحرك المؤشر إلى خارج العنصر. ليس لها مرحلة التقاط. بدلًا من ذلك، تنتشر `onMouseLeave` و`onMouseEnter` من العنصر الذي يُغادَر إلى العنصر الذي يُدخَل إليه.
 * [`onMouseMove`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mousemove_event): دالة [معالج `MouseEvent`](#mouseevent-handler). تُطلَق عندما تتغير إحداثيات المؤشر.
 * `onMouseMoveCapture`: نسخة من `onMouseMove` تُطلَق في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
-* [`onMouseOut`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseout_event): دالة [معالج `MouseEvent`](#mouseevent-handler). تُطلَق عندما يتحرك المؤشر إلى خارج العنصر، أو عندما يتحرك إلى عنصر ابن.
+* [`onMouseOut`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseout_event): دالة [معالج `MouseEvent`](#mouseevent-handler). تُطلَق عندما يتحرك المؤشر إلى خارج العنصر، أو عندما يتحرك إلى عنصر ابن (child).
 * `onMouseOutCapture`: نسخة من `onMouseOut` تُطلَق في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
 * [`onMouseUp`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseup_event): دالة [معالج `MouseEvent`](#mouseevent-handler). تُطلَق عند ترك المؤشر.
 * `onMouseUpCapture`: نسخة من `onMouseUp` تُطلَق في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
@@ -144,18 +144,18 @@ title: "المكوّنات الشائعة (مثل <div>)"
 * `onTouchMoveCapture`: نسخة من `onTouchMove` تُطلَق في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
 * [`onTouchStart`](https://developer.mozilla.org/en-US/docs/Web/API/Element/touchstart_event): دالة [معالج `TouchEvent`](#touchevent-handler). تُطلَق عند وضع نقطة لمس واحدة أو أكثر.
 * `onTouchStartCapture`: نسخة من `onTouchStart` تُطلَق في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
-* [`onTransitionEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/transitionend_event): دالة [معالج `TransitionEvent`](#transitionevent-handler). تُطلَق عند اكتمال انتقال CSS.
+* [`onTransitionEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/transitionend_event): دالة [معالج `TransitionEvent`](#transitionevent-handler). تُطلَق عند اكتمال انتقال (transition) CSS.
 * `onTransitionEndCapture`: نسخة من `onTransitionEnd` تُطلَق في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
 * [`onWheel`](https://developer.mozilla.org/en-US/docs/Web/API/Element/wheel_event): دالة [معالج `WheelEvent`](#wheelevent-handler). تُطلَق عندما يدير المستخدم عجلة التمرير.
 * `onWheelCapture`: نسخة من `onWheel` تُطلَق في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
 * [`role`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles): سلسلة نصية. تحدد دور العنصر صراحةً للتقنيات المساعدة.
-* [`slot`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles): سلسلة نصية. تحدد اسم الفتحة (slot) عند استخدام shadow DOM. في React يُحقَّق نمط مكافئ عادةً بتمرير JSX كخصائص، مثل `<Layout left={<Sidebar />} right={<Content />} />`.
+* [`slot`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles): سلسلة نصية. تحدد اسم الفتحة (slot) عند استخدام shadow DOM. في React يُحقَّق نمط مكافئ عادةً بتمرير JSX كـ props، مثل `<Layout left={<Sidebar />} right={<Content />} />`.
 * [`spellCheck`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck): قيمة منطقية أو null. إذا ضُبطت صراحةً على `true` أو `false`، فإنها تفعّل التدقيق الإملائي أو تعطّله.
 * [`tabIndex`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/tabindex): رقم. يتجاوز السلوك الافتراضي لزر Tab. [تجنب استخدام قيم غير `-1` و`0`.](https://www.tpgi.com/using-the-tabindex-attribute/)
 * [`title`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/title): سلسلة نصية. تحدد نص التلميح للعنصر.
 * [`translate`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/translate): إما `'yes'` أو `'no'`. تمرير `'no'` يستثني محتوى العنصر من الترجمة.
 
-يمكنك أيضًا تمرير سمات مخصصة كخصائص، مثل `mycustomprop="someValue"`. قد يكون ذلك مفيدًا عند التكامل مع مكتبات خارجية. يجب أن يكون اسم السمة المخصصة بأحرف صغيرة وألا يبدأ بـ`on`. ستُحوَّل القيمة إلى سلسلة نصية. إذا مررت `null` أو `undefined`، فستُزال السمة المخصصة.
+يمكنك أيضًا تمرير سمات مخصصة كـ props، مثل `mycustomprop="someValue"`. قد يكون ذلك مفيدًا عند التكامل مع مكتبات خارجية. يجب أن يكون اسم السمة المخصصة بأحرف صغيرة وألا يبدأ بـ`on`. ستُحوَّل القيمة إلى سلسلة نصية. إذا مررت `null` أو `undefined`، فستُزال السمة المخصصة.
 
 تُطلَق هذه الأحداث فقط للعناصر [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form):
 
@@ -221,7 +221,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 * `onResizeCapture`: نسخة من `onResize` تُطلَق في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
 * [`onSeeked`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/seeked_event): دالة [معالج `Event`](#event-handler). تُطلَق عند اكتمال عملية الانتقال إلى موضع آخر (seek).
 * `onSeekedCapture`: نسخة من `onSeeked` تُطلَق في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
-* [`onSeeking`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/seeking_event): دالة [معالج `Event`](#event-handler). تُطلَق عند بدء عملية الانتقال إلى موضع آخر (seek).
+* [`onSeeking`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/seeking_event): دالة [معالج `Event`](#event-handler). تُطلَق عند بدء عملية الانتقال إلى موضع آخر.
 * `onSeekingCapture`: نسخة من `onSeeking` تُطلَق في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
 * [`onStalled`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/stalled_event): دالة [معالج `Event`](#event-handler). تُطلَق عندما ينتظر المتصفح البيانات لكن تحميلها يظل متعثرًا.
 * `onStalledCapture`: نسخة من `onStalled` تُطلَق في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
@@ -237,13 +237,13 @@ title: "المكوّنات الشائعة (مثل <div>)"
 #### محاذير {/*common-caveats*/}
 
 - لا يمكنك تمرير `children` و`dangerouslySetInnerHTML` معًا في الوقت نفسه.
-- بعض الأحداث (مثل `onAbort` و`onLoad`) لا تنتشر صعودًا في المتصفح، لكنها تنتشر صعودًا في React.
+- بعض الأحداث (event)، مثل `onAbort` و`onLoad`، لا تنتشر صعودًا في المتصفح، لكنها تنتشر صعودًا في React.
 
 ---
 
 ### دالة `ref` من نوع callback {/*ref-callback*/}
 
-بدلًا من كائن مرجع (مثل الكائن الذي تُرجعه [`useRef`](/reference/react/useRef#manipulating-the-dom-with-a-ref))، يمكنك تمرير دالة إلى السمة `ref`.
+بدلًا من كائن (object) ref (مثل الكائن الذي تُرجعه [`useRef`](/reference/react/useRef#manipulating-the-dom-with-a-ref))، يمكنك تمرير دالة (function) إلى السمة `ref`.
 
 ```js
 <div ref={(node) => {
@@ -257,36 +257,36 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 [شاهد مثالًا على استخدام `ref` من نوع callback.](/learn/manipulating-the-dom-with-refs#how-to-manage-a-list-of-refs-using-a-ref-callback)
 
-عندما تُضاف عقدة DOM الخاصة بالعنصر `<div>` إلى الشاشة، سيستدعي React دالة `ref` الخاصة بك مع عقدة DOM `node` كوسيط. وعندما تُزال عقدة DOM هذه، سيستدعي React دالة التنظيف التي أرجعتها الدالة.
+عندما تُضاف عقدة DOM (DOM node) الخاصة بالعنصر `<div>` إلى الشاشة، سيستدعي React الـ `ref` callback مع عقدة DOM `node` كوسيط (argument). وعندما تُزال عقدة DOM هذه، سيستدعي React دالة التنظيف (cleanup) التي أرجعها الـ callback.
 
-سيستدعي React دالة `ref` أيضًا كلما مررت دالة `ref` *مختلفة*. في المثال أعلاه، تكون `(node) => { ... }` دالة مختلفة في كل تصيير. عندما يُعاد تصيير المكوّن، ستُستدعى دالة التنظيف التي أرجعتها الدالة *السابقة*، ثم ستُستدعى الدالة *التالية* مع عقدة DOM. وإذا لم تُرجَع دالة تنظيف، فستُستدعى الدالة *السابقة* مع `null` كوسيط بدلًا من ذلك.
+سيستدعي React الـ `ref` callback أيضًا كلما مررت `ref` callback *مختلفًا*. في المثال أعلاه، تكون `(node) => { ... }` دالة مختلفة في كل render. عندما يحدث re-render للـ component، ستُستدعى دالة التنظيف التي أرجعتها الدالة *السابقة*، ثم ستُستدعى الدالة *التالية* مع عقدة DOM. وإذا لم تُرجَع دالة تنظيف، فستُستدعى الدالة *السابقة* مع `null` كوسيط بدلًا من ذلك.
 
 #### المعاملات {/*ref-callback-parameters*/}
 
-* `node`: عقدة DOM. سيمرر لك React عقدة DOM عند إرفاق المرجع. ما لم تمرر مرجع الدالة نفسه إلى `ref` في كل تصيير، فستُنظَّف الدالة مؤقتًا وتُنشأ من جديد خلال كل إعادة تصيير للمكوّن.
+* `node`: عقدة DOM (DOM node). سيمرر لك React عقدة DOM عند إرفاق الـ ref. ما لم تمرر مرجع الدالة (function) نفسه إلى الـ `ref` callback في كل render، فسيُنظَّف الـ callback مؤقتًا ويُنشأ من جديد خلال كل re-render للـ component.
 
 <Note>
 
 #### أضاف React 19 دوال تنظيف لدوال `ref` من نوع callback. {/*react-19-added-cleanup-functions-for-ref-callbacks*/}
 
-لدعم التوافق مع الإصدارات السابقة، إذا لم تُرجَع دالة تنظيف من دالة `ref`، فسيُستدعى `node` بالقيمة `null` عند فصل `ref`. سيُزال هذا السلوك في إصدار مستقبلي.
+لدعم التوافق مع الإصدارات السابقة، إذا لم تُرجَع دالة تنظيف (cleanup) من الـ `ref` callback، فسيُستدعى `node` بالقيمة `null` عند فصل `ref`. سيُزال هذا السلوك في إصدار مستقبلي.
 
 </Note>
 
 #### القيمة المُرجعة {/*returns*/}
 
-* **اختياري** `cleanup function`: عند فصل `ref`، سيستدعي React دالة التنظيف. وإذا لم تُرجع دالة `ref` أي دالة، فسيستدعي React الدالة مرة أخرى مع `null` كوسيط عند فصل `ref`. سيُزال هذا السلوك في إصدار مستقبلي.
+* **اختياري** `cleanup function`: عند فصل `ref`، سيستدعي React دالة التنظيف (cleanup). وإذا لم يُرجع الـ `ref` callback أي دالة (function)، فسيستدعي React الـ callback مرة أخرى مع `null` كوسيط (argument) عند فصل `ref`. سيُزال هذا السلوك في إصدار مستقبلي.
 
 #### محاذير {/*caveats*/}
 
-* عند تفعيل الوضع الصارم (Strict Mode)، سيشغّل React **دورة إعداد وتنظيف إضافية واحدة في بيئة التطوير فقط** قبل أول إعداد فعلي. هذا اختبار إجهاد يضمن أن منطق التنظيف لديك "يعكس" منطق الإعداد وأنه يوقف كل ما يفعله الإعداد أو يتراجع عنه. إذا سبّب ذلك مشكلة، فاكتب دالة التنظيف.
-* عندما تمرر دالة `ref` *مختلفة*، سيستدعي React دالة التنظيف الخاصة بالدالة *السابقة* إن وُجدت. وإذا لم تُعرَّف دالة تنظيف، فستُستدعى دالة `ref` مع `null` كوسيط. وستُستدعى الدالة *التالية* مع عقدة DOM.
+* عند تفعيل الـ Strict Mode، سيشغّل React **دورة إعداد وتنظيف إضافية واحدة في بيئة التطوير فقط** قبل أول إعداد فعلي. هذا اختبار إجهاد يضمن أن منطق التنظيف لديك "يعكس" منطق الإعداد وأنه يوقف كل ما يفعله الإعداد أو يتراجع عنه. إذا سبّب ذلك مشكلة، فاكتب دالة التنظيف (cleanup).
+* عندما تمرر `ref` callback *مختلفًا*، سيستدعي React دالة التنظيف الخاصة بالـ callback *السابق* إن وُجدت. وإذا لم تُعرَّف دالة تنظيف، فسيُستدعى الـ `ref` callback مع `null` كوسيط (argument). وستُستدعى الدالة *التالية* مع عقدة DOM (DOM node).
 
 ---
 
 ### كائن حدث React {/*react-event-object*/}
 
-ستتلقى معالجات الأحداث لديك *كائن حدث React.* ويُعرف أحيانًا أيضًا باسم "الحدث المصطنع" (synthetic event).
+ستتلقى معالجات الأحداث (event handler) لديك *كائن (object) حدث React.* ويُعرف أحيانًا أيضًا باسم "الحدث المصطنع" (synthetic event).
 
 ```js
 <button onClick={e => {
@@ -296,48 +296,48 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 يتوافق مع المعيار نفسه الذي تتبعه أحداث DOM الأساسية، لكنه يصلح بعض أوجه عدم الاتساق بين المتصفحات.
 
-لا تقابل بعض أحداث React أحداث المتصفح الأصلية مباشرةً. فمثلًا في `onMouseLeave`، سيشير `e.nativeEvent` إلى حدث `mouseout`. هذا التقابل المحدد ليس جزءًا من واجهة البرمجة (API) العامة وقد يتغير مستقبلًا. إذا احتجت لسبب ما إلى حدث المتصفح الأصلي، فاقرأه من `e.nativeEvent`.
+لا تقابل بعض أحداث React أحداث المتصفح الأصلية مباشرةً. فمثلًا في `onMouseLeave`، سيشير `e.nativeEvent` إلى حدث `mouseout`. هذا التقابل المحدد ليس جزءًا من الـ API العام وقد يتغير مستقبلًا. إذا احتجت لسبب ما إلى حدث المتصفح الأصلي، فاقرأه من `e.nativeEvent`.
 
 #### الخصائص {/*react-event-object-properties*/}
 
-تنفّذ كائنات أحداث React بعض خصائص [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event) القياسية:
+تنفّذ كائنات (object) أحداث React بعض خصائص [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event) القياسية:
 
-* [`bubbles`](https://developer.mozilla.org/en-US/docs/Web/API/Event/bubbles): قيمة منطقية. تُرجع ما إذا كان الحدث ينتشر صعودًا عبر DOM.
+* [`bubbles`](https://developer.mozilla.org/en-US/docs/Web/API/Event/bubbles): قيمة منطقية (boolean). تُرجع ما إذا كان الحدث (event) ينتشر صعودًا عبر DOM.
 * [`cancelable`](https://developer.mozilla.org/en-US/docs/Web/API/Event/cancelable): قيمة منطقية. تُرجع ما إذا كان يمكن إلغاء الحدث.
-* [`currentTarget`](https://developer.mozilla.org/en-US/docs/Web/API/Event/currentTarget): عقدة DOM. تُرجع العقدة التي أُرفق بها المعالج الحالي في شجرة React.
+* [`currentTarget`](https://developer.mozilla.org/en-US/docs/Web/API/Event/currentTarget): عقدة DOM (DOM node). تُرجع العقدة التي أُرفق بها المعالج الحالي في شجرة (tree) React.
 * [`defaultPrevented`](https://developer.mozilla.org/en-US/docs/Web/API/Event/defaultPrevented): قيمة منطقية. تُرجع ما إذا كان قد استُدعي `preventDefault`.
 * [`eventPhase`](https://developer.mozilla.org/en-US/docs/Web/API/Event/eventPhase): رقم. تُرجع المرحلة التي يمر بها الحدث حاليًا.
 * [`isTrusted`](https://developer.mozilla.org/en-US/docs/Web/API/Event/isTrusted): قيمة منطقية. تُرجع ما إذا كان المستخدم هو من بدأ الحدث.
-* [`target`](https://developer.mozilla.org/en-US/docs/Web/API/Event/target): عقدة DOM. تُرجع العقدة التي وقع عليها الحدث (وقد تكون ابنًا بعيدًا).
+* [`target`](https://developer.mozilla.org/en-US/docs/Web/API/Event/target): عقدة DOM. تُرجع العقدة التي وقع عليها الحدث، وقد تكون ابنًا (child) بعيدًا.
 * [`timeStamp`](https://developer.mozilla.org/en-US/docs/Web/API/Event/timeStamp): رقم. تُرجع وقت وقوع الحدث.
 
-بالإضافة إلى ذلك، توفر كائنات أحداث React هذه الخصائص:
+بالإضافة إلى ذلك، توفر كائنات أحداث React هذه الخصائص (property):
 
-* `nativeEvent`: كائن [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event) في DOM. كائن حدث المتصفح الأصلي.
+* `nativeEvent`: كائن [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event) في الـ DOM. كائن حدث المتصفح الأصلي.
 
 #### الدوال {/*react-event-object-methods*/}
 
-تنفّذ كائنات أحداث React بعض دوال [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event) القياسية:
+تنفّذ كائنات (object) أحداث React بعض دوال [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event) القياسية:
 
-* [`preventDefault()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault): تمنع إجراء المتصفح الافتراضي للحدث.
-* [`stopPropagation()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation): توقف انتشار الحدث عبر شجرة React.
+* [`preventDefault()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault): تمنع إجراء المتصفح الافتراضي للحدث (event).
+* [`stopPropagation()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation): توقف انتشار الحدث عبر شجرة (tree) React.
 
 بالإضافة إلى ذلك، توفر كائنات أحداث React هذه الدوال:
 
-* `isDefaultPrevented()`: تُرجع قيمة منطقية تشير إلى ما إذا كان قد استُدعي `preventDefault`.
+* `isDefaultPrevented()`: تُرجع قيمة منطقية (boolean) تشير إلى ما إذا كان قد استُدعي `preventDefault`.
 * `isPropagationStopped()`: تُرجع قيمة منطقية تشير إلى ما إذا كان قد استُدعي `stopPropagation`.
-* `persist()`: لا تُستخدم مع React DOM. في React Native، استدعها لقراءة خصائص الحدث بعد انتهائه.
+* `persist()`: لا تُستخدم مع React DOM. في React Native، استدعها لقراءة خصائص (property) الحدث بعد انتهائه.
 * `isPersistent()`: لا تُستخدم مع React DOM. في React Native، تُرجع ما إذا كان قد استُدعي `persist`.
 
 #### محاذير {/*react-event-object-caveats*/}
 
-* تعكس قيم `currentTarget` و`eventPhase` و`target` و`type` القيم التي تتوقعها شيفرة React لديك. في الخلفية، يُرفق React معالجات الأحداث عند الجذر، لكن ذلك لا ينعكس في كائنات أحداث React. فمثلًا قد لا يكون `e.currentTarget` هو نفسه `e.nativeEvent.currentTarget` الأصلي. وبالنسبة للأحداث المحاكاة (polyfilled)، قد يختلف `e.type` (نوع حدث React) عن `e.nativeEvent.type` (النوع الأصلي).
+* تعكس قيم `currentTarget` و`eventPhase` و`target` و`type` القيم التي تتوقعها شيفرة React لديك. في الخلفية، يُرفق React معالجات الأحداث (event handler) عند الجذر (root)، لكن ذلك لا ينعكس في كائنات (object) أحداث React. فمثلًا قد لا يكون `e.currentTarget` هو نفسه `e.nativeEvent.currentTarget` الأصلي. وبالنسبة للأحداث التي عُمل لها polyfill، قد يختلف `e.type` (نوع حدث React) عن `e.nativeEvent.type` (النوع الأصلي).
 
 ---
 
 ### دالة معالج `AnimationEvent` {/*animationevent-handler*/}
 
-نوع من معالجات الأحداث لأحداث [حركات CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Animations/Using_CSS_animations).
+نوع من معالجات الأحداث (event handler) لأحداث [حركات CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Animations/Using_CSS_animations).
 
 ```js
 <div
@@ -349,7 +349,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 #### المعاملات {/*animationevent-handler-parameters*/}
 
-* `e`: [كائن حدث React](#react-event-object) مع هذه الخصائص الإضافية من [`AnimationEvent`](https://developer.mozilla.org/en-US/docs/Web/API/AnimationEvent):
+* `e`: [كائن (object) حدث (event) React](#react-event-object) مع هذه الخصائص (property) الإضافية من [`AnimationEvent`](https://developer.mozilla.org/en-US/docs/Web/API/AnimationEvent):
   * [`animationName`](https://developer.mozilla.org/en-US/docs/Web/API/AnimationEvent/animationName)
   * [`elapsedTime`](https://developer.mozilla.org/en-US/docs/Web/API/AnimationEvent/elapsedTime)
   * [`pseudoElement`](https://developer.mozilla.org/en-US/docs/Web/API/AnimationEvent/pseudoElement)
@@ -358,7 +358,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 ### دالة معالج `ClipboardEvent` {/*clipboadevent-handler*/}
 
-نوع من معالجات الأحداث لأحداث [واجهة الحافظة (Clipboard API)](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API).
+نوع من معالجات الأحداث (event handler) لأحداث [Clipboard API](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API).
 
 ```js
 <input
@@ -370,7 +370,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 #### المعاملات {/*clipboadevent-handler-parameters*/}
 
-* `e`: [كائن حدث React](#react-event-object) مع هذه الخصائص الإضافية من [`ClipboardEvent`](https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent):
+* `e`: [كائن (object) حدث (event) React](#react-event-object) مع هذه الخصائص (property) الإضافية من [`ClipboardEvent`](https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent):
 
   * [`clipboardData`](https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent/clipboardData)
 
@@ -378,7 +378,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 ### دالة معالج `CompositionEvent` {/*compositionevent-handler*/}
 
-نوع من معالجات الأحداث لأحداث [محرر طريقة الإدخال (IME)](https://developer.mozilla.org/en-US/docs/Glossary/Input_method_editor).
+نوع من معالجات الأحداث (event handler) لأحداث [محرر طريقة الإدخال (IME)](https://developer.mozilla.org/en-US/docs/Glossary/Input_method_editor).
 
 ```js
 <input
@@ -390,14 +390,14 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 #### المعاملات {/*compositionevent-handler-parameters*/}
 
-* `e`: [كائن حدث React](#react-event-object) مع هذه الخصائص الإضافية من [`CompositionEvent`](https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent):
+* `e`: [كائن (object) حدث (event) React](#react-event-object) مع هذه الخصائص (property) الإضافية من [`CompositionEvent`](https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent):
   * [`data`](https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent/data)
 
 ---
 
 ### دالة معالج `DragEvent` {/*dragevent-handler*/}
 
-نوع من معالجات الأحداث لأحداث [واجهة السحب والإفلات في HTML](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API).
+نوع من معالجات الأحداث (event handler) لأحداث [HTML Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API).
 
 ```js
 <>
@@ -422,7 +422,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 #### المعاملات {/*dragevent-handler-parameters*/}
 
-* `e`: [كائن حدث React](#react-event-object) مع هذه الخصائص الإضافية من [`DragEvent`](https://developer.mozilla.org/en-US/docs/Web/API/DragEvent):
+* `e`: [كائن (object) حدث (event) React](#react-event-object) مع هذه الخصائص (property) الإضافية من [`DragEvent`](https://developer.mozilla.org/en-US/docs/Web/API/DragEvent):
   * [`dataTransfer`](https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/dataTransfer)
 
   ويتضمن أيضًا خصائص [`MouseEvent`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) الموروثة:
@@ -453,7 +453,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 ### دالة معالج `FocusEvent` {/*focusevent-handler*/}
 
-نوع من معالجات الأحداث لأحداث التركيز.
+نوع من معالجات الأحداث (event handler) لأحداث التركيز.
 
 ```js
 <input
@@ -466,7 +466,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 #### المعاملات {/*focusevent-handler-parameters*/}
 
-* `e`: [كائن حدث React](#react-event-object) مع هذه الخصائص الإضافية من [`FocusEvent`](https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent):
+* `e`: [كائن (object) حدث (event) React](#react-event-object) مع هذه الخصائص (property) الإضافية من [`FocusEvent`](https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent):
   * [`relatedTarget`](https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent/relatedTarget)
 
   ويتضمن أيضًا خصائص [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent) الموروثة:
@@ -478,17 +478,17 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 ### دالة معالج `Event` {/*event-handler*/}
 
-نوع من معالجات الأحداث للأحداث العامة.
+نوع من معالجات الأحداث (event handler) للأحداث العامة.
 
 #### المعاملات {/*event-handler-parameters*/}
 
-* `e`: [كائن حدث React](#react-event-object) بلا خصائص إضافية.
+* `e`: [كائن (object) حدث (event) React](#react-event-object) بلا خصائص (property) إضافية.
 
 ---
 
 ### دالة معالج `InputEvent` {/*inputevent-handler*/}
 
-نوع من معالجات الأحداث للحدث `onBeforeInput`.
+نوع من معالجات الأحداث (event handler) للحدث `onBeforeInput`.
 
 ```js
 <input onBeforeInput={e => console.log('onBeforeInput')} />
@@ -496,14 +496,14 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 #### المعاملات {/*inputevent-handler-parameters*/}
 
-* `e`: [كائن حدث React](#react-event-object) مع هذه الخصائص الإضافية من [`InputEvent`](https://developer.mozilla.org/en-US/docs/Web/API/InputEvent):
+* `e`: [كائن (object) حدث (event) React](#react-event-object) مع هذه الخصائص (property) الإضافية من [`InputEvent`](https://developer.mozilla.org/en-US/docs/Web/API/InputEvent):
   * [`data`](https://developer.mozilla.org/en-US/docs/Web/API/InputEvent/data)
 
 ---
 
 ### دالة معالج `KeyboardEvent` {/*keyboardevent-handler*/}
 
-نوع من معالجات الأحداث لأحداث لوحة المفاتيح.
+نوع من معالجات الأحداث (event handler) لأحداث لوحة المفاتيح.
 
 ```js
 <input
@@ -516,7 +516,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 #### المعاملات {/*keyboardevent-handler-parameters*/}
 
-* `e`: [كائن حدث React](#react-event-object) مع هذه الخصائص الإضافية من [`KeyboardEvent`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent):
+* `e`: [كائن (object) حدث (event) React](#react-event-object) مع هذه الخصائص (property) الإضافية من [`KeyboardEvent`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent):
   * [`altKey`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/altKey)
   * [`charCode`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/charCode)
   * [`code`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code)
@@ -540,7 +540,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 ### دالة معالج `MouseEvent` {/*mouseevent-handler*/}
 
-نوع من معالجات الأحداث لأحداث الفأرة.
+نوع من معالجات الأحداث (event handler) لأحداث الفأرة.
 
 ```js
 <div
@@ -557,7 +557,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 #### المعاملات {/*mouseevent-handler-parameters*/}
 
-* `e`: [كائن حدث React](#react-event-object) مع هذه الخصائص الإضافية من [`MouseEvent`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent):
+* `e`: [كائن (object) حدث (event) React](#react-event-object) مع هذه الخصائص (property) الإضافية من [`MouseEvent`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent):
   * [`altKey`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/altKey)
   * [`button`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/button)
   * [`buttons`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/buttons)
@@ -584,7 +584,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 ### دالة معالج `PointerEvent` {/*pointerevent-handler*/}
 
-نوع من معالجات الأحداث لـ[أحداث المؤشر.](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events)
+نوع من معالجات الأحداث (event handler) لـ[أحداث المؤشر.](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events)
 
 ```js
 <div
@@ -600,7 +600,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 #### المعاملات {/*pointerevent-handler-parameters*/}
 
-* `e`: [كائن حدث React](#react-event-object) مع هذه الخصائص الإضافية من [`PointerEvent`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent):
+* `e`: [كائن (object) حدث (event) React](#react-event-object) مع هذه الخصائص (property) الإضافية من [`PointerEvent`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent):
   * [`height`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/height)
   * [`isPrimary`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/isPrimary)
   * [`pointerId`](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/pointerId)
@@ -640,7 +640,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 ### دالة معالج `TouchEvent` {/*touchevent-handler*/}
 
-نوع من معالجات الأحداث لـ[أحداث اللمس.](https://developer.mozilla.org/en-US/docs/Web/API/Touch_events)
+نوع من معالجات الأحداث (event handler) لـ[أحداث اللمس.](https://developer.mozilla.org/en-US/docs/Web/API/Touch_events)
 
 ```js
 <div
@@ -653,7 +653,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 #### المعاملات {/*touchevent-handler-parameters*/}
 
-* `e`: [كائن حدث React](#react-event-object) مع هذه الخصائص الإضافية من [`TouchEvent`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent):
+* `e`: [كائن (object) حدث (event) React](#react-event-object) مع هذه الخصائص (property) الإضافية من [`TouchEvent`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent):
   * [`altKey`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/altKey)
   * [`ctrlKey`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/ctrlKey)
   * [`changedTouches`](https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/changedTouches)
@@ -672,7 +672,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 ### دالة معالج `TransitionEvent` {/*transitionevent-handler*/}
 
-نوع من معالجات الأحداث لأحداث انتقالات CSS.
+نوع من معالجات الأحداث (event handler) لأحداث انتقالات (transition) CSS.
 
 ```js
 <div
@@ -682,7 +682,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 #### المعاملات {/*transitionevent-handler-parameters*/}
 
-* `e`: [كائن حدث React](#react-event-object) مع هذه الخصائص الإضافية من [`TransitionEvent`](https://developer.mozilla.org/en-US/docs/Web/API/TransitionEvent):
+* `e`: [كائن (object) حدث (event) React](#react-event-object) مع هذه الخصائص (property) الإضافية من [`TransitionEvent`](https://developer.mozilla.org/en-US/docs/Web/API/TransitionEvent):
   * [`elapsedTime`](https://developer.mozilla.org/en-US/docs/Web/API/TransitionEvent/elapsedTime)
   * [`propertyName`](https://developer.mozilla.org/en-US/docs/Web/API/TransitionEvent/propertyName)
   * [`pseudoElement`](https://developer.mozilla.org/en-US/docs/Web/API/TransitionEvent/pseudoElement)
@@ -691,7 +691,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 ### دالة معالج `UIEvent` {/*uievent-handler*/}
 
-نوع من معالجات الأحداث لأحداث واجهة المستخدم العامة.
+نوع من معالجات الأحداث (event handler) لأحداث واجهة المستخدم العامة.
 
 ```js
 <div
@@ -701,7 +701,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 #### المعاملات {/*uievent-handler-parameters*/}
 
-* `e`: [كائن حدث React](#react-event-object) مع هذه الخصائص الإضافية من [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent):
+* `e`: [كائن (object) حدث (event) React](#react-event-object) مع هذه الخصائص (property) الإضافية من [`UIEvent`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent):
   * [`detail`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/detail)
   * [`view`](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/view)
 
@@ -709,7 +709,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 ### دالة معالج `WheelEvent` {/*wheelevent-handler*/}
 
-نوع من معالجات الأحداث للحدث `onWheel`.
+نوع من معالجات الأحداث (event handler) للحدث `onWheel`.
 
 ```js
 <div
@@ -719,7 +719,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 
 #### المعاملات {/*wheelevent-handler-parameters*/}
 
-* `e`: [كائن حدث React](#react-event-object) مع هذه الخصائص الإضافية من [`WheelEvent`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent):
+* `e`: [كائن (object) حدث (event) React](#react-event-object) مع هذه الخصائص (property) الإضافية من [`WheelEvent`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent):
   * [`deltaMode`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaMode)
   * [`deltaX`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaX)
   * [`deltaY`](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaY)
@@ -771,7 +771,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 }
 ```
 
-لا يفرض React طريقة معينة لإضافة ملفات CSS. في أبسط الحالات، ستضيف وسم [`<link>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link) إلى HTML الخاص بك. وإذا كنت تستخدم أداة بناء أو إطار عمل، فراجع الوثائق الخاصة بذلك لتعرف كيف تضيف ملف CSS إلى مشروعك.
+لا يفرض React طريقة معينة لإضافة ملفات CSS. في أبسط الحالات، ستضيف وسم [`<link>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link) إلى HTML الخاص بك. وإذا كنت تستخدم أداة بناء أو إطار عمل (framework)، فراجع الوثائق الخاصة بذلك لتعرف كيف تضيف ملف CSS إلى مشروعك.
 
 أحيانًا تعتمد قيم الأنماط على البيانات. استخدم السمة `style` لتمرير بعض الأنماط ديناميكيًا:
 
@@ -786,7 +786,7 @@ title: "المكوّنات الشائعة (مثل <div>)"
 ```
 
 
-في المثال أعلاه، `style={{}}` ليست صياغة خاصة، بل هي كائن `{}` عادي داخل [أقواس JSX المعقوفة](/learn/javascript-in-jsx-with-curly-braces) في `style={ }`. نوصي باستخدام السمة `style` فقط عندما تعتمد أنماطك على متغيرات JavaScript.
+في المثال أعلاه، `style={{}}` ليست صياغة (syntax) خاصة، بل هي كائن `{}` عادي داخل [أقواس JSX المعقوفة](/learn/javascript-in-jsx-with-curly-braces) في `style={ }`. نوصي باستخدام السمة `style` فقط عندما تعتمد أنماطك على متغيرات (variable) JavaScript.
 
 <Sandpack>
 
@@ -872,11 +872,11 @@ function Row({ isSelected, size }) {
 
 ---
 
-### التعامل مع عقدة DOM باستخدام مرجع {/*manipulating-a-dom-node-with-a-ref*/}
+### التعامل مع عقدة DOM باستخدام ref {/*manipulating-a-dom-node-with-a-ref*/}
 
-أحيانًا ستحتاج إلى الحصول على عقدة DOM في المتصفح المرتبطة بوسم في JSX. فمثلًا، إذا أردت نقل التركيز إلى `<input>` عند النقر على زر، فعليك استدعاء [`focus()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus) على عقدة DOM الخاصة بـ`<input>` في المتصفح.
+أحيانًا ستحتاج إلى الحصول على عقدة DOM (DOM node) في المتصفح المرتبطة بوسم في JSX. فمثلًا، إذا أردت نقل التركيز إلى `<input>` عند النقر على زر، فعليك استدعاء [`focus()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus) على عقدة DOM الخاصة بـ`<input>` في المتصفح.
 
-للحصول على عقدة DOM في المتصفح لوسم ما، [صرّح عن مرجع](/reference/react/useRef) ومرّره إلى ذلك الوسم في السمة `ref`:
+للحصول على عقدة DOM في المتصفح لوسم ما، [صرّح عن ref](/reference/react/useRef) ومرّره إلى ذلك الوسم في السمة `ref`:
 
 ```js {7}
 import { useRef } from 'react';
@@ -889,7 +889,7 @@ export default function Form() {
     // ...
 ```
 
-سيضع React عقدة DOM في `inputRef.current` بعد تصييرها على الشاشة.
+سيضع React عقدة DOM في `inputRef.current` بعد عرضها على الشاشة.
 
 <Sandpack>
 
@@ -916,22 +916,22 @@ export default function Form() {
 
 </Sandpack>
 
-اقرأ المزيد عن [التعامل مع DOM باستخدام المراجع](/learn/manipulating-the-dom-with-refs) و[اطّلع على المزيد من الأمثلة.](/reference/react/useRef#usage)
+اقرأ المزيد عن [التعامل مع الـ DOM باستخدام الـ refs](/learn/manipulating-the-dom-with-refs) و[اطّلع على المزيد من الأمثلة.](/reference/react/useRef#usage)
 
-وفي حالات الاستخدام الأكثر تقدمًا، تقبل السمة `ref` أيضًا [دالة callback.](#ref-callback)
+وفي حالات الاستخدام الأكثر تقدمًا، تقبل السمة `ref` أيضًا دالة (function) [callback.](#ref-callback)
 
 ---
 
 ### ضبط HTML الداخلي بطريقة خطرة {/*dangerously-setting-the-inner-html*/}
 
-يمكنك تمرير سلسلة HTML خام أو قيمة [`TrustedHTML`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedHTML) إلى عنصر كما يلي:
+يمكنك تمرير سلسلة (string) HTML خام أو قيمة [`TrustedHTML`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedHTML) إلى عنصر (element) كما يلي:
 
 ```js
 const markup = { __html: '<p>some raw html</p>' };
 return <div dangerouslySetInnerHTML={markup} />;
 ```
 
-**هذا أمر خطير. كما هو الحال مع الخاصية الأساسية [`innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) في DOM، يجب أن تتوخى أقصى درجات الحذر! ما لم يأتِ الترميز من مصدر موثوق تمامًا، فمن السهل جدًا أن تتسبب بثغرة [XSS](https://en.wikipedia.org/wiki/Cross-site_scripting) بهذه الطريقة.**
+**هذا أمر خطير. كما هو الحال مع الخاصية (property) الأساسية [`innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) في الـ DOM، يجب أن تتوخى أقصى درجات الحذر! ما لم يأتِ الترميز (markup) من مصدر موثوق تمامًا، فمن السهل جدًا أن تتسبب بثغرة [XSS](https://en.wikipedia.org/wiki/Cross-site_scripting) بهذه الطريقة.**
 
 إذا كان موقعك يفرض [Trusted Types](https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API)، فمرر قيمة `TrustedHTML` أنشأتها سياسة الأمان لديك كقيمة لـ`__html`. يمرر React القيمة إلى المتصفح دون تحويلها إلى سلسلة نصية، ما يتيح للمتصفح التحقق منها. وما يزال على سياستك أن تضمن أن أي مدخلات استُخدمت في إنشاء القيمة موثوقة ومعقَّمة.
 
@@ -1003,9 +1003,9 @@ textarea { display: block; margin-top: 5px; margin-bottom: 10px; }
 
 </Sandpack>
 
-يجب إنشاء الكائن `{__html}` في أقرب مكان ممكن من موضع توليد HTML، كما يفعل المثال أعلاه في الدالة `renderMarkdownToHTML`. يضمن ذلك أن كل HTML الخام المستخدم في شيفرتك موسوم بوضوح على هذا النحو، وأن المتغيرات التي تتوقع أن تحتوي على HTML فقط هي التي تُمرَّر إلى `dangerouslySetInnerHTML`. لا يُنصح بإنشاء الكائن مباشرةً في موضعه مثل `<div dangerouslySetInnerHTML={{__html: markup}} />`.
+يجب إنشاء الكائن `{__html}` في أقرب مكان ممكن من موضع توليد HTML، كما يفعل المثال أعلاه في الدالة `renderMarkdownToHTML`. يضمن ذلك أن كل HTML الخام المستخدم في شيفرتك موسوم بوضوح على هذا النحو، وأن المتغيرات (variable) التي تتوقع أن تحتوي على HTML فقط هي التي تُمرَّر إلى `dangerouslySetInnerHTML`. لا يُنصح بإنشاء الكائن (object) مباشرةً في موضعه مثل `<div dangerouslySetInnerHTML={{__html: markup}} />`.
 
-ولترى لماذا يُعدّ تصيير أي HTML دون تحقق أمرًا خطيرًا، استبدل الشيفرة أعلاه بهذه:
+ولترى لماذا يُعدّ عرض أي HTML دون تحقق أمرًا خطيرًا، استبدل الشيفرة أعلاه بهذه:
 
 ```js {1-4,7,8}
 const post = {
@@ -1026,7 +1026,7 @@ export default function MarkdownPreview() {
 
 ### التعامل مع أحداث الفأرة {/*handling-mouse-events*/}
 
-يعرض هذا المثال بعض [أحداث الفأرة](#mouseevent-handler) الشائعة ومتى تُطلَق.
+يعرض هذا المثال بعض [أحداث (event) الفأرة](#mouseevent-handler) الشائعة ومتى تُطلَق.
 
 <Sandpack>
 
@@ -1073,7 +1073,7 @@ input { margin-left: 10px; }
 
 ### التعامل مع أحداث المؤشر {/*handling-pointer-events*/}
 
-يعرض هذا المثال بعض [أحداث المؤشر](#pointerevent-handler) الشائعة ومتى تُطلَق.
+يعرض هذا المثال بعض [أحداث (event) المؤشر](#pointerevent-handler) الشائعة ومتى تُطلَق.
 
 <Sandpack>
 
@@ -1121,7 +1121,7 @@ input { margin-left: 10px; }
 
 ### التعامل مع أحداث التركيز {/*handling-focus-events*/}
 
-في React، [أحداث التركيز](#focusevent-handler) تنتشر صعودًا. يمكنك استخدام `currentTarget` و`relatedTarget` للتمييز بين ما إذا كانت أحداث التركيز أو فقدانه قد بدأت من خارج العنصر الأب. يوضح المثال كيفية اكتشاف التركيز على ابن، والتركيز على العنصر الأب، وكيفية اكتشاف دخول التركيز إلى الشجرة الفرعية كلها أو خروجه منها.
+في React، [أحداث (event) التركيز](#focusevent-handler) تنتشر صعودًا. يمكنك استخدام `currentTarget` و`relatedTarget` للتمييز بين ما إذا كانت أحداث التركيز أو فقدانه قد بدأت من خارج العنصر (element) الأب (parent). يوضح المثال كيفية اكتشاف التركيز على ابن (child)، والتركيز على العنصر الأب، وكيفية اكتشاف دخول التركيز إلى الشجرة الفرعية كلها أو خروجه منها.
 
 <Sandpack>
 
@@ -1177,7 +1177,7 @@ input { margin-left: 10px; }
 
 ### التعامل مع أحداث لوحة المفاتيح {/*handling-keyboard-events*/}
 
-يعرض هذا المثال بعض [أحداث لوحة المفاتيح](#keyboardevent-handler) الشائعة ومتى تُطلَق.
+يعرض هذا المثال بعض [أحداث (event) لوحة المفاتيح](#keyboardevent-handler) الشائعة ومتى تُطلَق.
 
 <Sandpack>
 
