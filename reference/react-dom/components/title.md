@@ -4,7 +4,7 @@ title: "<title>"
 
 <Intro>
 
-يتيح لك [مكوّن المتصفح المدمج `<title>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/title) تحديد عنوان المستند.
+يتيح لك [الـ component المدمج في المتصفح `<title>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/title) تحديد عنوان المستند.
 
 ```js
 <title>My Blog</title>
@@ -20,7 +20,7 @@ title: "<title>"
 
 ### `<title>` {/*title*/}
 
-لتحديد عنوان المستند، صيّر [مكوّن المتصفح المدمج `<title>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/title). يمكنك تصيير `<title>` من أي مكوّن، وسيضع React دائمًا عنصر DOM المقابل في رأس المستند (head).
+لتحديد عنوان المستند، اعمل render للـ [component المدمج في المتصفح `<title>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/title). يمكنك عمل render لـ `<title>` من أي component، وسيضع React دائمًا عنصر DOM (DOM element) المقابل في رأس المستند (head).
 
 ```js
 <title>My Blog</title>
@@ -28,23 +28,23 @@ title: "<title>"
 
 [شاهد المزيد من الأمثلة أدناه.](#usage)
 
-#### الخصائص {/*props*/}
+#### الـ props {/*props*/}
 
-يدعم `<title>` جميع [خصائص العناصر الشائعة.](/reference/react-dom/components/common#common-props)
+يدعم `<title>` جميع [الـ props الشائعة للعناصر (element).](/reference/react-dom/components/common#common-props)
 
-* `children`: يقبل `<title>` نصًا فقط ابنًا له. سيصبح هذا النص عنوان المستند. يمكنك أيضًا تمرير مكوّناتك الخاصة ما دامت تصيّر نصًا فقط.
+* `children`: يقبل `<title>` نصًا فقط ابنًا (child) له. سيصبح هذا النص عنوان المستند. يمكنك أيضًا تمرير الـ components الخاصة بك ما دامت تعرض نصًا فقط.
 
-#### سلوك التصيير الخاص {/*special-rendering-behavior*/}
+#### سلوك الـ render الخاص {/*special-rendering-behavior*/}
 
-سيضع React دائمًا عنصر DOM المقابل للمكوّن `<title>` داخل `<head>` الخاص بالمستند، بغض النظر عن موضع تصييره في شجرة React. إن `<head>` هو المكان الوحيد الصالح لوجود `<title>` في DOM، لكن من المريح، ويحافظ على قابلية التركيب، أن يتمكن المكوّن الذي يمثل صفحة معينة من تصيير `<title>` الخاص به بنفسه.
+سيضع React دائمًا عنصر DOM (DOM element) المقابل للـ component `<title>` داخل `<head>` الخاص بالمستند، بغض النظر عن مكان عمل render له في شجرة (tree) React. إن `<head>` هو المكان الوحيد الصالح لوجود `<title>` في الـ DOM، لكن من المريح، ويحافظ على قابلية التركيب، أن يتمكن الـ component الذي يمثل صفحة معينة من عمل render لـ `<title>` الخاص به بنفسه.
 
 هناك استثناءان لذلك:
-* إذا كان `<title>` داخل مكوّن `<svg>`، فلا يوجد سلوك خاص، لأنه في هذا السياق لا يمثل عنوان المستند بل [تعليقًا توضيحيًا لإمكانية الوصول خاصًا بهذا الرسم SVG](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/title).
-* إذا كان لـ `<title>` الخاصية [`itemProp`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/itemprop)، فلا يوجد سلوك خاص، لأنه في هذه الحالة لا يمثل عنوان المستند بل بيانات وصفية عن جزء محدد من الصفحة.
+* إذا كان `<title>` داخل component `<svg>`، فلا يوجد سلوك خاص، لأنه في هذا السياق لا يمثل عنوان المستند بل [تعليقًا توضيحيًا لإمكانية الوصول خاصًا بهذا الرسم SVG](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/title).
+* إذا كان لـ `<title>` الـ prop [`itemProp`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/itemprop)، فلا يوجد سلوك خاص، لأنه في هذه الحالة لا يمثل عنوان المستند بل metadata عن جزء محدد من الصفحة.
 
 <Pitfall>
 
-صيّر `<title>` واحدًا فقط في الوقت نفسه. إذا صيّر أكثر من مكوّن وسم `<title>` معًا، فسيضع React جميع هذه العناوين في رأس المستند. وعندها يكون سلوك المتصفحات ومحركات البحث غير محدد.
+اعمل render لـ `<title>` واحد فقط في الوقت نفسه. إذا عمل أكثر من component render لوسم `<title>` معًا، فسيضع React جميع هذه العناوين في رأس المستند. وعندها يكون سلوك المتصفحات ومحركات البحث غير محدد.
 
 </Pitfall>
 
@@ -54,7 +54,7 @@ title: "<title>"
 
 ### تعيين عنوان المستند {/*set-the-document-title*/}
 
-صيّر المكوّن `<title>` من أي مكوّن بحيث يكون النص هو ابنه. سيضع React عقدة DOM من نوع `<title>` في `<head>` الخاص بالمستند.
+اعمل render للـ component `<title>` من أي component بحيث يكون النص هو الـ children الخاصة به. سيضع React عقدة DOM (DOM node) من نوع `<title>` في `<head>` الخاص بالمستند.
 
 <SandpackWithHTMLOutput>
 
@@ -76,13 +76,13 @@ export default function ContactUsPage() {
 
 ### استخدام المتغيرات في العنوان {/*use-variables-in-the-title*/}
 
-يجب أن يكون ابن المكوّن `<title>` سلسلة نصية واحدة. (أو رقمًا واحدًا أو كائنًا واحدًا له دالة `toString`.) قد لا يكون هذا واضحًا، لكن استخدام الأقواس المعقوفة في JSX هكذا:
+يجب أن تكون الـ children الخاصة بالـ component `<title>` سلسلة نصية (string) واحدة، أو رقمًا واحدًا أو كائنًا (object) واحدًا له دالة `toString`. قد لا يكون هذا واضحًا، لكن استخدام الأقواس المعقوفة في JSX هكذا:
 
 ```js
 <title>Results page {pageNumber}</title> // 🔴 Problem: This is not a single string
 ```
 
-... يجعل المكوّن `<title>` يستلم في الواقع مصفوفة من عنصرين كأبناء (السلسلة النصية `"Results page"` وقيمة `pageNumber`). وسيؤدي ذلك إلى خطأ. بدلًا من ذلك، استخدم الاستيفاء النصي (string interpolation) لتمرير سلسلة نصية واحدة إلى `<title>`:
+... يجعل الـ component `<title>` يستلم في الواقع مصفوفة (array) من عنصرين (element) كـ children له (السلسلة النصية `"Results page"` وقيمة `pageNumber`). وسيؤدي ذلك إلى خطأ. بدلًا من ذلك، استخدم الاستيفاء النصي (string interpolation) لتمرير سلسلة نصية واحدة إلى `<title>`:
 
 ```js
 <title>{`Results page ${pageNumber}`}</title>

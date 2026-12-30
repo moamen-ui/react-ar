@@ -4,7 +4,7 @@ title: browser
 
 <Intro>
 
-تتيح لك `browser` وسم مكوّن على أنه خاص بالمتصفح فقط أثناء التصيير على الخادم.
+تتيح لك `browser` وسم الـ component على أنه خاص بالمتصفح فقط أثناء الـ server rendering.
 
 ```js
 use(browser(reason?))
@@ -20,7 +20,7 @@ use(browser(reason?))
 
 ### `browser(reason?)` {/*browser*/}
 
-استدعِ `browser` داخل [`use`](/reference/react/use) لوسم مكوّن على أنه خاص بالمتصفح فقط أثناء التصيير على الخادم:
+استدعِ `browser` داخل [`use`](/reference/react/use) لوسم الـ component على أنه خاص بالمتصفح فقط أثناء الـ server rendering:
 
 ```js
 import { use } from 'react';
@@ -32,35 +32,35 @@ function BrowserOnly() {
 }
 ```
 
-أثناء التصيير على الخادم، توقف `use(browser())` تصيير المكوّن وتترك مكانه المحتوى البديل (fallback) لأقرب حدّ [`<Suspense>`](/reference/react/Suspense). وفي المتصفح، تُرجع `use(browser())` القيمة `undefined`، فيُصيَّر المكوّن بشكل طبيعي.
+أثناء الـ server rendering، توقف `use(browser())` عمل render للـ component وتترك مكانه الـ fallback الخاص بأقرب حدّ [`<Suspense>`](/reference/react/Suspense). وفي المتصفح، تُرجع `use(browser())` القيمة `undefined`، فيعمل React render للـ component بشكل طبيعي.
 
 [شاهد المزيد من الأمثلة أدناه.](#usage)
 
 #### المعاملات {/*parameters*/}
 
-* `reason` **(اختياري)**: سلسلة نصية أو دالة تشرح سبب حاجة المحتوى إلى التصيير في المتصفح. تصبح السلسلة النصية أو القيمة التي تُرجعها الدالة هي `cause` للكائن `Error` الممرَّر إلى [`onBrowserBailout`](#reporting-browser-only-rendering-on-the-server). يستدعي React دالة السبب في كل مرة يصادف فيها مصيِّر الخادم القيمة التي أرجعتها `browser`، ولا يستدعيها في المتصفح. وإذا كان إنشاء السبب مكلفًا، فمرّر دالة مثل `() => new Error(...)`.
+* `reason` **(اختياري)**: سلسلة نصية (string) أو دالة (function) تشرح سبب حاجة المحتوى إلى عمل render له في المتصفح. تصبح السلسلة النصية أو القيمة التي تُرجعها الدالة هي `cause` للكائن `Error` الممرَّر إلى [`onBrowserBailout`](#reporting-browser-only-rendering-on-the-server). يستدعي React دالة السبب في كل مرة يصادف فيها الـ server renderer القيمة التي أرجعتها `browser`، ولا يستدعيها في المتصفح. وإذا كان إنشاء السبب مكلفًا، فمرّر دالة مثل `() => new Error(...)`.
 
 #### القيمة المُرجعة {/*returns*/}
 
-تُرجع `browser` قيمة معتمة (opaque) يمكنك تمريرها إلى `use` داخل مكوّن، أو استخدامها سببًا عند [إلغاء تصيير الخادم](#aborting-pending-server-rendering-for-the-browser). وفي المتصفح، يؤدي تمرير هذه القيمة إلى `use` إلى إرجاع `undefined`.
+تُرجع `browser` قيمة معتمة (opaque) يمكنك تمريرها إلى `use` داخل الـ component، أو استخدامها سببًا عند [إلغاء الـ server render](#aborting-pending-server-rendering-for-the-browser). وفي المتصفح، يؤدي تمرير هذه القيمة إلى `use` إلى إرجاع `undefined`.
 
 #### محاذير {/*caveats*/}
 
-* يجب أن تكون `use(browser())` داخل حدّ `<Suspense>` أثناء التصيير على الخادم. فبدونه يفشل تصيير الخادم.
-* يجب استدعاء `use(browser())` من [مكوّن عميل](/reference/rsc/use-client) لا من [مكوّن خادم](/reference/rsc/server-components).
-* استدعاء `browser()` وحده ليس له أي أثر. ولوسم مكوّن على أنه خاص بالمتصفح فقط، مرّر القيمة التي أرجعتها `browser` إلى `use`. ولا ترمِها (throw).
+* يجب أن تكون `use(browser())` داخل حدّ `<Suspense>` أثناء الـ server rendering. فبدونه يفشل الـ server render.
+* يجب استدعاء `use(browser())` من [Client Component](/reference/rsc/use-client) لا من [Server Component](/reference/rsc/server-components).
+* استدعاء `browser()` وحده ليس له أي أثر. ولوسم الـ component على أنه خاص بالمتصفح فقط، مرّر القيمة التي أرجعتها `browser` إلى `use`. ولا ترمِها (throw).
 
 ---
 
 ## الاستخدام {/*usage*/}
 
-### تصيير المحتوى في المتصفح فقط {/*rendering-content-only-in-the-browser*/}
+### عمل render للمحتوى في المتصفح فقط {/*rendering-content-only-in-the-browser*/}
 
-استدعِ `browser` داخل `use` في مكوّن ينبغي تصييره في المتصفح فقط:
+استدعِ `browser` داخل `use` في الـ component الذي ينبغي عمل render له في المتصفح فقط:
 
-يمكنك استخدام ذلك بدلًا من فحص `typeof window`، أو انتظار [تأثير (`Effect`)](/reference/react/useEffect) لضبط حالة التركيب، أو استخدام خيار في إطار العمل لتعطيل التصيير على الخادم.
+يمكنك استخدام ذلك بدلًا من فحص `typeof window`، أو انتظار [`Effect`](/reference/react/useEffect) لضبط حالة (state) الـ mount، أو استخدام خيار في إطار العمل (framework) لتعطيل الـ server rendering.
 
-انقر **Reload** لترى المحتوى البديل الخاص بالتحميل في HTML الأولي. وبعد الترطيب (hydration)، يعرض React المسودة المحمَّلة من `localStorage`.
+انقر **Reload** لترى الـ fallback الخاص بالتحميل في HTML الأولي. وبعد الـ hydration، يعرض React المسودة المحمَّلة من `localStorage`.
 
 <Sandpack>
 
@@ -206,7 +206,7 @@ iframe {
 
 <Note>
 
-يجب استدعاء `use(browser())` من مكوّن عميل. وإذا كان إطار العمل لديك يستخدم مكوّنات الخادم افتراضيًا، فأضف التوجيه (directive) [`'use client'`](/reference/rsc/use-client) إلى ذلك الملف، أو انقل الاستدعاء إلى مكوّن عميل ابن:
+يجب استدعاء `use(browser())` من Client Component. وإذا كان إطار العمل لديك يستخدم الـ Server Components افتراضيًا، فأضف الـ directive [`'use client'`](/reference/rsc/use-client) إلى ذلك الملف، أو انقل الاستدعاء إلى Client Component ابن (child):
 
 ```js {1}
 'use client';
@@ -225,13 +225,13 @@ export default function SavedDraft() {
 
 ---
 
-### التصيير الشرطي على الخادم {/*conditionally-rendering-on-the-server*/}
+### الـ render الشرطي على الخادم {/*conditionally-rendering-on-the-server*/}
 
-مثل بقية استدعاءات [`use`](/reference/react/use)، يمكن استدعاء `use(browser())` داخل عبارة شرطية أو بعد إرجاع مبكر. وهذا يتيح لمكوّن أو خطّاف مخصص أن يمتنع عن التصيير على الخادم بناءً على شرط، مثل قيمة إحدى الخصائص.
+مثل بقية استدعاءات [`use`](/reference/react/use)، يمكن استدعاء `use(browser())` داخل عبارة شرطية أو بعد إرجاع مبكر. وهذا يتيح لـ component أو custom Hook أن يمتنع عن الـ server rendering بناءً على شرط، مثل قيمة إحدى الـ props.
 
-فمثلًا، يقبل الخطّاف `useTimeZone` هذا قيمة افتراضية اختيارية. وعند تمريرها، يصيّر React القيمة الافتراضية في HTML الأولي وفي المتصفح. وبدون قيمة افتراضية، يُعلَّق المكوّن (suspends) أثناء التصيير على الخادم، ثم يعرض المنطقة الزمنية المحلية للجهاز في المتصفح.
+فمثلًا، يقبل الـ Hook `useTimeZone` هذا قيمة افتراضية اختيارية. وعند تمريرها، يعرض React القيمة الافتراضية في HTML الأولي وفي المتصفح. وبدون قيمة افتراضية، يعمل الـ component suspend أثناء الـ server rendering، ثم يعرض المنطقة الزمنية المحلية للجهاز في المتصفح.
 
-انقر **Reload** لترى المحتوى البديل الخاص بالتحميل قبل ظهور المنطقة الزمنية للمستخدم.
+انقر **Reload** لترى الـ fallback الخاص بالتحميل قبل ظهور المنطقة الزمنية للمستخدم.
 
 <Sandpack>
 
@@ -371,7 +371,7 @@ iframe {
 
 </Sandpack>
 
-يمكنك تطبيق نمط مشابه لتجنّب التصيير على الخادم بشكل شرطي عند استخدام مكتبة لجلب البيانات تدعم Suspense:
+يمكنك تطبيق نمط مشابه لتجنّب الـ server rendering بشكل شرطي عند استخدام مكتبة لجلب البيانات تدعم Suspense:
 
 ```js {3}
 function useBrowserQuery(query, options) {
@@ -391,13 +391,13 @@ function ProductDetails({ productId, initialData }) {
 }
 ```
 
-مع `initialData`، يصيّر React المكوّن إلى HTML على الخادم. وبدونها، يترك React المحتوى البديل لأقرب حدّ [`<Suspense>`](/reference/react/Suspense) في HTML. وفي المتصفح، يمكن لـ `useQuery` جلب البيانات أو قراءتها من ذاكرة التخزين المؤقت لدى العميل كالمعتاد.
+مع `initialData`، يعمل React render للـ component إلى HTML على الخادم (server). وبدونها، يترك React الـ fallback الخاص بأقرب حدّ [`<Suspense>`](/reference/react/Suspense) في HTML. وفي المتصفح، يمكن لـ `useQuery` جلب البيانات أو قراءتها من الـ cache لدى العميل (client) كالمعتاد.
 
 ---
 
-### الإبلاغ عن التصيير الخاص بالمتصفح على الخادم {/*reporting-browser-only-rendering-on-the-server*/}
+### الإبلاغ عن الـ render الخاص بالمتصفح على الخادم {/*reporting-browser-only-rendering-on-the-server*/}
 
-مرّر دالة رد النداء `onBrowserBailout` إلى مصيِّر الخادم للإبلاغ عن التصيير الخاص بالمتصفح. وعندما يترك React محتوى Suspense البديل للمتصفح، فإنه لا يستدعي الدالة `onError` الخاصة بمصيِّر الخادم، ولا الدالة [`onRecoverableError` الخاصة بـ `hydrateRoot`](/reference/react-dom/client/hydrateRoot#error-logging-in-production). ويمرّر هذا المثال أيضًا سببًا، وهو متاح بوصفه `cause` للخطأ المُبلَّغ عنه:
+مرّر الـ callback `onBrowserBailout` إلى الـ server renderer للإبلاغ عن الـ render الخاص بالمتصفح فقط. وعندما يترك React الـ fallback الخاص بـ Suspense للمتصفح، فإنه لا يستدعي الـ callback `onError` الخاص بالـ server renderer، ولا الـ callback [`onRecoverableError` الخاص بـ `hydrateRoot`](/reference/react-dom/client/hydrateRoot#error-logging-in-production). ويمرّر هذا المثال أيضًا سببًا، وهو متاح بوصفه `cause` للخطأ المُبلَّغ عنه:
 
 ```js
 import { Suspense, use, useState } from 'react';
@@ -428,20 +428,20 @@ const { pipe } = renderToPipeableStream(<App />, {
 });
 ```
 
-تستقبل `onBrowserBailout` وسيطين:
+تستقبل `onBrowserBailout` وسيطين (argument):
 
-1. كائن `Error` يصف التصيير الخاص بالمتصفح. وإذا مرّرت سببًا إلى `browser`، فهو متاح بوصفه `cause` لهذا الخطأ.
-2. كائن `errorInfo` يحتوي على `componentStack` يبيّن مكان حدوث التصيير الخاص بالمتصفح.
+1. كائن `Error` يصف الـ render الخاص بالمتصفح فقط. وإذا مرّرت سببًا إلى `browser`، فهو متاح بوصفه `cause` لهذا الخطأ.
+2. كائن `errorInfo` يحتوي على `componentStack` يبيّن مكان حدوث الـ render الخاص بالمتصفح فقط.
 
-يمكن لدالة السبب أن تُرجع أي قيمة. أرجِع `Error` جديدًا لتمنح السبب تتبّع المكدّس (stack) الخاص به دون إنشاء `Error` في المتصفح. ولا يضمّن React السبب في HTML.
+يمكن لدالة (function) السبب أن تُرجع أي قيمة. أرجِع `Error` جديدًا لتمنح السبب تتبّع المكدس (stack) الخاص به دون إنشاء `Error` في المتصفح. ولا يعمل React serialize للسبب في HTML.
 
-وإذا لم يوجد حدّ Suspense يوفّر المحتوى البديل، يفشل تصيير الخادم. ويبلّغ React عن الفشل عبر دوال الخطأ المعتادة في المصيِّر بدلًا من `onBrowserBailout`.
+وإذا لم يوجد حدّ Suspense يوفّر الـ fallback، يفشل الـ server render. ويبلّغ React عن الفشل عبر الـ error callbacks المعتادة في الـ renderer بدلًا من `onBrowserBailout`.
 
 ---
 
-### إلغاء تصيير الخادم المعلّق لصالح المتصفح {/*aborting-pending-server-rendering-for-the-browser*/}
+### إلغاء الـ server rendering المعلّق لصالح المتصفح {/*aborting-pending-server-rendering-for-the-browser*/}
 
-إذا استدعيت واجهة تصيير على الخادم مباشرةً، فيمكنك التوقف عن انتظار المحتوى المعلّق وترك المتصفح يُكمل تصييره. مرّر القيمة التي أرجعتها `browser` سببًا عند إلغاء تصيير الخادم. عندها يترك React حدود Suspense المعلّقة في حالة المحتوى البديل، ويصيّر محتواها في المتصفح:
+إذا استدعيت إحدى الـ APIs الخاصة بالـ server rendering مباشرةً، فيمكنك التوقف عن انتظار المحتوى المعلّق وترك المتصفح يُكمل عمل الـ render له. مرّر القيمة التي أرجعتها `browser` سببًا عند إلغاء الـ server render. عندها يترك React حدود Suspense المعلّقة في حالة (state) الـ fallback، ويعمل render لمحتواها في المتصفح:
 
 ```js {1,8}
 import { browser } from 'react-dom';
@@ -457,6 +457,6 @@ const { pipe, abort } = renderToPipeableStream(<App />, {
 });
 ```
 
-سبب الإلغاء الذي تنتجه `browser` لا يستدعي الدالة `onError` الخاصة بمصيِّر الخادم ولا الدالة `onRecoverableError` الخاصة بـ `hydrateRoot`. وبدلًا من ذلك، يبلّغ مصيِّر الخادم عن كل حدّ Suspense جرى التعافي منه إلى `onBrowserBailout`.
+سبب الإلغاء الذي تنتجه `browser` لا يستدعي الـ callback `onError` الخاص بالـ server renderer ولا الـ callback `onRecoverableError` الخاص بـ `hydrateRoot`. وبدلًا من ذلك، يبلّغ الـ server renderer عن كل حدّ Suspense جرى التعافي منه إلى `onBrowserBailout`.
 
-وفي واجهات التصيير على الخادم التي تقبل [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal)، مرّر `browser()` سببًا إلى [`AbortController.abort`](https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort).
+وفي الـ APIs الخاصة بالـ server rendering التي تقبل [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal)، مرّر `browser()` سببًا إلى [`AbortController.abort`](https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort).

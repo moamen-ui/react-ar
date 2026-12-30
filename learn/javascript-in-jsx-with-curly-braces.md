@@ -4,16 +4,16 @@ title: JavaScript في JSX باستخدام الأقواس المنحنية
 
 <Intro>
 
-يتيح لك JSX كتابة ترميز شبيه بـ HTML داخل ملف JavaScript، مما يُبقي منطق التصيير والمحتوى في المكان نفسه. قد ترغب أحيانًا في إضافة القليل من منطق JavaScript أو الإشارة إلى خاصية ديناميكية داخل هذا الترميز. في هذه الحالة، يمكنك استخدام الأقواس المنحنية (curly braces) في JSX لفتح نافذة على JavaScript.
+يتيح لك JSX كتابة ترميز (markup) شبيه بـ HTML داخل ملف JavaScript، مما يُبقي منطق الـ render والمحتوى في المكان نفسه. قد ترغب أحيانًا في إضافة القليل من منطق JavaScript أو الإشارة إلى خاصية (property) ديناميكية داخل هذا الترميز. في هذه الحالة، يمكنك استخدام الأقواس المنحنية (curly braces) في JSX لفتح نافذة على JavaScript.
 
 </Intro>
 
 <YouWillLearn>
 
 * كيفية تمرير السلاسل النصية (strings) باستخدام علامات الاقتباس
-* كيفية الإشارة إلى متغير JavaScript داخل JSX باستخدام الأقواس المنحنية
-* كيفية استدعاء دالة JavaScript داخل JSX باستخدام الأقواس المنحنية
-* كيفية استخدام كائن JavaScript داخل JSX باستخدام الأقواس المنحنية
+* كيفية الإشارة إلى متغير (variable) JavaScript داخل JSX باستخدام الأقواس المنحنية
+* كيفية استدعاء دالة (function) JavaScript داخل JSX باستخدام الأقواس المنحنية
+* كيفية استخدام كائن (object) JavaScript داخل JSX باستخدام الأقواس المنحنية
 
 </YouWillLearn>
 
@@ -41,7 +41,7 @@ export default function Avatar() {
 
 </Sandpack>
 
-هنا، يُمرَّر `"https://react.dev/images/docs/scientists/7vQD0fPs.jpg"` و`"Gregorio Y. Zara"` كسلسلتين نصيتين.
+هنا، يُمرَّر `"https://react.dev/images/docs/scientists/7vQD0fPs.jpg"` و`"Gregorio Y. Zara"` كسلسلتين نصيتين (string).
 
 ولكن ماذا لو أردت تحديد نص `src` أو `alt` ديناميكيًا؟ يمكنك **استخدام قيمة من JavaScript بوضع `{` و`}` مكان `"` و`"`**:
 
@@ -67,11 +67,11 @@ export default function Avatar() {
 
 </Sandpack>
 
-لاحظ الفرق بين `className="avatar"`، الذي يحدد صنف CSS المسمى `"avatar"` الذي يجعل الصورة دائرية، و`src={avatar}` الذي يقرأ قيمة متغير JavaScript المسمى `avatar`. هذا لأن الأقواس المنحنية تتيح لك العمل مع JavaScript مباشرةً داخل ترميزك!
+لاحظ الفرق بين `className="avatar"`، الذي يحدد صنف (class) CSS المسمى `"avatar"` الذي يجعل الصورة دائرية، و`src={avatar}` الذي يقرأ قيمة متغير (variable) JavaScript المسمى `avatar`. هذا لأن الأقواس المنحنية تتيح لك العمل مع JavaScript مباشرةً داخل ترميزك (markup)!
 
 ## استخدام الأقواس المنحنية: نافذة على عالم JavaScript {/*using-curly-braces-a-window-into-the-javascript-world*/}
 
-JSX طريقة خاصة لكتابة JavaScript. وهذا يعني أنه يمكن استخدام JavaScript داخله، باستخدام الأقواس المنحنية `{ }`. يعرّف المثال أدناه أولًا اسمًا للعالِم، `name`، ثم يضمّنه باستخدام الأقواس المنحنية داخل `<h1>`:
+يُعدّ JSX طريقة خاصة لكتابة JavaScript. وهذا يعني أنه يمكن استخدام JavaScript داخله، باستخدام الأقواس المنحنية `{ }`. يعرّف المثال أدناه أولًا اسمًا للعالِم، `name`، ثم يضمّنه باستخدام الأقواس المنحنية داخل `<h1>`:
 
 <Sandpack>
 
@@ -88,7 +88,7 @@ export default function TodoList() {
 
 جرّب تغيير قيمة `name` من `'Gregorio Y. Zara'` إلى `'Hedy Lamarr'`. هل ترى كيف يتغير عنوان القائمة؟
 
-سيعمل أي تعبير JavaScript بين الأقواس المنحنية، بما في ذلك استدعاءات الدوال مثل `formatDate()`:
+سيعمل أي تعبير JavaScript بين الأقواس المنحنية، بما في ذلك استدعاءات الدوال (function) مثل `formatDate()`:
 
 <Sandpack>
 
@@ -116,13 +116,13 @@ export default function TodoList() {
 لا يمكنك استخدام الأقواس المنحنية داخل JSX إلا بطريقتين:
 
 1. **كنص** مباشرةً داخل وسم JSX: يعمل `<h1>{name}'s To Do List</h1>`، لكن `<{tag}>Gregorio Y. Zara's To Do List</{tag}>` لن يعمل.
-2. **كسمات** تأتي مباشرةً بعد علامة `=`: سيقرأ `src={avatar}` المتغير `avatar`، لكن `src="{avatar}"` سيمرّر السلسلة النصية `"{avatar}"`.
+2. **كسمات (attribute)** تأتي مباشرةً بعد علامة `=`: سيقرأ `src={avatar}` المتغير `avatar`، لكن `src="{avatar}"` سيمرّر السلسلة النصية (string) `"{avatar}"`.
 
 ## استخدام "الأقواس المنحنية المزدوجة": CSS وكائنات أخرى في JSX {/*using-double-curlies-css-and-other-objects-in-jsx*/}
 
-بالإضافة إلى السلاسل النصية والأرقام وتعابير JavaScript الأخرى، يمكنك حتى تمرير كائنات في JSX. تُكتب الكائنات أيضًا بأقواس منحنية، مثل `{ name: "Hedy Lamarr", inventions: 5 }`. لذلك، لتمرير كائن JavaScript في JSX، يجب أن تغلّف الكائن بزوج آخر من الأقواس المنحنية: `person={{ name: "Hedy Lamarr", inventions: 5 }}`.
+بالإضافة إلى السلاسل النصية (string) والأرقام وتعابير JavaScript الأخرى، يمكنك حتى تمرير كائنات (object) في JSX. تُكتب الكائنات أيضًا بأقواس منحنية، مثل `{ name: "Hedy Lamarr", inventions: 5 }`. لذلك، لتمرير كائن JavaScript في JSX، يجب أن تغلّف الكائن بزوج آخر من الأقواس المنحنية: `person={{ name: "Hedy Lamarr", inventions: 5 }}`.
 
-قد ترى ذلك مع أنماط CSS المضمّنة (inline) في JSX. لا يلزمك React باستخدام الأنماط المضمّنة (تعمل أصناف CSS بشكل ممتاز في معظم الحالات). ولكن عندما تحتاج إلى نمط مضمّن، تمرّر كائنًا إلى السمة `style`:
+قد ترى ذلك مع أنماط CSS المضمّنة (inline) في JSX. لا يلزمك React باستخدام الأنماط المضمّنة (تعمل أصناف (class) CSS بشكل ممتاز في معظم الحالات). ولكن عندما تحتاج إلى نمط مضمّن، تمرّر كائنًا إلى السمة `style`:
 
 <Sandpack>
 
@@ -165,13 +165,13 @@ ul { padding: 20px 20px 20px 40px; margin: 0; }
 
 <Pitfall>
 
-تُكتب خصائص `style` المضمّنة بصيغة camelCase. على سبيل المثال، تُكتب شيفرة HTML التالية `<ul style="background-color: black">` في مكوّنك على الشكل `<ul style={{ backgroundColor: 'black' }}>`.
+تُكتب خصائص `style` المضمّنة بصيغة camelCase. على سبيل المثال، تُكتب شيفرة HTML التالية `<ul style="background-color: black">` في الـ component على الشكل `<ul style={{ backgroundColor: 'black' }}>`.
 
 </Pitfall>
 
 ## المزيد من المرح مع كائنات JavaScript والأقواس المنحنية {/*more-fun-with-javascript-objects-and-curly-braces*/}
 
-يمكنك نقل عدة تعابير إلى كائن واحد، والإشارة إليها في JSX داخل الأقواس المنحنية:
+يمكنك نقل عدة تعابير إلى كائن (object) واحد، والإشارة إليها في JSX داخل الأقواس المنحنية:
 
 <Sandpack>
 
@@ -223,23 +223,23 @@ const person = {
 };
 ```
 
-يمكن للمكوّن استخدام هذه القيم من `person` كما يلي:
+يمكن للـ component استخدام هذه القيم من `person` كما يلي:
 
 ```js
 <div style={person.theme}>
   <h1>{person.name}'s Todos</h1>
 ```
 
-JSX لغة قوالب بسيطة جدًا لأنه يتيح لك تنظيم البيانات والمنطق باستخدام JavaScript.
+يُعدّ JSX لغة قوالب بسيطة جدًا لأنه يتيح لك تنظيم البيانات والمنطق باستخدام JavaScript.
 
 <Recap>
 
 الآن تعرف كل شيء تقريبًا عن JSX:
 
-* تُمرَّر سمات JSX الموضوعة بين علامات الاقتباس كسلاسل نصية.
-* تتيح لك الأقواس المنحنية إدخال منطق JavaScript ومتغيراتها إلى ترميزك.
+* تُمرَّر سمات (attribute) JSX الموضوعة بين علامات الاقتباس كسلاسل نصية (string).
+* تتيح لك الأقواس المنحنية إدخال منطق JavaScript ومتغيراتها (variable) إلى ترميزك (markup).
 * تعمل الأقواس المنحنية داخل محتوى وسم JSX أو مباشرةً بعد `=` في السمات.
-* `{{` و`}}` ليست صياغة خاصة: إنها كائن JavaScript موضوع داخل أقواس JSX المنحنية.
+* `{{` و`}}` ليست صياغة (syntax) خاصة: إنها كائن JavaScript موضوع داخل أقواس JSX المنحنية.
 
 </Recap>
 
@@ -293,7 +293,7 @@ body > div > div { padding: 20px; }
 
 <Solution>
 
-يحدث هذا لأن هذا المثال يصيّر *كائنًا بذاته* في الترميز بدلًا من سلسلة نصية: يحاول `<h1>{person}'s Todos</h1>` تصيير كائن `person` بأكمله! يؤدي تضمين الكائنات الخام كمحتوى نصي إلى رمي خطأ لأن React لا يعرف كيف تريد عرضها.
+يحدث هذا لأن هذا المثال يعرض *كائنًا (object) بذاته* في الترميز (markup) بدلًا من سلسلة نصية (string): يحاول `<h1>{person}'s Todos</h1>` عمل render لكائن `person` بأكمله! يؤدي تضمين الكائنات الخام كمحتوى نصي إلى رمي خطأ لأن React لا يعرف كيف تريد عرضها.
 
 لإصلاح ذلك، ضع `<h1>{person.name}'s Todos</h1>` مكان `<h1>{person}'s Todos</h1>`:
 
@@ -381,7 +381,7 @@ body > div > div { padding: 20px; }
 
 <Solution>
 
-انقل عنوان URL للصورة إلى خاصية تُسمّى `person.imageUrl` واقرأها من وسم `<img>` باستخدام الأقواس المنحنية:
+انقل عنوان URL للصورة إلى خاصية (property) تُسمّى `person.imageUrl` واقرأها من وسم `<img>` باستخدام الأقواس المنحنية:
 
 <Sandpack>
 
@@ -426,9 +426,9 @@ body > div > div { padding: 20px; }
 
 #### اكتب تعبيرًا داخل أقواس JSX المنحنية {/*write-an-expression-inside-jsx-curly-braces*/}
 
-في الكائن أدناه، ينقسم عنوان URL الكامل للصورة إلى أربعة أجزاء: عنوان URL الأساسي و`imageId` و`imageSize` وامتداد الملف.
+في الكائن (object) أدناه، ينقسم عنوان URL الكامل للصورة إلى أربعة أجزاء: عنوان URL الأساسي و`imageId` و`imageSize` وامتداد الملف.
 
-نريد أن يجمع عنوان URL للصورة هذه السمات معًا: عنوان URL الأساسي (دائمًا `'https://react.dev/images/docs/scientists/'`)، و`imageId` (`'7vQD0fP'`)، و`imageSize` (`'s'`)، وامتداد الملف (دائمًا `'.jpg'`). لكن هناك خطأ في الطريقة التي يحدد بها وسم `<img>` قيمة `src`.
+نريد أن يجمع عنوان URL للصورة هذه السمات (attribute) معًا: عنوان URL الأساسي (دائمًا `'https://react.dev/images/docs/scientists/'`)، و`imageId` (`'7vQD0fP'`)، و`imageSize` (`'s'`)، وامتداد الملف (دائمًا `'.jpg'`). لكن هناك خطأ في الطريقة التي يحدد بها وسم `<img>` قيمة `src`.
 
 هل يمكنك إصلاحه؟
 
@@ -481,7 +481,7 @@ body > div > div { padding: 20px; }
 يمكنك كتابته على الشكل `src={baseUrl + person.imageId + person.imageSize + '.jpg'}`.
 
 1. `{` يفتح تعبير JavaScript
-2. `baseUrl + person.imageId + person.imageSize + '.jpg'` ينتج السلسلة النصية الصحيحة لعنوان URL
+2. `baseUrl + person.imageId + person.imageSize + '.jpg'` ينتج السلسلة النصية (string) الصحيحة لعنوان URL
 3. `}` يغلق تعبير JavaScript
 
 <Sandpack>
@@ -525,7 +525,7 @@ body > div > div { padding: 20px; }
 
 </Sandpack>
 
-يمكنك أيضًا نقل هذا التعبير إلى دالة منفصلة مثل `getImageUrl` أدناه:
+يمكنك أيضًا نقل هذا التعبير إلى دالة (function) منفصلة مثل `getImageUrl` أدناه:
 
 <Sandpack>
 
@@ -580,7 +580,7 @@ body > div > div { padding: 20px; }
 
 </Sandpack>
 
-يمكن للمتغيرات والدوال أن تساعدك على إبقاء الترميز بسيطًا!
+يمكن للمتغيرات (variable) والدوال أن تساعدك على إبقاء الترميز (markup) بسيطًا!
 
 </Solution>
 

@@ -4,7 +4,7 @@ title: useId
 
 <Intro>
 
-`useId` خطّاف (Hook) في React لتوليد معرّفات فريدة يمكن تمريرها إلى سمات إمكانية الوصول (accessibility attributes).
+`useId` هو Hook في React لتوليد معرّفات فريدة يمكن تمريرها إلى سمات إمكانية الوصول (attribute).
 
 ```js
 const id = useId()
@@ -20,7 +20,7 @@ const id = useId()
 
 ### `useId()` {/*useid*/}
 
-استدعِ `useId` في المستوى الأعلى من مكوّنك لتوليد معرّف فريد:
+استدعِ `useId` في المستوى الأعلى من الـ component لتوليد معرّف فريد:
 
 ```js
 import { useId } from 'react';
@@ -34,21 +34,21 @@ function PasswordField() {
 
 #### المعاملات {/*parameters*/}
 
-لا يقبل `useId` أي معاملات.
+لا يقبل `useId` أي معاملات (parameter).
 
 #### القيمة المُرجعة {/*returns*/}
 
-يُرجع `useId` سلسلة نصية لمعرّف فريد مرتبط باستدعاء `useId` هذا تحديدًا في هذا المكوّن تحديدًا.
+يُرجع `useId` سلسلة نصية (string) لمعرّف فريد مرتبط باستدعاء `useId` هذا تحديدًا في هذا الـ component تحديدًا.
 
 #### محاذير {/*caveats*/}
 
-* `useId` خطّاف، لذا لا يمكنك استدعاؤه إلا **في المستوى الأعلى من مكوّنك** أو من خطّافاتك الخاصة. لا يمكنك استدعاؤه داخل الحلقات أو الشروط. إذا احتجت إلى ذلك، فاستخرج مكوّنًا جديدًا وانقل الحالة إليه.
+* `useId` هو Hook، لذا لا يمكنك استدعاؤه إلا **في المستوى الأعلى من الـ component** أو من الـ Hooks الخاصة بك. لا يمكنك استدعاؤه داخل الحلقات أو الشروط. إذا احتجت إلى ذلك، فاستخرج component جديدًا وانقل الحالة (state) إليه.
 
-* **لا ينبغي استخدام `useId` لتوليد مفاتيح ذاكرة التخزين المؤقت (cache keys)** من أجل [use()](/reference/react/use). يكون المعرّف ثابتًا ما دام المكوّن مركّبًا، لكنه قد يتغير أثناء التصيير. ينبغي توليد مفاتيح ذاكرة التخزين المؤقت من بياناتك.
+* **لا ينبغي استخدام `useId` لتوليد مفاتيح (key) الـ cache** من أجل [use()](/reference/react/use). يكون المعرّف ثابتًا ما دام الـ component في حالة mount، لكنه قد يتغير أثناء الـ render. ينبغي توليد مفاتيح الـ cache من بياناتك.
 
-* **لا ينبغي استخدام `useId` لتوليد المفاتيح (keys)** في قائمة. [ينبغي توليد المفاتيح من بياناتك.](/learn/rendering-lists#where-to-get-your-key)
+* **لا ينبغي استخدام `useId` لتوليد المفاتيح** في قائمة. [ينبغي توليد المفاتيح من بياناتك.](/learn/rendering-lists#where-to-get-your-key)
 
-* لا يمكن حاليًا استخدام `useId` في [مكوّنات الخادم غير المتزامنة](/reference/rsc/server-components#async-components-with-server-components).
+* لا يمكن حاليًا استخدام `useId` في [الـ Server Components غير المتزامنة](/reference/rsc/server-components#async-components-with-server-components).
 
 ---
 
@@ -56,13 +56,13 @@ function PasswordField() {
 
 <Pitfall>
 
-**لا تستدعِ `useId` لتوليد المفاتيح في قائمة.** [ينبغي توليد المفاتيح من بياناتك.](/learn/rendering-lists#where-to-get-your-key)
+**لا تستدعِ `useId` لتوليد المفاتيح (key) في قائمة.** [ينبغي توليد المفاتيح من بياناتك.](/learn/rendering-lists#where-to-get-your-key)
 
 </Pitfall>
 
 ### توليد معرّفات فريدة لسمات إمكانية الوصول {/*generating-unique-ids-for-accessibility-attributes*/}
 
-استدعِ `useId` في المستوى الأعلى من مكوّنك لتوليد معرّف فريد:
+استدعِ `useId` في المستوى الأعلى من الـ component لتوليد معرّف فريد:
 
 ```js [[1, 4, "passwordHintId"]]
 import { useId } from 'react';
@@ -72,7 +72,7 @@ function PasswordField() {
   // ...
 ```
 
-يمكنك بعد ذلك تمرير <CodeStep step={1}>المعرّف المولَّد</CodeStep> إلى سمات مختلفة:
+يمكنك بعد ذلك تمرير <CodeStep step={1}>المعرّف المولَّد</CodeStep> إلى سمات (attribute) مختلفة:
 
 ```js [[1, 2, "passwordHintId"], [1, 3, "passwordHintId"]]
 <>
@@ -83,7 +83,7 @@ function PasswordField() {
 
 **لنستعرض مثالًا لنرى متى يكون ذلك مفيدًا.**
 
-تتيح لك [سمات إمكانية الوصول في HTML](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA) مثل [`aria-describedby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-describedby) تحديد أن وسمين مرتبطان ببعضهما. على سبيل المثال، يمكنك تحديد أن عنصرًا (مثل حقل إدخال) يصفه عنصر آخر (مثل فقرة).
+تتيح لك [سمات إمكانية الوصول في HTML](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA) مثل [`aria-describedby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-describedby) تحديد أن وسمين مرتبطان ببعضهما. على سبيل المثال، يمكنك تحديد أن عنصرًا (element)، مثل حقل إدخال، يصفه عنصر آخر، مثل فقرة.
 
 في HTML العادية، ستكتب ذلك هكذا:
 
@@ -100,7 +100,7 @@ function PasswordField() {
 </p>
 ```
 
-لكن كتابة المعرّفات مباشرةً في الشيفرة بهذا الشكل ليست ممارسة جيدة في React. فقد يُصيَّر المكوّن أكثر من مرة في الصفحة، بينما يجب أن تكون المعرّفات فريدة! بدلًا من كتابة المعرّف مباشرةً في الشيفرة، ولّد معرّفًا فريدًا باستخدام `useId`:
+لكن كتابة المعرّفات مباشرةً في الشيفرة بهذا الشكل ليست ممارسة جيدة في React. فقد يعمل React render للـ component أكثر من مرة في الصفحة، بينما يجب أن تكون المعرّفات فريدة! بدلًا من كتابة المعرّف مباشرةً في الشيفرة، ولّد معرّفًا فريدًا باستخدام `useId`:
 
 ```js {4,11,14}
 import { useId } from 'react';
@@ -171,7 +171,7 @@ input { margin: 5px; }
 
 <Pitfall>
 
-عند استخدام [التصيير على الخادم](/reference/react-dom/server)، **يتطلب `useId` أن تكون شجرة المكوّنات متطابقة على الخادم والعميل**. إذا لم تتطابق تمامًا الشجرتان اللتان تصيّرهما على الخادم والعميل، فلن تتطابق المعرّفات المولَّدة.
+عند استخدام [الـ server rendering](/reference/react-dom/server)، **يتطلب `useId` أن تكون شجرة (tree) الـ components متطابقة على الخادم (server) والعميل (client)**. إذا لم تتطابق تمامًا الشجرتان اللتان تعمل لهما render على الخادم والعميل، فلن تتطابق المعرّفات المولَّدة.
 
 </Pitfall>
 
@@ -179,13 +179,13 @@ input { margin: 5px; }
 
 #### لماذا يُعد useId أفضل من عدّاد متزايد؟ {/*why-is-useid-better-than-an-incrementing-counter*/}
 
-قد تتساءل لماذا يُعد `useId` أفضل من زيادة متغير عام مثل `nextId++`.
+قد تتساءل لماذا يُعد `useId` أفضل من زيادة متغير (variable) عام مثل `nextId++`.
 
-الفائدة الأساسية لـ `useId` هي أن React يضمن عمله مع [التصيير على الخادم.](/reference/react-dom/server) أثناء التصيير على الخادم، تولّد مكوّناتك مخرجات HTML. ولاحقًا على العميل، يربط [الترطيب (hydration)](/reference/react-dom/client/hydrateRoot) معالجات الأحداث الخاصة بك بشيفرة HTML المولَّدة. ولكي ينجح الترطيب، يجب أن تتطابق مخرجات العميل مع شيفرة HTML الواردة من الخادم.
+الفائدة الأساسية لـ `useId` هي أن React يضمن عمله مع [الـ server rendering.](/reference/react-dom/server) أثناء الـ server rendering، تولّد الـ components مخرجات HTML. ولاحقًا على العميل (client)، يربط [الـ hydration](/reference/react-dom/client/hydrateRoot) معالجات الأحداث (event handler) الخاصة بك بشيفرة HTML المولَّدة. ولكي ينجح الـ hydration، يجب أن تتطابق مخرجات العميل مع شيفرة HTML الواردة من الخادم (server).
 
-من الصعب جدًا ضمان ذلك باستخدام عدّاد متزايد، لأن ترتيب ترطيب مكوّنات العميل قد لا يطابق الترتيب الذي أُرسلت به شيفرة HTML من الخادم. باستدعاء `useId`، تضمن أن الترطيب سينجح، وأن المخرجات ستتطابق بين الخادم والعميل.
+من الصعب جدًا ضمان ذلك باستخدام عدّاد متزايد، لأن ترتيب عمل hydrate للـ Client Components قد لا يطابق الترتيب الذي أُرسلت به شيفرة HTML من الخادم. باستدعاء `useId`، تضمن أن الـ hydration سينجح، وأن المخرجات ستتطابق بين الخادم والعميل.
 
-داخل React، يُولَّد `useId` من "مسار الأب" للمكوّن الذي يستدعيه. ولهذا السبب، إذا كانت شجرة العميل وشجرة الخادم متماثلتين، فسيتطابق "مسار الأب" بغض النظر عن ترتيب التصيير.
+داخل React، يُولَّد `useId` من "مسار الأب (parent)" للـ component الذي يستدعيه. ولهذا السبب، إذا كانت شجرة (tree) العميل وشجرة الخادم متماثلتين، فسيتطابق "مسار الأب" بغض النظر عن ترتيب الـ render.
 
 </DeepDive>
 
@@ -193,7 +193,7 @@ input { margin: 5px; }
 
 ### توليد معرّفات لعدة عناصر مترابطة {/*generating-ids-for-several-related-elements*/}
 
-إذا احتجت إلى إعطاء معرّفات لعدة عناصر مترابطة، فيمكنك استدعاء `useId` لتوليد بادئة مشتركة لها:
+إذا احتجت إلى إعطاء معرّفات لعدة عناصر (element) مترابطة، فيمكنك استدعاء `useId` لتوليد بادئة مشتركة لها:
 
 <Sandpack>
 
@@ -226,7 +226,7 @@ input { margin: 5px; }
 
 ### تحديد بادئة مشتركة لجميع المعرّفات المولَّدة {/*specifying-a-shared-prefix-for-all-generated-ids*/}
 
-إذا كنت تصيّر عدة تطبيقات React مستقلة في صفحة واحدة، فمرّر `identifierPrefix` كخيار إلى استدعاءات [`createRoot`](/reference/react-dom/client/createRoot#parameters) أو [`hydrateRoot`](/reference/react-dom/client/hydrateRoot). يضمن ذلك ألا تتعارض أبدًا المعرّفات التي يولّدها التطبيقان المختلفان، لأن كل معرّف مولَّد باستخدام `useId` سيبدأ بالبادئة المميزة التي حددتها.
+إذا كنت تعمل render لعدة تطبيقات React مستقلة في صفحة واحدة، فمرّر `identifierPrefix` كخيار إلى استدعاءات [`createRoot`](/reference/react-dom/client/createRoot#parameters) أو [`hydrateRoot`](/reference/react-dom/client/hydrateRoot). يضمن ذلك ألا تتعارض أبدًا المعرّفات التي يولّدها التطبيقان المختلفان، لأن كل معرّف مولَّد باستخدام `useId` سيبدأ بالبادئة المميزة التي حددتها.
 
 <Sandpack>
 
@@ -311,7 +311,7 @@ input { margin: 5px; }
 
 ### استخدام بادئة المعرّفات نفسها على العميل والخادم {/*using-the-same-id-prefix-on-the-client-and-the-server*/}
 
-إذا كنت [تصيّر عدة تطبيقات React مستقلة في الصفحة نفسها](#specifying-a-shared-prefix-for-all-generated-ids)، وكان بعض هذه التطبيقات مصيَّرًا على الخادم، فتأكد من أن `identifierPrefix` الذي تمرّره إلى استدعاء [`hydrateRoot`](/reference/react-dom/client/hydrateRoot) على جانب العميل هو نفسه `identifierPrefix` الذي تمرّره إلى [واجهات الخادم البرمجية](/reference/react-dom/server) مثل [`renderToPipeableStream`.](/reference/react-dom/server/renderToPipeableStream)
+إذا كنت [تعمل render لعدة تطبيقات React مستقلة في الصفحة نفسها](#specifying-a-shared-prefix-for-all-generated-ids)، وكان بعض هذه التطبيقات يستخدم الـ server rendering، فتأكد من أن `identifierPrefix` الذي تمرّره إلى استدعاء [`hydrateRoot`](/reference/react-dom/client/hydrateRoot) على جانب العميل (client) هو نفسه `identifierPrefix` الذي تمرّره إلى [الـ APIs الخاصة بالخادم (server)](/reference/react-dom/server) مثل [`renderToPipeableStream`.](/reference/react-dom/server/renderToPipeableStream)
 
 ```js
 // Server

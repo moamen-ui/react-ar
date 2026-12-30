@@ -4,7 +4,7 @@ title: createPortal
 
 <Intro>
 
-تتيح لك `createPortal` تصيير بعض الأبناء داخل جزء مختلف من DOM.
+تتيح لك `createPortal` عمل render لبعض الـ children داخل جزء مختلف من الـ DOM.
 
 
 ```js
@@ -24,7 +24,7 @@ title: createPortal
 
 ### `createPortal(children, domNode, key?)` {/*createportal*/}
 
-لإنشاء بوابة (portal)، استدعِ `createPortal` ومرّر إليها شيفرة JSX وعقدة DOM التي يجب أن تُصيَّر فيها:
+لإنشاء portal، استدعِ `createPortal` ومرّر إليها شيفرة JSX وعقدة DOM (DOM node) التي يجب أن تُعرض فيها:
 
 ```js
 import { createPortal } from 'react-dom';
@@ -42,33 +42,33 @@ import { createPortal } from 'react-dom';
 
 [شاهد المزيد من الأمثلة أدناه.](#usage)
 
-تغيّر البوابة المكان الفعلي لعقدة DOM فقط. أما في كل النواحي الأخرى، فإن شيفرة JSX التي تصيّرها داخل بوابة تعمل كعقدة ابن للمكوّن الذي يصيّرها. فعلى سبيل المثال، يمكن للابن الوصول إلى السياق (context) الذي توفره الشجرة الأب، وتصعد الأحداث من الأبناء إلى الآباء وفق شجرة React.
+يغيّر الـ portal المكان الفعلي لعقدة DOM فقط. أما في كل النواحي الأخرى، فإن شيفرة JSX التي تعرضها داخل portal تعمل كعقدة ابن (child) للـ component الذي يعرضها. فعلى سبيل المثال، يمكن للابن الوصول إلى الـ context الذي توفره الشجرة (tree) الأب (parent)، وتصعد الأحداث (event) من الأبناء إلى الآباء وفق شجرة React.
 
 #### المعاملات {/*parameters*/}
 
-* `children`: أي شيء يمكن تصييره بواسطة React، مثل جزء من JSX (مثل `<div />` أو `<SomeComponent />`)، أو [Fragment](/reference/react/Fragment) (`<>...</>`)، أو نص أو رقم، أو مصفوفة من هذه العناصر.
+* `children`: أي شيء يمكن لـ React عمل render له، مثل جزء من JSX (مثل `<div />` أو `<SomeComponent />`)، أو [Fragment](/reference/react/Fragment) (`<>...</>`)، أو سلسلة نصية (string) أو رقم، أو مصفوفة (array) من هذه العناصر.
 
-* `domNode`: عقدة DOM ما، مثل تلك التي تُرجعها `document.getElementById()`. يجب أن تكون العقدة موجودة مسبقًا. تمرير عقدة DOM مختلفة أثناء التحديث سيؤدي إلى إعادة إنشاء محتوى البوابة.
+* `domNode`: عقدة DOM (DOM node) ما، مثل تلك التي تُرجعها `document.getElementById()`. يجب أن تكون العقدة موجودة مسبقًا. تمرير عقدة DOM مختلفة أثناء التحديث سيؤدي إلى إعادة إنشاء محتوى الـ portal.
 
-* **اختياري** `key`: نص أو رقم فريد يُستخدم [مفتاحًا (key)](/learn/rendering-lists#keeping-list-items-in-order-with-key) للبوابة.
+* **اختياري** `key`: سلسلة نصية أو رقم فريد يُستخدم [مفتاحًا (key)](/learn/rendering-lists#keeping-list-items-in-order-with-key) للـ portal.
 
 #### القيمة المُرجعة {/*returns*/}
 
-تُرجع `createPortal` عقدة React يمكن تضمينها في JSX أو إرجاعها من مكوّن React. وإذا صادفها React في ناتج التصيير، فسيضع `children` المعطاة داخل `domNode` المعطاة.
+تُرجع `createPortal` عقدة (node) React يمكن تضمينها في JSX أو إرجاعها من component في React. وإذا صادفها React في ناتج الـ render، فسيضع `children` المعطاة داخل `domNode` المعطاة.
 
 #### محاذير {/*caveats*/}
 
-* تنتشر الأحداث القادمة من البوابات وفق شجرة React لا شجرة DOM. فعلى سبيل المثال، إذا نقرت داخل بوابة، وكانت البوابة مغلّفة بالعنصر `<div onClick>`، فسيُستدعى معالج `onClick` ذاك. وإذا تسبب ذلك في مشكلات، فأوقف انتشار الحدث من داخل البوابة، أو انقل البوابة نفسها إلى مستوى أعلى في شجرة React.
+* تنتشر الأحداث (event) القادمة من الـ portals وفق شجرة (tree) React لا شجرة DOM. فعلى سبيل المثال، إذا نقرت داخل portal، وكان الـ portal مغلّفًا بالعنصر `<div onClick>`، فسيُستدعى معالج `onClick` ذاك. وإذا تسبب ذلك في مشكلات، فأوقف انتشار الحدث من داخل الـ portal، أو انقل الـ portal نفسه إلى مستوى أعلى في شجرة React.
 
 ---
 
 ## الاستخدام {/*usage*/}
 
-### التصيير في جزء مختلف من DOM {/*rendering-to-a-different-part-of-the-dom*/}
+### عمل render في جزء مختلف من الـ DOM {/*rendering-to-a-different-part-of-the-dom*/}
 
-تتيح *البوابات* (Portals) لمكوّناتك تصيير بعض أبنائها في مكان مختلف في DOM. وهذا يسمح لجزء من مكوّنك بـ«الهروب» من أي حاويات قد يكون بداخلها. فعلى سبيل المثال، يمكن لمكوّن أن يعرض نافذة حوار (modal) أو تلميحًا (tooltip) يظهر فوق بقية الصفحة وخارجها.
+تتيح الـ *portals* للـ components عمل render لبعض الـ children الخاصة بها في مكان مختلف في الـ DOM. وهذا يسمح لجزء من الـ component بـ«الهروب» من أي حاويات قد يكون بداخلها. فعلى سبيل المثال، يمكن للـ component أن يعرض نافذة حوار (modal) أو تلميحًا (tooltip) يظهر فوق بقية الصفحة وخارجها.
 
-لإنشاء بوابة، صيّر ناتج `createPortal` مع <CodeStep step={1}>بعض JSX</CodeStep> و<CodeStep step={2}>عقدة DOM التي يجب أن يُوضع فيها</CodeStep>:
+لإنشاء portal، اعمل render لناتج `createPortal` مع <CodeStep step={1}>بعض JSX</CodeStep> و<CodeStep step={2}>عقدة DOM (DOM node) التي يجب أن يُوضع فيها</CodeStep>:
 
 ```js [[1, 8, "<p>This child is placed in the document body.</p>"], [2, 9, "document.body"]]
 import { createPortal } from 'react-dom';
@@ -88,7 +88,7 @@ function MyComponent() {
 
 سيضع React عقد DOM الخاصة بـ<CodeStep step={1}>شيفرة JSX التي مررتها</CodeStep> داخل <CodeStep step={2}>عقدة DOM التي قدّمتها</CodeStep>.
 
-بدون البوابة، كانت الفقرة `<p>` الثانية ستوضع داخل `<div>` الأب، لكن البوابة «نقلتها آنيًا» إلى [`document.body`:](https://developer.mozilla.org/en-US/docs/Web/API/Document/body)
+بدون الـ portal، كانت الفقرة `<p>` الثانية ستوضع داخل `<div>` الأب (parent)، لكن الـ portal «نقلها آنيًا» إلى [`document.body`:](https://developer.mozilla.org/en-US/docs/Web/API/Document/body)
 
 <Sandpack>
 
@@ -125,15 +125,15 @@ export default function MyComponent() {
 </body>
 ```
 
-تغيّر البوابة المكان الفعلي لعقدة DOM فقط. أما في كل النواحي الأخرى، فإن شيفرة JSX التي تصيّرها داخل بوابة تعمل كعقدة ابن للمكوّن الذي يصيّرها. فعلى سبيل المثال، يمكن للابن الوصول إلى السياق الذي توفره الشجرة الأب، وتظل الأحداث تصعد من الأبناء إلى الآباء وفق شجرة React.
+يغيّر الـ portal المكان الفعلي لعقدة DOM فقط. أما في كل النواحي الأخرى، فإن شيفرة JSX التي تعرضها داخل portal تعمل كعقدة ابن (child) للـ component الذي يعرضها. فعلى سبيل المثال، يمكن للابن الوصول إلى الـ context الذي توفره الشجرة (tree) الأب، وتظل الأحداث (event) تصعد من الأبناء إلى الآباء وفق شجرة React.
 
 ---
 
-### تصيير نافذة حوار (modal) باستخدام بوابة {/*rendering-a-modal-dialog-with-a-portal*/}
+### عمل render لنافذة حوار باستخدام portal {/*rendering-a-modal-dialog-with-a-portal*/}
 
-يمكنك استخدام بوابة لإنشاء نافذة حوار تطفو فوق بقية الصفحة، حتى لو كان المكوّن الذي يستدعي النافذة داخل حاوية تحمل `overflow: hidden` أو أنماطًا أخرى تتعارض مع النافذة.
+يمكنك استخدام portal لإنشاء نافذة حوار تطفو فوق بقية الصفحة، حتى لو كان الـ component الذي يستدعي النافذة داخل حاوية تحمل `overflow: hidden` أو أنماطًا أخرى تتعارض مع النافذة.
 
-في هذا المثال، للحاويتين أنماط تفسد نافذة الحوار، لكن النافذة المصيَّرة داخل بوابة لا تتأثر لأنها، في DOM، ليست محتواة داخل عناصر JSX الأب.
+في هذا المثال، للحاويتين أنماط تفسد نافذة الحوار، لكن النافذة المعروضة داخل portal لا تتأثر لأنها، في الـ DOM، ليست محتواة داخل عناصر (element) JSX الأب (parent).
 
 <Sandpack>
 
@@ -238,17 +238,17 @@ export default function ModalContent({ onClose }) {
 
 <Pitfall>
 
-من المهم التأكد من أن تطبيقك سهل الوصول (accessible) عند استخدام البوابات. فعلى سبيل المثال، قد تحتاج إلى إدارة تركيز لوحة المفاتيح بحيث يستطيع المستخدم نقل التركيز إلى داخل البوابة وخارجها بطريقة طبيعية.
+من المهم التأكد من أن تطبيقك سهل الوصول (accessible) عند استخدام الـ portals. فعلى سبيل المثال، قد تحتاج إلى إدارة تركيز لوحة المفاتيح بحيث يستطيع المستخدم نقل التركيز إلى داخل الـ portal وخارجه بطريقة طبيعية.
 
-اتبع [ممارسات WAI-ARIA لإنشاء نوافذ الحوار](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal) عند إنشائها. وإذا استخدمت حزمة من المجتمع، فتأكد من أنها سهلة الوصول وتتبع هذه الإرشادات.
+اتبع [ممارسات WAI-ARIA لإنشاء نوافذ الحوار](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal) عند إنشائها. وإذا استخدمت package من المجتمع، فتأكد من أنه سهل الوصول ويتبع هذه الإرشادات.
 
 </Pitfall>
 
 ---
 
-### تصيير مكوّنات React داخل ترميز خادم لا يعتمد على React {/*rendering-react-components-into-non-react-server-markup*/}
+### عمل render للـ components في React داخل ترميز خادم لا يعتمد على React {/*rendering-react-components-into-non-react-server-markup*/}
 
-قد تكون البوابات مفيدة إذا كان جذر React لديك جزءًا فقط من صفحة ثابتة أو مصيَّرة على الخادم ولم تُبنَ باستخدام React. فعلى سبيل المثال، إذا بُنيت صفحتك بإطار عمل خادم مثل Rails، فيمكنك إنشاء مناطق تفاعلية داخل مناطق ثابتة مثل الأشرطة الجانبية. وبالمقارنة مع وجود [عدة جذور React منفصلة،](/reference/react-dom/client/createRoot#rendering-a-page-partially-built-with-react) تتيح لك البوابات التعامل مع التطبيق على أنه شجرة React واحدة ذات حالة مشتركة، رغم أن أجزاءه تُصيَّر في أجزاء مختلفة من DOM.
+قد تكون الـ portals مفيدة إذا كان الـ root الخاص بـ React لديك جزءًا فقط من صفحة ثابتة أو من صفحة تستخدم server rendering ولم تُبنَ باستخدام React. فعلى سبيل المثال، إذا بُنيت صفحتك بإطار عمل (framework) للخادم (server) مثل Rails، فيمكنك إنشاء مناطق تفاعلية داخل مناطق ثابتة مثل الأشرطة الجانبية. وبالمقارنة مع وجود [عدة React roots منفصلة،](/reference/react-dom/client/createRoot#rendering-a-page-partially-built-with-react) تتيح لك الـ portals التعامل مع التطبيق على أنه شجرة (tree) React واحدة ذات حالة (state) مشتركة، رغم أن React يعمل render لأجزائه في أجزاء مختلفة من الـ DOM.
 
 <Sandpack>
 
@@ -342,15 +342,15 @@ p {
 
 ---
 
-### تصيير مكوّنات React داخل عقد DOM لا تتبع React {/*rendering-react-components-into-non-react-dom-nodes*/}
+### عمل render للـ components في React داخل عقد DOM لا تتبع React {/*rendering-react-components-into-non-react-dom-nodes*/}
 
-يمكنك أيضًا استخدام بوابة لإدارة محتوى عقدة DOM تُدار خارج React. فعلى سبيل المثال، افترض أنك تدمج أداة خرائط لا تعتمد على React وتريد تصيير محتوى React داخل نافذة منبثقة فيها. لفعل ذلك، صرّح عن متغير حالة `popupContainer` لتخزين عقدة DOM التي ستصيّر فيها:
+يمكنك أيضًا استخدام portal لإدارة محتوى عقدة DOM (DOM node) تُدار خارج React. فعلى سبيل المثال، افترض أنك تدمج أداة خرائط لا تعتمد على React وتريد عمل render لمحتوى React داخل نافذة منبثقة فيها. لفعل ذلك، صرّح عن متغير حالة (state variable) `popupContainer` لتخزين عقدة DOM التي ستعمل render داخلها:
 
 ```js
 const [popupContainer, setPopupContainer] = useState(null);
 ```
 
-عند إنشاء الأداة الخارجية، خزّن عقدة DOM التي تُرجعها الأداة لتتمكن من التصيير داخلها:
+عند إنشاء الأداة الخارجية، خزّن عقدة DOM التي تُرجعها الأداة لتتمكن من عمل render داخلها:
 
 ```js {5-6}
 useEffect(() => {
@@ -363,7 +363,7 @@ useEffect(() => {
 }, []);
 ```
 
-وهذا يتيح لك استخدام `createPortal` لتصيير محتوى React داخل `popupContainer` بمجرد أن تصبح متاحة:
+وهذا يتيح لك استخدام `createPortal` لعمل render لمحتوى React داخل `popupContainer` بمجرد أن تصبح متاحة:
 
 ```js {3-6}
 return (

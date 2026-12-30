@@ -4,7 +4,7 @@ title: useFormStatus
 
 <Intro>
 
-`useFormStatus` خطّاف (Hook) يمنحك معلومات الحالة الخاصة بآخر عملية إرسال لنموذج.
+`useFormStatus` هو Hook يمنحك معلومات الحالة الخاصة بآخر عملية إرسال لنموذج.
 
 ```js
 const { pending, data, method, action } = useFormStatus();
@@ -20,7 +20,7 @@ const { pending, data, method, action } = useFormStatus();
 
 ### `useFormStatus()` {/*use-form-status*/}
 
-يوفّر الخطّاف `useFormStatus` معلومات الحالة الخاصة بآخر عملية إرسال لنموذج.
+يوفّر الـ Hook `useFormStatus` معلومات الحالة الخاصة بآخر عملية إرسال لنموذج.
 
 ```js {5},[[1, 6, "status.pending"]]
 import { useFormStatus } from "react-dom";
@@ -40,7 +40,7 @@ export default function App() {
 }
 ```
 
-للحصول على معلومات الحالة، يجب تصيير المكوّن `Submit` داخل `<form>`. يُرجع الخطّاف معلومات مثل الخاصية <CodeStep step={1}>`pending`</CodeStep> التي تخبرك ما إذا كان النموذج قيد الإرسال حاليًا.
+للحصول على معلومات الحالة، يجب عمل render للـ component `Submit` داخل `<form>`. يُرجع الـ Hook معلومات مثل الخاصية (property) <CodeStep step={1}>`pending`</CodeStep> التي تخبرك ما إذا كان النموذج قيد الإرسال حاليًا.
 
 في المثال أعلاه، يستخدم `Submit` هذه المعلومات لتعطيل الضغط على `<button>` أثناء إرسال النموذج.
 
@@ -48,32 +48,32 @@ export default function App() {
 
 #### المعاملات {/*parameters*/}
 
-لا يقبل `useFormStatus` أي معاملات.
+لا يقبل `useFormStatus` أي معاملات (parameter).
 
 #### القيمة المُرجعة {/*returns*/}
 
-كائن `status` بالخصائص التالية:
+كائن (object) `status` بالخصائص (property) التالية:
 
-* `pending`: قيمة منطقية (boolean). تكون `true` أثناء إرسال `<form>` الأب لإجراء (Action) أو [تشغيله لانتقال (Transition) من `onSubmit`](#display-a-pending-state-with-an-onsubmit-handler). وإلا فتكون `false`.
+* `pending`: قيمة منطقية (boolean). تكون `true` أثناء إرسال `<form>` الأب (parent) لـ Action أو [تشغيله لـ Transition من `onSubmit`](#display-a-pending-state-with-an-onsubmit-handler). وإلا فتكون `false`.
 
-* `data`: كائن يطبّق [واجهة `FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) ويحتوي على البيانات التي يرسلها `<form>` الأب. إذا لم تكن هناك عملية إرسال نشطة أو لم يوجد `<form>` أب، فستكون قيمتها `null`.
+* `data`: كائن يطبّق [واجهة (interface) `FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) ويحتوي على البيانات التي يرسلها `<form>` الأب. إذا لم تكن هناك عملية إرسال نشطة أو لم يوجد `<form>` أب، فستكون قيمتها `null`.
 
-* `method`: قيمة نصية تكون إما `'get'` أو `'post'`. وتمثّل ما إذا كان `<form>` الأب يُرسل باستخدام [طريقة HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) من نوع `GET` أو `POST`. افتراضيًا يستخدم `<form>` الطريقة `GET`، ويمكن تحديد الطريقة عبر الخاصية [`method`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#method).
+* `method`: سلسلة نصية (string) تكون إما `'get'` أو `'post'`. وتمثّل ما إذا كان `<form>` الأب يُرسل باستخدام [طريقة HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) من نوع `GET` أو `POST`. افتراضيًا يستخدم `<form>` الطريقة `GET`، ويمكن تحديد الطريقة عبر الخاصية [`method`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#method).
 
 [//]: # (Link to `<form>` documentation. "Read more on the `action` prop on `<form>`.")
-* `action`: مرجع إلى الدالة الممرَّرة إلى الخاصية `action` في `<form>` الأب. إذا لم يوجد `<form>` أب، فستكون قيمة الخاصية `null`. وإذا قُدّمت قيمة URI إلى الخاصية `action`، أو لم تُحدَّد الخاصية `action` أصلًا، فستكون قيمة `status.action` هي `null`.
+* `action`: مرجع إلى الدالة (function) الممرَّرة إلى الـ prop `action` في `<form>` الأب. إذا لم يوجد `<form>` أب، فستكون قيمة الخاصية `null`. وإذا قُدّمت قيمة URI إلى الـ prop `action`، أو لم يُحدَّد الـ prop `action` أصلًا، فستكون قيمة `status.action` هي `null`.
 
 #### محاذير {/*caveats*/}
 
-* يجب استدعاء الخطّاف `useFormStatus` من مكوّن مُصيَّر داخل `<form>`.
-* لن يُرجع `useFormStatus` سوى معلومات الحالة الخاصة بـ `<form>` أب. ولن يُرجع معلومات الحالة لأي `<form>` مُصيَّر في المكوّن نفسه أو في المكوّنات الابنة.
+* يجب استدعاء الـ Hook `useFormStatus` من component يعمل React render له داخل `<form>`.
+* لن يُرجع `useFormStatus` سوى معلومات الحالة الخاصة بـ `<form>` أب (parent). ولن يُرجع معلومات الحالة لأي `<form>` يعمل React render له في الـ component نفسه أو في الـ components الأبناء (child).
 
 ---
 
 ## الاستخدام {/*usage*/}
 
-### عرض حالة الانتظار باستخدام الخاصية `action` {/*display-a-pending-state-during-form-submission*/}
-لعرض حالة الانتظار أثناء إرسال نموذج، يمكنك استدعاء الخطّاف `useFormStatus` في مكوّن مُصيَّر داخل `<form>` وقراءة الخاصية `pending` المُرجعة.
+### عرض حالة الانتظار باستخدام الـ prop `action` {/*display-a-pending-state-during-form-submission*/}
+لعرض حالة الانتظار (state) أثناء إرسال نموذج، يمكنك استدعاء الـ Hook `useFormStatus` في component يعمل React render له داخل `<form>` وقراءة الخاصية `pending` المُرجعة.
 
 هنا نستخدم الخاصية `pending` للإشارة إلى أن النموذج قيد الإرسال.
 
@@ -116,7 +116,7 @@ export async function submitForm(query) {
 
 ### عرض حالة الانتظار باستخدام معالج `onSubmit` {/*display-a-pending-state-with-an-onsubmit-handler*/}
 
-إذا كنت تحتاج إلى معالجة إرسال النموذج في معالج الحدث `onSubmit` بدلًا من تمرير دالة إلى [الخاصية `<form action>`](/reference/react-dom/components/form#handle-form-submission-with-an-action-prop)، فاستدعِ [`event.preventDefault()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault) و[ابدأ انتقالًا (Transition)](/reference/react/startTransition) في معالج الحدث نفسه. عندها يمكن لمكوّن داخل النموذج استخدام `useFormStatus` لقراءة حالة الانتظار أثناء تشغيل الإجراء (Action).
+إذا كنت تحتاج إلى معالجة إرسال النموذج في معالج الحدث `onSubmit` بدلًا من تمرير دالة (function) إلى [الـ prop `<form action>`](/reference/react-dom/components/form#handle-form-submission-with-an-action-prop)، فاستدعِ [`event.preventDefault()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault) و[ابدأ Transition](/reference/react/startTransition) في معالج الحدث (event handler) نفسه. عندها يمكن لـ component داخل النموذج استخدام `useFormStatus` لقراءة حالة الانتظار (state) أثناء تشغيل الـ Action.
 
 <Sandpack>
 
@@ -168,14 +168,14 @@ export async function submitForm(formData) {
 
 </Sandpack>
 
-وخلافًا للدالة الممرَّرة إلى الخاصية `<form action>`، فإن معالجة الإرسال بهذه الطريقة [لا تعيد ضبط النموذج تلقائيًا](/reference/react-dom/components/form#other-ways-to-control-form-resets).
+وخلافًا للدالة الممرَّرة إلى الـ prop `<form action>`، فإن معالجة الإرسال بهذه الطريقة [لا تعيد ضبط النموذج تلقائيًا](/reference/react-dom/components/form#other-ways-to-control-form-resets).
 
 
 <Pitfall>
 
-##### لن يُرجع `useFormStatus` معلومات الحالة لـ `<form>` مُصيَّر في المكوّن نفسه. {/*useformstatus-will-not-return-status-information-for-a-form-rendered-in-the-same-component*/}
+##### لن يُرجع `useFormStatus` معلومات الحالة لـ `<form>` يعمل React render له في الـ component نفسه. {/*useformstatus-will-not-return-status-information-for-a-form-rendered-in-the-same-component*/}
 
-يُرجع الخطّاف `useFormStatus` معلومات الحالة الخاصة بـ `<form>` أب فقط، ولا يُرجعها لأي `<form>` مُصيَّر في المكوّن نفسه الذي يستدعي الخطّاف، ولا في المكوّنات الابنة.
+يُرجع الـ Hook `useFormStatus` معلومات الحالة الخاصة بـ `<form>` أب (parent) فقط، ولا يُرجعها لأي `<form>` يعمل React render له في الـ component نفسه الذي يستدعي الـ Hook، ولا في الـ components الأبناء (child).
 
 ```js
 function Form() {
@@ -186,7 +186,7 @@ function Form() {
 }
 ```
 
-بدلًا من ذلك، استدعِ `useFormStatus` من داخل مكوّن موجود داخل `<form>`.
+بدلًا من ذلك، استدعِ `useFormStatus` من داخل component موجود داخل `<form>`.
 
 ```js
 function Submit() {
@@ -282,8 +282,8 @@ button {
 
 ### القيمة `status.pending` لا تكون `true` أبدًا {/*pending-is-never-true*/}
 
-لن يُرجع `useFormStatus` سوى معلومات الحالة الخاصة بـ `<form>` أب.
+لن يُرجع `useFormStatus` سوى معلومات الحالة الخاصة بـ `<form>` أب (parent).
 
-إذا لم يكن المكوّن الذي يستدعي `useFormStatus` متداخلًا داخل `<form>`، فستُرجع `status.pending` دائمًا القيمة `false`. تحقق من أن `useFormStatus` يُستدعى في مكوّن هو ابن لعنصر `<form>`.
+إذا لم يكن الـ component الذي يستدعي `useFormStatus` متداخلًا (nested) داخل `<form>`، فستُرجع `status.pending` دائمًا القيمة `false`. تحقق من أن `useFormStatus` يُستدعى في component هو ابن (child) لعنصر (element) `<form>`.
 
-لن يتتبع `useFormStatus` حالة `<form>` مُصيَّر في المكوّن نفسه. راجع [المأزق (Pitfall)](#useformstatus-will-not-return-status-information-for-a-form-rendered-in-the-same-component) للمزيد من التفاصيل.
+لن يتتبع `useFormStatus` حالة `<form>` يعمل React render له في الـ component نفسه. راجع [المأزق (Pitfall)](#useformstatus-will-not-return-status-information-for-a-form-rendered-in-the-same-component) للمزيد من التفاصيل.

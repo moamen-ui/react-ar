@@ -4,7 +4,7 @@ title: preinit
 
 <Note>
 
-كثيرًا ما تتولى [أطر العمل المبنية على React](/learn/creating-a-react-app) تحميل الموارد نيابةً عنك، لذلك قد لا تحتاج إلى استدعاء هذه الواجهة بنفسك. راجع وثائق إطار العمل الذي تستخدمه لمعرفة التفاصيل.
+كثيرًا ما تتولى [أطر العمل (framework) المبنية على React](/learn/creating-a-react-app) تحميل الموارد نيابةً عنك، لذلك قد لا تحتاج إلى استدعاء هذا الـ API بنفسك. راجع وثائق إطار العمل الذي تستخدمه لمعرفة التفاصيل.
 
 </Note>
 
@@ -44,9 +44,9 @@ function AppRoot() {
 
 #### المعاملات {/*parameters*/}
 
-* `href`: سلسلة نصية. عنوان URL للمورد الذي تريد تنزيله وتنفيذه.
-* `options`: كائن. يحتوي على الخصائص التالية:
-  *  `as`: سلسلة نصية مطلوبة. نوع المورد. قيمها الممكنة هي `script` و`style`.
+* `href`: سلسلة نصية (string). عنوان URL للمورد الذي تريد تنزيله وتنفيذه.
+* `options`: كائن (object). يحتوي على الخصائص (property) التالية:
+  *  `as`: سلسلة نصية مطلوبة. نوع (type) المورد. قيمها الممكنة هي `script` و`style`.
   * `precedence`: سلسلة نصية. مطلوبة مع أوراق الأنماط. تحدد موضع إدراج ورقة الأنماط بالنسبة إلى غيرها. يمكن لأوراق الأنماط ذات الأسبقية الأعلى أن تتجاوز ذات الأسبقية الأدنى. القيم الممكنة هي `reset` و`low` و`medium` و`high`.
   *  `crossOrigin`: سلسلة نصية. [سياسة CORS](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/crossorigin) المستخدمة. قيمها الممكنة هي `anonymous` و`use-credentials`.
   *  `integrity`: سلسلة نصية. تجزئة تشفيرية للمورد، تُستخدم [للتحقق من أصالته](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity).
@@ -60,16 +60,16 @@ function AppRoot() {
 #### محاذير {/*caveats*/}
 
 * استدعاء `preinit` عدة مرات بالقيمة نفسها لـ `href` له أثر استدعائها مرة واحدة نفسه.
-* في المتصفح، يمكنك استدعاء `preinit` في أي حالة: أثناء تصيير مكوّن، أو في تأثير (Effect)، أو في معالج حدث، وهكذا.
-* في التصيير على الخادم أو عند تصيير مكوّنات الخادم، لا يكون لـ `preinit` أثر إلا إذا استدعيتها أثناء تصيير مكوّن، أو في سياق غير متزامن ناشئ من تصيير مكوّن. تُتجاهل أي استدعاءات أخرى.
+* في المتصفح، يمكنك استدعاء `preinit` في أي حالة: أثناء عمل render للـ component، أو في Effect، أو في معالج حدث (event handler)، وهكذا.
+* في الـ server rendering أو عند عمل render للـ Server Components، لا يكون لـ `preinit` أثر إلا إذا استدعيتها أثناء عمل render للـ component، أو في سياق غير متزامن (asynchronous) ناشئ من عمل render للـ component. تُتجاهل أي استدعاءات أخرى.
 
 ---
 
 ## الاستخدام {/*usage*/}
 
-### استدعاء preinit أثناء التصيير {/*preiniting-when-rendering*/}
+### استدعاء preinit أثناء عمل render {/*preiniting-when-rendering*/}
 
-استدعِ `preinit` أثناء تصيير مكوّن إذا كنت تعلم أنه أو أبناءه سيستخدمون موردًا معيّنًا، وكنت موافقًا على أن يُقيَّم المورد فيسري مفعوله فور تنزيله.
+استدعِ `preinit` أثناء عمل render للـ component إذا كنت تعلم أن الـ component أو أبناءه (child) سيستخدمون موردًا معيّنًا، وكنت موافقًا على أن يُقيَّم المورد فيسري مفعوله فور تنزيله.
 
 <Recipes titleText="أمثلة على preinit">
 
@@ -84,7 +84,7 @@ function AppRoot() {
 }
 ```
 
-إذا أردت أن ينزّل المتصفح السكربت دون تنفيذه فورًا، فاستخدم [`preload`](/reference/react-dom/preload) بدلًا من ذلك. وإذا أردت تحميل وحدة ESM، فاستخدم [`preinitModule`](/reference/react-dom/preinitModule).
+إذا أردت أن ينزّل المتصفح السكربت دون تنفيذه فورًا، فاستخدم [`preload`](/reference/react-dom/preload) بدلًا من ذلك. وإذا أردت تحميل ESM module، فاستخدم [`preinitModule`](/reference/react-dom/preinitModule).
 
 <Solution />
 
@@ -109,7 +109,7 @@ function AppRoot() {
 
 ### استدعاء preinit في معالج حدث {/*preiniting-in-an-event-handler*/}
 
-استدعِ `preinit` في معالج حدث قبل الانتقال إلى صفحة أو حالة ستحتاج إلى موارد خارجية. يبدأ هذا العملية أبكر مما لو استدعيتها أثناء تصيير الصفحة أو الحالة الجديدة.
+استدعِ `preinit` في معالج حدث (event handler) قبل الانتقال إلى صفحة أو حالة (state) ستحتاج إلى موارد خارجية. يبدأ هذا العملية أبكر مما لو استدعيتها أثناء عمل render للصفحة أو الحالة الجديدة.
 
 ```js
 import { preinit } from 'react-dom';

@@ -4,7 +4,7 @@ title: useOptimistic
 
 <Intro>
 
-`useOptimistic` خطّاف (Hook) في React يتيح لك تحديث واجهة المستخدم تحديثًا تفاؤليًا.
+الـ Hook `useOptimistic` في React يتيح لك تحديث واجهة المستخدم تحديثًا متفائلًا (optimistic).
 
 ```js
 const [optimisticState, setOptimistic] = useOptimistic(value, reducer?);
@@ -20,7 +20,7 @@ const [optimisticState, setOptimistic] = useOptimistic(value, reducer?);
 
 ### `useOptimistic(value, reducer?)` {/*useoptimistic*/}
 
-استدعِ `useOptimistic` في المستوى الأعلى من مكوّنك لإنشاء حالة تفاؤلية (optimistic state) لقيمة ما.
+استدعِ `useOptimistic` في المستوى الأعلى من الـ component لإنشاء حالة تفاؤلية (optimistic state) لقيمة ما.
 
 ```js
 import { useOptimistic } from 'react';
@@ -37,21 +37,21 @@ function MyComponent({name, todos}) {
 
 #### المعاملات {/*parameters*/}
 
-* `value`: القيمة التي تُرجَع عندما لا توجد إجراءات (Actions) معلّقة.
-* **اختياري** `reducer(currentState, action)`: دالة المخفِّض (reducer) التي تحدد كيف تُحدَّث الحالة التفاؤلية. يجب أن تكون نقيّة، وأن تأخذ الحالة الحالية ووسيط إجراء المخفِّض (reducer action)، وأن تُرجع الحالة التفاؤلية التالية.
+* `value`: القيمة التي تُرجَع عندما لا توجد Actions معلّقة.
+* **اختياري** `reducer(currentState, action)`: دالة (function) الـ reducer التي تحدد كيف تُحدَّث الحالة (state) التفاؤلية. يجب أن تكون نقيّة (pure)، وأن تأخذ الحالة الحالية والـ reducer action وسيطين (argument)، وأن تُرجع الحالة التفاؤلية التالية.
 
 #### القيمة المُرجعة {/*returns*/}
 
-يُرجع `useOptimistic` مصفوفة تحتوي على قيمتين بالضبط:
+يُرجع `useOptimistic` مصفوفة (array) تحتوي على قيمتين بالضبط:
 
-1. `optimisticState`: الحالة التفاؤلية الحالية. وتساوي `value` ما لم يكن هناك إجراء (Action) معلّق، وعندها تساوي الحالة التي أرجعها `reducer` (أو القيمة الممرَّرة إلى دالة الضبط إذا لم يُمرَّر `reducer`).
-2. [دالة `set`](#setoptimistic) التي تتيح لك تحديث الحالة التفاؤلية إلى قيمة مختلفة داخل إجراء (Action).
+1. `optimisticState`: الحالة (state) التفاؤلية الحالية. وتساوي `value` ما لم يكن هناك Action معلّق، وعندها تساوي الحالة التي أرجعها `reducer`، أو القيمة الممرَّرة إلى دالة الضبط (set function) إذا لم يُمرَّر `reducer`.
+2. [دالة الضبط `set`](#setoptimistic) التي تتيح لك تحديث الحالة التفاؤلية إلى قيمة مختلفة داخل Action.
 
 ---
 
-### دوال `set`، مثل `setOptimistic(optimisticState)` {/*setoptimistic*/}
+### دوال الضبط `set`، مثل `setOptimistic(optimisticState)` {/*setoptimistic*/}
 
-تتيح لك دالة `set` التي يُرجعها `useOptimistic` تحديث الحالة طوال مدة [إجراء (Action)](reference/react/useTransition#functions-called-in-starttransition-are-called-actions). ويمكنك تمرير الحالة التالية مباشرةً، أو دالة تحسبها من الحالة السابقة:
+تتيح لك دالة الضبط `set` التي يُرجعها `useOptimistic` تحديث الحالة (state) طوال مدة [Action](reference/react/useTransition#functions-called-in-starttransition-are-called-actions). ويمكنك تمرير الحالة التالية مباشرةً، أو دالة (function) تحسبها من الحالة السابقة:
 
 ```js
 const [optimisticLike, setOptimisticLike] = useOptimistic(false);
@@ -68,22 +68,22 @@ function handleClick() {
 
 #### المعاملات {/*setoptimistic-parameters*/}
 
-* `optimisticState`: القيمة التي تريد أن تكون عليها الحالة التفاؤلية خلال [إجراء (Action)](reference/react/useTransition#functions-called-in-starttransition-are-called-actions). وإذا مرّرت `reducer` إلى `useOptimistic`، فستُمرَّر هذه القيمة وسيطًا ثانيًا إلى المخفِّض. ويمكن أن تكون قيمة من أي نوع.
-    * إذا مرّرت دالة بوصفها `optimisticState`، فستُعامَل على أنها _دالة تحديث (updater function)_. يجب أن تكون نقيّة، وأن تأخذ الحالة المعلّقة وسيطًا وحيدًا لها، وأن تُرجع الحالة التفاؤلية التالية. سيضع React دالة التحديث في قائمة انتظار ويعيد تصيير مكوّنك. وفي التصيير التالي، سيحسب React الحالة التالية بتطبيق دوال التحديث الموجودة في القائمة على الحالة السابقة، على نحو مشابه لـ[دوال التحديث في `useState`](/reference/react/useState#setstate-parameters).
+* `optimisticState`: القيمة التي تريد أن تكون عليها الحالة (state) التفاؤلية خلال [Action](reference/react/useTransition#functions-called-in-starttransition-are-called-actions). وإذا مرّرت `reducer` إلى `useOptimistic`، فستُمرَّر هذه القيمة وسيطًا (argument) ثانيًا إلى الـ reducer. ويمكن أن تكون قيمة من أي نوع (type).
+    * إذا مرّرت دالة (function) بوصفها `optimisticState`، فستُعامَل على أنها _updater_. يجب أن تكون نقيّة (pure)، وأن تأخذ الحالة المعلّقة وسيطًا وحيدًا لها، وأن تُرجع الحالة التفاؤلية التالية. سيضع React الـ updater في قائمة الانتظار (queue) ويعمل re-render للـ component. وفي الـ render التالي، سيحسب React الحالة التالية بتطبيق الـ updaters الموجودة في القائمة على الحالة السابقة، على نحو مشابه لـ[الـ updaters في `useState`](/reference/react/useState#setstate-parameters).
 
 #### القيمة المُرجعة {/*setoptimistic-returns*/}
 
-دوال `set` لا تُرجع أي قيمة.
+دوال الضبط `set` لا تُرجع أي قيمة.
 
 #### محاذير {/*setoptimistic-caveats*/}
 
-* يجب استدعاء دالة `set` داخل [إجراء (Action)](reference/react/useTransition#functions-called-in-starttransition-are-called-actions). فإذا استدعيت دالة الضبط خارج الإجراء، [فسيعرض React تحذيرًا](#an-optimistic-state-update-occurred-outside-a-transition-or-action) وستُصيَّر الحالة التفاؤلية لوقت قصير.
+* يجب استدعاء دالة الضبط `set` داخل [Action](reference/react/useTransition#functions-called-in-starttransition-are-called-actions). فإذا استدعيت دالة الضبط (set function) خارج الـ Action، [فسيعرض React تحذيرًا](#an-optimistic-state-update-occurred-outside-a-transition-or-action) وستُعرض الحالة (state) التفاؤلية لوقت قصير.
 
 <DeepDive>
 
 #### كيف تعمل الحالة التفاؤلية {/*how-optimistic-state-works*/}
 
-يتيح لك `useOptimistic` عرض قيمة مؤقتة أثناء تنفيذ إجراء (Action):
+الـ Hook `useOptimistic` يتيح لك عرض قيمة مؤقتة أثناء تنفيذ Action:
 
 ```js
 const [value, setValue] = useState('a');
@@ -96,29 +96,29 @@ startTransition(async () => {
 });
 ```
 
-عندما تُستدعى دالة الضبط داخل إجراء، يطلق `useOptimistic` إعادة تصيير لعرض تلك الحالة أثناء تنفيذ الإجراء. وفيما عدا ذلك، تُرجَع القيمة `value` الممرَّرة إلى `useOptimistic`.
+عندما تُستدعى دالة الضبط (set function) داخل Action، يؤدي `useOptimistic` إلى re-render لعرض تلك الحالة (state) أثناء تنفيذ الـ Action. وفيما عدا ذلك، تُرجَع القيمة `value` الممرَّرة إلى `useOptimistic`.
 
-تسمى هذه الحالة "تفاؤلية" لأنها تُستخدم لعرض نتيجة تنفيذ الإجراء للمستخدم فورًا، مع أن الإجراء يستغرق وقتًا فعليًا ليكتمل.
+تسمى هذه الحالة "تفاؤلية" لأنها تُستخدم لعرض نتيجة تنفيذ الـ Action للمستخدم فورًا، مع أن الـ Action يستغرق وقتًا فعليًا ليكتمل.
 
 **كيف يجري التحديث**
 
-1. **تحديث فوري**: عند استدعاء `setOptimistic('b')`، يصيّر React فورًا بالقيمة `'b'`.
+1. **تحديث فوري**: عند استدعاء `setOptimistic('b')`، يعمل React render فورًا بالقيمة `'b'`.
 
-2. **(اختياري) الانتظار داخل الإجراء**: إذا استخدمت `await` داخل الإجراء، يواصل React عرض `'b'`.
+2. **(اختياري) الانتظار داخل الـ Action**: إذا استخدمت `await` داخل الـ Action، يواصل React عرض `'b'`.
 
-3. **جدولة الانتقال (Transition)**: تجدول `setValue(newValue)` تحديثًا للحالة الحقيقية.
+3. **جدولة الـ Transition**: تجدول `setValue(newValue)` تحديثًا للحالة الحقيقية.
 
-4. **(اختياري) انتظار Suspense**: إذا تعلّقت (suspend) `newValue`، يواصل React عرض `'b'`.
+4. **(اختياري) انتظار Suspense**: إذا عمل `newValue` suspend، يواصل React عرض `'b'`.
 
-5. **التزام (commit) في تصيير واحد**: أخيرًا، يُجري React الالتزام بالقيمة `newValue` لكلٍّ من `value` والحالة التفاؤلية `optimistic`.
+5. **commit في render واحد**: أخيرًا، يعمل React commit للقيمة `newValue` لكلٍّ من `value` والحالة التفاؤلية `optimistic`.
 
-لا يوجد تصيير إضافي "لمسح" الحالة التفاؤلية. فالحالة التفاؤلية والحالة الحقيقية تلتقيان في التصيير نفسه عند اكتمال الانتقال.
+لا يوجد render إضافي "لمسح" الحالة التفاؤلية. فالحالة التفاؤلية والحالة الحقيقية تلتقيان في الـ render نفسه عند اكتمال الـ Transition.
 
 <Note>
 
 #### الحالة التفاؤلية مؤقتة {/*optimistic-state-is-temporary*/}
 
-لا تُصيَّر الحالة التفاؤلية إلا أثناء تنفيذ إجراء، وفيما عدا ذلك تُصيَّر `value`.
+لا تُعرض الحالة التفاؤلية إلا أثناء تنفيذ Action، وفيما عدا ذلك تُعرض `value`.
 
 فإذا أرجعت `saveChanges` القيمة `'c'`، فستكون كل من `value` و`optimistic` مساوية لـ `'c'`، لا `'b'`.
 
@@ -126,17 +126,17 @@ startTransition(async () => {
 
 **كيف تُحدَّد الحالة النهائية**
 
-الوسيط `value` الممرَّر إلى `useOptimistic` هو ما يحدد ما يُعرض بعد انتهاء الإجراء. وتعتمد آلية ذلك على النمط الذي تستخدمه:
+الوسيط (argument) `value` الممرَّر إلى `useOptimistic` هو ما يحدد ما يُعرض بعد انتهاء الـ Action. وتعتمد آلية ذلك على النمط الذي تستخدمه:
 
-- **القيم المكتوبة مباشرةً في الشيفرة** مثل `useOptimistic(false)`: بعد الإجراء، تظل `state` تساوي `false`، فتعرض الواجهة `false`. وهذا مفيد لحالات الانتظار التي تبدأ فيها دائمًا من `false`.
+- **القيم المكتوبة مباشرةً في الشيفرة** مثل `useOptimistic(false)`: بعد الـ Action، تظل `state` تساوي `false`، فتعرض الواجهة `false`. وهذا مفيد لحالات الانتظار التي تبدأ فيها دائمًا من `false`.
 
-- **الخصائص أو الحالة الممرَّرة** مثل `useOptimistic(isLiked)`: إذا حدّث المكوّن الأب `isLiked` أثناء الإجراء، تُستخدم القيمة الجديدة بعد اكتمال الإجراء. وبهذه الطريقة تعكس الواجهة نتيجة الإجراء.
+- **الـ props أو الحالة (state) الممرَّرة** مثل `useOptimistic(isLiked)`: إذا حدّث الـ component الأب (parent) `isLiked` أثناء الـ Action، تُستخدم القيمة الجديدة بعد اكتمال الـ Action. وبهذه الطريقة تعكس الواجهة نتيجة الـ Action.
 
-- **نمط المخفِّض** مثل `useOptimistic(items, fn)`: إذا تغيّرت `items` أثناء بقاء الإجراء معلّقًا، يعيد React تشغيل `reducer` بقيمة `items` الجديدة لإعادة حساب الحالة. وهذا يُبقي إضافاتك التفاؤلية فوق أحدث البيانات.
+- **نمط الـ reducer** مثل `useOptimistic(items, fn)`: إذا تغيّرت `items` أثناء بقاء الـ Action معلّقًا، يعيد React تشغيل `reducer` بقيمة `items` الجديدة لإعادة حساب الحالة. وهذا يُبقي إضافاتك التفاؤلية فوق أحدث البيانات.
 
-**ماذا يحدث عندما يفشل الإجراء**
+**ماذا يحدث عندما يفشل الـ Action**
 
-إذا رمى الإجراء خطأً، ينتهي الانتقال (Transition) رغم ذلك، ويصيّر React بالقيمة الحالية لـ `value`. وبما أن المكوّن الأب لا يحدّث `value` عادةً إلا عند النجاح، فإن الفشل يعني أن `value` لم تتغيّر، فتعرض الواجهة ما كانت تعرضه قبل التحديث التفاؤلي. ويمكنك التقاط الخطأ لعرض رسالة للمستخدم.
+إذا رمى الـ Action خطأً، ينتهي الـ Transition رغم ذلك، ويعمل React render بالقيمة الحالية لـ `value`. وبما أن الـ component الأب لا يحدّث `value` عادةً إلا عند النجاح، فإن الفشل يعني أن `value` لم تتغيّر، فتعرض الواجهة ما كانت تعرضه قبل التحديث المتفائل (optimistic). ويمكنك التقاط الخطأ لعرض رسالة للمستخدم.
 
 </DeepDive>
 
@@ -144,9 +144,9 @@ startTransition(async () => {
 
 ## الاستخدام {/*usage*/}
 
-### إضافة حالة تفاؤلية إلى مكوّن {/*adding-optimistic-state-to-a-component*/}
+### إضافة حالة تفاؤلية إلى component {/*adding-optimistic-state-to-a-component*/}
 
-استدعِ `useOptimistic` في المستوى الأعلى من مكوّنك للتصريح بحالة تفاؤلية واحدة أو أكثر.
+استدعِ `useOptimistic` في المستوى الأعلى من الـ component للتصريح بحالة (state) تفاؤلية واحدة أو أكثر.
 
 ```js [[1, 4, "age"], [1, 5, "name"], [1, 6, "todos"], [2, 4, "optimisticAge"], [2, 5, "optimisticName"], [2, 6, "optimisticTodos"], [3, 4, "setOptimisticAge"], [3, 5, "setOptimisticName"], [3, 6, "setOptimisticTodos"], [4, 6, "reducer"]]
 import { useOptimistic } from 'react';
@@ -158,15 +158,15 @@ function MyComponent({age, name, todos}) {
   // ...
 ```
 
-يُرجع `useOptimistic` مصفوفة تحتوي على عنصرين بالضبط:
+يُرجع `useOptimistic` مصفوفة (array) تحتوي على عنصرين بالضبط:
 
 1. <CodeStep step={2}>الحالة التفاؤلية</CodeStep>، وتكون في البداية مساوية لـ<CodeStep step={1}>القيمة</CodeStep> المُمرَّرة.
-2. <CodeStep step={3}>دالة الضبط</CodeStep> التي تتيح لك تغيير الحالة مؤقتًا أثناء [إجراء (Action)](reference/react/useTransition#functions-called-in-starttransition-are-called-actions).
-   * إذا مُرِّر <CodeStep step={4}>مخفِّض (reducer)</CodeStep>، فسيعمل قبل إرجاع الحالة التفاؤلية.
+2. <CodeStep step={3}>دالة الضبط (set function)</CodeStep> التي تتيح لك تغيير الحالة مؤقتًا أثناء [Action](reference/react/useTransition#functions-called-in-starttransition-are-called-actions).
+   * إذا مُرِّر <CodeStep step={4}>reducer</CodeStep>، فسيعمل قبل إرجاع الحالة التفاؤلية.
 
-ولاستخدام <CodeStep step={2}>الحالة التفاؤلية</CodeStep>، استدعِ دالة `set` داخل إجراء.
+ولاستخدام <CodeStep step={2}>الحالة التفاؤلية</CodeStep>، استدعِ دالة الضبط `set` داخل Action.
 
-الإجراءات هي دوال تُستدعى داخل `startTransition`:
+الـ Actions هي دوال (function) تُستدعى داخل `startTransition`:
 
 ```js {3}
 function onAgeChange(e) {
@@ -178,13 +178,13 @@ function onAgeChange(e) {
 }
 ```
 
-سيصيّر React أولًا الحالة التفاؤلية `42` بينما تظل `age` هي العمر الحالي. ينتظر الإجراء طلب POST، ثم يصيّر React القيمة `newAge` لكلٍّ من `age` و`optimisticAge`.
+سيعرض React الحالة التفاؤلية `42` أولًا بينما تظل `age` هي العمر الحالي. ينتظر الـ Action طلب POST، ثم يعرض React القيمة `newAge` لكلٍّ من `age` و`optimisticAge`.
 
 راجع [كيف تعمل الحالة التفاؤلية](#how-optimistic-state-works) لنظرة أعمق.
 
 <Note>
 
-عند استخدام [خصائص الإجراء (Action props)](/reference/react/useTransition#exposing-action-props-from-components)، يمكنك استدعاء دالة الضبط دون `startTransition`:
+عند استخدام [الـ Action props](/reference/react/useTransition#exposing-action-props-from-components)، يمكنك استدعاء دالة الضبط دون `startTransition`:
 
 ```js [[3, 2, "setOptimisticName"]]
 async function submitAction() {
@@ -193,19 +193,19 @@ async function submitAction() {
 }
 ```
 
-ويعمل ذلك لأن خصائص الإجراء تُستدعى أصلًا داخل `startTransition`.
+ويعمل ذلك لأن الـ Action props تُستدعى أصلًا داخل `startTransition`.
 
-للاطلاع على مثال، راجع: [استخدام الحالة التفاؤلية في خصائص الإجراء](#using-optimistic-state-in-action-props).
+للاطلاع على مثال، راجع: [استخدام الحالة التفاؤلية في الـ Action props](#using-optimistic-state-in-action-props).
 
 </Note>
 
 ---
 
-### استخدام الحالة التفاؤلية في خصائص الإجراء {/*using-optimistic-state-in-action-props*/}
+### استخدام الحالة التفاؤلية في الـ Action props {/*using-optimistic-state-in-action-props*/}
 
-داخل [خاصية إجراء (Action prop)](/reference/react/useTransition#exposing-action-props-from-components)، يمكنك استدعاء دالة الضبط التفاؤلية مباشرةً دون `startTransition`.
+داخل [الـ Action prop](/reference/react/useTransition#exposing-action-props-from-components)، يمكنك استدعاء دالة الضبط (set function) التفاؤلية مباشرةً دون `startTransition`.
 
-يضبط هذا المثال الحالة التفاؤلية داخل الخاصية `submitAction` في `<form>`:
+يضبط هذا المثال الحالة (state) التفاؤلية داخل الـ prop `submitAction` في `<form>`:
 
 <Sandpack>
 
@@ -262,25 +262,25 @@ export async function updateName(name) {
 
 </Sandpack>
 
-في هذا المثال، عندما يرسل المستخدم النموذج، تُحدَّث `optimisticName` فورًا لتعرض `newName` تفاؤليًا أثناء تنفيذ الطلب إلى الخادم. وعند اكتمال الطلب، تُصيَّر `name` و`optimisticName` بقيمة `updatedName` الفعلية القادمة من الاستجابة.
+في هذا المثال، عندما يرسل المستخدم النموذج، تُحدَّث `optimisticName` فورًا لتعرض `newName` بشكل متفائل (optimistic) أثناء تنفيذ الطلب (request) إلى الخادم (server). وعند اكتمال الطلب، تُعرض `name` و`optimisticName` بقيمة `updatedName` الفعلية القادمة من الاستجابة (response).
 
 <DeepDive>
 
 #### لماذا لا يحتاج هذا إلى `startTransition`؟ {/*why-doesnt-this-need-starttransition*/}
 
-جرت العادة أن تُسمّى الخصائص التي تُستدعى داخل `startTransition` بأسماء تحتوي على "Action".
+جرت العادة أن تُسمّى الـ props التي تُستدعى داخل `startTransition` بأسماء تحتوي على "Action".
 
 وبما أن `submitAction` اسمها يحتوي على "Action"، فأنت تعلم أنها تُستدعى أصلًا داخل `startTransition`.
 
-راجع [كشف خاصية `action` من المكوّنات](/reference/react/useTransition#exposing-action-props-from-components) لنمط خاصية الإجراء.
+راجع [كشف الـ prop `action` من الـ components](/reference/react/useTransition#exposing-action-props-from-components) لنمط الـ Action prop.
 
 </DeepDive>
 
 ---
 
-### إضافة حالة تفاؤلية إلى خصائص الإجراء {/*adding-optimistic-state-to-action-props*/}
+### إضافة حالة تفاؤلية إلى الـ Action props {/*adding-optimistic-state-to-action-props*/}
 
-عند إنشاء [خاصية إجراء (Action prop)](/reference/react/useTransition#exposing-action-props-from-components)، يمكنك إضافة `useOptimistic` لعرض ردّ فعل فوري.
+عند إنشاء [Action prop](/reference/react/useTransition#exposing-action-props-from-components)، يمكنك إضافة `useOptimistic` لعرض ردّ فعل فوري.
 
 هذا زر يعرض "Submitting..." أثناء بقاء `action` معلّقة:
 
@@ -337,9 +337,9 @@ export async function submitForm() {
 
 </Sandpack>
 
-عند النقر على الزر، تستخدم `setIsPending(true)` الحالة التفاؤلية لعرض "Submitting..." فورًا وتعطيل الزر. وعند انتهاء الإجراء، تُصيَّر `isPending` بالقيمة `false` تلقائيًا.
+عند النقر على الزر، تستخدم `setIsPending(true)` الحالة (state) التفاؤلية لعرض "Submitting..." فورًا وتعطيل الزر. وعند انتهاء الـ Action، تُعرض `isPending` بالقيمة `false` تلقائيًا.
 
-يعرض هذا النمط حالة الانتظار تلقائيًا أيًّا كانت طريقة استخدام الخاصية `action` مع `Button`:
+يعرض هذا النمط حالة الانتظار تلقائيًا أيًّا كانت طريقة استخدام الـ prop `action` مع `Button`:
 
 ```js
 // Show pending state for a state update
@@ -359,23 +359,23 @@ export async function submitForm() {
 }} />
 ```
 
-ستظهر حالة الانتظار حتى ينتهي كل ما في الخاصية `action`.
+ستظهر حالة الانتظار حتى ينتهي كل ما في الـ prop `action`.
 
 <Note>
 
 يمكنك أيضًا استخدام [`useTransition`](/reference/react/useTransition) للحصول على حالة الانتظار عبر `isPending`.
 
-الفرق أن `useTransition` يمنحك الدالة `startTransition`، بينما يعمل `useOptimistic` مع أي انتقال (Transition). استخدم ما يناسب احتياج مكوّنك.
+الفرق أن `useTransition` يمنحك الدالة `startTransition`، بينما يعمل `useOptimistic` مع أي Transition. استخدم ما يناسب احتياج الـ component.
 
 </Note>
 
 ---
 
-### تحديث الخصائص أو الحالة تفاؤليًا {/*updating-props-or-state-optimistically*/}
+### تحديث الـ props أو الحالة بشكل متفائل {/*updating-props-or-state-optimistically*/}
 
-يمكنك تغليف الخصائص أو الحالة بـ `useOptimistic` لتحديثها فورًا أثناء تنفيذ إجراء.
+يمكنك تغليف الـ props أو الحالة (state) بـ `useOptimistic` لتحديثها فورًا أثناء تنفيذ Action.
 
-في هذا المثال، يستقبل `LikeButton` الخاصية `isLiked` ويقلبها فورًا عند النقر:
+في هذا المثال، يستقبل `LikeButton` الـ prop `isLiked` ويقلبه فورًا عند النقر:
 
 <Sandpack>
 
@@ -438,11 +438,11 @@ root.render(<App />);
 
 </Sandpack>
 
-عند النقر على الزر، تحدّث `setOptimisticIsLiked` الحالة المعروضة فورًا لتُظهر القلب على أنه معجَب به. وفي هذه الأثناء، تعمل `await toggleLike` في الخلفية. وعند اكتمال `await`، تحدّث `setIsLiked` في المكوّن الأب حالة `isLiked` "الحقيقية"، وتُصيَّر الحالة التفاؤلية لتطابق هذه القيمة الجديدة.
+عند النقر على الزر، تحدّث `setOptimisticIsLiked` الحالة المعروضة فورًا لتُظهر القلب على أنه معجَب به. وفي هذه الأثناء، تعمل `await toggleLike` في الخلفية. وعند اكتمال `await`، تحدّث `setIsLiked` في الـ component الأب (parent) حالة `isLiked` "الحقيقية"، وتُعرض الحالة التفاؤلية لتطابق هذه القيمة الجديدة.
 
 <Note>
 
-يقرأ هذا المثال من `optimisticIsLiked` لحساب القيمة التالية. ويصلح هذا عندما لا تتغيّر الحالة الأساسية، لكن إذا كان من الممكن أن تتغيّر الحالة الأساسية أثناء بقاء الإجراء معلّقًا، فقد ترغب في استخدام دالة تحديث للحالة أو المخفِّض.
+يقرأ هذا المثال من `optimisticIsLiked` لحساب القيمة التالية. ويصلح هذا عندما لا تتغيّر الحالة الأساسية، لكن إذا كان من الممكن أن تتغيّر الحالة الأساسية أثناء بقاء الـ Action معلّقًا، فقد ترغب في استخدام updater للحالة أو الـ reducer.
 
 راجع [تحديث الحالة بناءً على الحالة الحالية](#updating-state-based-on-current-state) للاطلاع على مثال.
 
@@ -452,9 +452,9 @@ root.render(<App />);
 
 ### تحديث عدة قيم معًا {/*updating-multiple-values-together*/}
 
-عندما يؤثر التحديث التفاؤلي في عدة قيم مترابطة، استخدم مخفِّضًا لتحديثها معًا. وهذا يضمن بقاء الواجهة متسقة.
+عندما يؤثر التحديث المتفائل (optimistic) في عدة قيم مترابطة، استخدم reducer لتحديثها معًا. وهذا يضمن بقاء الواجهة متسقة.
 
-هذا زر متابعة يحدّث حالة المتابعة وعدد المتابعين معًا:
+هذا زر متابعة يحدّث حالة (state) المتابعة وعدد المتابعين معًا:
 
 <Sandpack>
 
@@ -533,23 +533,23 @@ export async function unfollowUser(name) {
 
 </Sandpack>
 
-يستقبل المخفِّض القيمة الجديدة لـ `isFollowing` ويحسب كلًّا من حالة المتابعة الجديدة وعدد المتابعين المحدَّث في تحديث واحد. وهذا يضمن أن يظل نص الزر والعدد متزامنين دائمًا.
+يستقبل الـ reducer القيمة الجديدة لـ `isFollowing` ويحسب كلًّا من حالة المتابعة الجديدة وعدد المتابعين المحدَّث في تحديث واحد. وهذا يضمن أن يظل نص الزر والعدد متزامنين دائمًا.
 
 
 <DeepDive>
 
-#### الاختيار بين دوال التحديث والمخفِّضات {/*choosing-between-updaters-and-reducers*/}
+#### الاختيار بين الـ updaters والـ reducers {/*choosing-between-updaters-and-reducers*/}
 
-يدعم `useOptimistic` نمطين لحساب الحالة بناءً على الحالة الحالية:
+الـ Hook `useOptimistic` يدعم نمطين لحساب الحالة (state) بناءً على الحالة الحالية:
 
-**دوال التحديث (Updater functions)** تعمل مثل [دوال التحديث في useState](/reference/react/useState#updating-state-based-on-the-previous-state). مرّر دالة إلى دالة الضبط:
+**الـ updaters** تعمل مثل [الـ updaters في useState](/reference/react/useState#updating-state-based-on-the-previous-state). مرّر دالة (function) إلى دالة الضبط (set function):
 
 ```js
 const [optimistic, setOptimistic] = useOptimistic(value);
 setOptimistic(current => !current);
 ```
 
-**المخفِّضات (Reducers)** تفصل منطق التحديث عن استدعاء دالة الضبط:
+**الـ reducers** تفصل منطق التحديث عن استدعاء دالة الضبط:
 
 ```js
 const [optimistic, dispatch] = useOptimistic(value, (current, action) => {
@@ -558,15 +558,15 @@ const [optimistic, dispatch] = useOptimistic(value, (current, action) => {
 dispatch(action);
 ```
 
-**استخدم دوال التحديث** في الحسابات التي يصف فيها استدعاء دالة الضبط التحديث بشكل طبيعي. وهذا يشبه استخدام `setState(prev => ...)` مع `useState`.
+**استخدم الـ updaters** في الحسابات التي يصف فيها استدعاء دالة الضبط التحديث بشكل طبيعي. وهذا يشبه استخدام `setState(prev => ...)` مع `useState`.
 
-**استخدم المخفِّضات** عندما تحتاج إلى تمرير بيانات إلى التحديث (مثل أي عنصر ستضيفه)، أو عند التعامل مع عدة أنواع من التحديثات بخطّاف واحد.
+**استخدم الـ reducers** عندما تحتاج إلى تمرير بيانات إلى التحديث (مثل أي عنصر ستضيفه)، أو عند التعامل مع عدة أنواع من التحديثات بـ hook واحد.
 
-**لماذا نستخدم مخفِّضًا؟**
+**لماذا نستخدم reducer؟**
 
-المخفِّضات ضرورية عندما يمكن أن تتغيّر الحالة الأساسية أثناء بقاء الانتقال معلّقًا. فإذا تغيّرت `todos` أثناء بقاء إضافتك معلّقة (مثلًا أضاف مستخدم آخر مهمة)، سيعيد React تشغيل المخفِّض بقيمة `todos` الجديدة لإعادة حساب ما يُعرض. وهذا يضمن إضافة مهمتك الجديدة إلى أحدث قائمة، لا إلى نسخة قديمة.
+الـ reducers ضرورية عندما يمكن أن تتغيّر الحالة الأساسية أثناء بقاء الـ Transition معلّقًا. فإذا تغيّرت `todos` أثناء بقاء إضافتك معلّقة (مثلًا أضاف مستخدم آخر مهمة)، سيعيد React تشغيل الـ reducer بقيمة `todos` الجديدة لإعادة حساب ما يُعرض. وهذا يضمن إضافة مهمتك الجديدة إلى أحدث قائمة، لا إلى نسخة قديمة.
 
-أما دالة التحديث مثل `setOptimistic(prev => [...prev, newItem])` فلن ترى إلا الحالة وقت بدء الانتقال، فتفوّتها أي تحديثات حدثت أثناء العمل غير المتزامن.
+أما الـ updater مثل `setOptimistic(prev => [...prev, newItem])` فلن يرى إلا الحالة وقت بدء الـ Transition، فتفوته أي تحديثات حدثت أثناء العمل غير المتزامن (asynchronous).
 
 </DeepDive>
 
@@ -574,7 +574,7 @@ dispatch(action);
 
 ### الإضافة التفاؤلية إلى قائمة {/*optimistically-adding-to-a-list*/}
 
-عندما تحتاج إلى إضافة عناصر إلى قائمة تفاؤليًا، استخدم `reducer`:
+عندما تحتاج إلى إضافة عناصر إلى قائمة بشكل متفائل (optimistic)، استخدم `reducer`:
 
 <Sandpack>
 
@@ -644,11 +644,11 @@ export async function addTodo(todo) {
 
 </Sandpack>
 
-يستقبل `reducer` قائمة المهام الحالية والمهمة الجديدة المراد إضافتها. وهذا مهم لأنه إذا تغيّرت الخاصية `todos` أثناء بقاء إضافتك معلّقة (مثلًا أضاف مستخدم آخر مهمة)، سيحدّث React حالتك التفاؤلية بإعادة تشغيل المخفِّض على القائمة المحدَّثة. وهذا يضمن إضافة مهمتك الجديدة إلى أحدث قائمة، لا إلى نسخة قديمة.
+يستقبل `reducer` قائمة المهام الحالية والمهمة الجديدة المراد إضافتها. وهذا مهم لأنه إذا تغيّرت الـ prop `todos` أثناء بقاء إضافتك معلّقة (مثلًا أضاف مستخدم آخر مهمة)، سيحدّث React حالتك (state) التفاؤلية بإعادة تشغيل الـ reducer على القائمة المحدَّثة. وهذا يضمن إضافة مهمتك الجديدة إلى أحدث قائمة، لا إلى نسخة قديمة.
 
 <Note>
 
-يتضمن كل عنصر تفاؤلي العلامة `pending: true` لتتمكن من عرض حالة التحميل لكل عنصر على حدة. وعندما يردّ الخادم ويحدّث المكوّن الأب قائمة `todos` المعتمدة بالعنصر المحفوظ، تُحدَّث الحالة التفاؤلية إلى العنصر المؤكَّد دون علامة الانتظار.
+يتضمن كل عنصر تفاؤلي العلامة `pending: true` لتتمكن من عرض حالة التحميل لكل عنصر على حدة. وعندما يردّ الخادم (server) ويحدّث الـ component الأب (parent) قائمة `todos` المعتمدة بالعنصر المحفوظ، تُحدَّث الحالة التفاؤلية إلى العنصر المؤكَّد دون علامة الانتظار.
 
 </Note>
 
@@ -656,9 +656,9 @@ export async function addTodo(todo) {
 
 ### التعامل مع عدة أنواع من `action` {/*handling-multiple-action-types*/}
 
-عندما تحتاج إلى التعامل مع عدة أنواع من التحديثات التفاؤلية (مثل إضافة العناصر وإزالتها)، استخدم نمط المخفِّض مع كائنات `action`.
+عندما تحتاج إلى التعامل مع عدة أنواع (type) من التحديثات المتفائلة (optimistic)، مثل إضافة العناصر وإزالتها، استخدم نمط الـ reducer مع كائنات (object) `action`.
 
-يوضح مثال سلة التسوق هذا كيفية التعامل مع الإضافة والإزالة بمخفِّض واحد:
+يوضح مثال سلة التسوق هذا كيفية التعامل مع الإضافة والإزالة بـ reducer واحد:
 
 <Sandpack>
 
@@ -822,13 +822,13 @@ export async function updateQuantity(id, quantity) {
 
 </Sandpack>
 
-يتعامل المخفِّض مع ثلاثة أنواع من `action` (هي `add` و`remove` و`update_quantity`) ويُرجع الحالة التفاؤلية الجديدة لكل منها. ويضبط كل `action` العلامة `pending: true` لتتمكن من عرض ردّ فعل مرئي أثناء تنفيذ [دالة الخادم (Server Function)](/reference/rsc/server-functions).
+يتعامل الـ reducer مع ثلاثة أنواع من `action` (هي `add` و`remove` و`update_quantity`) ويُرجع الحالة (state) التفاؤلية الجديدة لكل منها. ويضبط كل `action` العلامة `pending: true` لتتمكن من عرض ردّ فعل مرئي أثناء تنفيذ [Server Function](/reference/rsc/server-functions).
 
 ---
 
 ### الحذف التفاؤلي مع التعافي من الأخطاء {/*optimistic-delete-with-error-recovery*/}
 
-عند حذف العناصر تفاؤليًا، ينبغي أن تتعامل مع حالة فشل الإجراء.
+عند حذف العناصر بشكل متفائل (optimistic)، ينبغي أن تتعامل مع حالة فشل الـ Action.
 
 يوضح هذا المثال كيفية عرض رسالة خطأ عند فشل الحذف، وكيف تتراجع الواجهة تلقائيًا لتعرض العنصر مرة أخرى.
 
@@ -950,7 +950,7 @@ An optimistic state update occurred outside a Transition or Action. To fix, move
 
 </ConsoleBlockMulti>
 
-يجب استدعاء دالة الضبط التفاؤلية داخل `startTransition`:
+يجب استدعاء دالة الضبط (set function) التفاؤلية داخل `startTransition`:
 
 ```js
 // 🚩 Incorrect: outside a Transition
@@ -974,7 +974,7 @@ function submitAction(formData) {
 }
 ```
 
-عندما تستدعي دالة الضبط خارج إجراء، ستظهر الحالة التفاؤلية لوقت قصير ثم تعود فورًا إلى القيمة الأصلية. ويحدث ذلك لأنه لا يوجد انتقال (Transition) "يحتفظ" بالحالة التفاؤلية أثناء تنفيذ إجرائك.
+عندما تستدعي دالة الضبط خارج Action، ستظهر الحالة (state) التفاؤلية لوقت قصير ثم تعود فورًا إلى القيمة الأصلية. ويحدث ذلك لأنه لا يوجد Transition "يحتفظ" بالحالة التفاؤلية أثناء تنفيذ الـ Action.
 
 ### تظهر لي رسالة خطأ: "Cannot update optimistic state while rendering" {/*cannot-update-optimistic-state-while-rendering*/}
 
@@ -990,7 +990,7 @@ Cannot update optimistic state while rendering.
 
 </ConsoleBlockMulti>
 
-يحدث هذا الخطأ عندما تستدعي دالة الضبط التفاؤلية أثناء مرحلة تصيير المكوّن. لا يمكنك استدعاؤها إلا من معالجات الأحداث أو التأثيرات (Effects) أو الدوال الراجعة الأخرى:
+يحدث هذا الخطأ عندما تستدعي دالة الضبط (set function) التفاؤلية أثناء مرحلة الـ render للـ component. لا يمكنك استدعاؤها إلا من معالجات الأحداث (event handler) أو الـ Effects أو الـ callbacks الأخرى:
 
 ```js
 // 🚩 Incorrect: calling during render
@@ -1030,9 +1030,9 @@ function MyComponent({ items }) {
 }
 ```
 
-### تعرض تحديثاتي التفاؤلية قيمًا قديمة {/*my-optimistic-updates-show-stale-values*/}
+### تعرض تحديثاتي المتفائلة قيمًا قديمة {/*my-optimistic-updates-show-stale-values*/}
 
-إذا بدت حالتك التفاؤلية مبنية على بيانات قديمة، ففكّر في استخدام دالة تحديث أو مخفِّض لحساب الحالة التفاؤلية بالنسبة إلى الحالة الحالية.
+إذا بدت حالتك (state) التفاؤلية مبنية على بيانات قديمة، ففكّر في استخدام updater أو reducer لحساب الحالة التفاؤلية بالنسبة إلى الحالة الحالية.
 
 ```js
 // May show stale data if state changes during Action
@@ -1046,7 +1046,7 @@ adjust(1);  // Always adds 1 to whatever the current count is
 
 راجع [تحديث الحالة بناءً على الحالة الحالية](#updating-state-based-on-current-state) لمعرفة التفاصيل.
 
-### لا أعرف ما إذا كان تحديثي التفاؤلي معلّقًا {/*i-dont-know-if-my-optimistic-update-is-pending*/}
+### لا أعرف ما إذا كان تحديثي المتفائل معلّقًا {/*i-dont-know-if-my-optimistic-update-is-pending*/}
 
 لمعرفة ما إذا كان `useOptimistic` معلّقًا، لديك ثلاثة خيارات:
 
@@ -1057,7 +1057,7 @@ const [optimistic, setOptimistic] = useOptimistic(value);
 const isPending = optimistic !== value;
 ```
 
-إذا لم تتساوَ القيمتان، فهناك انتقال (Transition) قيد التنفيذ.
+إذا لم تتساوَ القيمتان، فهناك Transition قيد التنفيذ.
 
 2. **أضف `useTransition`**
 
@@ -1073,7 +1073,7 @@ startTransition(() => {
 
 وبما أن `useTransition` يستخدم `useOptimistic` لحساب `isPending` في الخلفية، فهذا مكافئ للخيار 1.
 
-3. **أضف علامة `pending` في المخفِّض**
+3. **أضف علامة `pending` في الـ reducer**
 
 ```js
 const [optimistic, addOptimistic] = useOptimistic(
@@ -1082,4 +1082,4 @@ const [optimistic, addOptimistic] = useOptimistic(
 );
 ```
 
-وبما أن لكل عنصر تفاؤلي علامته الخاصة، يمكنك عرض حالة التحميل لكل عنصر على حدة.
+وبما أن لكل عنصر تفاؤلي علامته الخاصة، يمكنك عرض حالة (state) التحميل لكل عنصر على حدة.

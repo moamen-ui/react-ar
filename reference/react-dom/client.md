@@ -1,22 +1,22 @@
 ---
-title: واجهات React DOM البرمجية للعميل
+title: الـ APIs الخاصة بالعميل في React DOM
 ---
 
 <Intro>
 
-تتيح لك واجهات `react-dom/client` البرمجية تصيير مكوّنات React على العميل (في المتصفح). تُستخدم هذه الواجهات عادةً في المستوى الأعلى من تطبيقك لتهيئة شجرة React. وقد يستدعيها [إطار العمل](/learn/creating-a-react-app#full-stack-frameworks) نيابةً عنك. معظم مكوّناتك لا تحتاج إلى استيرادها أو استخدامها.
+تتيح لك الـ APIs في `react-dom/client` عمل render للـ components في React على العميل (client) (في المتصفح). تُستخدم هذه الـ APIs عادةً في المستوى الأعلى من تطبيقك لتهيئة شجرة React (tree). وقد يستدعيها [إطار العمل (framework)](/learn/creating-a-react-app#full-stack-frameworks) نيابةً عنك. معظم الـ components لا تحتاج إلى استيراد هذه الـ APIs أو استخدامها.
 
 </Intro>
 
 ---
 
-## واجهات العميل {/*client-apis*/}
+## الـ APIs الخاصة بالعميل {/*client-apis*/}
 
-* تتيح لك [`createRoot`](/reference/react-dom/client/createRoot) إنشاء جذر (root) لعرض مكوّنات React داخل عقدة DOM في المتصفح.
-* تتيح لك [`hydrateRoot`](/reference/react-dom/client/hydrateRoot) عرض مكوّنات React داخل عقدة DOM في المتصفح سبق توليد محتوى HTML الخاص بها باستخدام [`react-dom/server`.](/reference/react-dom/server)
+* تتيح لك [`createRoot`](/reference/react-dom/client/createRoot) إنشاء root لعرض الـ components داخل عقدة DOM (DOM node) في المتصفح.
+* تتيح لك [`hydrateRoot`](/reference/react-dom/client/hydrateRoot) عرض الـ components داخل عقدة DOM في المتصفح سبق توليد محتوى HTML الخاص بها باستخدام [`react-dom/server`.](/reference/react-dom/server)
 
 ---
 
 ## دعم المتصفحات {/*browser-support*/}
 
-يدعم React جميع المتصفحات الشائعة، بما فيها Internet Explorer 9 والإصدارات الأحدث. وتحتاج المتصفحات القديمة، مثل IE 9 وIE 10، إلى بعض الحشوات (polyfills).
+يدعم React جميع المتصفحات الشائعة، بما فيها Internet Explorer 9 والإصدارات الأحدث. وتحتاج المتصفحات القديمة، مثل IE 9 وIE 10، إلى بعض الـ polyfills.

@@ -1,22 +1,22 @@
 ---
-title: مكوّنك الأول
+title: الـ component الأول
 ---
 
 <Intro>
 
-*المكوّنات (components)* من المفاهيم الأساسية في React. فهي الأساس الذي تبني عليه واجهات المستخدم (UI)، مما يجعلها المكان المثالي لبدء رحلتك مع React!
+*الـ components* من المفاهيم الأساسية في React. فهي الأساس الذي تبني عليه واجهات المستخدم (UI)، مما يجعلها المكان المثالي لبدء رحلتك مع React!
 
 </Intro>
 
 <YouWillLearn>
 
-* ما هو المكوّن
-* ما الدور الذي تلعبه المكوّنات في تطبيق React
-* كيف تكتب أول مكوّن React لك
+* ما هو الـ component
+* ما الدور الذي تلعبه الـ components في تطبيق React
+* كيف تكتب أول component لك في React
 
 </YouWillLearn>
 
-## المكوّنات: لبنات بناء واجهة المستخدم {/*components-ui-building-blocks*/}
+## الـ components: لبنات بناء واجهة المستخدم {/*components-ui-building-blocks*/}
 
 في الويب، تتيح لنا HTML إنشاء مستندات غنية ذات بنية واضحة بمجموعة وسومها المدمجة مثل `<h1>` و`<li>`:
 
@@ -33,9 +33,9 @@ title: مكوّنك الأول
 
 يمثل هذا الترميز (markup) هذه المقالة `<article>`، وعنوانها `<h1>`، وفهرس محتويات (مختصرًا) في شكل قائمة مرتبة `<ol>`. ترميز كهذا، مع CSS للأنماط وJavaScript للتفاعلية، يكمن وراء كل شريط جانبي، وصورة رمزية، ونافذة منبثقة، وقائمة منسدلة، أي وراء كل جزء من واجهة المستخدم تراه على الويب.
 
-يتيح لك React دمج الترميز وCSS وJavaScript في "مكوّنات" مخصصة، وهي **عناصر واجهة مستخدم قابلة لإعادة الاستخدام في تطبيقك.** يمكن تحويل شيفرة فهرس المحتويات التي رأيتها أعلاه إلى مكوّن `<TableOfContents />` يمكنك تصييره في كل صفحة. وخلف الكواليس، لا يزال يستخدم وسوم HTML نفسها مثل `<article>` و`<h1>` وغيرها.
+يتيح لك React دمج الترميز وCSS وJavaScript في "components" مخصصة، وهي **عناصر (element) واجهة مستخدم قابلة لإعادة الاستخدام في تطبيقك.** يمكن تحويل شيفرة فهرس المحتويات التي رأيتها أعلاه إلى component `<TableOfContents />` يمكنك عمل render له في كل صفحة. وخلف الكواليس، لا يزال يستخدم وسوم HTML نفسها مثل `<article>` و`<h1>` وغيرها.
 
-تمامًا كما هو الحال مع وسوم HTML، يمكنك تركيب المكوّنات وترتيبها وتضمينها لتصميم صفحات كاملة. على سبيل المثال، صفحة التوثيق التي تقرؤها الآن مصنوعة من مكوّنات React:
+تمامًا كما هو الحال مع وسوم HTML، يمكنك تركيب الـ components وترتيبها وتضمينها لتصميم صفحات كاملة. على سبيل المثال، صفحة التوثيق التي تقرؤها الآن مصنوعة من React components:
 
 ```js
 <PageLayout>
@@ -51,11 +51,11 @@ title: مكوّنك الأول
 </PageLayout>
 ```
 
-مع نمو مشروعك، ستلاحظ أنه يمكن تركيب كثير من تصاميمك بإعادة استخدام مكوّنات كتبتها بالفعل، مما يسرّع التطوير. يمكن إضافة فهرس المحتويات أعلاه إلى أي شاشة باستخدام `<TableOfContents />`! يمكنك حتى أن تبدأ مشروعك بسرعة باستخدام آلاف المكوّنات التي يشاركها مجتمع React مفتوح المصدر مثل [Chakra UI](https://chakra-ui.com/) و[Material UI.](https://material-ui.com/)
+مع نمو مشروعك، ستلاحظ أنه يمكن تركيب كثير من تصاميمك بإعادة استخدام components كتبتها بالفعل، مما يسرّع التطوير. يمكن إضافة فهرس المحتويات أعلاه إلى أي شاشة باستخدام `<TableOfContents />`! يمكنك حتى أن تبدأ مشروعك بسرعة باستخدام آلاف الـ components التي يشاركها مجتمع React مفتوح المصدر مثل [Chakra UI](https://chakra-ui.com/) و[Material UI.](https://material-ui.com/)
 
-## تعريف مكوّن {/*defining-a-component*/}
+## تعريف component {/*defining-a-component*/}
 
-في الماضي، عند إنشاء صفحات الويب، كان مطورو الويب يكتبون ترميز المحتوى ثم يضيفون التفاعل برشّ بعض JavaScript عليه. كان هذا ممتازًا عندما كان التفاعل ميزة إضافية لطيفة على الويب. أما الآن فهو متوقع في كثير من المواقع وفي جميع التطبيقات. يضع React التفاعلية أولًا مع الاستمرار في استخدام التقنية نفسها: **مكوّن React هو دالة JavaScript يمكنك أن _ترشّ عليها الترميز_.** إليك كيف يبدو ذلك (يمكنك تعديل المثال أدناه):
+في الماضي، عند إنشاء صفحات الويب، كان مطورو الويب يكتبون ترميز (markup) المحتوى ثم يضيفون التفاعل برشّ بعض JavaScript عليه. كان هذا ممتازًا عندما كان التفاعل ميزة إضافية لطيفة على الويب. أما الآن فهو متوقع في كثير من المواقع وفي جميع التطبيقات. يضع React التفاعلية أولًا مع الاستمرار في استخدام التقنية نفسها: **الـ React component هو دالة (function) JavaScript يمكنك أن _ترشّ عليها الترميز_.** إليك كيف يبدو ذلك (يمكنك تعديل المثال أدناه):
 
 <Sandpack>
 
@@ -76,27 +76,27 @@ img { height: 200px; }
 
 </Sandpack>
 
-وإليك كيفية بناء مكوّن:
+وإليك كيفية بناء component:
 
-### الخطوة 1: تصدير المكوّن {/*step-1-export-the-component*/}
+### الخطوة 1: تصدير الـ component {/*step-1-export-the-component*/}
 
-البادئة `export default` هي [صياغة JavaScript قياسية](https://developer.mozilla.org/docs/web/javascript/reference/statements/export) (ليست خاصة بـ React). تتيح لك تحديد الدالة الرئيسية في ملف حتى تتمكن لاحقًا من استيرادها من ملفات أخرى. (للمزيد عن الاستيراد، راجع [استيراد وتصدير المكوّنات](/learn/importing-and-exporting-components)!)
+البادئة `export default` هي [صياغة (syntax) JavaScript قياسية](https://developer.mozilla.org/docs/web/javascript/reference/statements/export) (ليست خاصة بـ React). تتيح لك تحديد الدالة (function) الرئيسية في ملف حتى تتمكن لاحقًا من استيرادها من ملفات أخرى. (للمزيد عن الاستيراد، راجع [استيراد وتصدير الـ components](/learn/importing-and-exporting-components)!)
 
 ### الخطوة 2: تعريف الدالة {/*step-2-define-the-function*/}
 
-باستخدام `function Profile() { }` تعرّف دالة JavaScript بالاسم `Profile`.
+باستخدام `function Profile() { }` تعرّف دالة (function) JavaScript بالاسم `Profile`.
 
 <Pitfall>
 
-مكوّنات React هي دوال JavaScript عادية، لكن **يجب أن تبدأ أسماؤها بحرف كبير** وإلا فلن تعمل!
+الـ React components هي دوال JavaScript عادية، لكن **يجب أن تبدأ أسماؤها بحرف كبير** وإلا فلن تعمل!
 
 </Pitfall>
 
 ### الخطوة 3: إضافة الترميز {/*step-3-add-markup*/}
 
-يُرجع المكوّن وسم `<img />` مع السمتين `src` و`alt`. يُكتب `<img />` مثل HTML، لكنه في الواقع JavaScript خلف الكواليس! تسمى هذه الصياغة [JSX](/learn/writing-markup-with-jsx)، وتتيح لك تضمين الترميز داخل JavaScript.
+يُرجع الـ component وسم `<img />` مع السمتين `src` و`alt`. يُكتب `<img />` مثل HTML، لكنه في الواقع JavaScript خلف الكواليس! تسمى هذه الصياغة (syntax) [JSX](/learn/writing-markup-with-jsx)، وتتيح لك تضمين الترميز (markup) داخل JavaScript.
 
-يمكن كتابة عبارات الإرجاع كلها في سطر واحد، كما في هذا المكوّن:
+يمكن كتابة عبارات الإرجاع كلها في سطر واحد، كما في هذا الـ component:
 
 ```js
 return <img src="https://react.dev/images/docs/scientists/MK3eW3As.jpg" alt="Katherine Johnson" />;
@@ -118,9 +118,9 @@ return (
 
 </Pitfall>
 
-## استخدام مكوّن {/*using-a-component*/}
+## استخدام component {/*using-a-component*/}
 
-الآن بعد أن عرّفت مكوّن `Profile`، يمكنك تضمينه داخل مكوّنات أخرى. على سبيل المثال، يمكنك تصدير مكوّن `Gallery` يستخدم عدة مكوّنات `Profile`:
+الآن بعد أن عرّفت الـ component `Profile`، يمكنك تضمينه داخل components أخرى. على سبيل المثال، يمكنك تصدير component `Gallery` يستخدم عدة components `Profile`:
 
 <Sandpack>
 
@@ -157,7 +157,7 @@ img { margin: 0 10px 10px 0; height: 90px; }
 لاحظ الفرق في حالة الأحرف:
 
 * `<section>` بأحرف صغيرة، لذا يعرف React أننا نشير إلى وسم HTML.
-* `<Profile />` يبدأ بحرف `P` كبير، لذا يعرف React أننا نريد استخدام مكوّننا المسمى `Profile`.
+* `<Profile />` يبدأ بحرف `P` كبير، لذا يعرف React أننا نريد استخدام الـ component المسمى `Profile`.
 
 ويحتوي `Profile` على المزيد من HTML: `<img />`. في النهاية، هذا ما يراه المتصفح:
 
@@ -170,15 +170,15 @@ img { margin: 0 10px 10px 0; height: 90px; }
 </section>
 ```
 
-### تضمين المكوّنات وتنظيمها {/*nesting-and-organizing-components*/}
+### تضمين الـ components وتنظيمها {/*nesting-and-organizing-components*/}
 
-المكوّنات دوال JavaScript عادية، لذا يمكنك الاحتفاظ بعدة مكوّنات في الملف نفسه. هذا مناسب عندما تكون المكوّنات صغيرة نسبيًا أو مرتبطة ببعضها ارتباطًا وثيقًا. إذا ازدحم هذا الملف، فيمكنك دائمًا نقل `Profile` إلى ملف منفصل. ستتعلم كيفية فعل ذلك بعد قليل في [صفحة الاستيراد.](/learn/importing-and-exporting-components)
+الـ components دوال (function) JavaScript عادية، لذا يمكنك الاحتفاظ بعدة components في الملف نفسه. هذا مناسب عندما تكون الـ components صغيرة نسبيًا أو مرتبطة ببعضها ارتباطًا وثيقًا. إذا ازدحم هذا الملف، فيمكنك دائمًا نقل `Profile` إلى ملف منفصل. ستتعلم كيفية فعل ذلك بعد قليل في [صفحة الاستيراد.](/learn/importing-and-exporting-components)
 
-بما أن مكوّنات `Profile` تُصيَّر داخل `Gallery`، بل عدة مرات، يمكننا القول إن `Gallery` هو **مكوّن أب** يصيّر كل `Profile` بوصفه "ابنًا". هذا جزء من سحر React: يمكنك تعريف مكوّن مرة واحدة، ثم استخدامه في أي عدد تريده من الأماكن والمرات.
+بما أن React يعمل render للـ components `Profile` داخل `Gallery`، بل عدة مرات، يمكننا القول إن `Gallery` هو **component أب (parent)** يعمل render لكل `Profile` بوصفه "ابنًا (child)". هذا جزء من سحر React: يمكنك تعريف component مرة واحدة، ثم استخدامه في أي عدد تريده من الأماكن والمرات.
 
 <Pitfall>
 
-يمكن للمكوّنات تصيير مكوّنات أخرى، لكن **يجب ألا تضمّن تعريفاتها داخل بعضها أبدًا:**
+يمكن للـ components أن تعمل render لـ components أخرى، لكن **يجب ألا تضمّن تعريفاتها داخل بعضها أبدًا:**
 
 ```js {2-5}
 export default function Gallery() {
@@ -190,7 +190,7 @@ export default function Gallery() {
 }
 ```
 
-المقتطف أعلاه [بطيء جدًا ويسبب أخطاء.](/learn/preserving-and-resetting-state#different-components-at-the-same-position-reset-state) بدلًا من ذلك، عرّف كل مكوّن في المستوى الأعلى:
+المقتطف أعلاه [بطيء جدًا ويسبب أخطاء.](/learn/preserving-and-resetting-state#different-components-at-the-same-position-reset-state) بدلًا من ذلك، عرّف كل component في المستوى الأعلى:
 
 ```js {5-8}
 export default function Gallery() {
@@ -203,21 +203,21 @@ function Profile() {
 }
 ```
 
-عندما يحتاج مكوّن ابن إلى بعض البيانات من مكوّن أب، [مرّرها عبر الخصائص (props)](/learn/passing-props-to-a-component) بدلًا من تضمين التعريفات.
+عندما يحتاج component ابن إلى بعض البيانات من component أب، [مرّرها عبر الـ props](/learn/passing-props-to-a-component) بدلًا من تضمين التعريفات.
 
 </Pitfall>
 
 <DeepDive>
 
-#### مكوّنات في كل المستويات {/*components-all-the-way-down*/}
+#### الـ components في كل المستويات {/*components-all-the-way-down*/}
 
-يبدأ تطبيق React لديك من مكوّن "جذر". عادةً ما يُنشأ هذا المكوّن تلقائيًا عند بدء مشروع جديد. على سبيل المثال، إذا كنت تستخدم [CodeSandbox](https://codesandbox.io/) أو إطار العمل [Next.js](https://nextjs.org/)، فإن المكوّن الجذر معرّف في `pages/index.js`. في هذه الأمثلة، كنت تصدّر مكوّنات جذرًا.
+يبدأ تطبيق React لديك من الـ root component. عادةً ما يُنشأ هذا الـ component تلقائيًا عند بدء مشروع جديد. على سبيل المثال، إذا كنت تستخدم [CodeSandbox](https://codesandbox.io/) أو إطار العمل (framework) [Next.js](https://nextjs.org/)، فإن الـ root component معرّف في `pages/index.js`. في هذه الأمثلة، كنت تصدّر root components.
 
-تستخدم معظم تطبيقات React المكوّنات في كل المستويات. هذا يعني أنك لن تستخدم المكوّنات للأجزاء القابلة لإعادة الاستخدام مثل الأزرار فحسب، بل أيضًا للأجزاء الأكبر مثل الأشرطة الجانبية والقوائم، وفي النهاية الصفحات الكاملة! المكوّنات طريقة عملية لتنظيم شيفرة واجهة المستخدم وترميزها، حتى لو كان بعضها يُستخدم مرة واحدة فقط.
+تستخدم معظم تطبيقات React الـ components في كل المستويات. هذا يعني أنك لن تستخدم الـ components للأجزاء القابلة لإعادة الاستخدام مثل الأزرار فحسب، بل أيضًا للأجزاء الأكبر مثل الأشرطة الجانبية والقوائم، وفي النهاية الصفحات الكاملة! الـ components طريقة عملية لتنظيم شيفرة واجهة المستخدم وترميزها (markup)، حتى لو كان بعضها يُستخدم مرة واحدة فقط.
 
-تمضي [أطر العمل المبنية على React](/learn/creating-a-react-app) خطوة أبعد. فبدلًا من استخدام ملف HTML فارغ وترك React "يتولى" إدارة الصفحة باستخدام JavaScript، فإنها تولّد HTML *أيضًا* تلقائيًا من مكوّنات React لديك. يسمح هذا لتطبيقك بعرض بعض المحتوى قبل تحميل شيفرة JavaScript.
+تمضي [أطر العمل المبنية على React](/learn/creating-a-react-app) خطوة أبعد. فبدلًا من استخدام ملف HTML فارغ وترك React "يتولى" إدارة الصفحة باستخدام JavaScript، فإنها تولّد HTML *أيضًا* تلقائيًا من React components لديك. يسمح هذا لتطبيقك بعرض بعض المحتوى قبل تحميل شيفرة JavaScript.
 
-ومع ذلك، لا تستخدم كثير من المواقع React إلا [لإضافة التفاعلية إلى صفحات HTML الموجودة.](/learn/add-react-to-an-existing-project#using-react-for-a-part-of-your-existing-page) ولديها عدة مكوّنات جذر بدلًا من مكوّن واحد للصفحة بأكملها. يمكنك استخدام React بالقدر الذي تحتاجه، كثيرًا كان أم قليلًا.
+ومع ذلك، لا تستخدم كثير من المواقع React إلا [لإضافة التفاعلية إلى صفحات HTML الموجودة.](/learn/add-react-to-an-existing-project#using-react-for-a-part-of-your-existing-page) ولديها عدة root components بدلًا من component واحد للصفحة بأكملها. يمكنك استخدام React بالقدر الذي تحتاجه، كثيرًا كان أم قليلًا.
 
 </DeepDive>
 
@@ -225,9 +225,9 @@ function Profile() {
 
 لقد أخذت للتو لمحتك الأولى عن React! لنلخّص بعض النقاط الرئيسية.
 
-* يتيح لك React إنشاء مكوّنات، وهي **عناصر واجهة مستخدم قابلة لإعادة الاستخدام في تطبيقك.**
-* في تطبيق React، كل جزء من واجهة المستخدم هو مكوّن.
-* مكوّنات React هي دوال JavaScript عادية، باستثناء أن:
+* يتيح لك React إنشاء components، وهي **عناصر (element) واجهة مستخدم قابلة لإعادة الاستخدام في تطبيقك.**
+* في تطبيق React، كل جزء من واجهة المستخدم هو component.
+* الـ React components هي دوال (function) JavaScript عادية، باستثناء أن:
 
   1. أسماءها تبدأ دائمًا بحرف كبير.
   2. تُرجع ترميز JSX.
@@ -238,9 +238,9 @@ function Profile() {
 
 <Challenges>
 
-#### تصدير المكوّن {/*export-the-component*/}
+#### تصدير الـ component {/*export-the-component*/}
 
-لا يعمل هذا المثال لأن المكوّن الجذر غير مُصدَّر:
+لا يعمل هذا المثال لأن الـ root component غير مُصدَّر:
 
 <Sandpack>
 
@@ -265,7 +265,7 @@ img { height: 181px; }
 
 <Solution>
 
-أضف `export default` قبل تعريف الدالة هكذا:
+أضف `export default` قبل تعريف الدالة (function) هكذا:
 
 <Sandpack>
 
@@ -286,7 +286,7 @@ img { height: 181px; }
 
 </Sandpack>
 
-قد تتساءل لماذا لا تكفي كتابة `export` وحدها لإصلاح هذا المثال. يمكنك معرفة الفرق بين `export` و`export default` في [استيراد وتصدير المكوّنات.](/learn/importing-and-exporting-components)
+قد تتساءل لماذا لا تكفي كتابة `export` وحدها لإصلاح هذا المثال. يمكنك معرفة الفرق بين `export` و`export default` في [استيراد وتصدير الـ components.](/learn/importing-and-exporting-components)
 
 </Solution>
 
@@ -318,7 +318,7 @@ img { height: 180px; }
 
 <Solution>
 
-يمكنك إصلاح هذا المكوّن بنقل عبارة الإرجاع إلى سطر واحد هكذا:
+يمكنك إصلاح هذا الـ component بنقل عبارة الإرجاع إلى سطر واحد هكذا:
 
 <Sandpack>
 
@@ -334,7 +334,7 @@ img { height: 180px; }
 
 </Sandpack>
 
-أو بوضع ترميز JSX المُرجَع بين قوسين يُفتحان مباشرةً بعد `return`:
+أو بوضع ترميز (markup) JSX المُرجَع بين قوسين يُفتحان مباشرةً بعد `return`:
 
 <Sandpack>
 
@@ -359,7 +359,7 @@ img { height: 180px; }
 
 #### اكتشف الخطأ {/*spot-the-mistake*/}
 
-هناك خطأ في كيفية تعريف مكوّن `Profile` واستخدامه. هل يمكنك اكتشاف الخطأ؟ (حاول أن تتذكر كيف يميّز React المكوّنات عن وسوم HTML العادية!)
+هناك خطأ في كيفية تعريف component `Profile` واستخدامه. هل يمكنك اكتشاف الخطأ؟ (حاول أن تتذكر كيف يميّز React الـ components عن وسوم HTML العادية!)
 
 <Sandpack>
 
@@ -393,7 +393,7 @@ img { margin: 0 10px 10px 0; height: 90px; }
 
 <Solution>
 
-يجب أن تبدأ أسماء مكوّنات React بحرف كبير.
+يجب أن تبدأ أسماء الـ React components بحرف كبير.
 
 غيّر `function profile()` إلى `function Profile()`، ثم غيّر كل `<profile />` إلى `<Profile />`:
 
@@ -429,9 +429,9 @@ img { margin: 0 10px 10px 0; }
 
 </Solution>
 
-#### مكوّنك الخاص {/*your-own-component*/}
+#### الـ component الخاص بك {/*your-own-component*/}
 
-اكتب مكوّنًا من الصفر. يمكنك إعطاؤه أي اسم صالح وإرجاع أي ترميز. إذا لم تكن لديك أفكار، فيمكنك كتابة مكوّن `Congratulations` يعرض `<h1>Good job!</h1>`. لا تنسَ تصديره!
+اكتب component من الصفر. يمكنك إعطاؤه أي اسم صالح وإرجاع أي ترميز (markup). إذا لم تكن لديك أفكار، فيمكنك كتابة component `Congratulations` يعرض `<h1>Good job!</h1>`. لا تنسَ تصديره!
 
 <Sandpack>
 

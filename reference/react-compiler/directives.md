@@ -1,9 +1,9 @@
 ---
-title: التوجيهات
+title: الـ directives
 ---
 
 <Intro>
-توجيهات React Compiler (directives) هي سلاسل نصية حرفية خاصة تتحكم فيما إذا كانت دوال محددة ستُصرَّف أم لا.
+الـ directives الخاصة بـ React Compiler هي سلاسل نصية (string) حرفية خاصة تتحكم فيما إذا كانت دوال (function) محددة ستُصرَّف أم لا.
 </Intro>
 
 ```js
@@ -19,16 +19,16 @@ function MyComponent() {
 
 ## نظرة عامة {/*overview*/}
 
-توفّر توجيهات React Compiler تحكمًا دقيقًا في الدوال التي يحسّنها المصرِّف. وهي سلاسل نصية حرفية توضع في بداية جسم الدالة أو في أعلى الوحدة (module).
+توفّر الـ directives الخاصة بـ React Compiler تحكمًا دقيقًا في الدوال (function) التي يحسّنها المصرّف (compiler). وهي سلاسل نصية (string) حرفية توضع في بداية جسم الدالة أو في أعلى الـ module.
 
-### التوجيهات المتاحة {/*available-directives*/}
+### الـ directives المتاحة {/*available-directives*/}
 
-* **[`"use memo"`](/reference/react-compiler/directives/use-memo)** - يُدرج الدالة في التصريف
+* **[`"use memo"`](/reference/react-compiler/directives/use-memo)** - يُدرج الدالة (function) في التصريف
 * **[`"use no memo"`](/reference/react-compiler/directives/use-no-memo)** - يستثني الدالة من التصريف
 
 ### مقارنة سريعة {/*quick-comparison*/}
 
-| التوجيه | الغرض | متى تستخدمه |
+| الـ directive | الغرض | متى تستخدمه |
 |-----------|---------|-------------|
 | [`"use memo"`](/reference/react-compiler/directives/use-memo) | فرض التصريف | عند استخدام وضع `annotation` أو لتجاوز الاستدلالات التي يعتمدها وضع `infer` |
 | [`"use no memo"`](/reference/react-compiler/directives/use-no-memo) | منع التصريف | عند تصحيح الأخطاء أو العمل مع شيفرة غير متوافقة |
@@ -37,9 +37,9 @@ function MyComponent() {
 
 ## الاستخدام {/*usage*/}
 
-### التوجيهات على مستوى الدالة {/*function-level*/}
+### الـ directives على مستوى الدالة {/*function-level*/}
 
-ضع التوجيهات في بداية الدالة للتحكم في تصريفها:
+ضع الـ directives في بداية الدالة (function) للتحكم في تصريفها:
 
 ```js
 // Opt into compilation
@@ -55,9 +55,9 @@ function UnoptimizedComponent() {
 }
 ```
 
-### التوجيهات على مستوى الوحدة {/*module-level*/}
+### الـ directives على مستوى الـ module {/*module-level*/}
 
-ضع التوجيهات في أعلى الملف لتؤثر في كل الدوال في تلك الوحدة:
+ضع الـ directives في أعلى الملف لتؤثر في كل الدوال (function) في ذلك الـ module:
 
 ```js
 // At the very top of the file
@@ -81,19 +81,19 @@ function Component3() {
 
 ### التفاعل مع أوضاع التصريف {/*compilation-modes*/}
 
-تتصرف التوجيهات بشكل مختلف بحسب [`compilationMode`](/reference/react-compiler/compilationMode):
+تتصرف الـ directives بشكل مختلف بحسب [`compilationMode`](/reference/react-compiler/compilationMode):
 
-* **وضع `annotation`**: تُصرَّف فقط الدوال التي تحمل `"use memo"`
-* **وضع `infer`**: يقرر المصرِّف ما يُصرَّف، وتتجاوز التوجيهات قراراته
+* **وضع `annotation`**: تُصرَّف فقط الدوال (function) التي تحمل `"use memo"`
+* **وضع `infer`**: يقرر المصرّف (compiler) ما يُصرَّف، وتتجاوز الـ directives قراراته
 * **وضع `all`**: يُصرَّف كل شيء، ويمكن لـ `"use no memo"` استثناء دوال محددة
 
 ---
 
 ## أفضل الممارسات {/*best-practices*/}
 
-### استخدم التوجيهات باعتدال {/*use-sparingly*/}
+### استخدم الـ directives باعتدال {/*use-sparingly*/}
 
-التوجيهات مخرج طوارئ. فضّل ضبط المصرِّف على مستوى المشروع:
+الـ directives مخارج طوارئ (escape hatch). فضّل ضبط المصرّف (compiler) على مستوى المشروع:
 
 ```js
 // ✅ Good - project-wide configuration
@@ -112,9 +112,9 @@ function SpecialCase() {
 }
 ```
 
-### وثّق استخدام التوجيه {/*document-usage*/}
+### وثّق استخدام الـ directive {/*document-usage*/}
 
-اشرح دائمًا سبب استخدام التوجيه:
+اشرح دائمًا سبب استخدام الـ directive:
 
 ```js
 // ✅ Good - clear explanation
@@ -132,12 +132,12 @@ function Mystery() {
 
 ### خطّط لإزالته {/*plan-removal*/}
 
-ينبغي أن تكون توجيهات الاستثناء مؤقتة:
+ينبغي أن تكون الـ directives المستخدمة للاستثناء مؤقتة:
 
-1. أضف التوجيه مع تعليق TODO
+1. أضف الـ directive مع تعليق TODO
 2. أنشئ بلاغًا (issue) لتتبّع المشكلة
 3. أصلح المشكلة الأساسية
-4. أزل التوجيه
+4. أزل الـ directive
 
 ```js
 function TemporaryWorkaround() {
@@ -178,21 +178,21 @@ function ProblematicComponent() {
 
 ## استكشاف الأخطاء وإصلاحها {/*troubleshooting*/}
 
-للاطلاع على مشكلات محددة تتعلق بالتوجيهات، راجع أقسام استكشاف الأخطاء وإصلاحها في:
+للاطلاع على مشكلات محددة تتعلق بالـ directives، راجع أقسام استكشاف الأخطاء وإصلاحها في:
 
 * [استكشاف أخطاء `"use memo"` وإصلاحها](/reference/react-compiler/directives/use-memo#troubleshooting)
 * [استكشاف أخطاء `"use no memo"` وإصلاحها](/reference/react-compiler/directives/use-no-memo#troubleshooting)
 
 ### مشكلات شائعة {/*common-issues*/}
 
-1. **تجاهُل التوجيه**: تحقق من موضعه (يجب أن يكون الأول) ومن إملائه
+1. **تجاهُل الـ directive**: تحقق من موضعه (يجب أن يكون الأول) ومن إملائه
 2. **التصريف ما زال يحدث**: تحقق من إعداد `ignoreUseNoForget`
-3. **توجيه الوحدة لا يعمل**: تأكد من أنه يسبق كل عبارات الاستيراد
+3. **الـ directive الخاص بالـ module لا يعمل**: تأكد من أنه يسبق كل عبارات الاستيراد
 
 ---
 
 ## انظر أيضًا {/*see-also*/}
 
-* [`compilationMode`](/reference/react-compiler/compilationMode) - لضبط كيفية اختيار المصرِّف لما يحسّنه
-* [`Configuration`](/reference/react-compiler/configuration) - كل خيارات إعداد المصرِّف
+* [`compilationMode`](/reference/react-compiler/compilationMode) - لضبط كيفية اختيار المصرّف (compiler) لما يحسّنه
+* [`Configuration`](/reference/react-compiler/configuration) - كل خيارات إعداد المصرّف
 * [توثيق React Compiler](/learn/react-compiler) - دليل البدء

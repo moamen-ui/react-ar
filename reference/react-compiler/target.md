@@ -4,7 +4,7 @@ title: target
 
 <Intro>
 
-يحدد الخيار `target` إصدار React الذي يجب أن يولّد المصرِّف (compiler) الشيفرة له.
+يحدد الخيار `target` إصدار React الذي يجب أن يولّد المصرّف (compiler) الشيفرة له.
 
 </Intro>
 
@@ -36,15 +36,15 @@ title: target
 
 #### القيم الصالحة {/*valid-values*/}
 
-- **`'19'`**: يستهدف React 19 (الافتراضي). لا يحتاج إلى أي بيئة تشغيل إضافية.
-- **`'18'`**: يستهدف React 18. يتطلب الحزمة `react-compiler-runtime`.
-- **`'17'`**: يستهدف React 17. يتطلب الحزمة `react-compiler-runtime`.
+- **`'19'`**: يستهدف React 19 (الافتراضي). لا يحتاج إلى أي بيئة تشغيل (runtime) إضافية.
+- **`'18'`**: يستهدف React 18. يتطلب الـ package `react-compiler-runtime`.
+- **`'17'`**: يستهدف React 17. يتطلب الـ package `react-compiler-runtime`.
 
 #### محاذير {/*caveats*/}
 
-- استخدم دائمًا قيمًا نصية لا أرقامًا (مثلًا `'17'` وليس `17`)
+- استخدم دائمًا سلاسل نصية (string) لا أرقامًا (مثلًا `'17'` وليس `17`)
 - لا تضمّن أرقام إصدارات الترقيع (patch) (مثلًا استخدم `'18'` وليس `'18.2.0'`)
-- يتضمن React 19 واجهات بيئة تشغيل المصرِّف مدمجةً فيه
+- يتضمن React 19 الـ APIs الخاصة ببيئة تشغيل (runtime) المصرّف (compiler) مدمجةً فيه
 - يتطلب React 17 و18 تثبيت `react-compiler-runtime@latest`
 
 ---
@@ -61,7 +61,7 @@ title: target
 }
 ```
 
-سيستخدم المصرِّف واجهات بيئة التشغيل المدمجة في React 19:
+سيستخدم المصرّف (compiler) الـ APIs المدمجة لبيئة التشغيل (runtime) في React 19:
 
 ```js
 // Compiled output uses React 19's native APIs
@@ -72,7 +72,7 @@ import { c as _c } from 'react/compiler-runtime';
 
 في مشاريع React 17 وReact 18 تحتاج إلى خطوتين:
 
-1. ثبّت حزمة بيئة التشغيل:
+1. ثبّت الـ package الخاص ببيئة التشغيل (runtime):
 
 ```bash
 npm install react-compiler-runtime@latest
@@ -92,7 +92,7 @@ npm install react-compiler-runtime@latest
 }
 ```
 
-سيستخدم المصرِّف بيئة التشغيل البديلة (polyfill) للإصدارين:
+سيستخدم المصرّف (compiler) الـ polyfill الخاص ببيئة التشغيل للإصدارين:
 
 ```js
 // Compiled output uses the polyfill
@@ -103,7 +103,7 @@ import { c as _c } from 'react-compiler-runtime';
 
 ## استكشاف الأخطاء وإصلاحها {/*troubleshooting*/}
 
-### أخطاء وقت التشغيل بسبب غياب بيئة تشغيل المصرِّف {/*missing-runtime*/}
+### أخطاء وقت التشغيل بسبب غياب بيئة تشغيل المصرّف {/*missing-runtime*/}
 
 إذا ظهرت لك أخطاء مثل "Cannot find module 'react/compiler-runtime'":
 
@@ -112,7 +112,7 @@ import { c as _c } from 'react-compiler-runtime';
    npm why react
    ```
 
-2. إذا كنت تستخدم React 17 أو 18، فثبّت بيئة التشغيل:
+2. إذا كنت تستخدم React 17 أو 18، فثبّت بيئة التشغيل (runtime):
    ```bash
    npm install react-compiler-runtime@latest
    ```
@@ -124,18 +124,18 @@ import { c as _c } from 'react-compiler-runtime';
    }
    ```
 
-### حزمة بيئة التشغيل لا تعمل {/*runtime-not-working*/}
+### الـ package الخاص ببيئة التشغيل لا يعمل {/*runtime-not-working*/}
 
-تأكد من أن حزمة بيئة التشغيل:
+تأكد من أن الـ package الخاص ببيئة التشغيل (runtime):
 
-1. مثبّتة في مشروعك (وليس بصورة عامة على الجهاز)
-2. مدرجة في تبعيات الملف `package.json`
+1. مثبّت في مشروعك (وليس بصورة عامة على الجهاز)
+2. مدرج في الـ dependencies الموجودة في الملف `package.json`
 3. بالإصدار الصحيح (الوسم `@latest`)
-4. ليست ضمن `devDependencies` (فهي مطلوبة وقت التشغيل)
+4. ليس ضمن `devDependencies` (فهو مطلوب وقت التشغيل)
 
 ### فحص الناتج المصرَّف {/*checking-output*/}
 
-للتحقق من استخدام بيئة التشغيل الصحيحة، لاحظ اختلاف الاستيراد (`react/compiler-runtime` للمدمجة، والحزمة المستقلة `react-compiler-runtime` للإصدارين 17 و18):
+للتحقق من استخدام بيئة التشغيل (runtime) الصحيحة، لاحظ اختلاف الاستيراد (`react/compiler-runtime` للمدمجة، والـ package المستقل `react-compiler-runtime` للإصدارين 17 و18):
 
 ```js
 // For React 19 (built-in runtime)

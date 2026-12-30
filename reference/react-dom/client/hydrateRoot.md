@@ -4,7 +4,7 @@ title: hydrateRoot
 
 <Intro>
 
-تتيح لك `hydrateRoot` عرض مكوّنات React داخل عقدة DOM في المتصفح سبق أن وُلّد محتوى HTML الخاص بها بواسطة [`react-dom/server`.](/reference/react-dom/server)
+تتيح لك `hydrateRoot` عرض الـ components داخل عقدة DOM (DOM node) في المتصفح سبق أن وُلّد محتوى HTML الخاص بها بواسطة [`react-dom/server`.](/reference/react-dom/server)
 
 ```js
 const root = hydrateRoot(domNode, reactNode, options?)
@@ -20,7 +20,7 @@ const root = hydrateRoot(domNode, reactNode, options?)
 
 ### `hydrateRoot(domNode, reactNode, options?)` {/*hydrateroot*/}
 
-استدعِ `hydrateRoot` لـ"ربط" React بشيفرة HTML موجودة صُيّرت مسبقًا بواسطة React في بيئة الخادم.
+استدعِ `hydrateRoot` لـ"ربط" React بشيفرة HTML موجودة سبق أن عمل React render لها في بيئة الخادم (server).
 
 ```js
 import { hydrateRoot } from 'react-dom/client';
@@ -29,53 +29,53 @@ const domNode = document.getElementById('root');
 const root = hydrateRoot(domNode, reactNode);
 ```
 
-سيرتبط React بشيفرة HTML الموجودة داخل `domNode`، ويتولى إدارة DOM الذي بداخلها. وعادةً لا يحتوي التطبيق المبني بالكامل بواسطة React إلا على استدعاء واحد لـ `hydrateRoot` مع مكوّنه الجذر.
+سيرتبط React بشيفرة HTML الموجودة داخل `domNode`، ويتولى إدارة DOM الذي بداخلها. وعادةً لا يحتوي التطبيق المبني بالكامل بواسطة React إلا على استدعاء واحد لـ `hydrateRoot` مع الـ root component الخاص به.
 
 [شاهد المزيد من الأمثلة أدناه.](#usage)
 
 #### المعاملات {/*parameters*/}
 
-* `domNode`: [عنصر DOM](https://developer.mozilla.org/en-US/docs/Web/API/Element) صُيّر بوصفه العنصر الجذر على الخادم.
+* `domNode`: [عنصر DOM (DOM element)](https://developer.mozilla.org/en-US/docs/Web/API/Element) عمل React render له بوصفه العنصر الجذر على الخادم (server).
 
-* `reactNode`: "عقدة React" المستخدمة لتصيير شيفرة HTML الموجودة. تكون عادةً قطعة JSX مثل `<App />` صُيّرت باستخدام إحدى دوال `ReactDOM Server` مثل `renderToPipeableStream(<App />)`.
+* `reactNode`: "عقدة React" (React node) المستخدمة لعمل render لشيفرة HTML الموجودة. تكون عادةً قطعة JSX مثل `<App />` عُمل لها render باستخدام إحدى دوال `ReactDOM Server` مثل `renderToPipeableStream(<App />)`.
 
-* **اختياري** `options`: كائن يحتوي على خيارات لجذر React هذا.
+* **اختياري** `options`: كائن (object) يحتوي على خيارات لـ React root هذا.
 
-  * **اختياري** `onCaughtError`: دالة مرتدة تُستدعى عندما يلتقط React خطأً في حدّ الخطأ (Error Boundary). تُستدعى مع `error` الذي التقطه حدّ الخطأ، وكائن `errorInfo` يحتوي على `componentStack`.
-  * **اختياري** `onUncaughtError`: دالة مرتدة تُستدعى عندما يُرمى خطأ ولا يلتقطه أي حدّ خطأ. تُستدعى مع `error` الذي رُمي، وكائن `errorInfo` يحتوي على `componentStack`.
-  * **اختياري** `onRecoverableError`: دالة مرتدة تُستدعى عندما يتعافى React تلقائيًا من الأخطاء. تُستدعى مع `error` الذي يرميه React، وكائن `errorInfo` يحتوي على `componentStack`. وقد تتضمن بعض الأخطاء القابلة للتعافي السبب الأصلي للخطأ في `error.cause`.
-  * **اختياري** `identifierPrefix`: بادئة نصية يستخدمها React للمعرّفات التي تولّدها [`useId`.](/reference/react/useId) وهي مفيدة لتجنب التعارض عند استخدام عدة جذور في الصفحة نفسها. ويجب أن تكون البادئة نفسها المستخدمة على الخادم.
-  * **اختياري** `formState`: حالة النموذج الناتجة عن إرسال نموذج عالجته [دالة خادم (Server Function)](/reference/rsc/server-functions). إذا صُيّرت الصفحة على الخادم استجابةً لإرسال نموذج يستخدم [`useActionState`](/reference/react/useActionState) مع `permalink`، فمرّر حالة النموذج الناتجة كي تُرجع `useActionState` الحالة المُرسَلة بدلًا من `initialState`. ويجب أن تكون القيمة نفسها التي مُرّرت إلى [مصيّر الخادم](/reference/react-dom/server/renderToPipeableStream#parameters) باسم `formState`. ويمرّرها إطار العمل لديك عادةً نيابةً عنك.
+  * **اختياري** `onCaughtError`: callback يُستدعى عندما يلتقط React خطأً في الـ Error Boundary. يُستدعى مع `error` الذي التقطه الـ Error Boundary، وكائن `errorInfo` يحتوي على `componentStack`.
+  * **اختياري** `onUncaughtError`: callback يُستدعى عندما يُرمى خطأ ولا يلتقطه أي Error Boundary. يُستدعى مع `error` الذي رُمي، وكائن `errorInfo` يحتوي على `componentStack`.
+  * **اختياري** `onRecoverableError`: callback يُستدعى عندما يتعافى React تلقائيًا من الأخطاء. يُستدعى مع `error` الذي يرميه React، وكائن `errorInfo` يحتوي على `componentStack`. وقد تتضمن بعض الأخطاء القابلة للتعافي السبب الأصلي للخطأ في `error.cause`.
+  * **اختياري** `identifierPrefix`: بادئة نصية يستخدمها React للمعرّفات التي تولّدها [`useId`.](/reference/react/useId) وهي مفيدة لتجنب التعارض عند استخدام عدة roots في الصفحة نفسها. ويجب أن تكون البادئة نفسها المستخدمة على الخادم.
+  * **اختياري** `formState`: حالة النموذج (form state) الناتجة عن إرسال نموذج عالجه [Server Function](/reference/rsc/server-functions). إذا عمل React render للصفحة على الخادم استجابةً لإرسال نموذج يستخدم [`useActionState`](/reference/react/useActionState) مع `permalink`، فمرّر حالة النموذج الناتجة كي تُرجع `useActionState` الحالة المُرسَلة بدلًا من `initialState`. ويجب أن تكون القيمة نفسها التي مُرّرت إلى [الـ renderer الخاص بالخادم](/reference/react-dom/server/renderToPipeableStream#parameters) باسم `formState`. ويمرّرها إطار العمل (framework) لديك عادةً نيابةً عنك.
 
 
 #### القيمة المُرجعة {/*returns*/}
 
-تُرجع `hydrateRoot` كائنًا فيه دالتان: [`render`](#root-render) و[`unmount`.](#root-unmount)
+تُرجع `hydrateRoot` كائنًا (object) فيه دالتان: [`render`](#root-render) و[`unmount`.](#root-unmount)
 
 #### محاذير {/*caveats*/}
 
-* تتوقع `hydrateRoot()` أن يكون المحتوى المصيَّر مطابقًا تمامًا للمحتوى المصيَّر على الخادم. يجب أن تعامل أي اختلاف على أنه خطأ برمجي وتصلحه.
-* في وضع التطوير، يحذّر React من الاختلافات أثناء الترطيب (hydration). ولا توجد ضمانات بأن تُصحَّح اختلافات الخصائص (attributes) عند حدوث الاختلاف. وهذا مهم لأسباب تتعلق بالأداء، إذ إن الاختلافات نادرة في معظم التطبيقات، وبالتالي فإن التحقق من كل الترميز سيكون مكلفًا إلى حد لا يمكن تحمّله.
-* من المرجح ألا يحتوي تطبيقك إلا على استدعاء واحد لـ `hydrateRoot`. وإذا كنت تستخدم إطار عمل، فقد يجري هذا الاستدعاء نيابةً عنك.
-* إذا كان تطبيقك مصيَّرًا على العميل ولا توجد شيفرة HTML مصيَّرة مسبقًا، فاستخدام `hydrateRoot()` غير مدعوم. استخدم [`createRoot()`](/reference/react-dom/client/createRoot) بدلًا منها.
+* تتوقع `hydrateRoot()` أن يكون المحتوى الناتج من الـ render مطابقًا تمامًا للمحتوى الناتج من الـ render على الخادم (server). يجب أن تعامل أي اختلاف على أنه خطأ برمجي وتصلحه.
+* في وضع التطوير، يحذّر React من الاختلافات أثناء الـ hydration. ولا توجد ضمانات بأن تُصحَّح اختلافات السمات (attributes) عند حدوث الاختلاف. وهذا مهم لأسباب تتعلق بالأداء، إذ إن الاختلافات نادرة في معظم التطبيقات، وبالتالي فإن التحقق من كل الترميز سيكون مكلفًا إلى حد لا يمكن تحمّله.
+* من المرجح ألا يحتوي تطبيقك إلا على استدعاء واحد لـ `hydrateRoot`. وإذا كنت تستخدم إطار عمل (framework)، فقد يجري هذا الاستدعاء نيابةً عنك.
+* إذا كان تطبيقك يعتمد على client rendering ولا توجد شيفرة HTML عُمل لها render مسبقًا، فاستخدام `hydrateRoot()` غير مدعوم. استخدم [`createRoot()`](/reference/react-dom/client/createRoot) بدلًا منها.
 
 ---
 
 ### `root.render(reactNode)` {/*root-render*/}
 
-استدعِ `root.render` لتحديث مكوّن React داخل جذر React مُرطَّب لعنصر DOM في المتصفح.
+استدعِ `root.render` لتحديث الـ component داخل React root سبق عمل hydrate له لعنصر DOM (DOM element) في المتصفح.
 
 ```js
 root.render(<App />);
 ```
 
-سيحدّث React المكوّن `<App />` في `root` المُرطَّب.
+سيحدّث React الـ component `<App />` في `root` الذي عُمل له hydrate.
 
 [شاهد المزيد من الأمثلة أدناه.](#usage)
 
 #### المعاملات {/*root-render-parameters*/}
 
-* `reactNode`: "عقدة React" التي تريد تحديثها. تكون عادةً قطعة JSX مثل `<App />`، لكن يمكنك أيضًا تمرير عنصر React أُنشئ بواسطة [`createElement()`](/reference/react/createElement)، أو سلسلة نصية، أو رقمًا، أو `null`، أو `undefined`.
+* `reactNode`: "عقدة React" (React node) التي تريد تحديثها. تكون عادةً قطعة JSX مثل `<App />`، لكن يمكنك أيضًا تمرير عنصر React (React element) أُنشئ بواسطة [`createElement()`](/reference/react/createElement)، أو سلسلة نصية (string)، أو رقمًا، أو `null`، أو `undefined`.
 
 
 #### القيمة المُرجعة {/*root-render-returns*/}
@@ -84,13 +84,13 @@ root.render(<App />);
 
 #### محاذير {/*root-render-caveats*/}
 
-* إذا استدعيت `root.render` قبل أن ينتهي الجذر من الترطيب، فسيمسح React محتوى HTML المصيَّر على الخادم ويحوّل الجذر بالكامل إلى التصيير على العميل.
+* إذا استدعيت `root.render` قبل أن ينتهي الـ root من الـ hydration، فسيمسح React محتوى HTML الذي عُمل له render على الخادم (server) ويحوّل الـ root بالكامل إلى client rendering.
 
 ---
 
 ### `root.unmount()` {/*root-unmount*/}
 
-استدعِ `root.unmount` لإتلاف شجرة مصيَّرة داخل جذر React.
+استدعِ `root.unmount` لإتلاف الشجرة (tree) التي عُمل لها render داخل React root.
 
 ```js
 root.unmount();
@@ -98,14 +98,14 @@ root.unmount();
 
 لا يحتوي التطبيق المبني بالكامل بواسطة React عادةً على أي استدعاء لـ `root.unmount`.
 
-يفيد ذلك غالبًا عندما يمكن أن تزيل شيفرة أخرى عقدة DOM الخاصة بجذر React لديك (أو أيًّا من أسلافها) من DOM. تخيّل مثلًا لوحة تبويبات مبنية بـ jQuery تزيل التبويبات غير النشطة من DOM. إذا أُزيل تبويب، فسيُزال معه كل ما بداخله (بما في ذلك جذور React الموجودة فيه) من DOM أيضًا. عليك أن تخبر React بأن "يتوقف" عن إدارة محتوى الجذر المُزال باستدعاء `root.unmount`. وإلا فلن تنفّذ المكوّنات داخل الجذر المُزال عملية التنظيف ولن تحرّر الموارد مثل الاشتراكات.
+يفيد ذلك غالبًا عندما يمكن أن تزيل شيفرة أخرى عقدة DOM (DOM node) الخاصة بـ React root لديك (أو أيًّا من أسلافها) من الـ DOM. تخيّل مثلًا لوحة تبويبات مبنية بـ jQuery تزيل التبويبات غير النشطة من الـ DOM. إذا أُزيل تبويب، فسيُزال معه كل ما بداخله (بما في ذلك الـ React roots الموجودة فيه) من الـ DOM أيضًا. عليك أن تخبر React بأن "يتوقف" عن إدارة محتوى الـ root المُزال باستدعاء `root.unmount`. وإلا فلن تنفّذ الـ components داخل الـ root المُزال عملية التنظيف ولن تحرّر الموارد مثل الـ subscriptions.
 
-يؤدي استدعاء `root.unmount` إلى إزالة (unmount) جميع المكوّنات في الجذر و"فصل" React عن عقدة DOM الجذرية، بما في ذلك إزالة أي معالجات أحداث أو حالة في الشجرة.
+يؤدي استدعاء `root.unmount` إلى عمل unmount لجميع الـ components في الـ root و"فصل" React عن عقدة DOM الجذرية، بما في ذلك إزالة أي معالجات أحداث (event handler) أو حالة (state) في الشجرة.
 
 
 #### المعاملات {/*root-unmount-parameters*/}
 
-لا تقبل `root.unmount` أي معاملات.
+لا تقبل `root.unmount` أي معاملات (parameter).
 
 
 #### القيمة المُرجعة {/*root-unmount-returns*/}
@@ -114,17 +114,17 @@ root.unmount();
 
 #### محاذير {/*root-unmount-caveats*/}
 
-* يؤدي استدعاء `root.unmount` إلى إزالة جميع المكوّنات في الشجرة و"فصل" React عن عقدة DOM الجذرية.
+* يؤدي استدعاء `root.unmount` إلى عمل unmount لجميع الـ components في الشجرة (tree) و"فصل" React عن عقدة DOM الجذرية (DOM node).
 
-* بعد أن تستدعي `root.unmount` لا يمكنك استدعاء `root.render` مرة أخرى على الجذر. وستؤدي محاولة استدعاء `root.render` على جذر أُزيل إلى رمي الخطأ "Cannot update an unmounted root".
+* بعد أن تستدعي `root.unmount` لا يمكنك استدعاء `root.render` مرة أخرى على الـ root. وستؤدي محاولة استدعاء `root.render` على root أُزيل إلى رمي الخطأ "Cannot update an unmounted root".
 
 ---
 
 ## الاستخدام {/*usage*/}
 
-### ترطيب HTML المصيَّر على الخادم {/*hydrating-server-rendered-html*/}
+### الـ hydration لـ HTML الناتج من server rendering {/*hydrating-server-rendered-html*/}
 
-إذا كانت شيفرة HTML لتطبيقك قد وُلّدت بواسطة [`react-dom/server`](/reference/react-dom/server)، فعليك *ترطيبها* (hydrate) على العميل.
+إذا كانت شيفرة HTML لتطبيقك قد وُلّدت بواسطة [`react-dom/server`](/reference/react-dom/server)، فعليك عمل *hydrate* لها على العميل (client).
 
 ```js [[1, 3, "document.getElementById('root')"], [2, 3, "<App />"]]
 import { hydrateRoot } from 'react-dom/client';
@@ -132,9 +132,9 @@ import { hydrateRoot } from 'react-dom/client';
 hydrateRoot(document.getElementById('root'), <App />);
 ```
 
-سيرطّب هذا شيفرة HTML القادمة من الخادم داخل <CodeStep step={1}>عقدة DOM في المتصفح</CodeStep> باستخدام <CodeStep step={2}>مكوّن React</CodeStep> الخاص بتطبيقك. ستفعل ذلك عادةً مرة واحدة عند بدء التشغيل. وإذا كنت تستخدم إطار عمل، فقد يفعل ذلك خلف الكواليس نيابةً عنك.
+سيعمل هذا hydrate لشيفرة HTML القادمة من الخادم (server) داخل <CodeStep step={1}>عقدة DOM (DOM node) في المتصفح</CodeStep> باستخدام <CodeStep step={2}>الـ React component</CodeStep> الخاص بتطبيقك. ستفعل ذلك عادةً مرة واحدة عند بدء التشغيل. وإذا كنت تستخدم إطار عمل (framework)، فقد يفعل ذلك خلف الكواليس نيابةً عنك.
 
-لترطيب تطبيقك، "يربط" React منطق مكوّناتك بشيفرة HTML الأولية المولَّدة من الخادم. يحوّل الترطيب لقطة HTML الأولية القادمة من الخادم إلى تطبيق تفاعلي بالكامل يعمل في المتصفح.
+لعمل hydrate لتطبيقك، "يربط" React منطق الـ components بشيفرة HTML الأولية المولَّدة من الخادم. يحوّل الـ hydration لقطة (snapshot) HTML الأولية القادمة من الخادم إلى تطبيق تفاعلي بالكامل يعمل في المتصفح.
 
 <Sandpack>
 
@@ -181,30 +181,30 @@ function Counter() {
 
 </Sandpack>
 
-لا ينبغي أن تحتاج إلى استدعاء `hydrateRoot` مرة أخرى أو في أماكن أخرى. فمنذ هذه اللحظة سيدير React شجرة DOM لتطبيقك. ولتحديث واجهة المستخدم، ستعتمد مكوّناتك بدلًا من ذلك على [استخدام الحالة](/reference/react/useState).
+لا ينبغي أن تحتاج إلى استدعاء `hydrateRoot` مرة أخرى أو في أماكن أخرى. فمنذ هذه اللحظة سيدير React شجرة DOM (DOM tree) لتطبيقك. ولتحديث واجهة المستخدم، ستعتمد الـ components لديك بدلًا من ذلك على [استخدام الحالة (state)](/reference/react/useState).
 
 <Pitfall>
 
 يجب أن تنتج شجرة React التي تمرّرها إلى `hydrateRoot` **المخرجات نفسها** التي أنتجتها على الخادم.
 
-وهذا مهم لتجربة المستخدم. سيقضي المستخدم بعض الوقت في النظر إلى شيفرة HTML المولَّدة من الخادم قبل أن تُحمَّل شيفرة JavaScript لديك. يخلق التصيير على الخادم انطباعًا بأن التطبيق يُحمَّل أسرع بعرض لقطة HTML لمخرجاته. وعرض محتوى مختلف فجأةً يكسر هذا الانطباع. ولهذا يجب أن يطابق ناتج التصيير على الخادم ناتج التصيير الأول على العميل.
+وهذا مهم لتجربة المستخدم. سيقضي المستخدم بعض الوقت في النظر إلى شيفرة HTML المولَّدة من الخادم قبل أن تُحمَّل شيفرة JavaScript لديك. يخلق الـ server rendering انطباعًا بأن التطبيق يُحمَّل أسرع بعرض لقطة HTML لمخرجاته. وعرض محتوى مختلف فجأةً يكسر هذا الانطباع. ولهذا يجب أن يطابق ناتج الـ render على الخادم ناتج الـ render الأول على العميل.
 
-من أكثر الأسباب شيوعًا لأخطاء الترطيب:
+من أكثر الأسباب شيوعًا لأخطاء الـ hydration:
 
 * مسافات بيضاء زائدة (مثل الأسطر الجديدة) حول شيفرة HTML التي ولّدها React داخل العقدة الجذرية.
-* استخدام فحوصات مثل `typeof window !== 'undefined'` في منطق التصيير.
-* استخدام واجهات برمجية خاصة بالمتصفح فقط مثل [`window.matchMedia`](https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia) في منطق التصيير.
-* تصيير بيانات مختلفة على الخادم وعلى العميل.
+* استخدام فحوصات مثل `typeof window !== 'undefined'` في منطق الـ render.
+* استخدام الـ APIs الخاصة بالمتصفح فقط مثل [`window.matchMedia`](https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia) في منطق الـ render.
+* عمل render لبيانات مختلفة على الخادم وعلى العميل.
 
-يتعافى React من بعض أخطاء الترطيب، لكن **عليك إصلاحها كما تصلح بقية الأخطاء البرمجية.** ففي أفضل الأحوال ستؤدي إلى بطء، وفي أسوئها قد تُربط معالجات الأحداث بعناصر خاطئة.
+يتعافى React من بعض أخطاء الـ hydration، لكن **عليك إصلاحها كما تصلح بقية الأخطاء البرمجية.** ففي أفضل الأحوال ستؤدي إلى بطء، وفي أسوئها قد تُربط معالجات الأحداث (event handler) بعناصر (element) خاطئة.
 
 </Pitfall>
 
 ---
 
-### ترطيب مستند كامل {/*hydrating-an-entire-document*/}
+### الـ hydration لمستند كامل {/*hydrating-an-entire-document*/}
 
-يمكن للتطبيقات المبنية بالكامل بواسطة React تصيير المستند كله بوصفه JSX، بما في ذلك الوسم [`<html>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/html):
+يمكن للتطبيقات المبنية بالكامل بواسطة React عمل render للمستند كله بوصفه JSX، بما في ذلك الوسم [`<html>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/html):
 
 ```js {3,13}
 function App() {
@@ -224,7 +224,7 @@ function App() {
 }
 ```
 
-لترطيب المستند كاملًا، مرّر المتغير العام [`document`](https://developer.mozilla.org/en-US/docs/Web/API/Window/document) بوصفه الوسيط الأول إلى `hydrateRoot`:
+لعمل hydrate للمستند كاملًا، مرّر المتغير العام [`document`](https://developer.mozilla.org/en-US/docs/Web/API/Window/document) بوصفه الوسيط (argument) الأول إلى `hydrateRoot`:
 
 ```js {4}
 import { hydrateRoot } from 'react-dom/client';
@@ -235,11 +235,11 @@ hydrateRoot(document, <App />);
 
 ---
 
-### كتم أخطاء اختلاف الترطيب التي لا مفر منها {/*suppressing-unavoidable-hydration-mismatch-errors*/}
+### كتم أخطاء اختلاف الـ hydration التي لا مفر منها {/*suppressing-unavoidable-hydration-mismatch-errors*/}
 
-إذا كانت خاصية عنصر واحد أو محتواه النصي مختلفًا حتمًا بين الخادم والعميل (مثل الطابع الزمني)، فيمكنك كتم تحذير اختلاف الترطيب.
+إذا كانت خاصية عنصر (element) واحد أو محتواه النصي مختلفًا حتمًا بين الخادم (server) والعميل (client) (مثل الطابع الزمني)، فيمكنك كتم تحذير اختلاف الـ hydration.
 
-لكتم تحذيرات الترطيب على عنصر، أضف `suppressHydrationWarning={true}`:
+لكتم تحذيرات الـ hydration على عنصر، أضف `suppressHydrationWarning={true}`:
 
 <Sandpack>
 
@@ -271,7 +271,7 @@ export default function App() {
 
 </Sandpack>
 
-لا يعمل هذا إلا على مستوى واحد من العمق، وهو مخصص ليكون مخرج طوارئ. لا تفرط في استخدامه. ف**لن** يحاول React تصحيح المحتوى النصي المختلف.
+لا يعمل هذا إلا على مستوى واحد من العمق، وهو مخصص ليكون مخرج طوارئ (escape hatch). لا تفرط في استخدامه. ف**لن** يحاول React تصحيح المحتوى النصي المختلف.
 
 ---
 
@@ -279,7 +279,7 @@ export default function App() {
 
 ### التعامل مع اختلاف المحتوى بين العميل والخادم {/*handling-different-client-and-server-content*/}
 
-إذا كنت تحتاج عمدًا إلى تصيير شيء مختلف على الخادم وعلى العميل، فيمكنك استخدام التصيير على مرحلتين. يمكن للمكوّنات التي تصيّر شيئًا مختلفًا على العميل أن تقرأ [متغير حالة](/reference/react/useState) مثل `isClient`، يمكنك ضبطه على `true` داخل [تأثير (Effect)](/reference/react/useEffect):
+إذا كنت تحتاج عمدًا إلى عمل render لشيء مختلف على الخادم (server) وعلى العميل (client)، فيمكنك استخدام الـ render على مرحلتين. يمكن للـ components التي تعمل render لشيء مختلف على العميل أن تقرأ [متغير حالة (state variable)](/reference/react/useState) مثل `isClient`، يمكنك ضبطه على `true` داخل [Effect](/reference/react/useEffect):
 
 <Sandpack>
 
@@ -320,25 +320,25 @@ export default function App() {
 
 </Sandpack>
 
-بهذه الطريقة يصيّر التصيير الأول المحتوى نفسه الذي صيّره الخادم، فتُتجنب الاختلافات، لكن ستحدث مرحلة إضافية بشكل متزامن مباشرةً بعد الترطيب.
+بهذه الطريقة ينتج الـ render الأول المحتوى نفسه الذي أنتجه الخادم، فتُتجنب الاختلافات، لكن ستحدث مرحلة إضافية بشكل متزامن مباشرةً بعد الـ hydration.
 
-استخدم هذا الأسلوب عندما تريد أن يختلف المحتوى المصيَّر على العميل عن شيفرة HTML الأولية المصيَّرة على الخادم.
+استخدم هذا الأسلوب عندما تريد أن يختلف المحتوى الذي يُعمل له render على العميل عن شيفرة HTML الأولية التي عُمل لها render على الخادم.
 
-إذا كان ينبغي أن يُصيَّر مكوّن في المتصفح فقط، فاستدعِ [`use(browser())`](/reference/react/use#use-browser) بدلًا من انتظار تأثير.
+إذا كان ينبغي أن يعمل React render للـ component في المتصفح فقط، فاستدعِ [`use(browser())`](/reference/react/use#use-browser) بدلًا من انتظار Effect.
 
 <Pitfall>
 
-يجعل هذا الأسلوب الترطيب أبطأ لأن مكوّناتك مضطرة إلى التصيير مرتين. انتبه إلى تجربة المستخدم على الاتصالات البطيئة. فقد تُحمَّل شيفرة JavaScript بعد تصيير HTML الأولي بوقت طويل، لذا فإن تصيير واجهة مختلفة مباشرةً بعد الترطيب قد يبدو مزعجًا للمستخدم أيضًا.
+يجعل هذا الأسلوب الـ hydration أبطأ لأن الـ components لديك مضطرة إلى عمل render مرتين. انتبه إلى تجربة المستخدم على الاتصالات البطيئة. فقد تُحمَّل شيفرة JavaScript بعد الـ render الأول لـ HTML بوقت طويل، لذا فإن عمل render لواجهة مختلفة مباشرةً بعد الـ hydration قد يبدو مزعجًا للمستخدم أيضًا.
 
 </Pitfall>
 
 ---
 
-### تحديث مكوّن جذر مُرطَّب {/*updating-a-hydrated-root-component*/}
+### تحديث الـ root component الذي عُمل له hydrate {/*updating-a-hydrated-root-component*/}
 
-بعد أن ينتهي الجذر من الترطيب، يمكنك استدعاء [`root.render`](#root-render) لتحديث مكوّن React الجذر. **وخلافًا لـ [`createRoot`](/reference/react-dom/client/createRoot)، لا تحتاج عادةً إلى ذلك لأن المحتوى الأولي صُيّر بالفعل على هيئة HTML.**
+بعد أن ينتهي الـ root من الـ hydration، يمكنك استدعاء [`root.render`](#root-render) لتحديث الـ root component. **وخلافًا لـ [`createRoot`](/reference/react-dom/client/createRoot)، لا تحتاج عادةً إلى ذلك لأن المحتوى الأولي عُمل له render بالفعل على هيئة HTML.**
 
-إذا استدعيت `root.render` في وقت ما بعد الترطيب، وكان هيكل شجرة المكوّنات يطابق ما صُيّر سابقًا، فسيحافظ React على [الحالة.](/learn/preserving-and-resetting-state) لاحظ أنك تستطيع الكتابة في حقل الإدخال، وهذا يعني أن التحديثات الناتجة عن استدعاءات `render` المتكررة كل ثانية في هذا المثال لا تدمّر شيئًا:
+إذا استدعيت `root.render` في وقت ما بعد الـ hydration، وكان هيكل شجرة (tree) الـ components يطابق ما عُمل له render سابقًا، فسيحافظ React على [الحالة (state).](/learn/preserving-and-resetting-state) لاحظ أنك تستطيع الكتابة في حقل الإدخال، وهذا يعني أن التحديثات الناتجة عن استدعاءات `render` المتكررة كل ثانية في هذا المثال لا تدمّر شيئًا:
 
 <Sandpack>
 
@@ -380,11 +380,11 @@ export default function App({counter}) {
 
 </Sandpack>
 
-من غير المعتاد استدعاء [`root.render`](#root-render) على جذر مُرطَّب. وبدلًا من ذلك، ستلجأ عادةً إلى [تحديث الحالة](/reference/react/useState) داخل أحد المكوّنات.
+من غير المعتاد استدعاء [`root.render`](#root-render) على root عُمل له hydrate. وبدلًا من ذلك، ستلجأ عادةً إلى [تحديث الحالة](/reference/react/useState) داخل أحد الـ components.
 
 ### تسجيل الأخطاء في الإنتاج {/*error-logging-in-production*/}
 
-افتراضيًا، يسجّل React جميع الأخطاء في وحدة التحكم (console). ولتنفيذ نظام الإبلاغ عن الأخطاء الخاص بك، يمكنك تقديم دوال معالجة الأخطاء الاختيارية ضمن خيارات الجذر: `onUncaughtError` و`onCaughtError` و`onRecoverableError`:
+افتراضيًا، يسجّل React جميع الأخطاء في وحدة التحكم (console). ولتنفيذ نظام الإبلاغ عن الأخطاء الخاص بك، يمكنك تقديم دوال (function) معالجة الأخطاء الاختيارية ضمن خيارات الـ root: `onUncaughtError` و`onCaughtError` و`onRecoverableError`:
 
 ```js [[1, 7, "onCaughtError"], [2, 7, "error", 1], [3, 7, "errorInfo"], [4, 11, "componentStack", 15]]
 import { hydrateRoot } from "react-dom/client";
@@ -404,10 +404,10 @@ const root = hydrateRoot(container, <App />, {
 });
 ```
 
-الخيار <CodeStep step={1}>onCaughtError</CodeStep> دالة تُستدعى بوسيطين:
+الخيار <CodeStep step={1}>onCaughtError</CodeStep> دالة تُستدعى بوسيطين (argument):
 
 1. الخطأ <CodeStep step={2}>error</CodeStep> الذي رُمي.
-2. كائن <CodeStep step={3}>errorInfo</CodeStep> يحتوي على <CodeStep step={4}>componentStack</CodeStep> الخاص بالخطأ.
+2. كائن (object) <CodeStep step={3}>errorInfo</CodeStep> يحتوي على <CodeStep step={4}>componentStack</CodeStep> الخاص بالخطأ.
 
 وباستخدامه مع `onUncaughtError` و`onRecoverableError`، يمكنك تنفيذ نظام الإبلاغ عن الأخطاء الخاص بك:
 
@@ -530,7 +530,7 @@ Warning: You passed a second argument to root.render(...) but it only accepts on
 
 </ConsoleBlock>
 
-للإصلاح، مرّر خيارات الجذر إلى `hydrateRoot(...)` وليس إلى `root.render(...)`:
+للإصلاح، مرّر خيارات الـ root إلى `hydrateRoot(...)` وليس إلى `root.render(...)`:
 ```js {2,5}
 // 🚩 Wrong: root.render only takes one argument.
 root.render(App, {onUncaughtError});

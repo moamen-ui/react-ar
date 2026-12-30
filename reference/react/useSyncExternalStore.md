@@ -4,7 +4,7 @@ title: useSyncExternalStore
 
 <Intro>
 
-`useSyncExternalStore` هو خطّاف (Hook) في React يتيح لك الاشتراك في مخزن خارجي.
+الـ Hook `useSyncExternalStore` في React يتيح لك عمل subscribe في مخزن خارجي.
 
 ```js
 const snapshot = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot?)
@@ -20,7 +20,7 @@ const snapshot = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot?
 
 ### `useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot?)` {/*usesyncexternalstore*/}
 
-استدعِ `useSyncExternalStore` في المستوى الأعلى من مكوّنك لقراءة قيمة من مخزن بيانات خارجي.
+استدعِ `useSyncExternalStore` في المستوى الأعلى من الـ component لقراءة قيمة من مخزن بيانات خارجي.
 
 ```js
 import { useSyncExternalStore } from 'react';
@@ -32,34 +32,34 @@ function TodosApp() {
 }
 ```
 
-يُرجع الخطّاف لقطة (snapshot) البيانات في المخزن. عليك تمرير دالتين كوسيطين:
+يُرجع الـ Hook لقطة (snapshot) البيانات في المخزن. عليك تمرير دالتين (function) كوسيطين (argument):
 
-1. يجب أن تشترك دالة `subscribe` في المخزن وتُرجع دالة تلغي الاشتراك.
+1. يجب أن تقوم دالة `subscribe` بعمل subscribe في المخزن وتُرجع دالة تلغي الـ subscription.
 2. يجب أن تقرأ دالة `getSnapshot` لقطة من بيانات المخزن.
 
 [شاهد المزيد من الأمثلة أدناه.](#usage)
 
 #### المعاملات {/*parameters*/}
 
-* `subscribe`: دالة تأخذ وسيطًا واحدًا هو `callback` وتشترك به في المخزن. عندما يتغير المخزن، يجب أن تستدعي `callback` المُمرَّرة، مما يجعل React يعيد استدعاء `getSnapshot` و(عند الحاجة) يعيد تصيير المكوّن. ويجب أن تُرجع دالة `subscribe` دالة تنظّف الاشتراك.
+* `subscribe`: دالة (function) تأخذ وسيطًا (argument) واحدًا هو `callback` وتعمل له subscribe في المخزن. عندما يتغير المخزن، يجب أن تستدعي `callback` المُمرَّرة، مما يجعل React يعيد استدعاء `getSnapshot` و(عند الحاجة) يعمل re-render للـ component. ويجب أن تُرجع دالة `subscribe` دالة تنظّف الـ subscription.
 
-* `getSnapshot`: دالة تُرجع لقطة من بيانات المخزن التي يحتاج إليها المكوّن. ما دام المخزن لم يتغير، يجب أن تُرجع الاستدعاءات المتكررة لـ `getSnapshot` القيمة نفسها. وإذا تغيّر المخزن واختلفت القيمة المُرجعة (بالمقارنة عبر [`Object.is`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is))، فسيعيد React تصيير المكوّن.
+* `getSnapshot`: دالة تُرجع لقطة (snapshot) من بيانات المخزن التي يحتاج إليها الـ component. ما دام المخزن لم يتغير، يجب أن تُرجع الاستدعاءات المتكررة لـ `getSnapshot` القيمة نفسها. وإذا تغيّر المخزن واختلفت القيمة المُرجعة (بالمقارنة عبر [`Object.is`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is))، فسيعمل React re-render للـ component.
 
-* **اختياري** `getServerSnapshot`: دالة تُرجع اللقطة الأولية لبيانات المخزن. تُستخدم فقط أثناء تصيير الخادم وأثناء ترطيب (hydration) المحتوى المصيَّر على الخادم لدى العميل. يجب أن تكون لقطة الخادم نفسها في العميل والخادم، وتُسلسَل عادةً وتُمرَّر من الخادم إلى العميل. وإذا أغفلت هذا الوسيط، فسيرمي تصيير المكوّن على الخادم خطأً.
+* **اختياري** `getServerSnapshot`: دالة تُرجع اللقطة الأولية لبيانات المخزن. تُستخدم فقط أثناء الـ server rendering وأثناء الـ hydration للمحتوى الناتج عنه على العميل (client). يجب أن تكون لقطة الخادم (server) نفسها في العميل والخادم، وتُمرَّر عادةً من الخادم إلى العميل بعد عمل serialization لها. وإذا أغفلت هذا الوسيط، فسيرمي الـ render للـ component على الخادم خطأً.
 
 #### القيمة المُرجعة {/*returns*/}
 
-لقطة المخزن الحالية، التي يمكنك استخدامها في منطق التصيير.
+لقطة (snapshot) المخزن الحالية، التي يمكنك استخدامها في منطق الـ render.
 
 #### محاذير {/*caveats*/}
 
-* يجب أن تكون لقطة المخزن التي يُرجعها `getSnapshot` غير قابلة للتغيير. وإذا كان المخزن الأساسي يحتوي على بيانات قابلة للتعديل، فأرجع لقطة جديدة غير قابلة للتغيير عندما تتغير البيانات. وإلا فأرجع آخر لقطة محفوظة في الذاكرة المؤقتة.
+* يجب أن تكون لقطة (snapshot) المخزن التي يُرجعها `getSnapshot` immutable. وإذا كان المخزن الأساسي يحتوي على بيانات قابلة للتعديل، فأرجع لقطة جديدة immutable عندما تتغير البيانات. وإلا فأرجع آخر لقطة محفوظة في الـ cache.
 
-* إذا مُرّرت دالة `subscribe` مختلفة أثناء إعادة التصيير، فسيعيد React الاشتراك في المخزن باستخدام دالة `subscribe` الجديدة. يمكنك تجنب ذلك بتعريف `subscribe` خارج المكوّن.
+* إذا مُرّرت دالة `subscribe` مختلفة أثناء عمل re-render، فسيعيد React عمل subscribe في المخزن باستخدام دالة `subscribe` الجديدة. يمكنك تجنب ذلك بتعريف `subscribe` خارج الـ component.
 
-* إذا عُدِّل المخزن أثناء [تحديث انتقال (Transition) غير حاجب](/reference/react/useTransition)، فسيعود React إلى تنفيذ ذلك التحديث بوصفه حاجبًا. وتحديدًا، مع كل تحديث انتقال، سيستدعي React الدالة `getSnapshot` مرة ثانية قبل تطبيق التغييرات على DOM مباشرةً. وإذا أرجعت قيمة مختلفة عن القيمة عند استدعائها أول مرة، فسيعيد React التحديث من البداية، وهذه المرة يطبّقه بوصفه تحديثًا حاجبًا، لضمان أن كل مكوّن على الشاشة يعكس النسخة نفسها من المخزن.
+* إذا عُدِّلت قيمة المخزن نفسها (mutate) أثناء [تحديث Transition غير حاجب](/reference/react/useTransition)، فسيعود React إلى تنفيذ ذلك التحديث بوصفه حاجبًا. وتحديدًا، مع كل تحديث Transition، سيستدعي React الدالة `getSnapshot` مرة ثانية قبل تطبيق التغييرات على الـ DOM مباشرةً. وإذا أرجعت قيمة مختلفة عن القيمة عند استدعائها أول مرة، فسيعيد React التحديث من البداية، وهذه المرة يطبّقه بوصفه تحديثًا حاجبًا، لضمان أن كل component على الشاشة يعكس النسخة نفسها من المخزن.
 
-* لا يُنصح بـ_تعليق_ التصيير (suspend) بناءً على قيمة مخزن يُرجعها `useSyncExternalStore`. والسبب أن التعديلات على المخزن الخارجي لا يمكن وسمها بوصفها [تحديثات انتقال غير حاجبة](/reference/react/useTransition)، لذلك ستُفعّل أقرب [محتوى بديل (fallback) لـ `Suspense`](/reference/react/Suspense)، فتستبدل المحتوى المصيَّر أصلًا على الشاشة بمؤشر تحميل، وهذا يمثّل عادةً تجربة مستخدم سيئة.
+* لا يُنصح بعمل _suspend_ للـ render بناءً على قيمة مخزن يُرجعها `useSyncExternalStore`. والسبب أن عمليات تعديل قيمة المخزن الخارجي نفسها (mutation) لا يمكن وسمها بوصفها [تحديثات Transition غير حاجبة](/reference/react/useTransition)، لذلك ستُفعّل أقرب [fallback خاص بـ `Suspense`](/reference/react/Suspense)، فتستبدل المحتوى الذي عُمل له render أصلًا على الشاشة بمؤشر تحميل، وهذا يمثّل عادةً تجربة مستخدم سيئة.
 
   فمثلًا، الأمثلة التالية غير مستحبة:
 
@@ -81,14 +81,14 @@ function TodosApp() {
 
 ## الاستخدام {/*usage*/}
 
-### الاشتراك في مخزن خارجي {/*subscribing-to-an-external-store*/}
+### عمل subscribe في مخزن خارجي {/*subscribing-to-an-external-store*/}
 
-تقرأ معظم مكوّنات React بياناتها من [الخصائص (props)،](/learn/passing-props-to-a-component) و[الحالة،](/reference/react/useState) و[السياق (context).](/reference/react/useContext) لكن أحيانًا يحتاج المكوّن إلى قراءة بيانات من مخزن خارج React تتغير مع الوقت. ويشمل ذلك:
+تقرأ معظم الـ components في React بياناتها من [الـ props،](/learn/passing-props-to-a-component) و[الحالة (state)،](/reference/react/useState) و[الـ context.](/reference/react/useContext) لكن أحيانًا يحتاج الـ component إلى قراءة بيانات من مخزن خارج React تتغير مع الوقت. ويشمل ذلك:
 
 * مكتبات إدارة الحالة الخارجية التي تحتفظ بالحالة خارج React.
-* واجهات المتصفح البرمجية التي تكشف قيمة قابلة للتغيير وأحداثًا للاشتراك في تغيّراتها.
+* الـ APIs الخاصة بالمتصفح التي تكشف قيمة قابلة للتغيير وأحداثًا (event) تتيح عمل subscribe في تغيّراتها.
 
-استدعِ `useSyncExternalStore` في المستوى الأعلى من مكوّنك لقراءة قيمة من مخزن بيانات خارجي.
+استدعِ `useSyncExternalStore` في المستوى الأعلى من الـ component لقراءة قيمة من مخزن بيانات خارجي.
 
 ```js [[1, 5, "todosStore.subscribe"], [2, 5, "todosStore.getSnapshot"], [3, 5, "todos", 0]]
 import { useSyncExternalStore } from 'react';
@@ -100,14 +100,14 @@ function TodosApp() {
 }
 ```
 
-يُرجع الخطّاف <CodeStep step={3}>لقطة</CodeStep> بيانات المخزن. عليك تمرير دالتين كوسيطين:
+يُرجع الـ Hook <CodeStep step={3}>لقطة (snapshot)</CodeStep> بيانات المخزن. عليك تمرير دالتين (function) كوسيطين (argument):
 
-1. يجب أن تشترك <CodeStep step={1}>دالة `subscribe`</CodeStep> في المخزن وتُرجع دالة تلغي الاشتراك.
+1. يجب أن تقوم <CodeStep step={1}>دالة `subscribe`</CodeStep> بعمل subscribe في المخزن وتُرجع دالة تلغي الـ subscription.
 2. يجب أن تقرأ <CodeStep step={2}>دالة `getSnapshot`</CodeStep> لقطة من بيانات المخزن.
 
-سيستخدم React هاتين الدالتين لإبقاء مكوّنك مشتركًا في المخزن وإعادة تصييره عند التغيّرات.
+سيستخدم React هاتين الدالتين لإبقاء الـ component مرتبطًا بالمخزن عبر الـ subscription وعمل re-render له عند التغيّرات.
 
-فمثلًا، في بيئة التجربة أدناه، يُنفَّذ `todosStore` بوصفه مخزنًا خارجيًا يخزّن البيانات خارج React. ويتصل المكوّن `TodosApp` بذلك المخزن الخارجي عبر الخطّاف `useSyncExternalStore`.
+فمثلًا، في الـ sandbox أدناه، يُنفَّذ `todosStore` بوصفه مخزنًا خارجيًا يخزّن البيانات خارج React. ويتصل الـ component `TodosApp` بذلك المخزن الخارجي عبر الـ Hook `useSyncExternalStore`.
 
 <Sandpack>
 
@@ -169,15 +169,15 @@ function emitChange() {
 
 <Note>
 
-عندما يكون ذلك ممكنًا، نوصي باستخدام حالة React المدمجة عبر [`useState`](/reference/react/useState) و[`useReducer`](/reference/react/useReducer) بدلًا منه. فواجهة `useSyncExternalStore` مفيدة غالبًا عندما تحتاج إلى التكامل مع شيفرة قائمة لا تعتمد على React.
+عندما يكون ذلك ممكنًا، نوصي باستخدام حالة React المدمجة عبر [`useState`](/reference/react/useState) و[`useReducer`](/reference/react/useReducer) بدلًا منه. فالـ API `useSyncExternalStore` مفيد غالبًا عندما تحتاج إلى التكامل مع شيفرة قائمة لا تعتمد على React.
 
 </Note>
 
 ---
 
-### الاشتراك في واجهة المتصفح البرمجية {/*subscribing-to-a-browser-api*/}
+### عمل subscribe في الـ API الخاص بالمتصفح {/*subscribing-to-a-browser-api*/}
 
-سبب آخر لإضافة `useSyncExternalStore` هو رغبتك في الاشتراك في قيمة يكشفها المتصفح وتتغير مع الوقت. فمثلًا، افترض أنك تريد أن يعرض مكوّنك ما إذا كان اتصال الشبكة نشطًا. يكشف المتصفح هذه المعلومة عبر خاصية تسمى [`navigator.onLine`.](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine)
+سبب آخر لإضافة `useSyncExternalStore` هو رغبتك في عمل subscribe في قيمة يكشفها المتصفح وتتغير مع الوقت. فمثلًا، افترض أنك تريد أن يعرض الـ component ما إذا كان اتصال الشبكة نشطًا. يكشف المتصفح هذه المعلومة عبر خاصية (property) تسمى [`navigator.onLine`.](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine)
 
 يمكن أن تتغير هذه القيمة دون علم React، لذلك ينبغي أن تقرأها باستخدام `useSyncExternalStore`.
 
@@ -190,7 +190,7 @@ function ChatIndicator() {
 }
 ```
 
-لتنفيذ دالة `getSnapshot`، اقرأ القيمة الحالية من واجهة المتصفح البرمجية:
+لتنفيذ دالة `getSnapshot`، اقرأ القيمة الحالية من الـ API الخاص بالمتصفح:
 
 ```js
 function getSnapshot() {
@@ -198,7 +198,7 @@ function getSnapshot() {
 }
 ```
 
-بعد ذلك عليك تنفيذ دالة `subscribe`. فمثلًا، عندما تتغير `navigator.onLine`، يُطلق المتصفح الحدثين [`online`](https://developer.mozilla.org/en-US/docs/Web/API/Window/online_event) و[`offline`](https://developer.mozilla.org/en-US/docs/Web/API/Window/offline_event) على كائن `window`. عليك أن تشترك بالوسيط `callback` في الحدثين المناسبين، ثم تُرجع دالة تنظّف الاشتراكات:
+بعد ذلك عليك تنفيذ دالة `subscribe`. فمثلًا، عندما تتغير `navigator.onLine`، يُطلق المتصفح الحدثين (event) [`online`](https://developer.mozilla.org/en-US/docs/Web/API/Window/online_event) و[`offline`](https://developer.mozilla.org/en-US/docs/Web/API/Window/offline_event) على كائن `window`. عليك أن تعمل subscribe للوسيط `callback` في الحدثين المناسبين، ثم تُرجع دالة (function) تنظّف الـ subscriptions:
 
 ```js
 function subscribe(callback) {
@@ -211,7 +211,7 @@ function subscribe(callback) {
 }
 ```
 
-الآن يعرف React كيف يقرأ القيمة من واجهة `navigator.onLine` الخارجية وكيف يشترك في تغيّراتها. افصل جهازك عن الشبكة ولاحظ أن المكوّن يُعاد تصييره استجابةً لذلك:
+الآن يعرف React كيف يقرأ القيمة من الـ API الخارجي `navigator.onLine` وكيف يعمل subscribe في تغيّراته. افصل جهازك عن الشبكة ولاحظ أن الـ component يعمل re-render استجابةً لذلك:
 
 <Sandpack>
 
@@ -241,11 +241,11 @@ function subscribe(callback) {
 
 ---
 
-### استخراج المنطق إلى خطّاف مخصص {/*extracting-the-logic-to-a-custom-hook*/}
+### استخراج المنطق إلى custom Hook {/*extracting-the-logic-to-a-custom-hook*/}
 
-عادةً لن تكتب `useSyncExternalStore` مباشرةً في مكوّناتك. بل ستستدعيه غالبًا من خطّاف مخصص (custom Hook) خاص بك. وهذا يتيح لك استخدام المخزن الخارجي نفسه من مكوّنات مختلفة.
+عادةً لن تكتب `useSyncExternalStore` مباشرةً في الـ components. بل ستستدعيه غالبًا من custom Hook خاص بك. وهذا يتيح لك استخدام المخزن الخارجي نفسه من components مختلفة.
 
-فمثلًا، يتتبع الخطّاف المخصص `useOnlineStatus` هذا ما إذا كانت الشبكة متصلة:
+فمثلًا، يتتبع الـ custom Hook `useOnlineStatus` هذا ما إذا كانت الشبكة متصلة:
 
 ```js {3,6}
 import { useSyncExternalStore } from 'react';
@@ -264,7 +264,7 @@ function subscribe(callback) {
 }
 ```
 
-الآن يمكن لمكوّنات مختلفة أن تستدعي `useOnlineStatus` دون تكرار التنفيذ الأساسي:
+الآن يمكن لـ components مختلفة أن تستدعي `useOnlineStatus` دون تكرار التنفيذ الأساسي:
 
 <Sandpack>
 
@@ -326,14 +326,14 @@ function subscribe(callback) {
 
 ---
 
-### إضافة دعم لتصيير الخادم {/*adding-support-for-server-rendering*/}
+### إضافة دعم لـ server rendering {/*adding-support-for-server-rendering*/}
 
-إذا كان تطبيق React لديك يستخدم [تصيير الخادم،](/reference/react-dom/server) فستعمل مكوّناتك أيضًا خارج بيئة المتصفح لتوليد HTML الأولي. وهذا يطرح بعض التحديات عند الاتصال بمخزن خارجي:
+إذا كان تطبيق React لديك يستخدم [الـ server rendering،](/reference/react-dom/server) فستعمل الـ components أيضًا خارج بيئة المتصفح لتوليد HTML الأولي. وهذا يطرح بعض التحديات عند الاتصال بمخزن خارجي:
 
-- إذا كنت تتصل بواجهة خاصة بالمتصفح فقط، فلن تعمل لأنها غير موجودة على الخادم.
-- إذا كنت تتصل بمخزن بيانات من جهة خارجية، فستحتاج إلى أن تتطابق بياناته بين الخادم والعميل.
+- إذا كنت تتصل بـ API خاص بالمتصفح فقط، فلن يعمل لأنه غير موجود على الخادم (server).
+- إذا كنت تتصل بمخزن بيانات من جهة خارجية، فستحتاج إلى أن تتطابق بياناته بين الخادم والعميل (client).
 
-لحل هذه المشكلات، مرّر دالة `getServerSnapshot` وسيطًا ثالثًا إلى `useSyncExternalStore`:
+لحل هذه المشكلات، مرّر دالة `getServerSnapshot` وسيطًا (argument) ثالثًا إلى `useSyncExternalStore`:
 
 ```js {4,12-14}
 import { useSyncExternalStore } from 'react';
@@ -359,13 +359,13 @@ function subscribe(callback) {
 تشبه دالة `getServerSnapshot` الدالة `getSnapshot`، لكنها تعمل في حالتين فقط:
 
 - تعمل على الخادم عند توليد HTML.
-- تعمل على العميل أثناء [الترطيب (hydration)](/reference/react-dom/client/hydrateRoot)، أي عندما يأخذ React شيفرة HTML القادمة من الخادم ويجعلها تفاعلية.
+- تعمل على العميل أثناء [الـ hydration](/reference/react-dom/client/hydrateRoot)، أي عندما يأخذ React شيفرة HTML القادمة من الخادم ويجعلها تفاعلية.
 
-وهذا يتيح لك تقديم قيمة اللقطة الأولية التي ستُستخدم قبل أن يصبح التطبيق تفاعليًا. وإذا لم تكن هناك قيمة أولية ذات معنى لتصيير الخادم، فأغفل هذا الوسيط من أجل [فرض التصيير على العميل.](/reference/react/Suspense#providing-a-fallback-for-server-errors-and-client-only-content)
+وهذا يتيح لك تقديم قيمة اللقطة (snapshot) الأولية التي ستُستخدم قبل أن يصبح التطبيق تفاعليًا. وإذا لم تكن هناك قيمة أولية ذات معنى للـ server rendering، فأغفل هذا الوسيط من أجل [فرض الـ client rendering.](/reference/react/Suspense#providing-a-fallback-for-server-errors-and-client-only-content)
 
 <Note>
 
-تأكد من أن `getServerSnapshot` تُرجع في التصيير الأول على العميل البيانات نفسها تمامًا التي أرجعتها على الخادم. فمثلًا، إذا أرجعت `getServerSnapshot` محتوى مخزن مملوءًا مسبقًا على الخادم، فعليك نقل هذا المحتوى إلى العميل. إحدى الطرق لفعل ذلك هي إصدار وسم `<script>` أثناء تصيير الخادم يضبط متغيرًا عامًا مثل `window.MY_STORE_DATA`، ثم القراءة من هذا المتغير العام على العميل داخل `getServerSnapshot`. ينبغي أن يوفّر مخزنك الخارجي تعليمات حول كيفية فعل ذلك.
+تأكد من أن `getServerSnapshot` تُرجع في الـ render الأول على العميل البيانات نفسها تمامًا التي أرجعتها على الخادم. فمثلًا، إذا أرجعت `getServerSnapshot` محتوى مخزن مملوءًا مسبقًا على الخادم، فعليك نقل هذا المحتوى إلى العميل. إحدى الطرق لفعل ذلك هي إصدار وسم `<script>` أثناء الـ server rendering يضبط متغيرًا (variable) عامًا مثل `window.MY_STORE_DATA`، ثم القراءة من هذا المتغير العام على العميل داخل `getServerSnapshot`. ينبغي أن يوفّر مخزنك الخارجي تعليمات حول كيفية فعل ذلك.
 
 </Note>
 
@@ -375,7 +375,7 @@ function subscribe(callback) {
 
 ### تظهر لي رسالة خطأ: "The result of `getSnapshot` should be cached" {/*im-getting-an-error-the-result-of-getsnapshot-should-be-cached*/}
 
-يعني هذا الخطأ أن دالة `getSnapshot` تُرجع كائنًا جديدًا في كل مرة تُستدعى، مثل:
+يعني هذا الخطأ أن دالة `getSnapshot` تُرجع كائنًا (object) جديدًا في كل مرة تُستدعى، مثل:
 
 ```js {2-5}
 function getSnapshot() {
@@ -386,9 +386,9 @@ function getSnapshot() {
 }
 ```
 
-سيعيد React تصيير المكوّن إذا اختلفت القيمة المُرجعة من `getSnapshot` عن المرة السابقة. ولهذا السبب، إذا أرجعت دائمًا قيمة مختلفة، فستدخل في حلقة لا نهائية وسيظهر لك هذا الخطأ.
+سيعمل React re-render للـ component إذا اختلفت القيمة المُرجعة من `getSnapshot` عن المرة السابقة. ولهذا السبب، إذا أرجعت دائمًا قيمة مختلفة، فستدخل في حلقة لا نهائية وسيظهر لك هذا الخطأ.
 
-ينبغي ألا تُرجع دالة `getSnapshot` كائنًا مختلفًا إلا إذا تغيّر شيء فعلًا. وإذا كان مخزنك يحتوي على بيانات غير قابلة للتغيير، فيمكنك إرجاع تلك البيانات مباشرةً:
+ينبغي ألا تُرجع دالة `getSnapshot` كائنًا مختلفًا إلا إذا تغيّر شيء فعلًا. وإذا كان مخزنك يحتوي على بيانات immutable، فيمكنك إرجاع تلك البيانات مباشرةً:
 
 ```js {2-3}
 function getSnapshot() {
@@ -397,13 +397,13 @@ function getSnapshot() {
 }
 ```
 
-وإذا كانت بيانات مخزنك قابلة للتعديل، فيجب أن تُرجع دالة `getSnapshot` لقطة غير قابلة للتغيير منها. وهذا يعني أنها *تحتاج* إلى إنشاء كائنات جديدة، لكن ينبغي ألا تفعل ذلك مع كل استدعاء. بل ينبغي أن تحتفظ بآخر لقطة حُسبت، وتُرجع اللقطة نفسها كالمرة السابقة إذا لم تتغير البيانات في المخزن. أما كيف تحدد ما إذا كانت البيانات القابلة للتعديل قد تغيرت فيعتمد على مخزنك القابل للتعديل.
+وإذا كانت بيانات مخزنك قابلة للتعديل، فيجب أن تُرجع دالة `getSnapshot` لقطة (snapshot) immutable منها. وهذا يعني أنها *تحتاج* إلى إنشاء كائنات جديدة، لكن ينبغي ألا تفعل ذلك مع كل استدعاء. بل ينبغي أن تحتفظ بآخر لقطة حُسبت، وتُرجع اللقطة نفسها كالمرة السابقة إذا لم تتغير البيانات في المخزن. أما كيف تحدد ما إذا كانت البيانات القابلة للتعديل قد تغيرت فيعتمد على مخزنك القابل للتعديل.
 
 ---
 
-### تُستدعى دالة `subscribe` الخاصة بي بعد كل إعادة تصيير {/*my-subscribe-function-gets-called-after-every-re-render*/}
+### تُستدعى دالة `subscribe` الخاصة بي بعد كل re-render {/*my-subscribe-function-gets-called-after-every-re-render*/}
 
-دالة `subscribe` هذه معرّفة *داخل* المكوّن، لذلك تكون مختلفة في كل إعادة تصيير:
+دالة `subscribe` هذه معرّفة *داخل* الـ component، لذلك تكون مختلفة في كل re-render:
 
 ```js {2-5}
 function ChatIndicator() {
@@ -418,7 +418,7 @@ function ChatIndicator() {
 }
 ```
 
-سيعيد React الاشتراك في مخزنك إذا مرّرت دالة `subscribe` مختلفة بين عمليات إعادة التصيير. وإذا تسبب ذلك في مشكلات أداء وأردت تجنب إعادة الاشتراك، فانقل دالة `subscribe` إلى الخارج:
+سيعيد React عمل subscribe في مخزنك إذا مرّرت دالة `subscribe` مختلفة بين عمليات الـ re-render. وإذا تسبب ذلك في مشكلات أداء وأردت تجنب إعادة عمل subscribe، فانقل دالة `subscribe` إلى الخارج:
 
 ```js {1-4}
 // ✅ Always the same function, so React won't need to resubscribe
@@ -432,7 +432,7 @@ function ChatIndicator() {
 }
 ```
 
-أو بدلًا من ذلك، غلّف `subscribe` بـ [`useCallback`](/reference/react/useCallback) كي لا يُعاد الاشتراك إلا عند تغيّر أحد الوسائط:
+أو بدلًا من ذلك، غلّف `subscribe` بـ [`useCallback`](/reference/react/useCallback) كي لا يعيد React عمل subscribe إلا عند تغيّر أحد الوسائط (argument):
 
 ```js {2-5}
 function ChatIndicator({ userId }) {

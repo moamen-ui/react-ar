@@ -4,7 +4,7 @@ link: "<link>"
 
 <Intro>
 
-يتيح لك [المكوّن المدمج في المتصفح `<link>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link) استخدام موارد خارجية مثل أوراق الأنماط (stylesheets)، أو إضافة بيانات وصفية عن الروابط إلى المستند.
+يتيح لك [الـ component `<link>` المدمج في المتصفح](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link) استخدام موارد خارجية مثل أوراق الأنماط (stylesheets)، أو إضافة metadata عن الروابط إلى المستند.
 
 ```js
 <link rel="icon" href="favicon.ico" />
@@ -20,7 +20,7 @@ link: "<link>"
 
 ### `<link>` {/*link*/}
 
-لربط موارد خارجية مثل أوراق الأنماط والخطوط والأيقونات، أو لإضافة بيانات وصفية عن الروابط إلى المستند، صيِّر [المكوّن المدمج في المتصفح `<link>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link). يمكنك تصيير `<link>` من أي مكوّن، وسيضع React عنصر DOM المقابل [في معظم الحالات](#special-rendering-behavior) داخل رأس المستند (head).
+لربط موارد خارجية مثل أوراق الأنماط والخطوط والأيقونات، أو لإضافة metadata عن الروابط إلى المستند، اعمل render للـ [component `<link>` المدمج في المتصفح](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link). يمكنك عمل render لـ `<link>` من أي component، وسيضع React عنصر DOM (element) المقابل [في معظم الحالات](#special-rendering-behavior) داخل رأس المستند (head).
 
 ```js
 <link rel="icon" href="favicon.ico" />
@@ -28,35 +28,35 @@ link: "<link>"
 
 [شاهد المزيد من الأمثلة أدناه.](#usage)
 
-#### الخصائص {/*props*/}
+#### الـ props {/*props*/}
 
-يدعم `<link>` جميع [خصائص العناصر الشائعة.](/reference/react-dom/components/common#common-props)
+يدعم `<link>` جميع [الـ props الشائعة للعناصر (element).](/reference/react-dom/components/common#common-props)
 
-* `rel`: سلسلة نصية، مطلوبة. تحدد [العلاقة بالمورد](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel). يتعامل React مع [الروابط ذات `rel="stylesheet"` بشكل مختلف](#special-rendering-behavior) عن بقية الروابط.
+* `rel`: سلسلة نصية (string)، مطلوبة. تحدد [العلاقة بالمورد](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel). يتعامل React مع [الروابط ذات `rel="stylesheet"` بشكل مختلف](#special-rendering-behavior) عن بقية الروابط.
 
-تنطبق هذه الخصائص عندما يكون `rel="stylesheet"`:
+تنطبق هذه الـ props عندما يكون `rel="stylesheet"`:
 
-* `precedence`: سلسلة نصية. تخبر React أين يرتّب عقدة DOM الخاصة بـ`<link>` بالنسبة إلى غيرها في `<head>` المستند، وهو ما يحدد أي ورقة أنماط يمكنها تجاوز الأخرى. سيستنتج React أن قيم الأسبقية التي يكتشفها أولًا «أدنى»، وأن القيم التي يكتشفها لاحقًا «أعلى». تعمل أنظمة أنماط كثيرة جيدًا بقيمة أسبقية واحدة لأن قواعد الأنماط فيها ذرّية. وتُجمَّع أوراق الأنماط ذات الأسبقية نفسها معًا، سواء كانت وسوم `<link>` أو وسوم `<style>` مضمّنة أو محمّلة بالدوال [`preinit`](/reference/react-dom/preinit).
+* `precedence`: سلسلة نصية. تخبر React أين يرتّب عقدة DOM (DOM node) الخاصة بـ`<link>` بالنسبة إلى غيرها في `<head>` المستند، وهو ما يحدد أي ورقة أنماط يمكنها تجاوز الأخرى. سيستنتج React أن قيم الأسبقية التي يكتشفها أولًا «أدنى»، وأن القيم التي يكتشفها لاحقًا «أعلى». تعمل أنظمة أنماط كثيرة جيدًا بقيمة أسبقية واحدة لأن قواعد الأنماط فيها ذرّية. وتُجمَّع أوراق الأنماط ذات الأسبقية نفسها معًا، سواء كانت وسوم `<link>` أو وسوم `<style>` مضمّنة (inline) أو محمّلة بالدوال [`preinit`](/reference/react-dom/preinit).
 * `media`: سلسلة نصية. تقصر ورقة الأنماط على [استعلام وسائط (media query)](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries) معيّن.
 * `title`: سلسلة نصية. تحدد اسم [ورقة أنماط بديلة](https://developer.mozilla.org/en-US/docs/Web/CSS/Alternative_style_sheets).
 
-تنطبق هذه الخصائص عندما يكون `rel="stylesheet"` لكنها تعطّل [المعاملة الخاصة لأوراق الأنماط](#special-rendering-behavior) في React:
+تنطبق هذه الـ props عندما يكون `rel="stylesheet"` لكنها تعطّل [المعاملة الخاصة لأوراق الأنماط](#special-rendering-behavior) في React:
 
-* `disabled`: قيمة منطقية. تعطّل ورقة الأنماط.
-* `onError`: دالة. تُستدعى عند فشل تحميل ورقة الأنماط.
+* `disabled`: قيمة منطقية (boolean). تعطّل ورقة الأنماط.
+* `onError`: دالة (function). تُستدعى عند فشل تحميل ورقة الأنماط.
 * `onLoad`: دالة. تُستدعى عند اكتمال تحميل ورقة الأنماط.
 
-تنطبق هذه الخصائص عندما يكون `rel="preload"` أو `rel="modulepreload"`:
+تنطبق هذه الـ props عندما يكون `rel="preload"` أو `rel="modulepreload"`:
 
-* `as`: سلسلة نصية. نوع المورد. قيمها الممكنة هي `audio` و`document` و`embed` و`fetch` و`font` و`image` و`object` و`script` و`style` و`track` و`video` و`worker`.
+* `as`: سلسلة نصية. نوع (type) المورد. قيمها الممكنة هي `audio` و`document` و`embed` و`fetch` و`font` و`image` و`object` و`script` و`style` و`track` و`video` و`worker`.
 * `imageSrcSet`: سلسلة نصية. تنطبق فقط عندما يكون `as="image"`. تحدد [مجموعة مصادر الصورة](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images).
 * `imageSizes`: سلسلة نصية. تنطبق فقط عندما يكون `as="image"`. تحدد [أحجام الصورة](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images).
 
-تنطبق هذه الخصائص عندما يكون `rel="icon"` أو `rel="apple-touch-icon"`:
+تنطبق هذه الـ props عندما يكون `rel="icon"` أو `rel="apple-touch-icon"`:
 
 * `sizes`: سلسلة نصية. [أحجام الأيقونة](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images).
 
-تنطبق هذه الخصائص في جميع الحالات:
+تنطبق هذه الـ props في جميع الحالات:
 
 * `href`: سلسلة نصية. عنوان URL للمورد المرتبط.
 *  `crossOrigin`: سلسلة نصية. [سياسة CORS](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/crossorigin) المستخدمة. قيمها الممكنة هي `anonymous` و`use-credentials`. وهي مطلوبة عندما تكون قيمة `as` هي `"fetch"`.
@@ -66,36 +66,36 @@ link: "<link>"
 * `integrity`: سلسلة نصية. تجزئة تشفيرية (cryptographic hash) للمورد، من أجل [التحقق من أصالته](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity).
 * `type`: سلسلة نصية. نوع MIME للمورد المرتبط.
 
-الخصائص التي **لا يُنصح** باستخدامها مع React:
+الـ props التي **لا يُنصح** باستخدامها مع React:
 
-* `blocking`: سلسلة نصية. إذا ضُبطت على `"render"`، فإنها تأمر المتصفح بألا يصيّر الصفحة حتى تُحمَّل ورقة الأنماط. يوفر React تحكمًا أدق باستخدام Suspense.
+* `blocking`: سلسلة نصية. إذا ضُبطت على `"render"`، فإنها تأمر المتصفح بألا يعرض الصفحة حتى تُحمَّل ورقة الأنماط. يوفر React تحكمًا أدق باستخدام Suspense.
 
-#### سلوك التصيير الخاص {/*special-rendering-behavior*/}
+#### سلوك الـ render الخاص {/*special-rendering-behavior*/}
 
-سيضع React دائمًا عنصر DOM المقابل للمكوّن `<link>` داخل `<head>` المستند، بغض النظر عن موضع تصييره في شجرة React. إن `<head>` هو المكان الوحيد الصالح لوجود `<link>` في DOM، ومع ذلك فمن المريح، ويحافظ على قابلية التركيب، أن يتمكن المكوّن الذي يمثل صفحة معيّنة من تصيير مكوّنات `<link>` بنفسه.
+سيضع React دائمًا عنصر DOM (element) المقابل للـ component `<link>` داخل `<head>` المستند، بغض النظر عن مكان عمل الـ render له في شجرة React (tree). إن `<head>` هو المكان الوحيد الصالح لوجود `<link>` في الـ DOM، ومع ذلك فمن المريح، ويحافظ على قابلية التركيب، أن يتمكن الـ component الذي يمثل صفحة معيّنة من عمل render للـ components `<link>` بنفسه.
 
 هناك بعض الاستثناءات:
 
-* إذا كانت لـ`<link>` الخاصية `rel="stylesheet"`، فيجب أن تكون له أيضًا الخاصية `precedence` للحصول على هذا السلوك الخاص. والسبب أن ترتيب أوراق الأنماط في المستند مهم، فيحتاج React إلى معرفة كيفية ترتيب هذه الورقة بالنسبة إلى غيرها، وهو ما تحدده بالخاصية `precedence`. وإذا حُذفت `precedence` فلا يوجد سلوك خاص.
-* إذا كانت لـ`<link>` الخاصية [`itemProp`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/itemprop)، فلا يوجد سلوك خاص، لأنه في هذه الحالة لا ينطبق على المستند بل يمثل بيانات وصفية عن جزء معيّن من الصفحة.
-* إذا كانت لـ`<link>` الخاصية `onLoad` أو `onError`، لأنك في هذه الحالة تدير تحميل المورد المرتبط يدويًا داخل مكوّن React.
+* إذا كان لـ`<link>` الـ prop `rel="stylesheet"`، فيجب أن يكون له أيضًا الـ prop `precedence` للحصول على هذا السلوك الخاص. والسبب أن ترتيب أوراق الأنماط في المستند مهم، فيحتاج React إلى معرفة كيفية ترتيب هذه الورقة بالنسبة إلى غيرها، وهو ما تحدده بالـ prop `precedence`. وإذا حُذف الـ prop `precedence` فلا يوجد سلوك خاص.
+* إذا كان لـ`<link>` الـ prop [`itemProp`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/itemprop)، فلا يوجد سلوك خاص، لأنه في هذه الحالة لا ينطبق على المستند بل يمثل metadata عن جزء معيّن من الصفحة.
+* إذا كان لـ`<link>` الـ prop `onLoad` أو `onError`، لأنك في هذه الحالة تدير تحميل المورد المرتبط يدويًا داخل الـ component.
 
 #### السلوك الخاص لأوراق الأنماط {/*special-behavior-for-stylesheets*/}
 
-إضافةً إلى ذلك، إذا كان `<link>` يشير إلى ورقة أنماط (أي أن خصائصه تتضمن `rel="stylesheet"`)، فإن React يعامله معاملة خاصة بالطرق التالية:
+إضافةً إلى ذلك، إذا كان `<link>` يشير إلى ورقة أنماط (أي أن الـ props الخاصة به تتضمن `rel="stylesheet"`)، فإن React يعامله معاملة خاصة بالطرق التالية:
 
-* المكوّن الذي يصيّر `<link>` [سيُعلَّق (suspend)](/reference/react/Suspense) أثناء تحميل ورقة الأنماط.
-* إذا صيّرت عدة مكوّنات روابط إلى ورقة الأنماط نفسها، فسيزيل React التكرار ويضع رابطًا واحدًا فقط في DOM. ويُعدّ الرابطان متطابقين إذا كانت لهما الخاصية `href` نفسها.
+* سيعمل الـ component الذي يعرض `<link>` [suspend](/reference/react/Suspense) أثناء تحميل ورقة الأنماط.
+* إذا عرضت عدة components روابط إلى ورقة الأنماط نفسها، فسيزيل React التكرار ويضع رابطًا واحدًا فقط في الـ DOM. ويُعدّ الرابطان متطابقين إذا كان لهما الـ prop `href` نفسه.
 
 هناك استثناءان لهذا السلوك الخاص:
 
-* إذا لم تكن للرابط الخاصية `precedence`، فلا يوجد سلوك خاص، لأن ترتيب أوراق الأنماط في المستند مهم، فيحتاج React إلى معرفة كيفية ترتيب هذه الورقة بالنسبة إلى غيرها، وهو ما تحدده بالخاصية `precedence`.
-* إذا مرّرت أيًّا من الخصائص `onLoad` أو `onError` أو `disabled`، فلا يوجد سلوك خاص، لأن هذه الخصائص تدل على أنك تدير تحميل ورقة الأنماط يدويًا داخل مكوّنك.
+* إذا لم يكن للرابط الـ prop `precedence`، فلا يوجد سلوك خاص، لأن ترتيب أوراق الأنماط في المستند مهم، فيحتاج React إلى معرفة كيفية ترتيب هذه الورقة بالنسبة إلى غيرها، وهو ما تحدده بالـ prop `precedence`.
+* إذا مرّرت أيًّا من الـ props `onLoad` أو `onError` أو `disabled`، فلا يوجد سلوك خاص، لأن هذه الـ props تدل على أنك تدير تحميل ورقة الأنماط يدويًا داخل الـ component.
 
 تأتي هذه المعاملة الخاصة مع محذورين:
 
-* سيتجاهل React التغييرات في الخصائص بعد تصيير الرابط. (سيُصدر React تحذيرًا في وضع التطوير إذا حدث ذلك.)
-* قد يترك React الرابط في DOM حتى بعد إزالة (unmount) المكوّن الذي صيّره.
+* سيتجاهل React التغييرات في الـ props بعد عمل render للرابط. (سيُصدر React تحذيرًا في وضع التطوير إذا حدث ذلك.)
+* قد يترك React الرابط في الـ DOM حتى بعد عمل unmount للـ component الذي عرضه.
 
 ---
 
@@ -103,7 +103,7 @@ link: "<link>"
 
 ### الربط بالموارد ذات الصلة {/*linking-to-related-resources*/}
 
-يمكنك إضافة روابط إلى المستند تشير إلى موارد ذات صلة مثل أيقونة، أو عنوان URL قانوني (canonical)، أو pingback. سيضع React هذه البيانات الوصفية داخل `<head>` المستند بغض النظر عن موضع تصييرها في شجرة React.
+يمكنك إضافة روابط إلى المستند تشير إلى موارد ذات صلة مثل أيقونة، أو عنوان URL قانوني (canonical)، أو pingback. سيضع React هذا الـ metadata داخل `<head>` المستند بغض النظر عن مكان عمل الـ render له في شجرة React (tree).
 
 <SandpackWithHTMLOutput>
 
@@ -126,10 +126,10 @@ export default function BlogPage() {
 
 ### الربط بورقة أنماط {/*linking-to-a-stylesheet*/}
 
-إذا كان مكوّن يعتمد على ورقة أنماط معيّنة ليُعرض بشكل صحيح، فيمكنك تصيير رابط إلى تلك الورقة داخل المكوّن. و[سيُعلَّق](/reference/react/Suspense) مكوّنك أثناء تحميل ورقة الأنماط. يجب أن تمرّر الخاصية `precedence`، التي تخبر React أين يضع هذه الورقة بالنسبة إلى غيرها، فالأوراق ذات الأسبقية الأعلى يمكنها تجاوز الأوراق ذات الأسبقية الأدنى.
+إذا كان الـ component يعتمد على ورقة أنماط معيّنة ليُعرض بشكل صحيح، فيمكنك عمل render لرابط إلى تلك الورقة داخل الـ component. وسيعمل الـ component [suspend](/reference/react/Suspense) أثناء تحميل ورقة الأنماط. يجب أن تمرّر الـ prop `precedence`، وهو ما يخبر React أين يضع هذه الورقة بالنسبة إلى غيرها، فالأوراق ذات الأسبقية الأعلى يمكنها تجاوز الأوراق ذات الأسبقية الأدنى.
 
 <Note>
-عندما تريد استخدام ورقة أنماط، قد يكون من المفيد استدعاء الدالة [preinit](/reference/react-dom/preinit). فقد يتيح استدعاؤها للمتصفح بدء جلب ورقة الأنماط في وقت أبكر مما لو صيّرت المكوّن `<link>` فقط، مثلًا بإرسال [استجابة HTTP Early Hints](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/103).
+عندما تريد استخدام ورقة أنماط، قد يكون من المفيد استدعاء الدالة [preinit](/reference/react-dom/preinit). فقد يتيح استدعاؤها للمتصفح بدء جلب ورقة الأنماط في وقت أبكر مما لو عملت render للـ component `<link>` فقط، مثلًا بإرسال [استجابة (response) HTTP Early Hints](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/103).
 </Note>
 
 <SandpackWithHTMLOutput>
@@ -151,7 +151,7 @@ export default function SiteMapPage() {
 
 ### التحكم في أسبقية أوراق الأنماط {/*controlling-stylesheet-precedence*/}
 
-يمكن أن تتعارض أوراق الأنماط فيما بينها، وعندها يعتمد المتصفح الورقة التي تأتي لاحقًا في المستند. يتيح لك React التحكم في ترتيب أوراق الأنماط بالخاصية `precedence`. في هذا المثال، تصيّر ثلاثة مكوّنات أوراق أنماط، وتُجمَّع الأوراق ذات الأسبقية نفسها معًا في `<head>`.
+يمكن أن تتعارض أوراق الأنماط فيما بينها، وعندها يعتمد المتصفح الورقة التي تأتي لاحقًا في المستند. يتيح لك React التحكم في ترتيب أوراق الأنماط بالـ prop `precedence`. في هذا المثال، تعرض ثلاثة components أوراق أنماط، وتُجمَّع الأوراق ذات الأسبقية نفسها معًا في `<head>`.
 
 <SandpackWithHTMLOutput>
 
@@ -187,9 +187,9 @@ function ThirdComponent() {
 
 لاحظ أن قيم `precedence` نفسها اعتباطية، وتسميتها متروكة لك. سيستنتج React أن قيم الأسبقية التي يكتشفها أولًا «أدنى»، وأن القيم التي يكتشفها لاحقًا «أعلى».
 
-### تصيير أوراق الأنماط دون تكرار {/*deduplicated-stylesheet-rendering*/}
+### عرض أوراق الأنماط دون تكرار {/*deduplicated-stylesheet-rendering*/}
 
-إذا صيّرت ورقة الأنماط نفسها من عدة مكوّنات، فسيضع React رابطًا `<link>` واحدًا فقط في رأس المستند.
+إذا عملت render لورقة الأنماط نفسها من عدة components، فسيضع React رابطًا `<link>` واحدًا فقط في رأس المستند.
 
 <SandpackWithHTMLOutput>
 
@@ -215,7 +215,7 @@ function Component() {
 
 ### إضافة روابط إلى عناصر محددة داخل المستند {/*annotating-specific-items-within-the-document-with-links*/}
 
-يمكنك استخدام المكوّن `<link>` مع الخاصية `itemProp` لإضافة روابط إلى موارد ذات صلة على عناصر محددة داخل المستند. في هذه الحالة، *لن* يضع React هذه الإضافات داخل `<head>` المستند، بل سيضعها كما يضع أي مكوّن React آخر.
+يمكنك استخدام الـ component `<link>` مع الـ prop `itemProp` لإضافة روابط إلى موارد ذات صلة على عناصر محددة داخل المستند. في هذه الحالة، *لن* يضع React هذه الإضافات داخل `<head>` المستند، بل سيضعها كما يضع أي component React آخر.
 
 ```js
 <section itemScope>

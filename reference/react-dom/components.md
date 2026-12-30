@@ -1,41 +1,41 @@
 ---
-title: "مكوّنات React DOM"
+title: "الـ components الخاصة بـ React DOM"
 ---
 
 <Intro>
 
-يدعم React جميع المكوّنات المدمجة في المتصفح من [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML/Element) و[SVG](https://developer.mozilla.org/en-US/docs/Web/SVG/Element).
+يدعم React جميع الـ components المدمجة في المتصفح من [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML/Element) و[SVG](https://developer.mozilla.org/en-US/docs/Web/SVG/Element).
 
 </Intro>
 
 ---
 
-## المكوّنات الشائعة {/*common-components*/}
+## الـ components الشائعة {/*common-components*/}
 
-تدعم جميع المكوّنات المدمجة في المتصفح بعض الخصائص (props) والأحداث.
+تدعم جميع الـ components المدمجة في المتصفح بعض الـ props والأحداث (event).
 
-* [المكوّنات الشائعة (مثل `<div>`)](/reference/react-dom/components/common)
+* [الـ components الشائعة (مثل `<div>`)](/reference/react-dom/components/common)
 
-ويشمل ذلك خصائص خاصة بـ React مثل `ref` و`dangerouslySetInnerHTML`.
+ويشمل ذلك الـ props الخاصة بـ React مثل `ref` و`dangerouslySetInnerHTML`.
 
 ---
 
-## مكوّنات النماذج {/*form-components*/}
+## الـ components الخاصة بالنماذج {/*form-components*/}
 
-تقبل هذه المكوّنات المدمجة في المتصفح مدخلات المستخدم:
+تقبل هذه الـ components المدمجة في المتصفح مدخلات المستخدم:
 
 * [`<form>`](/reference/react-dom/components/form)
 * [`<input>`](/reference/react-dom/components/input)
 * [`<select>`](/reference/react-dom/components/select)
 * [`<textarea>`](/reference/react-dom/components/textarea)
 
-وهي مميزة في React لأن تمرير الخاصية `value` إليها يجعلها *[متحكَّمًا بها.](/reference/react-dom/components/input#controlling-an-input-with-a-state-variable)*
+وهي مميزة في React لأن تمرير الـ prop `value` إليها يجعلها *[متحكَّمًا بها (controlled).](/reference/react-dom/components/input#controlling-an-input-with-a-state-variable)*
 
 ---
 
-## مكوّنات الموارد والبيانات الوصفية {/*resource-and-metadata-components*/}
+## الـ components الخاصة بالموارد والـ metadata {/*resource-and-metadata-components*/}
 
-تتيح لك هذه المكوّنات المدمجة في المتصفح تحميل موارد خارجية أو إضافة بيانات وصفية (metadata) إلى المستند:
+تتيح لك هذه الـ components المدمجة في المتصفح تحميل موارد خارجية أو إضافة metadata إلى المستند:
 
 * [`<img>`](/reference/react-dom/components/img)
 * [`<link>`](/reference/react-dom/components/link)
@@ -44,13 +44,13 @@ title: "مكوّنات React DOM"
 * [`<style>`](/reference/react-dom/components/style)
 * [`<title>`](/reference/react-dom/components/title)
 
-وهي مميزة في React لأنه يستطيع تصييرها داخل رأس المستند (document head)، والتعليق (suspend) أثناء تحميل الموارد، وتنفيذ سلوكيات أخرى موضحة في صفحة المرجع الخاصة بكل مكوّن.
+وهي مميزة في React لأنه يستطيع عمل render لها داخل رأس المستند (document head)، وعمل suspend أثناء تحميل الموارد، وتنفيذ سلوكيات أخرى موضحة في صفحة المرجع الخاصة بكل component.
 
 ---
 
-## جميع مكوّنات HTML {/*all-html-components*/}
+## جميع الـ components الخاصة بـ HTML {/*all-html-components*/}
 
-يدعم React جميع مكوّنات HTML المدمجة في المتصفح. ويشمل ذلك:
+يدعم React جميع الـ components الخاصة بـ HTML المدمجة في المتصفح. ويشمل ذلك:
 
 * [`<aside>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/aside)
 * [`<audio>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio)
@@ -156,7 +156,7 @@ title: "مكوّنات React DOM"
 
 <Note>
 
-على غرار [معيار DOM،](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model) يستخدم React اصطلاح `camelCase` لأسماء الخصائص. فعلى سبيل المثال، ستكتب `tabIndex` بدلًا من `tabindex`. ويمكنك تحويل HTML الموجود إلى JSX باستخدام [محوّل على الإنترنت.](https://transform.tools/html-to-jsx)
+على غرار [معيار DOM،](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model) يستخدم React اصطلاح `camelCase` لأسماء الـ props. فعلى سبيل المثال، ستكتب `tabIndex` بدلًا من `tabindex`. ويمكنك تحويل HTML الموجود إلى JSX باستخدام [محوّل على الإنترنت.](https://transform.tools/html-to-jsx)
 
 </Note>
 
@@ -164,16 +164,16 @@ title: "مكوّنات React DOM"
 
 ### عناصر HTML المخصصة {/*custom-html-elements*/}
 
-إذا صيّرت وسمًا يحتوي على شرطة، مثل `<my-element>`، فسيفترض React أنك تريد تصيير [عنصر HTML مخصص.](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements)
+إذا عرضت وسمًا يحتوي على شرطة، مثل `<my-element>`، فسيفترض React أنك تريد عرض [عنصر (element) HTML مخصص.](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements)
 
-وإذا صيّرت عنصر HTML مدمجًا في المتصفح مع السمة [`is`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/is)، فسيُعامل هو أيضًا على أنه عنصر مخصص.
+وإذا عرضت عنصر HTML مدمجًا في المتصفح مع السمة [`is`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/is)، فسيُعامل هو أيضًا على أنه عنصر مخصص.
 
 #### تعيين القيم على العناصر المخصصة {/*attributes-vs-properties*/}
 
-للعناصر المخصصة طريقتان لتمرير البيانات إليها:
+للعناصر (element) المخصصة طريقتان لتمرير البيانات إليها:
 
-1) السمات (Attributes): وتظهر في الترميز ولا يمكن ضبطها إلا بقيم نصية
-2) الخصائص (Properties): ولا تظهر في الترميز ويمكن ضبطها بأي قيم JavaScript
+1) السمات (attribute): وتظهر في الترميز (markup) ولا يمكن ضبطها إلا بقيم سلسلة نصية (string)
+2) الخصائص (property): ولا تظهر في الترميز ويمكن ضبطها بأي قيم JavaScript
 
 افتراضيًا، سيمرر React القيم المربوطة في JSX على أنها سمات:
 
@@ -181,7 +181,7 @@ title: "مكوّنات React DOM"
 <my-element value="Hello, world!"></my-element>
 ```
 
-وستُسلسَل افتراضيًا قيم JavaScript غير النصية الممررة إلى العناصر المخصصة:
+وستخضع قيم JavaScript غير النصية الممررة إلى العناصر المخصصة لـ serialization افتراضيًا:
 
 ```jsx
 // Will be passed as `"1,2,3"` as the output of `[1,2,3].toString()`
@@ -228,7 +228,7 @@ export function App() {
 
 #### الاستماع إلى الأحداث على العناصر المخصصة {/*custom-element-events*/}
 
-من الأنماط الشائعة عند استخدام العناصر المخصصة أنها قد ترسل (dispatch) أحداث [`CustomEvent`](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent) بدلًا من قبول دالة تُستدعى عند وقوع حدث. ويمكنك الاستماع إلى هذه الأحداث باستخدام البادئة `on` عند الربط بالحدث عبر JSX.
+من الأنماط الشائعة عند استخدام العناصر المخصصة (element) أنها قد تعمل dispatch لأحداث [`CustomEvent`](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent) بدلًا من قبول دالة (function) تُستدعى عند وقوع حدث (event). ويمكنك الاستماع إلى هذه الأحداث باستخدام البادئة `on` عند الربط بالحدث عبر JSX.
 
 <Sandpack>
 
@@ -299,9 +299,9 @@ export function App() {
 </Note>
 ---
 
-## جميع مكوّنات SVG {/*all-svg-components*/}
+## جميع الـ components الخاصة بـ SVG {/*all-svg-components*/}
 
-يدعم React جميع مكوّنات SVG المدمجة في المتصفح. ويشمل ذلك:
+يدعم React جميع الـ components الخاصة بـ SVG المدمجة في المتصفح. ويشمل ذلك:
 
 * [`<a>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/a)
 * [`<animate>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/animate)
@@ -372,9 +372,9 @@ export function App() {
 
 <Note>
 
-على غرار [معيار DOM،](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model) يستخدم React اصطلاح `camelCase` لأسماء الخصائص. فعلى سبيل المثال، ستكتب `tabIndex` بدلًا من `tabindex`. ويمكنك تحويل SVG الموجود إلى JSX باستخدام [محوّل على الإنترنت.](https://transform.tools/)
+على غرار [معيار DOM،](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model) يستخدم React اصطلاح `camelCase` لأسماء الـ props. فعلى سبيل المثال، ستكتب `tabIndex` بدلًا من `tabindex`. ويمكنك تحويل SVG الموجود إلى JSX باستخدام [محوّل على الإنترنت.](https://transform.tools/)
 
-يجب أيضًا كتابة السمات ذات فضاء الأسماء (namespace) دون النقطتين الرأسيتين:
+يجب أيضًا كتابة السمات (attribute) ذات فضاء الأسماء (namespace) دون النقطتين الرأسيتين:
 
 * تصبح `xlink:actuate` هي `xlinkActuate`.
 * تصبح `xlink:arcrole` هي `xlinkArcrole`.

@@ -1,24 +1,24 @@
 ---
-title: التوسّع باستخدام المخفِّض والسياق
+title: التوسّع باستخدام الـ reducer والـ context
 ---
 
 <Intro>
 
-تتيح لك المخفِّضات (reducers) تجميع منطق تحديث حالة المكوّن في مكان واحد. ويتيح لك السياق (context) تمرير المعلومات بعمق إلى مكوّنات أخرى. يمكنك الجمع بين المخفِّضات والسياق لإدارة حالة شاشة معقدة.
+تتيح لك الـ reducers تجميع منطق تحديث حالة (state) الـ component في مكان واحد. ويتيح لك الـ context تمرير المعلومات بعمق إلى components أخرى. يمكنك الجمع بين الـ reducers والـ context لإدارة حالة شاشة معقدة.
 
 </Intro>
 
 <YouWillLearn>
 
-* كيف تجمع بين المخفِّض والسياق
-* كيف تتجنب تمرير الحالة والدالة dispatch عبر الخصائص (props)
-* كيف تبقي منطق السياق والحالة في ملف منفصل
+* كيف تجمع بين الـ reducer والـ context
+* كيف تتجنب تمرير الحالة والـ dispatch عبر الـ props
+* كيف تبقي منطق الـ context والحالة في ملف منفصل
 
 </YouWillLearn>
 
-## الجمع بين المخفِّض والسياق {/*combining-a-reducer-with-context*/}
+## الجمع بين الـ reducer والـ context {/*combining-a-reducer-with-context*/}
 
-في هذا المثال المأخوذ من [مقدمة المخفِّضات](/learn/extracting-state-logic-into-a-reducer)، تُدار الحالة بواسطة مخفِّض. تحتوي دالة المخفِّض على كل منطق تحديث الحالة، وهي معرّفة في أسفل هذا الملف:
+في هذا المثال المأخوذ من [مقدمة الـ reducers](/learn/extracting-state-logic-into-a-reducer)، تُدار الحالة (state) بواسطة reducer. تحتوي دالة (function) الـ reducer على كل منطق تحديث الحالة، وهي معرّفة في أسفل هذا الملف:
 
 <Sandpack>
 
@@ -207,7 +207,7 @@ ul, li { margin: 0; padding: 0; }
 
 </Sandpack>
 
-يساعد المخفِّض على إبقاء معالجات الأحداث قصيرة وموجزة. لكن مع نمو تطبيقك قد تواجه صعوبة أخرى. **حاليًا، الحالة `tasks` والدالة `dispatch` متاحتان فقط في المكوّن `TaskApp` في المستوى الأعلى.** ولكي تتيح لمكوّنات أخرى قراءة قائمة المهام أو تغييرها، عليك أن [تمرّر](/learn/passing-props-to-a-component) صراحةً الحالة الحالية ومعالجات الأحداث التي تغيّرها كخصائص.
+يساعد الـ reducer على إبقاء معالجات الأحداث (event handlers) قصيرة وموجزة. لكن مع نمو تطبيقك قد تواجه صعوبة أخرى. **حاليًا، الحالة `tasks` والدالة `dispatch` متاحتان فقط في الـ component `TaskApp` في المستوى الأعلى.** ولكي تتيح لـ components أخرى قراءة قائمة المهام أو تغييرها، عليك أن [تمرّر](/learn/passing-props-to-a-component) صراحةً الحالة الحالية ومعالجات الأحداث التي تغيّرها كـ props.
 
 فمثلًا، يمرّر `TaskApp` قائمة المهام ومعالجات الأحداث إلى `TaskList`:
 
@@ -229,28 +229,28 @@ ul, li { margin: 0; padding: 0; }
 />
 ```
 
-في مثال صغير كهذا يعمل ذلك جيدًا، لكن إن كان في الوسط عشرات المكوّنات أو مئاتها، فقد يكون تمرير كل الحالة والدوال مزعجًا للغاية!
+في مثال صغير كهذا يعمل ذلك جيدًا، لكن إن كان في الوسط عشرات الـ components أو مئاتها، فقد يكون تمرير كل الحالة والدوال مزعجًا للغاية!
 
-لهذا السبب، وبديلًا عن تمريرهما عبر الخصائص، قد ترغب في وضع الحالة `tasks` والدالة `dispatch` كلتيهما [في السياق.](/learn/passing-data-deeply-with-context) **بهذه الطريقة، يمكن لأي مكوّن تحت `TaskApp` في الشجرة قراءة المهام وإرسال الإجراءات (actions) دون «حفر الخصائص» (prop drilling) المتكرر.**
+لهذا السبب، وبديلًا عن تمريرهما عبر الـ props، قد ترغب في وضع الحالة `tasks` والدالة `dispatch` كلتيهما [في الـ context.](/learn/passing-data-deeply-with-context) **بهذه الطريقة، يمكن لأي component تحت `TaskApp` في الشجرة (tree) قراءة المهام وعمل dispatch لـ actions دون «prop drilling» المتكرر.**
 
-إليك كيف يمكنك الجمع بين المخفِّض والسياق:
+إليك كيف يمكنك الجمع بين الـ reducer والـ context:
 
-1. **أنشئ** السياق.
-2. **ضع** الحالة و`dispatch` في السياق.
-3. **استخدم** السياق في أي مكان من الشجرة.
+1. **أنشئ** الـ context.
+2. **ضع** الحالة و`dispatch` في الـ context.
+3. **استخدم** الـ context في أي مكان من الشجرة.
 
-### الخطوة 1: أنشئ السياق {/*step-1-create-the-context*/}
+### الخطوة 1: أنشئ الـ context {/*step-1-create-the-context*/}
 
-يُرجع الخطّاف `useReducer` المهام الحالية `tasks` والدالة `dispatch` التي تتيح لك تحديثها:
+يُرجع الـ Hook `useReducer` المهام الحالية `tasks` والدالة `dispatch` التي تتيح لك تحديثها:
 
 ```js
 const [tasks, dispatch] = useReducer(tasksReducer, initialTasks);
 ```
 
-ولتمريرهما عبر الشجرة، ستُنشئ [سياقين](/learn/passing-data-deeply-with-context#step-2-use-the-context) منفصلين:
+ولتمريرهما عبر الشجرة (tree)، ستُنشئ [اثنين من الـ contexts المنفصلة](/learn/passing-data-deeply-with-context#step-2-use-the-context):
 
 - `TasksContext` يوفّر قائمة المهام الحالية.
-- `TasksDispatchContext` يوفّر الدالة التي تتيح للمكوّنات إرسال الإجراءات.
+- `TasksDispatchContext` يوفّر الدالة (function) التي تتيح للـ components عمل dispatch لـ actions.
 
 صدّرهما من ملف منفصل حتى تتمكن لاحقًا من استيرادهما من ملفات أخرى:
 
@@ -448,11 +448,11 @@ ul, li { margin: 0; padding: 0; }
 
 </Sandpack>
 
-هنا تمرّر `null` قيمةً افتراضية للسياقين معًا. أما القيم الفعلية فسيوفّرها المكوّن `TaskApp`.
+هنا تمرّر `null` قيمةً افتراضية للـ contexts كليهما. أما القيم الفعلية فسيوفّرها الـ component `TaskApp`.
 
-### الخطوة 2: ضع الحالة و`dispatch` في السياق {/*step-2-put-state-and-dispatch-into-context*/}
+### الخطوة 2: ضع الحالة و`dispatch` في الـ context {/*step-2-put-state-and-dispatch-into-context*/}
 
-الآن يمكنك استيراد السياقين في المكوّن `TaskApp`. خذ `tasks` و`dispatch` اللتين يُرجعهما `useReducer()` و[وفّرهما](/learn/passing-data-deeply-with-context#step-3-provide-the-context) للشجرة كلها الواقعة تحته:
+الآن يمكنك استيراد الـ contexts كليهما في الـ component `TaskApp`. خذ `tasks` و`dispatch` اللتين يُرجعهما `useReducer()` و[وفّرهما](/learn/passing-data-deeply-with-context#step-3-provide-the-context) للشجرة (tree) كلها الواقعة تحته:
 
 ```js {4,7-8}
 import { TasksContext, TasksDispatchContext } from './TasksContext.js';
@@ -470,7 +470,7 @@ export default function TaskApp() {
 }
 ```
 
-في الوقت الحالي، تمرّر المعلومات عبر الخصائص وفي السياق معًا:
+في الوقت الحالي، تمرّر المعلومات عبر الـ props وفي الـ context معًا:
 
 <Sandpack>
 
@@ -669,11 +669,11 @@ ul, li { margin: 0; padding: 0; }
 
 </Sandpack>
 
-في الخطوة التالية ستزيل تمرير الخصائص.
+في الخطوة التالية ستزيل تمرير الـ props.
 
-### الخطوة 3: استخدم السياق في أي مكان من الشجرة {/*step-3-use-context-anywhere-in-the-tree*/}
+### الخطوة 3: استخدم الـ context في أي مكان من الشجرة {/*step-3-use-context-anywhere-in-the-tree*/}
 
-الآن لم تعد بحاجة إلى تمرير قائمة المهام أو معالجات الأحداث عبر الشجرة:
+الآن لم تعد بحاجة إلى تمرير قائمة المهام أو معالجات الأحداث (event handlers) عبر الشجرة (tree):
 
 ```js {4-5}
 <TasksContext value={tasks}>
@@ -685,7 +685,7 @@ ul, li { margin: 0; padding: 0; }
 </TasksContext>
 ```
 
-بدلًا من ذلك، يمكن لأي مكوّن يحتاج إلى قائمة المهام أن يقرأها من `TasksContext`:
+بدلًا من ذلك، يمكن لأي component يحتاج إلى قائمة المهام أن يقرأها من `TasksContext`:
 
 ```js {2}
 export default function TaskList() {
@@ -693,7 +693,7 @@ export default function TaskList() {
   // ...
 ```
 
-ولتحديث قائمة المهام، يمكن لأي مكوّن قراءة الدالة `dispatch` من السياق واستدعاؤها:
+ولتحديث قائمة المهام، يمكن لأي component قراءة الدالة `dispatch` من الـ context واستدعاؤها:
 
 ```js {3,9-13}
 export default function AddTask() {
@@ -713,7 +713,7 @@ export default function AddTask() {
     // ...
 ```
 
-**لا يمرّر المكوّن `TaskApp` أي معالجات أحداث إلى الأسفل، ولا يمرّر `TaskList` أي معالجات أحداث إلى المكوّن `Task` أيضًا.** يقرأ كل مكوّن السياق الذي يحتاج إليه:
+**لا يمرّر الـ component `TaskApp` أي معالجات أحداث إلى الأسفل، ولا يمرّر `TaskList` أي معالجات أحداث إلى الـ component `Task` أيضًا.** يقرأ كل component الـ context الذي يحتاج إليه:
 
 <Sandpack>
 
@@ -897,11 +897,11 @@ ul, li { margin: 0; padding: 0; }
 
 </Sandpack>
 
-**ما تزال الحالة «تعيش» في المكوّن `TaskApp` في المستوى الأعلى، وتُدار باستخدام `useReducer`.** لكن `tasks` و`dispatch` أصبحتا الآن متاحتين لكل مكوّن تحته في الشجرة عبر استيراد هذين السياقين واستخدامهما.
+**ما تزال الحالة (state) «تعيش» في الـ component `TaskApp` في المستوى الأعلى، وتُدار باستخدام `useReducer`.** لكن `tasks` و`dispatch` أصبحتا الآن متاحتين لكل component تحته في الشجرة عبر استيراد هذه الـ contexts واستخدامها.
 
 ## نقل كل الربط إلى ملف واحد {/*moving-all-wiring-into-a-single-file*/}
 
-لست مضطرًا إلى ذلك، لكن يمكنك تخفيف الازدحام عن المكوّنات أكثر بنقل المخفِّض والسياق معًا إلى ملف واحد. حاليًا يحتوي `TasksContext.js` على تعريفين للسياق فقط:
+لست مضطرًا إلى ذلك، لكن يمكنك تخفيف الازدحام عن الـ components أكثر بنقل الـ reducer والـ context معًا إلى ملف واحد. حاليًا يحتوي `TasksContext.js` على تعريفين لـ context فقط:
 
 ```js
 import { createContext } from 'react';
@@ -910,11 +910,11 @@ export const TasksContext = createContext(null);
 export const TasksDispatchContext = createContext(null);
 ```
 
-هذا الملف على وشك أن يزدحم! ستنقل المخفِّض إلى الملف نفسه. ثم ستعرّف فيه مكوّنًا جديدًا اسمه `TasksProvider`. سيربط هذا المكوّن كل الأجزاء معًا:
+هذا الملف على وشك أن يزدحم! ستنقل الـ reducer إلى الملف نفسه. ثم ستعرّف فيه component جديدًا اسمه `TasksProvider`. سيربط هذا الـ component كل الأجزاء معًا:
 
-1. سيدير الحالة باستخدام مخفِّض.
-2. سيوفّر السياقين كليهما للمكوّنات الواقعة تحته.
-3. سيأخذ [`children` كخاصية](/learn/passing-props-to-a-component#passing-jsx-as-children) حتى تتمكن من تمرير JSX إليه.
+1. سيدير الحالة (state) باستخدام reducer.
+2. سيوفّر الـ contexts كليهما للـ components الواقعة تحته.
+3. سيأخذ [`children` كـ prop](/learn/passing-props-to-a-component#passing-jsx-as-children) حتى تتمكن من تمرير JSX إليه.
 
 ```js
 export function TasksProvider({ children }) {
@@ -930,7 +930,7 @@ export function TasksProvider({ children }) {
 }
 ```
 
-**هذا يزيل كل التعقيد والربط من المكوّن `TaskApp`:**
+**هذا يزيل كل التعقيد والربط من الـ component `TaskApp`:**
 
 <Sandpack>
 
@@ -1121,7 +1121,7 @@ ul, li { margin: 0; padding: 0; }
 
 </Sandpack>
 
-يمكنك أيضًا تصدير دوال *تستخدم* السياق من `TasksContext.js`:
+يمكنك أيضًا تصدير دوال (function) *تستخدم* الـ context من `TasksContext.js`:
 
 ```js
 export function useTasks() {
@@ -1133,14 +1133,14 @@ export function useTasksDispatch() {
 }
 ```
 
-وعندما يحتاج مكوّن إلى قراءة السياق، يمكنه فعل ذلك عبر هذه الدوال:
+وعندما يحتاج component إلى قراءة الـ context، يمكنه فعل ذلك عبر هذه الدوال:
 
 ```js
 const tasks = useTasks();
 const dispatch = useTasksDispatch();
 ```
 
-لا يغيّر هذا السلوك بأي شكل، لكنه يتيح لك لاحقًا تقسيم هذه السياقات أكثر أو إضافة بعض المنطق إلى هذه الدوال. **الآن كل ربط السياق والمخفِّض موجود في `TasksContext.js`. هذا يُبقي المكوّنات نظيفة وغير مزدحمة، ومركّزة على ما تعرضه بدلًا من مصدر حصولها على البيانات:**
+لا يغيّر هذا السلوك بأي شكل، لكنه يتيح لك لاحقًا تقسيم هذه الـ contexts أكثر أو إضافة بعض المنطق إلى هذه الدوال. **الآن كل ربط الـ context والـ reducer موجود في `TasksContext.js`. هذا يُبقي الـ components نظيفة وغير مزدحمة، ومركّزة على ما تعرضه بدلًا من مصدر حصولها على البيانات:**
 
 <Sandpack>
 
@@ -1340,26 +1340,26 @@ ul, li { margin: 0; padding: 0; }
 
 </Sandpack>
 
-يمكنك أن تعدّ `TasksProvider` جزءًا من الشاشة يعرف كيف يتعامل مع المهام، و`useTasks` وسيلةً لقراءتها، و`useTasksDispatch` وسيلةً لتحديثها من أي مكوّن تحته في الشجرة.
+يمكنك أن تعدّ `TasksProvider` جزءًا من الشاشة يعرف كيف يتعامل مع المهام، و`useTasks` وسيلةً لقراءتها، و`useTasksDispatch` وسيلةً لتحديثها من أي component تحته في الشجرة (tree).
 
 <Note>
 
-تُسمى الدوال مثل `useTasks` و`useTasksDispatch` *[خطّافات مخصصة (Custom Hooks).](/learn/reusing-logic-with-custom-hooks)* تُعدّ دالتك خطّافًا مخصصًا إذا بدأ اسمها بـ `use`. وهذا يتيح لك استخدام خطّافات أخرى، مثل `useContext`، بداخلها.
+تُسمى الدوال مثل `useTasks` و`useTasksDispatch` *[custom Hooks.](/learn/reusing-logic-with-custom-hooks)* تُعدّ دالتك custom Hook إذا بدأ اسمها بـ `use`. وهذا يتيح لك استخدام Hooks أخرى، مثل `useContext`، بداخلها.
 
 </Note>
 
-مع نمو تطبيقك، قد يكون لديك كثير من أزواج السياق والمخفِّض مثل هذا. وهذه طريقة قوية لتوسيع تطبيقك و[رفع الحالة للأعلى](/learn/sharing-state-between-components) دون جهد كبير كلما أردت الوصول إلى البيانات في عمق الشجرة.
+مع نمو تطبيقك، قد يكون لديك كثير من أزواج الـ context والـ reducer مثل هذا. وهذه طريقة قوية لتوسيع تطبيقك و[رفع الحالة إلى الأعلى (lifting state up)](/learn/sharing-state-between-components) دون جهد كبير كلما أردت الوصول إلى البيانات في عمق الشجرة.
 
 <Recap>
 
-- يمكنك الجمع بين المخفِّض والسياق ليتمكن أي مكوّن من قراءة الحالة الموجودة فوقه وتحديثها.
-- لتوفير الحالة والدالة dispatch للمكوّنات الواقعة تحتها:
-  1. أنشئ سياقين (واحد للحالة وآخر لدوال dispatch).
-  2. وفّر السياقين كليهما من المكوّن الذي يستخدم المخفِّض.
-  3. استخدم أيًّا من السياقين في المكوّنات التي تحتاج إلى قراءتهما.
-- يمكنك تخفيف الازدحام عن المكوّنات أكثر بنقل كل الربط إلى ملف واحد.
-  - يمكنك تصدير مكوّن مثل `TasksProvider` يوفّر السياق.
-  - ويمكنك أيضًا تصدير خطّافات مخصصة مثل `useTasks` و`useTasksDispatch` لقراءته.
-- يمكن أن يكون لديك كثير من أزواج السياق والمخفِّض هذه في تطبيقك.
+- يمكنك الجمع بين الـ reducer والـ context ليتمكن أي component من قراءة الحالة الموجودة فوقه وتحديثها.
+- لتوفير الحالة والـ dispatch للـ components الواقعة تحتها:
+  1. أنشئ اثنين من الـ contexts (واحدًا للحالة وآخر لدوال الـ dispatch).
+  2. وفّر الـ contexts كليهما من الـ component الذي يستخدم الـ reducer.
+  3. استخدم أيًّا من الـ contexts في الـ components التي تحتاج إلى قراءتها.
+- يمكنك تخفيف الازدحام عن الـ components أكثر بنقل كل الربط إلى ملف واحد.
+  - يمكنك تصدير component مثل `TasksProvider` يوفّر الـ context.
+  - ويمكنك أيضًا تصدير custom Hooks مثل `useTasks` و`useTasksDispatch` لقراءته.
+- يمكن أن يكون لديك كثير من أزواج الـ context والـ reducer هذه في تطبيقك.
 
 </Recap>

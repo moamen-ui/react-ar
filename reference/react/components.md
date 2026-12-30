@@ -1,26 +1,26 @@
 ---
-title: "مكوّنات React المدمجة"
+title: "الـ components المدمجة في React"
 ---
 
 <Intro>
 
-يوفر React بعض المكوّنات المدمجة التي يمكنك استخدامها في JSX.
+يوفر React بعض الـ components المدمجة التي يمكنك استخدامها في JSX.
 
 </Intro>
 
 ---
 
-## المكوّنات المدمجة {/*built-in-components*/}
+## الـ components المدمجة {/*built-in-components*/}
 
-* [`<Fragment>`](/reference/react/Fragment)، ويُكتب أيضًا بالشكل `<>...</>`، يتيح لك تجميع عدة عقد JSX معًا.
-* [`<Profiler>`](/reference/react/Profiler) يتيح لك قياس أداء تصيير شجرة React برمجيًا.
-* [`<Suspense>`](/reference/react/Suspense) يتيح لك عرض محتوى بديل (fallback) أثناء تحميل المكوّنات الأبناء.
+* [`<Fragment>`](/reference/react/Fragment)، ويُكتب أيضًا بالشكل `<>...</>`، يتيح لك تجميع عدة عقد (node) JSX معًا.
+* [`<Profiler>`](/reference/react/Profiler) يتيح لك قياس أداء الـ render لشجرة (tree) React برمجيًا.
+* [`<Suspense>`](/reference/react/Suspense) يتيح لك عرض الـ fallback أثناء تحميل الـ components الأبناء (child).
 * [`<StrictMode>`](/reference/react/StrictMode) يفعّل فحوصات إضافية خاصة بالتطوير فقط تساعدك على اكتشاف الأخطاء مبكرًا.
-* [`<Activity>`](/reference/react/Activity) يتيح لك إخفاء واجهة المستخدم والحالة الداخلية لأبنائه واستعادتهما.
-* [`<ViewTransition>`](/reference/react/ViewTransition) يتيح لك تحريك شجرة مكوّنات باستخدام الانتقالات (Transitions) وSuspense.
+* [`<Activity>`](/reference/react/Activity) يتيح لك إخفاء واجهة المستخدم والحالة (state) الداخلية لأبنائه واستعادتهما.
+* [`<ViewTransition>`](/reference/react/ViewTransition) يتيح لك تحريك شجرة الـ components باستخدام الـ Transitions وSuspense.
 
 ---
 
-## مكوّناتك الخاصة {/*your-own-components*/}
+## الـ components الخاصة بك {/*your-own-components*/}
 
-يمكنك أيضًا [تعريف مكوّناتك الخاصة](/learn/your-first-component) كدوال JavaScript.
+يمكنك أيضًا [تعريف الـ components الخاصة بك](/learn/your-first-component) كدوال (function) JavaScript.

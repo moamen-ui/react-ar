@@ -1,18 +1,18 @@
 ---
-title: دوال الخادم (Server Functions)
+title: Server Functions
 ---
 
 <RSC>
 
-دوال الخادم مخصصة للاستخدام في [مكوّنات خادم React](/reference/rsc/server-components).
+الـ Server Functions مخصصة للاستخدام في [الـ Server Components في React](/reference/rsc/server-components).
 
-**ملاحظة:** حتى سبتمبر 2024، كنا نسمّي جميع دوال الخادم "Server Actions". إذا مُرّرت دالة خادم إلى خاصية action، أو استُدعيت من داخل إجراء (action)، فهي Server Action، لكن ليست كل دوال الخادم من نوع Server Actions. وقد حُدّثت التسمية في هذا التوثيق لتعكس أن دوال الخادم يمكن استخدامها لأغراض متعددة.
+**ملاحظة:** حتى سبتمبر 2024، كنا نسمّي جميع الـ Server Functions "Server Actions". إذا مُرِّر Server Function إلى prop من نوع action، أو استُدعي من داخل Action، فهو Server Action، لكن ليست كل الـ Server Functions من نوع Server Actions. وقد حُدّثت التسمية في هذا التوثيق لتعكس أن الـ Server Functions يمكن استخدامها لأغراض متعددة.
 
 </RSC>
 
 <Intro>
 
-تتيح دوال الخادم لمكوّنات العميل استدعاء دوال غير متزامنة تُنفَّذ على الخادم.
+تتيح الـ Server Functions للـ Client Components استدعاء دوال (function) غير متزامنة (async) تُنفَّذ على الخادم (server).
 
 </Intro>
 
@@ -20,23 +20,23 @@ title: دوال الخادم (Server Functions)
 
 <Note>
 
-#### كيف أبني دعمًا لدوال الخادم؟ {/*how-do-i-build-support-for-server-functions*/}
+#### كيف أبني دعمًا للـ Server Functions؟ {/*how-do-i-build-support-for-server-functions*/}
 
-دوال الخادم في React 19 مستقرة ولن تنكسر بين الإصدارات الفرعية، لكن الواجهات البرمجية الداخلية المستخدمة لتنفيذها في أداة تحزيم أو إطار عمل يدعم مكوّنات خادم React لا تتبع semver، وقد تنكسر بين الإصدارات الفرعية في React 19.x.
+الـ Server Functions في React 19 مستقرة ولن تنكسر بين الإصدارات الفرعية، لكن الـ APIs الداخلية المستخدمة لتنفيذها في bundler أو إطار عمل (framework) يدعم الـ Server Components لا تتبع semver، وقد تنكسر بين الإصدارات الفرعية في React 19.x.
 
-لدعم دوال الخادم بصفتك أداة تحزيم أو إطار عمل، نوصي بتثبيت إصدار محدد من React، أو باستخدام إصدار Canary. وسنواصل العمل مع أدوات التحزيم وأطر العمل لتحقيق استقرار الواجهات البرمجية المستخدمة في تنفيذ دوال الخادم في المستقبل.
+لدعم الـ Server Functions بصفتك bundler أو إطار عمل، نوصي بتثبيت إصدار محدد من React، أو باستخدام إصدار Canary. وسنواصل العمل مع الـ bundlers وأطر العمل لتحقيق استقرار الـ APIs المستخدمة في تنفيذ الـ Server Functions في المستقبل.
 
 </Note>
 
-عندما تُعرَّف دالة خادم بالتوجيه (directive) [`"use server"`](/reference/rsc/use-server)، ينشئ إطار العمل تلقائيًا مرجعًا (reference) إلى دالة الخادم، ويمرره إلى مكوّن العميل. وعند استدعاء هذه الدالة على العميل، يرسل React طلبًا إلى الخادم لتنفيذ الدالة، ثم يُرجع النتيجة.
+عندما يُعرَّف Server Function بالـ directive [`"use server"`](/reference/rsc/use-server)، ينشئ إطار العمل تلقائيًا مرجعًا (reference) إلى الـ Server Function، ويمرره إلى الـ Client Component. وعند استدعاء هذه الدالة (function) على العميل (client)، يرسل React طلبًا (request) إلى الخادم (server) لتنفيذ الدالة، ثم يُرجع النتيجة.
 
-يمكن إنشاء دوال الخادم في مكوّنات الخادم وتمريرها خصائص (props) إلى مكوّنات العميل، أو يمكن استيرادها واستخدامها في مكوّنات العميل.
+يمكن إنشاء الـ Server Functions في الـ Server Components وتمريرها كـ props إلى الـ Client Components، أو يمكن استيرادها واستخدامها في الـ Client Components.
 
 ## الاستخدام {/*usage*/}
 
-### إنشاء دالة خادم في مكوّن خادم {/*creating-a-server-function-from-a-server-component*/}
+### إنشاء Server Function في Server Component {/*creating-a-server-function-from-a-server-component*/}
 
-يمكن لمكوّنات الخادم تعريف دوال الخادم بالتوجيه `"use server"`:
+يمكن للـ Server Components تعريف الـ Server Functions بالـ directive `"use server"`:
 
 ```js [[2, 7, "'use server'"], [1, 5, "createNoteAction"], [1, 12, "createNoteAction"]]
 // Server Component
@@ -54,7 +54,7 @@ function EmptyNote() {
 }
 ```
 
-عندما يصيّر React مكوّن الخادم `EmptyNote`، ينشئ مرجعًا إلى الدالة `createNoteAction`، ويمرر هذا المرجع إلى مكوّن العميل `Button`. وعند النقر على الزر، يرسل React طلبًا إلى الخادم لتنفيذ الدالة `createNoteAction` باستخدام المرجع المقدَّم:
+عندما يعمل React render للـ Server Component `EmptyNote`، ينشئ مرجعًا إلى الدالة `createNoteAction`، ويمرر هذا المرجع إلى الـ Client Component `Button`. وعند النقر على الزر، يرسل React طلبًا (request) إلى الخادم (server) لتنفيذ الدالة `createNoteAction` باستخدام المرجع المقدَّم:
 
 ```js {5}
 "use client";
@@ -68,9 +68,9 @@ export default function Button({onClick}) {
 
 لمزيد من التفاصيل، راجع توثيق [`"use server"`](/reference/rsc/use-server).
 
-### استيراد دالة خادم إلى مكوّن عميل {/*importing-server-functions-from-client-components*/}
+### استيراد Server Function إلى Client Component {/*importing-server-functions-from-client-components*/}
 
-يمكن لمكوّنات العميل استيراد دوال الخادم من الملفات التي تستخدم التوجيه `"use server"`:
+يمكن للـ Client Components استيراد الـ Server Functions من الملفات التي تستخدم الـ directive `"use server"`:
 
 ```js [[1, 4, "createNote"]]
 // actions.js
@@ -81,7 +81,7 @@ export async function createNote() {
 }
 ```
 
-عندما تبني أداة التحزيم مكوّن العميل `EmptyNote`، تنشئ مرجعًا إلى الدالة `createNote` داخل الحزمة. وعند النقر على `button`، يرسل React طلبًا إلى الخادم لتنفيذ الدالة `createNote` باستخدام المرجع المقدَّم:
+عندما يبني الـ bundler الـ Client Component `EmptyNote`، ينشئ مرجعًا إلى الدالة `createNote` داخل الـ bundle. وعند النقر على `button`، يرسل React طلبًا (request) إلى الخادم (server) لتنفيذ الدالة `createNote` باستخدام المرجع المقدَّم:
 
 ```js [[1, 4, "createNote"], [1, 7, "createNote"], [1, 9, "createNote"]]
 // EmptyNote.js
@@ -98,9 +98,9 @@ function EmptyNote() {
 
 لمزيد من التفاصيل، راجع توثيق [`"use server"`](/reference/rsc/use-server).
 
-### استدعاء دالة خادم من إجراء (Action) {/*server-functions-with-actions*/}
+### استدعاء Server Function من Action {/*server-functions-with-actions*/}
 
-يمكن استدعاء دوال الخادم من الإجراءات (Actions) على العميل:
+يمكن استدعاء الـ Server Functions من الـ Actions على العميل (client):
 
 ```js [[1, 4, "updateName"]]
 // actions.js
@@ -157,15 +157,15 @@ function UpdateName() {
 }
 ```
 
-يتيح لك هذا الوصول إلى الحالة `isPending` لدالة الخادم عبر تغليفها في إجراء على العميل.
+يتيح لك هذا الوصول إلى الحالة `isPending` للـ Server Function عبر تغليفه في Action على العميل.
 
-لمزيد من التفاصيل، راجع توثيق [استدعاء دالة خادم خارج `<form>`](/reference/rsc/use-server#calling-a-server-function-outside-of-form).
+لمزيد من التفاصيل، راجع توثيق [استدعاء Server Function خارج `<form>`](/reference/rsc/use-server#calling-a-server-function-outside-of-form).
 
-### تمرير دالة خادم إلى الخاصية `action` في `<form>` {/*using-server-functions-with-form-actions*/}
+### تمرير Server Function إلى الـ prop `action` في `<form>` {/*using-server-functions-with-form-actions*/}
 
-تعمل دوال الخادم مع ميزات النماذج الجديدة في React 19.
+تعمل الـ Server Functions مع ميزات النماذج الجديدة في React 19.
 
-مرّر دالة خادم إلى الخاصية `action` في `<form>` لإرسال النموذج إلى الخادم. يمرر React الكائن [`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) المُرسَل إلى دالة الخادم وسيطًا أول:
+مرّر Server Function إلى الـ prop `action` في `<form>` لإرسال النموذج إلى الخادم (server). يمرر React الكائن (object) [`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) المُرسَل إلى الـ Server Function وسيطًا (argument) أول:
 
 ```js [[1, 4, "updateName"]]
 // actions.js
@@ -195,13 +195,13 @@ function UpdateName() {
 }
 ```
 
-عندما تنجح دالة الخادم الممرَّرة إلى الخاصية `action` في `<form>`، يعيد React تلقائيًا ضبط الحقول غير المتحكَّم بها في النموذج. ويمكن للمستخدمين إرسال النموذج قبل تحميل حزمة JavaScript الخاصة به. استخدم `useActionState` للوصول إلى حالة الانتظار الخاصة بالإجراء وآخر قيمة أرجعها.
+عندما ينجح الـ Server Function الممرَّر إلى الـ prop `action` في `<form>`، يعيد React تلقائيًا ضبط الحقول غير المتحكَّم بها (uncontrolled) في النموذج. ويمكن للمستخدمين إرسال النموذج قبل تحميل الـ bundle الخاص بـ JavaScript. استخدم `useActionState` للوصول إلى حالة (state) الانتظار الخاصة بالـ Action وآخر قيمة أرجعها.
 
-لمزيد من التفاصيل، راجع توثيق [دوال الخادم في النماذج](/reference/rsc/use-server#server-functions-in-forms).
+لمزيد من التفاصيل، راجع توثيق [الـ Server Functions في النماذج](/reference/rsc/use-server#server-functions-in-forms).
 
-### استدعاء دالة خادم باستخدام `useActionState` {/*server-functions-with-use-action-state*/}
+### استدعاء Server Function باستخدام `useActionState` {/*server-functions-with-use-action-state*/}
 
-استدعِ دالة خادم باستخدام `useActionState` للوصول إلى حالة الانتظار الخاصة بالإجراء وآخر قيمة أرجعها. تستقبل دالة الخادم الحالة السابقة وسيطًا أول، والكائن [`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) المُرسَل وسيطًا ثانيًا. وتصبح القيمة التي تُرجعها هي الحالة التالية:
+استدعِ Server Function باستخدام `useActionState` للوصول إلى حالة الانتظار الخاصة بالـ Action وآخر قيمة أرجعها. يستقبل الـ Server Function الحالة (state) السابقة وسيطًا (argument) أول، والكائن (object) [`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) المُرسَل وسيطًا ثانيًا. وتصبح القيمة التي يُرجعها هي الحالة التالية:
 
 ```js [[1, 4, "updateName"]]
 // actions.js
@@ -236,15 +236,15 @@ function UpdateName() {
 }
 ```
 
-عندما تكون الدالة الممرَّرة إلى `useActionState` دالة خادم، يمكن للمستخدمين إرسال النموذج قبل اكتمال الترطيب (hydration). ويمكن لـ React عرض القيمة التي أرجعتها دالة الخادم قبل تحميل JavaScript.
+عندما تكون الدالة (function) الممرَّرة إلى `useActionState` Server Function، يمكن للمستخدمين إرسال النموذج قبل اكتمال الـ hydration. ويمكن لـ React عرض القيمة التي أرجعها الـ Server Function قبل تحميل JavaScript.
 
 لمزيد من التفاصيل، راجع توثيق [`useActionState`](/reference/react/useActionState).
 
-للاحتفاظ بالقيم المُرسَلة، أو للتحكم في وقت إعادة ضبط النموذج، راجع [الحفاظ على قيم النموذج بعد إجراء](/reference/react-dom/components/form#preserve-form-values-after-an-action).
+للاحتفاظ بالقيم المُرسَلة، أو للتحكم في وقت إعادة ضبط النموذج، راجع [الحفاظ على قيم النموذج بعد Action](/reference/react-dom/components/form#preserve-form-values-after-an-action).
 
 ### دعم التحسين التدريجي باستخدام `useActionState` {/*progressive-enhancement-with-useactionstate*/}
 
-تدعم دوال الخادم أيضًا التحسين التدريجي (progressive enhancement) عبر الوسيط الثالث في `useActionState`.
+تدعم الـ Server Functions أيضًا التحسين التدريجي (progressive enhancement) عبر الوسيط (argument) الثالث في `useActionState`.
 
 ```js [[1, 5, "updateName"], [1, 8, "updateName"], [2, 8, "/name/update"], [3, 8, "submitAction"], [3, 11, "submitAction"]]
 // UpdateName.js
@@ -264,6 +264,6 @@ function UpdateName() {
 }
 ```
 
-إذا مرّرت <CodeStep step={2}>`permalink`</CodeStep> إلى `useActionState`، ينتقل المتصفح إلى ذلك العنوان عند إرسال النموذج قبل تحميل حزمة JavaScript. وفي الصفحة الوجهة، صيّر مكوّن النموذج نفسه مع دالة الخادم نفسها و`permalink` نفسه، ليتمكن React من تمرير الحالة المُرجَعة إليه.
+إذا مرّرت <CodeStep step={2}>`permalink`</CodeStep> إلى `useActionState`، ينتقل المتصفح إلى ذلك العنوان عند إرسال النموذج قبل تحميل الـ bundle الخاص بـ JavaScript. وفي الصفحة الوجهة، اعرض الـ component الخاص بالنموذج نفسه مع الـ Server Function نفسه و`permalink` نفسه، ليتمكن React من تمرير الحالة (state) المُرجَعة إليه.
 
 لمزيد من التفاصيل، راجع توثيق [`useActionState`](/reference/react/useActionState).

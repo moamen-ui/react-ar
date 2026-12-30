@@ -29,9 +29,9 @@ title: إعداد المحرر
 
 تأتي هذه الميزات مدمجة في بعض المحررات، بينما قد تتطلب محررات أخرى تثبيت إضافة. تحقق مما يدعمه محررك المفضل لتتأكد!
 
-### فحص الشيفرة (Linting) {/*linting*/}
+### الـ Linting {/*linting*/}
 
-تكتشف أدوات فحص الشيفرة (linters) المشكلات في شيفرتك أثناء الكتابة، فتساعدك على إصلاحها مبكرًا. و[ESLint](https://eslint.org/) أداة فحص شائعة ومفتوحة المصدر لـ JavaScript.
+تكتشف الـ linters المشكلات في شيفرتك أثناء الكتابة، فتساعدك على إصلاحها مبكرًا. و[ESLint](https://eslint.org/) linter شائع ومفتوح المصدر لـ JavaScript.
 
 * [ثبّت ESLint بالإعدادات الموصى بها لـ React](https://www.npmjs.com/package/eslint-config-react-app) (تأكد من [تثبيت Node!](https://nodejs.org/en/download/current/))
 * [ادمج ESLint في VSCode باستخدام الإضافة الرسمية](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)

@@ -4,7 +4,7 @@ title: useTransition
 
 <Intro>
 
-`useTransition` خطّاف (Hook) في React يتيح لك تصيير جزء من واجهة المستخدم في الخلفية.
+الـ Hook `useTransition` في React يتيح لك عمل render لجزء من واجهة المستخدم في الخلفية.
 
 ```js
 const [isPending, startTransition] = useTransition()
@@ -20,7 +20,7 @@ const [isPending, startTransition] = useTransition()
 
 ### `useTransition()` {/*usetransition*/}
 
-استدعِ `useTransition` في المستوى الأعلى من مكوّنك لتعليم بعض تحديثات الحالة على أنها انتقالات (Transitions).
+استدعِ `useTransition` في المستوى الأعلى من الـ component لتعليم بعض تحديثات الحالة (state) على أنها Transitions.
 
 ```js
 import { useTransition } from 'react';
@@ -35,20 +35,20 @@ function TabContainer() {
 
 #### المعاملات {/*parameters*/}
 
-لا يقبل `useTransition` أي معاملات.
+لا يقبل `useTransition` أي معاملات (parameter).
 
 #### القيمة المُرجعة {/*returns*/}
 
-يُرجع `useTransition` مصفوفة تحتوي على عنصرين بالضبط:
+يُرجع `useTransition` مصفوفة (array) تحتوي على عنصرين بالضبط:
 
-1. المؤشر `isPending` الذي يخبرك هل هناك انتقال قيد الانتظار.
-2. [الدالة `startTransition`](#starttransition) التي تتيح لك تعليم التحديثات على أنها انتقال.
+1. المؤشر `isPending` الذي يخبرك هل هناك Transition قيد الانتظار.
+2. [الدالة `startTransition`](#starttransition) التي تتيح لك تعليم التحديثات على أنها Transition.
 
 ---
 
 ### `startTransition(action)` {/*starttransition*/}
 
-تتيح لك الدالة `startTransition` التي يُرجعها `useTransition` تعليم تحديث على أنه انتقال.
+تتيح لك الدالة `startTransition` التي يُرجعها `useTransition` تعليم تحديث على أنه Transition.
 
 ```js {6,8}
 function TabContainer() {
@@ -65,9 +65,9 @@ function TabContainer() {
 ```
 
 <Note>
-#### تسمى الدوال المستدعاة في `startTransition` «إجراءات» (Actions). {/*functions-called-in-starttransition-are-called-actions*/}
+#### تسمى الدوال المستدعاة في `startTransition` «Actions». {/*functions-called-in-starttransition-are-called-actions*/}
 
-تسمى الدالة المُمرَّرة إلى `startTransition` «إجراءً» (Action). وبحسب العُرف، ينبغي تسمية أي دالة رد نداء تُستدعى داخل `startTransition` (مثل دالة رد نداء ممرَّرة كخاصية) باسم `action` أو أن تتضمن اللاحقة "Action":
+تسمى الدالة (function) المُمرَّرة إلى `startTransition` «Action». وبحسب العُرف، ينبغي تسمية أي callback يُستدعى داخل `startTransition` (مثل callback يُمرَّر كـ prop) باسم `action` أو أن يتضمن اللاحقة "Action":
 
 ```js {1,9}
 function SubmitButton({ submitAction }) {
@@ -95,7 +95,7 @@ function SubmitButton({ submitAction }) {
 
 #### المعاملات {/*starttransition-parameters*/}
 
-* `action`: دالة تحدّث بعض الحالة باستدعاء واحدة أو أكثر من [دوال الضبط `set`](/reference/react/useState#setstate). يستدعي React الدالة `action` فورًا دون معاملات، ويعلّم جميع تحديثات الحالة المجدولة بشكل متزامن أثناء استدعاء الدالة `action` على أنها انتقالات. وأي استدعاءات غير متزامنة تُنتظر (await) داخل `action` ستُضمَّن في الانتقال، لكنها تتطلب حاليًا تغليف أي دوال `set` تأتي بعد `await` بـ `startTransition` إضافية (راجع [استكشاف الأخطاء وإصلاحها](#react-doesnt-treat-my-state-update-after-await-as-a-transition)). وتحديثات الحالة المعلَّمة على أنها انتقالات [لا تحجب الواجهة](#perform-non-blocking-updates-with-actions) و[لا تعرض مؤشرات تحميل غير مرغوبة](#preventing-unwanted-loading-indicators).
+* `action`: دالة (function) تحدّث بعض الحالة (state) باستدعاء واحدة أو أكثر من [دوال الضبط `set`](/reference/react/useState#setstate). يستدعي React الدالة `action` فورًا دون معاملات (parameter)، ويعلّم جميع تحديثات الحالة المجدولة بشكل متزامن أثناء استدعاء الدالة `action` على أنها Transitions. وأي استدعاءات غير متزامنة تُنتظر (await) داخل `action` ستُضمَّن في الـ Transition، لكنها تتطلب حاليًا تغليف أي دوال الضبط `set` تأتي بعد `await` بـ `startTransition` إضافية (راجع [استكشاف الأخطاء وإصلاحها](#react-doesnt-treat-my-state-update-after-await-as-a-transition)). وتحديثات الحالة المعلَّمة على أنها Transitions [لا تحجب الواجهة](#perform-non-blocking-updates-with-actions) و[لا تعرض مؤشرات تحميل غير مرغوبة](#preventing-unwanted-loading-indicators).
 
 #### القيمة المُرجعة {/*starttransition-returns*/}
 
@@ -103,27 +103,27 @@ function SubmitButton({ submitAction }) {
 
 #### محاذير {/*starttransition-caveats*/}
 
-* `useTransition` خطّاف، لذا لا يمكن استدعاؤه إلا داخل المكوّنات أو الخطّافات المخصصة. وإذا احتجت إلى بدء انتقال في مكان آخر (مثلًا من مكتبة بيانات)، فاستدعِ بدلًا منه الدالة المستقلة [`startTransition`](/reference/react/startTransition).
+* بما أن `useTransition` هو Hook، فلا يمكن استدعاؤه إلا داخل الـ components أو الـ custom Hooks. وإذا احتجت إلى بدء Transition في مكان آخر (مثلًا من مكتبة بيانات)، فاستدعِ بدلًا منه الدالة المستقلة [`startTransition`](/reference/react/startTransition).
 
-* يمكنك تغليف تحديث في انتقال فقط إذا كان لديك وصول إلى دالة `set` الخاصة بتلك الحالة. وإذا أردت بدء انتقال استجابةً لخاصية (prop) أو لقيمة من خطّاف مخصص، فجرّب [`useDeferredValue`](/reference/react/useDeferredValue) بدلًا من ذلك.
+* يمكنك تغليف تحديث في Transition فقط إذا كان لديك وصول إلى دالة الضبط `set` الخاصة بتلك الحالة (state). وإذا أردت بدء Transition استجابةً لـ prop أو لقيمة من custom Hook، فجرّب [`useDeferredValue`](/reference/react/useDeferredValue) بدلًا من ذلك.
 
-* الدالة التي تمررها إلى `startTransition` تُستدعى فورًا، وتُعلَّم جميع تحديثات الحالة التي تحدث أثناء تنفيذها على أنها انتقالات. وإذا حاولت إجراء تحديثات للحالة داخل `setTimeout` مثلًا، فلن تُعلَّم على أنها انتقالات.
+* الدالة (function) التي تمررها إلى `startTransition` تُستدعى فورًا، وتُعلَّم جميع تحديثات الحالة التي تحدث أثناء تنفيذها على أنها Transitions. وإذا حاولت إجراء تحديثات للحالة داخل `setTimeout` مثلًا، فلن تُعلَّم على أنها Transitions.
 
-* يجب تغليف أي تحديثات للحالة تأتي بعد أي طلبات غير متزامنة في `startTransition` أخرى لتعليمها على أنها انتقالات. هذا قيد معروف سنصلحه في المستقبل (راجع [استكشاف الأخطاء وإصلاحها](#react-doesnt-treat-my-state-update-after-await-as-a-transition)).
+* يجب تغليف أي تحديثات للحالة تأتي بعد أي طلبات (request) غير متزامنة في `startTransition` أخرى لتعليمها على أنها Transitions. هذا قيد معروف سنصلحه في المستقبل (راجع [استكشاف الأخطاء وإصلاحها](#react-doesnt-treat-my-state-update-after-await-as-a-transition)).
 
-* للدالة `startTransition` هوية ثابتة، لذلك سترى غالبًا أنها تُحذف من تبعيات التأثير (Effect)، لكن تضمينها لن يتسبب في تشغيل التأثير. وإذا سمح لك المدقق (linter) بحذف تبعية دون أخطاء، فحذفها آمن. [اعرف المزيد عن إزالة تبعيات التأثيرات.](/learn/removing-effect-dependencies#move-dynamic-objects-and-functions-inside-your-effect)
+* للدالة `startTransition` هوية ثابتة، لذلك سترى غالبًا أنها تُحذف من الـ dependencies الخاصة بالـ Effect، لكن تضمينها لن يتسبب في تشغيل الـ Effect. وإذا سمح لك الـ linter بحذف dependency دون أخطاء، فحذفه آمن. [اعرف المزيد عن إزالة الـ dependencies الخاصة بالـ Effects.](/learn/removing-effect-dependencies#move-dynamic-objects-and-functions-inside-your-effect)
 
-* يُقاطَع تحديث الحالة المعلَّم على أنه انتقال بتحديثات حالة أخرى. فمثلًا، إذا حدّثت مكوّن مخطط بياني داخل انتقال، ثم بدأت الكتابة في حقل إدخال بينما المخطط في منتصف إعادة التصيير، فسيعيد React بدء عمل التصيير على مكوّن المخطط بعد معالجة تحديث حقل الإدخال.
+* يُقاطَع تحديث الحالة المعلَّم على أنه Transition بتحديثات حالة أخرى. فمثلًا، إذا حدّثت component خاصًا بمخطط بياني داخل Transition، ثم بدأت الكتابة في حقل إدخال بينما المخطط في منتصف عمل re-render، فسيعيد React بدء عمل الـ render على الـ component الخاص بالمخطط بعد معالجة تحديث حقل الإدخال.
 
-* لا يمكن استخدام تحديثات الانتقال للتحكم في حقول الإدخال النصية.
+* لا يمكن استخدام تحديثات الـ Transition للتحكم في حقول الإدخال النصية.
 
-* إذا كانت هناك عدة انتقالات جارية، فإن React يجمعها حاليًا معًا (batching). وهذا قيد قد يُزال في إصدار مستقبلي.
+* إذا كانت هناك عدة Transitions جارية، فإن React يجمعها حاليًا معًا (batching). وهذا قيد قد يُزال في إصدار مستقبلي.
 
 ## الاستخدام {/*usage*/}
 
-### إجراء تحديثات لا تحجب الواجهة باستخدام الإجراءات {/*perform-non-blocking-updates-with-actions*/}
+### إجراء تحديثات لا تحجب الواجهة باستخدام الـ Actions {/*perform-non-blocking-updates-with-actions*/}
 
-استدعِ `useTransition` في أعلى مكوّنك لإنشاء إجراءات (Actions) والوصول إلى حالة الانتظار:
+استدعِ `useTransition` في أعلى الـ component لإنشاء Actions والوصول إلى حالة (state) الانتظار:
 
 ```js [[1, 4, "isPending"], [2, 4, "startTransition"]]
 import {useState, useTransition} from 'react';
@@ -134,12 +134,12 @@ function CheckoutForm() {
 }
 ```
 
-يُرجع `useTransition` مصفوفة تحتوي على عنصرين بالضبط:
+يُرجع `useTransition` مصفوفة (array) تحتوي على عنصرين بالضبط:
 
-1. <CodeStep step={1}>المؤشر `isPending`</CodeStep> الذي يخبرك هل هناك انتقال قيد الانتظار.
-2. <CodeStep step={2}>الدالة `startTransition`</CodeStep> التي تتيح لك إنشاء إجراء.
+1. <CodeStep step={1}>المؤشر `isPending`</CodeStep> الذي يخبرك هل هناك Transition قيد الانتظار.
+2. <CodeStep step={2}>الدالة `startTransition`</CodeStep> التي تتيح لك إنشاء Action.
 
-لبدء انتقال، مرر دالة إلى `startTransition` هكذا:
+لبدء Transition، مرر دالة (function) إلى `startTransition` هكذا:
 
 ```js
 import {useState, useTransition} from 'react';
@@ -161,17 +161,17 @@ function CheckoutForm() {
 }
 ```
 
-تسمى الدالة المُمرَّرة إلى `startTransition` «إجراءً» (Action). يمكنك تحديث الحالة وتنفيذ آثار جانبية (اختياريًا) داخل الإجراء، وسيُنجَز العمل في الخلفية دون حجب تفاعلات المستخدم مع الصفحة. ويمكن أن يتضمن الانتقال عدة إجراءات، وتبقى واجهتك مستجيبة أثناء سير الانتقال. فمثلًا، إذا نقر المستخدم تبويبًا ثم غيّر رأيه ونقر تبويبًا آخر، فستُعالَج النقرة الثانية فورًا دون انتظار انتهاء التحديث الأول.
+تسمى الدالة المُمرَّرة إلى `startTransition` «Action». يمكنك تحديث الحالة وتنفيذ side effects (اختياريًا) داخل الـ Action، وسيُنجَز العمل في الخلفية دون حجب تفاعلات المستخدم مع الصفحة. ويمكن أن يتضمن الـ Transition عدة Actions، وتبقى واجهتك مستجيبة أثناء سير الـ Transition. فمثلًا، إذا نقر المستخدم تبويبًا ثم غيّر رأيه ونقر تبويبًا آخر، فستُعالَج النقرة الثانية فورًا دون انتظار انتهاء التحديث الأول.
 
-ولإعطاء المستخدم ملاحظات عن الانتقالات الجارية، تتحول الحالة `isPending` إلى `true` عند أول استدعاء لـ `startTransition`، وتبقى `true` حتى تكتمل جميع الإجراءات وتُعرض الحالة النهائية للمستخدم. تضمن الانتقالات اكتمال الآثار الجانبية في الإجراءات من أجل [منع مؤشرات التحميل غير المرغوبة](#preventing-unwanted-loading-indicators)، ويمكنك تقديم ملاحظات فورية أثناء سير الانتقال باستخدام `useOptimistic`.
+ولإعطاء المستخدم ملاحظات عن الـ Transitions الجارية، تتحول الحالة `isPending` إلى `true` عند أول استدعاء لـ `startTransition`، وتبقى `true` حتى تكتمل جميع الـ Actions وتُعرض الحالة النهائية للمستخدم. تضمن الـ Transitions اكتمال الـ side effects في الـ Actions من أجل [منع مؤشرات التحميل غير المرغوبة](#preventing-unwanted-loading-indicators)، ويمكنك تقديم ملاحظات فورية أثناء سير الـ Transition باستخدام `useOptimistic`.
 
-<Recipes titleText="الفرق بين الإجراءات (Actions) والتعامل العادي مع الأحداث">
+<Recipes titleText="الفرق بين الـ Actions والتعامل العادي مع الأحداث">
 
-#### تحديث الكمية داخل إجراء {/*updating-the-quantity-in-an-action*/}
+#### تحديث الكمية داخل Action {/*updating-the-quantity-in-an-action*/}
 
-في هذا المثال، تحاكي الدالة `updateQuantity` طلبًا إلى الخادم لتحديث كمية العنصر في السلة. وهذه الدالة *مُبطَأة عمدًا* بحيث يستغرق إتمام الطلب ثانية على الأقل.
+في هذا المثال، تحاكي الدالة `updateQuantity` طلبًا (request) إلى الخادم (server) لتحديث كمية العنصر في السلة. وهذه الدالة (function) *مُبطَأة عمدًا* بحيث يستغرق إتمام الطلب ثانية على الأقل.
 
-حدّث الكمية عدة مرات بسرعة. لاحظ أن حالة الانتظار لـ "Total" تظهر طوال وجود أي طلبات قيد التنفيذ، وأن "Total" لا يتحدث إلا بعد اكتمال الطلب الأخير. ولأن التحديث داخل إجراء، يمكن الاستمرار في تحديث "quantity" أثناء سير الطلب.
+حدّث الكمية عدة مرات بسرعة. لاحظ أن حالة (state) الانتظار لـ "Total" تظهر طوال وجود أي طلبات قيد التنفيذ، وأن "Total" لا يتحدث إلا بعد اكتمال الطلب الأخير. ولأن التحديث داخل Action، يمكن الاستمرار في تحديث "quantity" أثناء سير الطلب.
 
 <Sandpack>
 
@@ -305,22 +305,22 @@ export async function updateQuantity(newQuantity) {
 
 </Sandpack>
 
-هذا مثال أساسي لتوضيح كيفية عمل الإجراءات، لكنه لا يعالج حالة اكتمال الطلبات بترتيب مختلف. فعند تحديث الكمية عدة مرات، من الممكن أن تنتهي الطلبات السابقة بعد الطلبات اللاحقة، فتتحدث الكمية بترتيب خاطئ. هذا قيد معروف سنصلحه في المستقبل (راجع [استكشاف الأخطاء وإصلاحها](#my-state-updates-in-transitions-are-out-of-order) أدناه).
+هذا مثال أساسي لتوضيح كيفية عمل الـ Actions، لكنه لا يعالج حالة اكتمال الطلبات بترتيب مختلف. فعند تحديث الكمية عدة مرات، من الممكن أن تنتهي الطلبات السابقة بعد الطلبات اللاحقة، فتتحدث الكمية بترتيب خاطئ. هذا قيد معروف سنصلحه في المستقبل (راجع [استكشاف الأخطاء وإصلاحها](#my-state-updates-in-transitions-are-out-of-order) أدناه).
 
 لحالات الاستخدام الشائعة، يوفّر React تجريدات مدمجة مثل:
 - [`useActionState`](/reference/react/useActionState)
-- [إجراءات `<form>`](/reference/react-dom/components/form)
-- [دوال الخادم](/reference/rsc/server-functions)
+- [الـ Actions في `<form>`](/reference/react-dom/components/form)
+- [Server Functions](/reference/rsc/server-functions)
 
-تعالج هذه الحلول ترتيب الطلبات نيابةً عنك. وعند استخدام الانتقالات لبناء خطّافات مخصصة أو مكتبات خاصة بك تدير انتقالات الحالة غير المتزامنة، يكون لديك تحكم أكبر في ترتيب الطلبات، لكن عليك معالجته بنفسك.
+تعالج هذه الحلول ترتيب الطلبات نيابةً عنك. وعند استخدام الـ Transitions لبناء custom Hooks أو مكتبات خاصة بك تدير انتقالات الحالة غير المتزامنة، يكون لديك تحكم أكبر في ترتيب الطلبات، لكن عليك معالجته بنفسك.
 
 <Solution />
 
-#### تحديث الكمية بدون إجراء {/*updating-the-users-name-without-an-action*/}
+#### تحديث الكمية بدون Action {/*updating-the-users-name-without-an-action*/}
 
-في هذا المثال، تحاكي الدالة `updateQuantity` أيضًا طلبًا إلى الخادم لتحديث كمية العنصر في السلة. وهذه الدالة *مُبطَأة عمدًا* بحيث يستغرق إتمام الطلب ثانية على الأقل.
+في هذا المثال، تحاكي الدالة `updateQuantity` أيضًا طلبًا (request) إلى الخادم (server) لتحديث كمية العنصر في السلة. وهذه الدالة (function) *مُبطَأة عمدًا* بحيث يستغرق إتمام الطلب ثانية على الأقل.
 
-حدّث الكمية عدة مرات بسرعة. لاحظ أن حالة الانتظار لـ "Total" تظهر طوال وجود أي طلب قيد التنفيذ، لكن "Total" يتحدث عدة مرات، مرة لكل نقرة على "quantity":
+حدّث الكمية عدة مرات بسرعة. لاحظ أن حالة (state) الانتظار لـ "Total" تظهر طوال وجود أي طلب قيد التنفيذ، لكن "Total" يتحدث عدة مرات، مرة لكل نقرة على "quantity":
 
 <Sandpack>
 
@@ -573,7 +573,7 @@ export async function updateQuantity(newQuantity) {
 
 </Sandpack>
 
-يجعل هذا الحل التطبيق يبدو بطيئًا، لأن على المستخدم الانتظار في كل مرة يحدّث فيها الكمية. ومن الممكن إضافة معالجة أكثر تعقيدًا يدويًا للسماح للمستخدم بالتفاعل مع الواجهة أثناء تحديث الكمية، لكن الإجراءات تعالج هذه الحالة بواجهة مدمجة بسيطة ومباشرة.
+يجعل هذا الحل التطبيق يبدو بطيئًا، لأن على المستخدم الانتظار في كل مرة يحدّث فيها الكمية. ومن الممكن إضافة معالجة أكثر تعقيدًا يدويًا للسماح للمستخدم بالتفاعل مع الواجهة أثناء تحديث الكمية، لكن الـ Actions تعالج هذه الحالة بـ API مدمج بسيط ومباشر.
 
 <Solution />
 
@@ -581,11 +581,11 @@ export async function updateQuantity(newQuantity) {
 
 ---
 
-### إتاحة الخاصية `action` من المكوّنات {/*exposing-action-props-from-components*/}
+### إتاحة الـ prop `action` من الـ components {/*exposing-action-props-from-components*/}
 
-يمكنك إتاحة الخاصية `action` من مكوّن للسماح للمكوّن الأب باستدعاء إجراء.
+يمكنك إتاحة الـ prop `action` من component للسماح للـ component الأب (parent) باستدعاء Action.
 
-فمثلًا، يغلّف المكوّن `TabButton` هذا منطق `onClick` الخاص به في الخاصية `action`:
+فمثلًا، يغلّف هذا الـ component `TabButton` منطق `onClick` الخاص به في الـ prop `action`:
 
 ```js {8-12}
 export default function TabButton({ action, children, isActive }) {
@@ -607,7 +607,7 @@ export default function TabButton({ action, children, isActive }) {
 }
 ```
 
-ولأن المكوّن الأب يحدّث حالته داخل `action`، يُعلَّم تحديث الحالة هذا على أنه انتقال. وهذا يعني أنه يمكنك النقر على "Posts" ثم النقر فورًا على "Contact" دون أن يُحجب تفاعل المستخدم:
+ولأن الـ component الأب يحدّث حالته (state) داخل `action`، يُعلَّم تحديث الحالة هذا على أنه Transition. وهذا يعني أنه يمكنك النقر على "Posts" ثم النقر فورًا على "Contact" دون أن يُحجب تفاعل المستخدم:
 
 <Sandpack>
 
@@ -746,9 +746,9 @@ b { display: inline-block; margin-right: 10px; }
 
 <Note>
 
-عند إتاحة الخاصية `action` من مكوّن، ينبغي أن تستخدم `await` معها داخل الانتقال.
+عند إتاحة الـ prop `action` من component، ينبغي أن تستخدم `await` معها داخل الـ Transition.
 
-يتيح هذا أن تكون دالة رد النداء `action` متزامنة أو غير متزامنة دون الحاجة إلى `startTransition` إضافية لتغليف `await` داخل الإجراء.
+يتيح هذا أن يكون الـ callback `action` متزامنًا أو غير متزامن دون الحاجة إلى `startTransition` إضافية لتغليف `await` داخل الـ Action.
 
 </Note>
 
@@ -756,7 +756,7 @@ b { display: inline-block; margin-right: 10px; }
 
 ### عرض حالة بصرية للانتظار {/*displaying-a-pending-visual-state*/}
 
-يمكنك استخدام القيمة المنطقية `isPending` التي يُرجعها `useTransition` لإخبار المستخدم بأن انتقالًا قيد التنفيذ. فمثلًا، يمكن أن تكون لزر التبويب حالة بصرية خاصة بـ "الانتظار":
+يمكنك استخدام القيمة المنطقية `isPending` التي يُرجعها `useTransition` لإخبار المستخدم بأن Transition قيد التنفيذ. فمثلًا، يمكن أن تكون لزر التبويب حالة (state) بصرية خاصة بـ "الانتظار":
 
 ```js {4-6}
 function TabButton({ action, children, isActive }) {
@@ -907,7 +907,7 @@ b { display: inline-block; margin-right: 10px; }
 
 ### منع مؤشرات التحميل غير المرغوبة {/*preventing-unwanted-loading-indicators*/}
 
-في هذا المثال، يجلب المكوّن `PostsTab` بعض البيانات باستخدام [use](/reference/react/use). وعندما تنقر التبويب "Posts"، *يُعلَّق* المكوّن `PostsTab` (suspends)، فيظهر أقرب محتوى بديل (fallback) للتحميل:
+في هذا المثال، يجلب الـ component `PostsTab` بعض البيانات باستخدام [use](/reference/react/use). وعندما تنقر التبويب "Posts"، يعمل الـ component `PostsTab` *suspend*، فيظهر أقرب fallback للتحميل:
 
 <Sandpack>
 
@@ -1061,7 +1061,7 @@ b { display: inline-block; margin-right: 10px; }
 
 </Sandpack>
 
-إخفاء حاوية التبويب كلها لعرض مؤشر تحميل يؤدي إلى تجربة مستخدم مزعجة. وإذا أضفت `useTransition` إلى `TabButton`، فيمكنك بدلًا من ذلك عرض حالة الانتظار في زر التبويب.
+إخفاء حاوية التبويب كلها لعرض مؤشر تحميل يؤدي إلى تجربة مستخدم مزعجة. وإذا أضفت `useTransition` إلى `TabButton`، فيمكنك بدلًا من ذلك عرض حالة (state) الانتظار في زر التبويب.
 
 لاحظ أن النقر على "Posts" لم يعد يستبدل حاوية التبويب كلها بمؤشر دوّار:
 
@@ -1225,19 +1225,19 @@ b { display: inline-block; margin-right: 10px; }
 
 </Sandpack>
 
-[اقرأ المزيد عن استخدام الانتقالات مع Suspense.](/reference/react/Suspense#preventing-already-revealed-content-from-hiding)
+[اقرأ المزيد عن استخدام الـ Transitions مع Suspense.](/reference/react/Suspense#preventing-already-revealed-content-from-hiding)
 
 <Note>
 
-"تنتظر" الانتقالات فقط بالقدر الكافي لتجنب إخفاء المحتوى *الذي ظهر بالفعل* (مثل حاوية التبويب). ولو كان في تبويب Posts [حدّ `<Suspense>` متداخل،](/reference/react/Suspense#revealing-nested-content-as-it-loads) فلن "ينتظره" الانتقال.
+"تنتظر" الـ Transitions فقط بالقدر الكافي لتجنب إخفاء المحتوى *الذي ظهر بالفعل* (مثل حاوية التبويب). ولو كان في تبويب Posts [حدّ `<Suspense>` متداخل،](/reference/react/Suspense#revealing-nested-content-as-it-loads) فلن "ينتظره" الـ Transition.
 
 </Note>
 
 ---
 
-### بناء موجّه (router) يدعم Suspense {/*building-a-suspense-enabled-router*/}
+### بناء router يدعم Suspense {/*building-a-suspense-enabled-router*/}
 
-إذا كنت تبني إطار عمل لـ React أو موجّهًا (router)، فنوصي بتعليم التنقلات بين الصفحات على أنها انتقالات.
+إذا كنت تبني إطار عمل (framework) لـ React أو router، فنوصي بتعليم التنقلات بين الصفحات على أنها Transitions.
 
 ```js {3,6,8}
 function Router() {
@@ -1254,11 +1254,11 @@ function Router() {
 
 نوصي بذلك لثلاثة أسباب:
 
-- [الانتقالات قابلة للمقاطعة،](#perform-non-blocking-updates-with-actions) مما يتيح للمستخدم الانتقال بعيدًا دون انتظار اكتمال إعادة التصيير.
-- [الانتقالات تمنع مؤشرات التحميل غير المرغوبة،](#preventing-unwanted-loading-indicators) مما يجنّب المستخدم القفزات المزعجة أثناء التنقل.
-- [الانتقالات تنتظر جميع الإجراءات المعلّقة،](#perform-non-blocking-updates-with-actions) مما يتيح للمستخدم انتظار اكتمال الآثار الجانبية قبل عرض الصفحة الجديدة.
+- [الـ Transitions قابلة للمقاطعة،](#perform-non-blocking-updates-with-actions) مما يتيح للمستخدم الانتقال بعيدًا دون انتظار اكتمال الـ re-render.
+- [الـ Transitions تمنع مؤشرات التحميل غير المرغوبة،](#preventing-unwanted-loading-indicators) مما يجنّب المستخدم القفزات المزعجة أثناء التنقل.
+- [الـ Transitions تنتظر جميع الـ Actions المعلّقة،](#perform-non-blocking-updates-with-actions) مما يتيح للمستخدم انتظار اكتمال الـ side effects قبل عرض الصفحة الجديدة.
 
-هذا مثال مبسّط لموجّه يستخدم الانتقالات في التنقلات.
+هذا مثال مبسّط لـ router يستخدم الـ Transitions في التنقلات.
 
 <Sandpack>
 
@@ -1559,15 +1559,15 @@ main {
 
 <Note>
 
-من المتوقع أن تغلّف الموجّهات [التي تدعم Suspense](/reference/react/Suspense) تحديثات التنقل في انتقالات افتراضيًا.
+من المتوقع أن تغلّف الـ routers [التي تدعم Suspense](/reference/react/Suspense) تحديثات التنقل في Transitions افتراضيًا.
 
 </Note>
 
 ---
 
-### عرض خطأ للمستخدمين باستخدام حدّ خطأ {/*displaying-an-error-to-users-with-error-boundary*/}
+### عرض خطأ للمستخدمين باستخدام Error Boundary {/*displaying-an-error-to-users-with-error-boundary*/}
 
-إذا رمت دالة مُمرَّرة إلى `startTransition` خطأً أو أرجعت وعدًا (Promise) مرفوضًا، فيمكنك عرض خطأ للمستخدم باستخدام [حدّ خطأ (Error Boundary)](/reference/react/Component#catching-rendering-errors-with-an-error-boundary). ولاستخدام حدّ الخطأ، غلّف المكوّن الذي تستدعي فيه `useTransition` بحدّ خطأ. وبمجرد أن تفشل الدالة المُمرَّرة إلى `startTransition`، سيُعرض المحتوى البديل (fallback) لحدّ الخطأ.
+إذا رمت دالة (function) مُمرَّرة إلى `startTransition` خطأً أو أرجعت promise مرفوضًا، فيمكنك عرض خطأ للمستخدم باستخدام [Error Boundary](/reference/react/Component#catching-rendering-errors-with-an-error-boundary). ولاستخدام الـ Error Boundary، غلّف الـ component الذي تستدعي فيه `useTransition` بـ Error Boundary. وبمجرد أن تفشل الدالة المُمرَّرة إلى `startTransition`، سيُعرض الـ fallback الخاص بالـ Error Boundary.
 
 <Sandpack>
 
@@ -1649,9 +1649,9 @@ root.render(
 
 ## استكشاف الأخطاء وإصلاحها {/*troubleshooting*/}
 
-### تحديث حقل إدخال داخل انتقال لا يعمل {/*updating-an-input-in-a-transition-doesnt-work*/}
+### تحديث حقل إدخال داخل Transition لا يعمل {/*updating-an-input-in-a-transition-doesnt-work*/}
 
-لا يمكنك استخدام انتقال لمتغير حالة يتحكم في حقل إدخال:
+لا يمكنك استخدام Transition لمتغير حالة (state variable) يتحكم في حقل إدخال:
 
 ```js {4,10}
 const [text, setText] = useState('');
@@ -1666,16 +1666,16 @@ function handleChange(e) {
 return <input value={text} onChange={handleChange} />;
 ```
 
-والسبب أن الانتقالات لا تحجب الواجهة، بينما ينبغي أن يحدث تحديث حقل الإدخال استجابةً لحدث التغيير بشكل متزامن. وإذا أردت تشغيل انتقال استجابةً للكتابة، فلديك خياران:
+والسبب أن الـ Transitions لا تحجب الواجهة، بينما ينبغي أن يحدث تحديث حقل الإدخال استجابةً لحدث (event) التغيير بشكل متزامن. وإذا أردت تشغيل Transition استجابةً للكتابة، فلديك خياران:
 
-1. يمكنك التصريح بمتغيّري حالة منفصلين: أحدهما لحالة حقل الإدخال (التي تتحدث دائمًا بشكل متزامن)، والآخر تحدّثه داخل انتقال. وهذا يتيح لك التحكم في حقل الإدخال بالحالة المتزامنة، وتمرير متغير حالة الانتقال (الذي "سيتأخر" عن حقل الإدخال) إلى بقية منطق التصيير.
-2. أو يمكنك استخدام متغير حالة واحد وإضافة [`useDeferredValue`](/reference/react/useDeferredValue) الذي سيتأخر عن القيمة الحقيقية. وسيطلق إعادات تصيير لا تحجب الواجهة "للّحاق" بالقيمة الجديدة تلقائيًا.
+1. يمكنك التصريح بمتغيّري حالة منفصلين: أحدهما لحالة حقل الإدخال (التي تتحدث دائمًا بشكل متزامن)، والآخر تحدّثه داخل Transition. وهذا يتيح لك التحكم في حقل الإدخال بالحالة المتزامنة، وتمرير متغير حالة الـ Transition (الذي "سيتأخر" عن حقل الإدخال) إلى بقية منطق الـ render.
+2. أو يمكنك استخدام متغير حالة واحد وإضافة [`useDeferredValue`](/reference/react/useDeferredValue) الذي سيتأخر عن القيمة الحقيقية. وسيؤدي إلى عمليات re-render لا تحجب الواجهة "للّحاق" بالقيمة الجديدة تلقائيًا.
 
 ---
 
-### React لا يعامل تحديث الحالة لدي على أنه انتقال {/*react-doesnt-treat-my-state-update-as-a-transition*/}
+### React لا يعامل تحديث الحالة لدي على أنه Transition {/*react-doesnt-treat-my-state-update-as-a-transition*/}
 
-عندما تغلّف تحديث حالة في انتقال، تأكد من أنه يحدث *أثناء* استدعاء `startTransition`:
+عندما تغلّف تحديث حالة (state) في Transition، تأكد من أنه يحدث *أثناء* استدعاء `startTransition`:
 
 ```js
 startTransition(() => {
@@ -1684,7 +1684,7 @@ startTransition(() => {
 });
 ```
 
-يمكن أن تكون الدالة التي تمررها إلى `startTransition` متزامنة أو غير متزامنة. لكن التحديثات المجدولة داخل دالة رد نداء `setTimeout` لا تُعلَّم على أنها انتقالات:
+يمكن أن تكون الدالة (function) التي تمررها إلى `startTransition` متزامنة أو غير متزامنة. لكن التحديثات المجدولة داخل callback `setTimeout` لا تُعلَّم على أنها Transitions:
 
 ```js
 startTransition(() => {
@@ -1708,9 +1708,9 @@ setTimeout(() => {
 
 ---
 
-### React لا يعامل تحديث الحالة بعد `await` على أنه انتقال {/*react-doesnt-treat-my-state-update-after-await-as-a-transition*/}
+### React لا يعامل تحديث الحالة بعد `await` على أنه Transition {/*react-doesnt-treat-my-state-update-after-await-as-a-transition*/}
 
-عندما تستخدم `await` داخل دالة `startTransition`، فإن تحديثات الحالة التي تحدث بعد `await` لا تُعلَّم على أنها انتقالات. يجب تغليف تحديثات الحالة بعد كل `await` في استدعاء `startTransition`:
+عندما تستخدم `await` داخل دالة `startTransition`، فإن تحديثات الحالة (state) التي تحدث بعد `await` لا تُعلَّم على أنها Transitions. يجب تغليف تحديثات الحالة بعد كل `await` في استدعاء `startTransition`:
 
 ```js
 startTransition(async () => {
@@ -1732,13 +1732,13 @@ startTransition(async () => {
 });
 ```
 
-هذا قيد في JavaScript بسبب فقدان React نطاق السياق غير المتزامن. وفي المستقبل، عندما يتوفر [AsyncContext](https://github.com/tc39/proposal-async-context)، سيُزال هذا القيد.
+هذا قيد في JavaScript بسبب فقدان React نطاق (scope) الـ async context. وفي المستقبل، عندما يتوفر [AsyncContext](https://github.com/tc39/proposal-async-context)، سيُزال هذا القيد.
 
 ---
 
-### أريد استدعاء `useTransition` من خارج مكوّن {/*i-want-to-call-usetransition-from-outside-a-component*/}
+### أريد استدعاء `useTransition` من خارج component {/*i-want-to-call-usetransition-from-outside-a-component*/}
 
-لا يمكنك استدعاء `useTransition` خارج مكوّن لأنه خطّاف. وفي هذه الحالة، يمكن للدالة المستقلة [`startTransition`](/reference/react/startTransition) تعليم تحديثات الحالة على أنها انتقالات. لكنها لا توفّر المؤشر `isPending`. ولأن الدالة المستقلة غير مرتبطة بمكوّن، لا يستطيع حدّ الخطأ (Error Boundary) معالجة الأخطاء الصادرة من انتقالها.
+لا يمكنك استدعاء `useTransition` خارج component لأنه Hook. وفي هذه الحالة، يمكن للدالة المستقلة [`startTransition`](/reference/react/startTransition) تعليم تحديثات الحالة (state) على أنها Transitions. لكنها لا توفّر المؤشر `isPending`. ولأن الدالة (function) المستقلة غير مرتبطة بـ component، لا يستطيع الـ Error Boundary معالجة الأخطاء الصادرة من الـ Transition الخاص بها.
 
 ---
 
@@ -1755,7 +1755,7 @@ startTransition(() => {
 console.log(3);
 ```
 
-**من المتوقع أن تطبع 1 ثم 2 ثم 3.** فالدالة التي تمررها إلى `startTransition` لا يُؤخَّر تنفيذها. وعلى خلاف `setTimeout` في المتصفح، لا تُشغَّل دالة رد النداء لاحقًا. ينفّذ React دالتك فورًا، لكن أي تحديثات للحالة مجدولة *أثناء تشغيلها* تُعلَّم على أنها انتقالات. ويمكنك تخيّل أنها تعمل هكذا:
+**من المتوقع أن تطبع 1 ثم 2 ثم 3.** فالدالة (function) التي تمررها إلى `startTransition` لا يُؤخَّر تنفيذها. وعلى خلاف `setTimeout` في المتصفح، لا يُشغَّل الـ callback لاحقًا. ينفّذ React دالتك فورًا، لكن أي تحديثات للحالة (state) مجدولة *أثناء تشغيلها* تُعلَّم على أنها Transitions. ويمكنك تخيّل أنها تعمل هكذا:
 
 ```js
 // A simplified version of how React works
@@ -1777,11 +1777,11 @@ function setState() {
 }
 ```
 
-### تحديثات الحالة في الانتقالات تحدث بترتيب خاطئ {/*my-state-updates-in-transitions-are-out-of-order*/}
+### تحديثات الحالة في الـ Transitions تحدث بترتيب خاطئ {/*my-state-updates-in-transitions-are-out-of-order*/}
 
 إذا استخدمت `await` داخل `startTransition`، فقد ترى التحديثات تحدث بترتيب خاطئ.
 
-في هذا المثال، تحاكي الدالة `updateQuantity` طلبًا إلى الخادم لتحديث كمية العنصر في السلة. وهذه الدالة *تُرجع عمدًا كل طلب ثانٍ بعد الطلب الذي سبقه* لمحاكاة حالات التسابق (race conditions) في طلبات الشبكة.
+في هذا المثال، تحاكي الدالة `updateQuantity` طلبًا (request) إلى الخادم (server) لتحديث كمية العنصر في السلة. وهذه الدالة (function) *تُرجع عمدًا كل طلب ثانٍ بعد الطلب الذي سبقه* لمحاكاة حالات التسابق (race condition) في طلبات الشبكة.
 
 جرّب تحديث الكمية مرة واحدة، ثم حدّثها عدة مرات بسرعة. قد ترى إجماليًا غير صحيح:
 
@@ -1953,7 +1953,7 @@ export async function updateQuantity(newName) {
 
 عند النقر عدة مرات، من الممكن أن تنتهي الطلبات السابقة بعد الطلبات اللاحقة. وعندما يحدث ذلك، لا توجد لدى React حاليًا طريقة لمعرفة الترتيب المقصود. والسبب أن التحديثات تُجدول بشكل غير متزامن، ويفقد React سياق الترتيب عبر الحد غير المتزامن.
 
-وهذا متوقع، لأن الإجراءات داخل انتقال لا تضمن ترتيب التنفيذ. ولحالات الاستخدام الشائعة، يوفّر React تجريدات أعلى مستوى مثل [`useActionState`](/reference/react/useActionState) و[إجراءات `<form>`](/reference/react-dom/components/form) التي تعالج الترتيب نيابةً عنك. أما لحالات الاستخدام المتقدمة، فستحتاج إلى تنفيذ منطق قائمة الانتظار والإلغاء الخاص بك لمعالجة ذلك.
+وهذا متوقع، لأن الـ Actions داخل Transition لا تضمن ترتيب التنفيذ. ولحالات الاستخدام الشائعة، يوفّر React تجريدات أعلى مستوى مثل [`useActionState`](/reference/react/useActionState) و[الـ Actions في `<form>`](/reference/react-dom/components/form) التي تعالج الترتيب نيابةً عنك. أما لحالات الاستخدام المتقدمة، فستحتاج إلى تنفيذ منطق قائمة الانتظار (queue) والإلغاء الخاص بك لمعالجة ذلك.
 
 
 مثال على `useActionState` يعالج ترتيب التنفيذ:

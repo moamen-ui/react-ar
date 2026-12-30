@@ -4,7 +4,7 @@ title: "<textarea>"
 
 <Intro>
 
-يتيح لك [المكوّن المدمج في المتصفح `<textarea>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea) تصيير حقل إدخال نصي متعدد الأسطر.
+يتيح لك [الـ component المدمج في المتصفح `<textarea>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea) عرض حقل إدخال نصي متعدد الأسطر.
 
 ```js
 <textarea />
@@ -20,7 +20,7 @@ title: "<textarea>"
 
 ### `<textarea>` {/*textarea*/}
 
-لعرض منطقة نصية (text area)، صيّر [المكوّن المدمج في المتصفح `<textarea>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea).
+لعرض منطقة نصية (text area)، اعرض [الـ component المدمج في المتصفح `<textarea>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea).
 
 ```js
 <textarea name="postContent" />
@@ -28,38 +28,38 @@ title: "<textarea>"
 
 [شاهد المزيد من الأمثلة أدناه.](#usage)
 
-#### الخصائص {/*props*/}
+#### الـ props {/*props*/}
 
-يدعم `<textarea>` جميع [خصائص العناصر الشائعة.](/reference/react-dom/components/common#common-props)
+يدعم `<textarea>` جميع [الـ props الشائعة للعناصر (element).](/reference/react-dom/components/common#common-props)
 
-يمكنك [جعل المنطقة النصية متحكَّمًا بها](#controlling-a-text-area-with-a-state-variable) بتمرير الخاصية `value`:
+يمكنك [جعل المنطقة النصية متحكَّمًا بها (controlled)](#controlling-a-text-area-with-a-state-variable) بتمرير الـ prop `value`:
 
-* `value`: سلسلة نصية. تتحكم في النص داخل المنطقة النصية.
+* `value`: سلسلة نصية (string). تتحكم في النص داخل المنطقة النصية.
 
 عند تمرير `value`، يجب أن تمرر أيضًا معالج `onChange` يحدّث القيمة الممررة.
 
-إذا كان `<textarea>` غير متحكَّم به، فيمكنك تمرير الخاصية `defaultValue` بدلًا من ذلك:
+إذا كان `<textarea>` غير متحكَّم به (uncontrolled)، فيمكنك تمرير الـ prop `defaultValue` بدلًا من ذلك:
 
 * `defaultValue`: سلسلة نصية. تحدد [القيمة الأولية](#providing-an-initial-value-for-a-text-area) للمنطقة النصية.
 
-خصائص `<textarea>` التالية تخص المناطق النصية المتحكَّم بها وغير المتحكَّم بها على حد سواء:
+الـ props التالية الخاصة بـ `<textarea>` تخص المناطق النصية المتحكَّم بها وغير المتحكَّم بها على حد سواء:
 
 * [`autoComplete`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#autocomplete): إما `'on'` أو `'off'`. يحدد سلوك الإكمال التلقائي.
-* [`autoFocus`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#autofocus): قيمة منطقية (boolean). إذا كانت `true`، فسينقل React التركيز إلى العنصر عند التركيب (mount).
-* `children`: لا يقبل `<textarea>` أبناءً. لتحديد القيمة الأولية، استخدم `defaultValue`.
+* [`autoFocus`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#autofocus): قيمة منطقية (boolean). إذا كانت `true`، فسينقل React التركيز إلى العنصر عند الـ mount.
+* `children`: لا يقبل `<textarea>` أي children. لتحديد القيمة الأولية، استخدم `defaultValue`.
 * [`cols`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#cols): رقم. يحدد العرض الافتراضي بوحدة متوسط عرض الحرف. القيمة الافتراضية `20`.
 * [`disabled`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#disabled): قيمة منطقية. إذا كانت `true`، فلن يكون الحقل تفاعليًا وسيظهر باهتًا.
-* [`form`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#form): سلسلة نصية. تحدد `id` الخاص بالنموذج `<form>` الذي ينتمي إليه هذا الحقل. وإذا لم تُحدَّد، فهو أقرب نموذج أب.
+* [`form`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#form): سلسلة نصية. تحدد `id` الخاص بالنموذج `<form>` الذي ينتمي إليه هذا الحقل. وإذا لم تُحدَّد، فهو أقرب نموذج أب (parent).
 * [`maxLength`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#maxlength): رقم. يحدد الحد الأقصى لطول النص.
 * [`minLength`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#minlength): رقم. يحدد الحد الأدنى لطول النص.
 * [`name`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#name): سلسلة نصية. تحدد اسم هذا الحقل الذي [يُرسل مع النموذج.](#reading-the-textarea-value-when-submitting-a-form)
-* `onChange`: دالة [معالج `Event`](/reference/react-dom/components/common#event-handler). مطلوبة لـ[المناطق النصية المتحكَّم بها.](#controlling-a-text-area-with-a-state-variable) تُستدعى فورًا عندما يغيّر المستخدم قيمة الحقل (فهي تُستدعى مثلًا مع كل ضغطة مفتاح). تتصرف مثل [حدث `input`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event) في المتصفح.
+* `onChange`: دالة (function) [معالج حدث `Event`](/reference/react-dom/components/common#event-handler). مطلوبة لـ[المناطق النصية المتحكَّم بها.](#controlling-a-text-area-with-a-state-variable) تُستدعى فورًا عندما يغيّر المستخدم قيمة الحقل (فهي تُستدعى مثلًا مع كل ضغطة مفتاح). تتصرف مثل [حدث `input` (event)](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event) في المتصفح.
 * `onChangeCapture`: نسخة من `onChange` تُستدعى في [مرحلة الالتقاط (capture).](/learn/responding-to-events#capture-phase-events)
-* [`onInput`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event): دالة [معالج `Event`](/reference/react-dom/components/common#event-handler). تُستدعى فورًا عندما يغيّر المستخدم القيمة. ولأسباب تاريخية، فإن المعتاد في React هو استخدام `onChange` بدلًا منها، وهي تعمل بطريقة مشابهة.
+* [`onInput`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event): دالة [معالج حدث `Event`](/reference/react-dom/components/common#event-handler). تُستدعى فورًا عندما يغيّر المستخدم القيمة. ولأسباب تاريخية، فإن المعتاد في React هو استخدام `onChange` بدلًا منها، وهي تعمل بطريقة مشابهة.
 * `onInputCapture`: نسخة من `onInput` تُستدعى في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
-* [`onInvalid`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/invalid_event): دالة [معالج `Event`](/reference/react-dom/components/common#event-handler). تُستدعى إذا فشل حقل في التحقق من الصحة عند إرسال النموذج. وعلى عكس الحدث المدمج `invalid`، يتصاعد (bubbles) حدث `onInvalid` في React.
+* [`onInvalid`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/invalid_event): دالة [معالج حدث `Event`](/reference/react-dom/components/common#event-handler). تُستدعى إذا فشل حقل في التحقق من الصحة عند إرسال النموذج. وعلى عكس الحدث المدمج `invalid`، يتصاعد (bubbles) حدث `onInvalid` في React.
 * `onInvalidCapture`: نسخة من `onInvalid` تُستدعى في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
-* [`onSelect`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/select_event): دالة [معالج `Event`](/reference/react-dom/components/common#event-handler). تُستدعى بعد تغيّر التحديد داخل `<textarea>`. ويوسّع React الحدث `onSelect` ليُستدعى أيضًا عند التحديد الفارغ وعند التعديلات (التي قد تؤثر في التحديد).
+* [`onSelect`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/select_event): دالة [معالج حدث `Event`](/reference/react-dom/components/common#event-handler). تُستدعى بعد تغيّر التحديد داخل `<textarea>`. ويوسّع React الحدث `onSelect` ليُستدعى أيضًا عند التحديد الفارغ وعند التعديلات (التي قد تؤثر في التحديد).
 * `onSelectCapture`: نسخة من `onSelect` تُستدعى في [مرحلة الالتقاط.](/learn/responding-to-events#capture-phase-events)
 * [`placeholder`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#placeholder): سلسلة نصية. تُعرض بلون باهت عندما تكون قيمة المنطقة النصية فارغة.
 * [`readOnly`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#readonly): قيمة منطقية. إذا كانت `true`، فلا يمكن للمستخدم تحرير المنطقة النصية.
@@ -69,11 +69,11 @@ title: "<textarea>"
 
 #### محاذير {/*caveats*/}
 
-- تمرير الأبناء مثل `<textarea>something</textarea>` غير مسموح. [استخدم `defaultValue` للمحتوى الأولي.](#providing-an-initial-value-for-a-text-area)
-- إذا تلقت المنطقة النصية الخاصية `value` نصًّا، فستُعامل على أنها [متحكَّم بها.](#controlling-a-text-area-with-a-state-variable)
-- لا يمكن أن تكون المنطقة النصية متحكَّمًا بها وغير متحكَّم بها في الوقت نفسه.
+- تمرير الـ children مثل `<textarea>something</textarea>` غير مسموح. [استخدم `defaultValue` للمحتوى الأولي.](#providing-an-initial-value-for-a-text-area)
+- إذا تلقت المنطقة النصية الـ prop `value` على هيئة سلسلة نصية (string)، فستُعامل على أنها [متحكَّم بها (controlled).](#controlling-a-text-area-with-a-state-variable)
+- لا يمكن أن تكون المنطقة النصية متحكَّمًا بها وغير متحكَّم بها (uncontrolled) في الوقت نفسه.
 - لا يمكن للمنطقة النصية التبديل بين كونها متحكَّمًا بها وكونها غير متحكَّم بها طوال عمرها.
-- تحتاج كل منطقة نصية متحكَّم بها إلى معالج حدث `onChange` يحدّث بشكل متزامن القيمة التي تستند إليها.
+- تحتاج كل منطقة نصية متحكَّم بها إلى معالج حدث `onChange` يحدّث بشكل متزامن (synchronous) القيمة التي تستند إليها.
 
 ---
 
@@ -81,7 +81,7 @@ title: "<textarea>"
 
 ### عرض منطقة نصية {/*displaying-a-text-area*/}
 
-صيّر `<textarea>` لعرض منطقة نصية. يمكنك تحديد حجمها الافتراضي بالسمتين [`rows`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#rows) و[`cols`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#cols)، لكن المستخدم سيتمكن افتراضيًا من تغيير حجمها. ولتعطيل تغيير الحجم، يمكنك تحديد `resize: none` في CSS.
+اعرض `<textarea>` لإظهار منطقة نصية. يمكنك تحديد حجمها الافتراضي بالسمتين (attribute) [`rows`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#rows) و[`cols`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#cols)، لكن المستخدم سيتمكن افتراضيًا من تغيير حجمها. ولتعطيل تغيير الحجم، يمكنك تحديد `resize: none` في CSS.
 
 <Sandpack>
 
@@ -111,7 +111,7 @@ label, textarea { display: block; }
 
 عادةً ستضع كل `<textarea>` داخل وسم [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label). وهذا يخبر المتصفح بأن هذه التسمية مرتبطة بتلك المنطقة النصية. وعندما ينقر المستخدم على التسمية، سينقل المتصفح التركيز إلى المنطقة النصية. وهذا ضروري أيضًا لإمكانية الوصول (accessibility): إذ سيعلن قارئ الشاشة نص التسمية عندما ينتقل المستخدم بالتركيز إلى المنطقة النصية.
 
-إذا لم تستطع تضمين `<textarea>` داخل `<label>`، فاربط بينهما بتمرير المعرّف نفسه إلى `<textarea id>` و[`<label htmlFor>`.](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor) ولتجنب التعارض بين نسخ المكوّن الواحد، أنشئ هذا المعرّف باستخدام [`useId`.](/reference/react/useId)
+إذا لم تستطع تضمين `<textarea>` داخل `<label>`، فاربط بينهما بتمرير المعرّف نفسه إلى `<textarea id>` و[`<label htmlFor>`.](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor) ولتجنب التعارض بين نسخ الـ component الواحد، أنشئ هذا المعرّف باستخدام [`useId`.](/reference/react/useId)
 
 <Sandpack>
 
@@ -146,7 +146,7 @@ input { margin: 5px; }
 
 ### توفير قيمة أولية لمنطقة نصية {/*providing-an-initial-value-for-a-text-area*/}
 
-يمكنك اختياريًا تحديد القيمة الأولية للمنطقة النصية. مرّرها نصًّا في `defaultValue`.
+يمكنك اختياريًا تحديد القيمة الأولية للمنطقة النصية. مرّرها سلسلة نصية (string) في `defaultValue`.
 
 <Sandpack>
 
@@ -243,7 +243,7 @@ input { margin: 5px; }
 
 <Pitfall>
 
-افتراضيًا، سيرسل *أي* `<button>` داخل `<form>` النموذجَ. وقد يكون هذا مفاجئًا! إذا كان لديك مكوّن React خاص بك باسم `Button`، ففكّر في إرجاع [`<button type="button">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/button) بدلًا من `<button>`. ثم، للتوضيح، استخدم `<button type="submit">` للأزرار التي *يُفترض* بها إرسال النموذج.
+افتراضيًا، سيرسل *أي* `<button>` داخل `<form>` النموذجَ. وقد يكون هذا مفاجئًا! إذا كان لديك component خاص بك باسم `Button`، ففكّر في إرجاع [`<button type="button">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/button) بدلًا من `<button>`. ثم، للتوضيح، استخدم `<button type="submit">` للأزرار التي *يُفترض* بها إرسال النموذج.
 
 </Pitfall>
 
@@ -251,9 +251,9 @@ input { margin: 5px; }
 
 ### التحكم في منطقة نصية بمتغير حالة {/*controlling-a-text-area-with-a-state-variable*/}
 
-المنطقة النصية مثل `<textarea />` هي *غير متحكَّم بها.* حتى لو [مررت قيمة أولية](#providing-an-initial-value-for-a-text-area) مثل `<textarea defaultValue="Initial text" />`، فإن JSX لديك يحدد القيمة الأولية فقط، لا القيمة الحالية.
+المنطقة النصية مثل `<textarea />` هي *غير متحكَّم بها (uncontrolled).* حتى لو [مررت قيمة أولية](#providing-an-initial-value-for-a-text-area) مثل `<textarea defaultValue="Initial text" />`، فإن JSX لديك يحدد القيمة الأولية فقط، لا القيمة الحالية.
 
-**لتصيير منطقة نصية _متحكَّم بها_، مرّر إليها الخاصية `value`.** سيُجبر React المنطقة النصية على أن تحمل دائمًا القيمة `value` التي مررتها. وعادةً ستتحكم في منطقة نصية بالتصريح عن [متغير حالة:](/reference/react/useState)
+**لعرض منطقة نصية _متحكَّم بها_ (controlled)، مرّر إليها الـ prop `value`.** سيُجبر React المنطقة النصية على أن تحمل دائمًا القيمة `value` التي مررتها. وعادةً ستتحكم في منطقة نصية بالتصريح عن [متغير حالة (state variable):](/reference/react/useState)
 
 ```js {2,6,7}
 function NewPost() {
@@ -268,7 +268,7 @@ function NewPost() {
 }
 ```
 
-هذا مفيد إذا أردت إعادة تصيير جزء من واجهة المستخدم استجابةً لكل ضغطة مفتاح.
+هذا مفيد إذا أردت عمل re-render لجزء من واجهة المستخدم استجابةً لكل ضغطة مفتاح.
 
 <Sandpack>
 
@@ -330,7 +330,7 @@ textarea { display: block; margin-top: 5px; margin-bottom: 10px; }
 
 <Pitfall>
 
-**إذا مررت `value` دون `onChange`، فستستحيل الكتابة في المنطقة النصية.** عندما تتحكم في منطقة نصية بتمرير `value` إليها، فإنك *تُجبرها* على أن تحمل دائمًا القيمة التي مررتها. لذا إذا مررت متغير حالة بصفته `value` ونسيت تحديث متغير الحالة هذا بشكل متزامن داخل معالج الحدث `onChange`، فسيعيد React المنطقة النصية بعد كل ضغطة مفتاح إلى `value` التي حددتها.
+**إذا مررت `value` دون `onChange`، فستستحيل الكتابة في المنطقة النصية.** عندما تتحكم في منطقة نصية بتمرير `value` إليها، فإنك *تُجبرها* على أن تحمل دائمًا القيمة التي مررتها. لذا إذا مررت متغير حالة بصفته `value` ونسيت تحديث متغير الحالة هذا بشكل متزامن (synchronous) داخل معالج الحدث `onChange`، فسيعيد React المنطقة النصية بعد كل ضغطة مفتاح إلى `value` التي حددتها.
 
 </Pitfall>
 
@@ -340,7 +340,7 @@ textarea { display: block; margin-top: 5px; margin-bottom: 10px; }
 
 ### منطقتي النصية لا تتحدث عندما أكتب فيها {/*my-text-area-doesnt-update-when-i-type-into-it*/}
 
-إذا صيّرت منطقة نصية مع `value` دون `onChange`، فسترى خطأً في وحدة التحكم (console):
+إذا عرضت منطقة نصية مع `value` دون `onChange`، فسترى خطأً في وحدة التحكم (console):
 
 ```js
 // 🔴 Bug: controlled text area with no onChange handler
@@ -360,14 +360,14 @@ You provided a `value` prop to a form field without an `onChange` handler. This 
 <textarea defaultValue={something} />
 ```
 
-وإذا أردت [التحكم في هذه المنطقة النصية بمتغير حالة،](#controlling-a-text-area-with-a-state-variable) فحدد معالج `onChange`:
+وإذا أردت [التحكم في هذه المنطقة النصية بمتغير حالة (state variable)،](#controlling-a-text-area-with-a-state-variable) فحدد معالج `onChange`:
 
 ```js
 // ✅ Good: controlled text area with onChange
 <textarea value={something} onChange={e => setSomething(e.target.value)} />
 ```
 
-وإذا كانت القيمة للقراءة فقط عن قصد، فأضف الخاصية `readOnly` لإخفاء الخطأ:
+وإذا كانت القيمة للقراءة فقط عن قصد، فأضف الـ prop `readOnly` لإخفاء الخطأ:
 
 ```js
 // ✅ Good: readonly controlled text area without on change
@@ -378,7 +378,7 @@ You provided a `value` prop to a form field without an `onChange` handler. This 
 
 ### مؤشر الكتابة في منطقتي النصية يقفز إلى البداية مع كل ضغطة مفتاح {/*my-text-area-caret-jumps-to-the-beginning-on-every-keystroke*/}
 
-إذا كنت [تتحكم في منطقة نصية،](#controlling-a-text-area-with-a-state-variable) فيجب أن تحدّث متغير الحالة الخاص بها إلى قيمة المنطقة النصية القادمة من DOM أثناء `onChange`.
+إذا كنت [تتحكم في منطقة نصية،](#controlling-a-text-area-with-a-state-variable) فيجب أن تحدّث متغير الحالة (state variable) الخاص بها إلى قيمة المنطقة النصية القادمة من الـ DOM أثناء `onChange`.
 
 ولا يمكنك تحديثه إلى شيء آخر غير `e.target.value`:
 
@@ -389,7 +389,7 @@ function handleChange(e) {
 }
 ```
 
-كما لا يمكنك تحديثه بشكل غير متزامن:
+كما لا يمكنك تحديثه بشكل غير متزامن (asynchronous):
 
 ```js
 function handleChange(e) {
@@ -400,7 +400,7 @@ function handleChange(e) {
 }
 ```
 
-ولإصلاح شيفرتك، حدّثه بشكل متزامن إلى `e.target.value`:
+ولإصلاح شيفرتك، حدّثه بشكل متزامن (synchronous) إلى `e.target.value`:
 
 ```js
 function handleChange(e) {
@@ -409,15 +409,15 @@ function handleChange(e) {
 }
 ```
 
-إذا لم يحل هذا المشكلة، فمن الممكن أن تُزال المنطقة النصية من DOM وتُضاف إليه من جديد مع كل ضغطة مفتاح. وقد يحدث ذلك إذا كنت [تعيد ضبط الحالة](/learn/preserving-and-resetting-state) عن غير قصد مع كل إعادة تصيير. فعلى سبيل المثال، قد يحدث ذلك إذا كانت المنطقة النصية أو أحد آبائها يتلقى دائمًا سمة `key` مختلفة، أو إذا كنت تعرّف المكوّنات متداخلةً (وهذا غير مسموح في React ويتسبب في إعادة تركيب المكوّن «الداخلي» مع كل تصيير).
+إذا لم يحل هذا المشكلة، فمن الممكن أن تُزال المنطقة النصية من الـ DOM وتُضاف إليه من جديد مع كل ضغطة مفتاح. وقد يحدث ذلك إذا كنت [تعيد ضبط الحالة](/learn/preserving-and-resetting-state) عن غير قصد مع كل re-render. فعلى سبيل المثال، قد يحدث ذلك إذا كانت المنطقة النصية أو أحد آبائها (parent) يتلقى دائمًا سمة (attribute) `key` مختلفة، أو إذا كنت تعرّف الـ components متداخلةً (nested)، وهذا غير مسموح في React ويتسبب في عمل remount للـ component «الداخلي» مع كل render.
 
 ---
 
 ### تظهر لي رسالة الخطأ: "A component is changing an uncontrolled input to be controlled" {/*im-getting-an-error-a-component-is-changing-an-uncontrolled-input-to-be-controlled*/}
 
 
-إذا زوّدت المكوّن بـ `value`، فيجب أن تبقى نصًّا طوال عمره.
+إذا زوّدت الـ component بـ `value`، فيجب أن تبقى سلسلة نصية (string) طوال عمره.
 
-لا يمكنك تمرير `value={undefined}` أولًا ثم تمرير `value="some string"` لاحقًا، لأن React لن يعرف هل تريد أن يكون المكوّن غير متحكَّم به أم متحكَّمًا به. يجب أن يتلقى المكوّن المتحكَّم به دائمًا `value` نصًّا، لا `null` ولا `undefined`.
+لا يمكنك تمرير `value={undefined}` أولًا ثم تمرير `value="some string"` لاحقًا، لأن React لن يعرف هل تريد أن يكون الـ component غير متحكَّم به (uncontrolled) أم متحكَّمًا به (controlled). يجب أن يتلقى الـ component المتحكَّم به دائمًا `value` سلسلة نصية، لا `null` ولا `undefined`.
 
-إذا كانت `value` قادمة من واجهة برمجية (API) أو من متغير حالة، فقد تُهيَّأ إلى `null` أو `undefined`. في هذه الحالة، إما اضبطها مبدئيًا على نص فارغ (`''`)، أو مرّر `value={someValue ?? ''}` لضمان أن تكون `value` نصًّا.
+إذا كانت `value` قادمة من الـ API أو من متغير حالة (state variable)، فقد تُهيَّأ إلى `null` أو `undefined`. في هذه الحالة، إما اضبطها مبدئيًا على سلسلة نصية فارغة (`''`)، أو مرّر `value={someValue ?? ''}` لضمان أن تكون `value` سلسلة نصية.

@@ -16,14 +16,14 @@ title: فيديوهات React
 
 ### الكلمة الرئيسية لـ React 19 {/*react-19-keynote*/}
 
-في الكلمة الرئيسية لليوم الأول، شاركنا رؤيتنا لـ React بدءًا من React 19 والمصرِّف React Compiler. شاهد الكلمة الرئيسية كاملةً مع [Joe Savona](https://twitter.com/en_JS) و[Lauren Tan](https://twitter.com/potetotes) و[Andrew Clark](https://twitter.com/acdlite) و[Josh Story](https://twitter.com/joshcstory) و[Sathya Gunasekaran](https://twitter.com/_gsathya) و[Mofei Zhang](https://twitter.com/zmofei):
+في الكلمة الرئيسية لليوم الأول، شاركنا رؤيتنا لـ React بدءًا من React 19 وReact Compiler. شاهد الكلمة الرئيسية كاملةً مع [Joe Savona](https://twitter.com/en_JS) و[Lauren Tan](https://twitter.com/potetotes) و[Andrew Clark](https://twitter.com/acdlite) و[Josh Story](https://twitter.com/joshcstory) و[Sathya Gunasekaran](https://twitter.com/_gsathya) و[Mofei Zhang](https://twitter.com/zmofei):
 
 
 <YouTubeIframe src="https://www.youtube.com/embed/lyEKhv8-3n0" title="مشغّل فيديو YouTube" />
 
 ### React Unpacked: خارطة طريق إلى React 19 {/*react-unpacked-a-roadmap-to-react-19*/}
 
-قدّم React 19 ميزات جديدة منها الإجراءات (Actions) و`use()` و`useOptimistic` وغيرها. وللاطلاع على شرح معمّق لاستخدام الميزات الجديدة في React 19، شاهد حديث [Sam Selikoff](https://twitter.com/samselikoff):
+قدّم React 19 ميزات جديدة منها الـ Actions و`use()` و`useOptimistic` وغيرها. وللاطلاع على شرح معمّق لاستخدام الميزات الجديدة في React 19، شاهد حديث [Sam Selikoff](https://twitter.com/samselikoff):
 
 <YouTubeIframe src="https://www.youtube.com/embed/R0B2HsSM78s" title="React Unpacked: خارطة طريق إلى React 19" />
 
@@ -35,19 +35,19 @@ title: فيديوهات React
 
 ### نظرة أعمق على React 19: تنسيق HTML {/*react-19-deep-dive-coordinating-html*/}
 
-قدّم [Josh Story](https://twitter.com/joshcstory) شرحًا معمّقًا للواجهات البرمجية الخاصة ببثّ المستندات والموارد (streaming) في React 19:
+قدّم [Josh Story](https://twitter.com/joshcstory) شرحًا معمّقًا للـ APIs الخاصة بعمل streaming للمستندات والموارد في React 19:
 
 <YouTubeIframe src="https://www.youtube.com/embed/IBBN-s77YSI" title="نظرة أعمق على React 19: تنسيق HTML" />
 
 ### React لحاسوبين {/*react-for-two-computers*/}
 
-تخيّل [Dan Abramov](https://bsky.app/profile/danabra.mov) تاريخًا بديلًا بدأ فيه React من الخادم أولًا:
+تخيّل [Dan Abramov](https://bsky.app/profile/danabra.mov) تاريخًا بديلًا بدأ فيه React من الخادم (server) أولًا:
 
 <YouTubeIframe src="https://www.youtube.com/embed/ozI4V_29fj4" title="React لحاسوبين" />
 
 ### انسَ أمر memo {/*forget-about-memo*/}
 
-قدّمت [Lauren Tan](https://twitter.com/potetotes) حديثًا عن استخدام المصرِّف React Compiler عمليًا:
+قدّمت [Lauren Tan](https://twitter.com/potetotes) حديثًا عن استخدام React Compiler عمليًا:
 
 <YouTubeIframe src="https://www.youtube.com/embed/lvhPq5chokM" title="انسَ أمر memo" />
 
@@ -59,12 +59,12 @@ title: فيديوهات React
 
 ### والمزيد... {/*and-more-2024*/}
 
-**استمعنا أيضًا إلى أحاديث من المجتمع عن مكوّنات الخادم:**
+**استمعنا أيضًا إلى أحاديث من المجتمع عن Server Components:**
 * [Enhancing Forms with React Server Components](https://www.youtube.com/embed/0ckOUBiuxVY&t=25280s) من [Aurora Walberg Scharff](https://twitter.com/aurorascharff)
 * [And Now You Understand React Server Components](https://www.youtube.com/embed/pOo7x8OiAec) من [Kent C. Dodds](https://twitter.com/kentcdodds)
 * [Real-time Server Components](https://www.youtube.com/embed/6sMANTHWtLM) من [Sunil Pai](https://twitter.com/threepointone)
 
-**أحاديث من أطر عمل React عن استخدام الميزات الجديدة:**
+**أحاديث من أطر عمل (framework) React عن استخدام الميزات الجديدة:**
 
 * [Vanilla React](https://www.youtube.com/embed/ZcwA0xt8FlQ) من [Ryan Florence](https://twitter.com/ryanflorence)
 * [React Rhythm & Blues](https://www.youtube.com/embed/rs9X5MjvC4s) من [Lee Robinson](https://twitter.com/leeerob)
@@ -93,19 +93,19 @@ title: فيديوهات React
 
 <YouTubeIframe src="https://www.youtube.com/embed/ytudH8je5ko" title="React 18 لمطوّري التطبيقات" />
 
-### التصيير المبثوث على الخادم مع Suspense {/*streaming-server-rendering-with-suspense*/}
+### الـ server rendering بالـ streaming مع Suspense {/*streaming-server-rendering-with-suspense*/}
 
-يتضمن React 18 أيضًا تحسينات على أداء التصيير على الخادم باستخدام Suspense.
+يتضمن React 18 أيضًا تحسينات على أداء الـ server rendering باستخدام Suspense.
 
-يتيح لك التصيير المبثوث على الخادم توليد HTML من مكوّنات React على الخادم وبثّ ذلك الـ HTML إلى مستخدميك. وفي React 18 يمكنك استخدام `Suspense` لتقسيم تطبيقك إلى وحدات مستقلة أصغر يمكن بثّها بمعزل بعضها عن بعض دون تعطيل بقية التطبيق. وهذا يعني أن المستخدمين سيرون محتواك أبكر وسيبدؤون التفاعل معه أسرع بكثير.
+يتيح لك الـ server rendering بالـ streaming توليد HTML من الـ components في React على الخادم (server)، وعمل stream لذلك الـ HTML إلى مستخدميك. وفي React 18 يمكنك استخدام `Suspense` لتقسيم تطبيقك إلى وحدات مستقلة أصغر يمكن عمل stream لها بمعزل بعضها عن بعض دون تعطيل بقية التطبيق. وهذا يعني أن المستخدمين سيرون محتواك أبكر وسيبدؤون التفاعل معه أسرع بكثير.
 
 وللاطلاع على شرح معمّق، شاهد حديث [Shaundai Person](https://twitter.com/shaundai) هنا:
 
-<YouTubeIframe src="https://www.youtube.com/embed/pj5N-Khihgc" title="التصيير المبثوث على الخادم مع Suspense" />
+<YouTubeIframe src="https://www.youtube.com/embed/pj5N-Khihgc" title="الـ server rendering بالـ streaming مع Suspense" />
 
 ### أول مجموعة عمل لـ React {/*the-first-react-working-group*/}
 
-من أجل React 18، أنشأنا أول مجموعة عمل لنا للتعاون مع نخبة من الخبراء والمطوّرين والقائمين على صيانة المكتبات والمعلّمين. عملنا معًا على وضع استراتيجيتنا للتبنّي التدريجي وصقل واجهات برمجية جديدة مثل `useId` و`useSyncExternalStore` و`useInsertionEffect`.
+من أجل React 18، أنشأنا أول مجموعة عمل لنا للتعاون مع نخبة من الخبراء والمطوّرين والقائمين على صيانة المكتبات والمعلّمين. عملنا معًا على وضع استراتيجيتنا للتبنّي التدريجي وصقل APIs جديدة مثل `useId` و`useSyncExternalStore` و`useInsertionEffect`.
 
 وللاطلاع على نظرة عامة على هذا العمل، شاهد حديث [Aakansha' Doshi](https://twitter.com/aakansha1216):
 
@@ -121,7 +121,7 @@ title: فيديوهات React
 
 ### React دون memo {/*react-without-memo*/}
 
-وبالنظر إلى مستقبل أبعد، شارك [Xuan Huang (黄玄)](https://twitter.com/Huxpro) آخر مستجدات أبحاث React Labs حول مصرِّف يحفظ النتائج تلقائيًا (auto-memoizing). شاهد هذا الحديث للمزيد من المعلومات وعرض توضيحي للنموذج الأولي للمصرِّف:
+وبالنظر إلى مستقبل أبعد، شارك [Xuan Huang (黄玄)](https://twitter.com/Huxpro) آخر مستجدات أبحاث React Labs حول مصرِّف (compiler) يعمل memoize للنتائج تلقائيًا. شاهد هذا الحديث للمزيد من المعلومات وعرض توضيحي للنموذج الأولي للمصرِّف:
 
 <YouTubeIframe src="https://www.youtube.com/embed/lGEMwh32soc" title="React دون memo" />
 
@@ -146,7 +146,7 @@ title: فيديوهات React
 * Eric Rozell وSteven Moyes: [React Native Desktop](https://youtu.be/9L4FFrvwJwY).
 * Roman Rädle: [On-device Machine Learning for React Native](https://youtu.be/NLj73vrc2I8)
 
-**وأحاديث من المجتمع عن إمكانية الوصول والأدوات ومكوّنات الخادم:**
+**وأحاديث من المجتمع عن إمكانية الوصول والأدوات وServer Components:**
 
 * Daishi Kato: [React 18 for External Store Libraries](https://youtu.be/oPfSC5bQPR8).
 * Diego Haz: [Building Accessible Components in React 18](https://youtu.be/dcm8fjBfro8).
@@ -183,7 +183,7 @@ title: فيديوهات React
 
 ### إعادة التفكير في أفضل الممارسات {/*rethinking-best-practices*/}
 
-يتناول حديث Pete Hunt في JSConf EU 2013 ثلاثة موضوعات: التخلي عن فكرة القوالب وبناء الواجهات بـ JavaScript، و"إعادة تصيير" تطبيقك بأكمله عند تغيّر بياناته، وتنفيذًا خفيفًا لـ DOM والأحداث - (2013 - 0h30m).
+يتناول حديث Pete Hunt في JSConf EU 2013 ثلاثة موضوعات: التخلي عن فكرة القوالب وبناء الواجهات بـ JavaScript، وعمل "re-render" لتطبيقك بأكمله عند تغيّر بياناته، وتنفيذ خفيف لـ DOM والأحداث (event) - (2013 - 0h30m).
 <YouTubeIframe title="Pete Hunt: React: Rethinking Best Practices - JSConf EU 2013" src="https://www.youtube-nocookie.com/embed/x7cQ3mrcKaY" />
 
 ### مقدمة إلى React {/*introduction-to-react*/}

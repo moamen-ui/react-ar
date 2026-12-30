@@ -1,4 +1,4 @@
-// Page-view counting for the Taareeb sites (Angular, React and Next.js Arabic sites on moamen-ui.github.io).
+// Page-view counting and the PinSay feedback widget (last block) for the Taareeb sites (Angular, React and Next.js Arabic sites on moamen-ui.github.io).
 // Wrapper (this part): counts page views only with GoatCounter, sets no cookies, never sends the query string,
 // and does nothing on any other host. The GoatCounter script follows unchanged (ISC licence, see its header).
 ;(function () {
@@ -364,5 +364,25 @@
       }
       document.addEventListener('visibilitychange', f)
     }
+  } catch (e) {}
+})();
+// PinSay feedback widget (https://pinsay.dev): readers send remarks on a page. Only on moamen-ui.github.io, independent of the counting above.
+;(function () {
+  try {
+    if (location.hostname !== 'moamen-ui.github.io') return
+    var add = function () {
+      try {
+        if (document.querySelector('pinsay-feedback')) return
+        var s = document.createElement('script')
+        s.src = 'https://app.pinsay.dev/widget.js'
+        document.body.appendChild(s)
+        var w = document.createElement('pinsay-feedback')
+        w.setAttribute('project', 'taareeb')
+        w.setAttribute('server', 'https://app.pinsay.dev')
+        document.body.appendChild(w)
+      } catch (e) {}
+    }
+    if (document.readyState === 'complete') add()
+    else window.addEventListener('load', add, false)
   } catch (e) {}
 })();

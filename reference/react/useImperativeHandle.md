@@ -4,7 +4,7 @@ title: useImperativeHandle
 
 <Intro>
 
-`useImperativeHandle` هو خطّاف (Hook) في React يتيح لك تخصيص المقبض (handle) الذي يُكشف عبر [مرجع (ref).](/learn/manipulating-the-dom-with-refs)
+`useImperativeHandle` هو Hook في React يتيح لك تخصيص المقبض (handle) الذي يُكشف عبر [ref.](/learn/manipulating-the-dom-with-refs)
 
 ```js
 useImperativeHandle(ref, createHandle, dependencies?)
@@ -20,7 +20,7 @@ useImperativeHandle(ref, createHandle, dependencies?)
 
 ### `useImperativeHandle(ref, createHandle, dependencies?)` {/*useimperativehandle*/}
 
-استدعِ `useImperativeHandle` في المستوى الأعلى من مكوّنك لتخصيص مقبض المرجع الذي يكشفه:
+استدعِ `useImperativeHandle` في المستوى الأعلى من الـ component لتخصيص مقبض الـ ref (handle) الذي يكشفه:
 
 ```js
 import { useImperativeHandle } from 'react';
@@ -38,15 +38,15 @@ function MyInput({ ref }) {
 
 #### المعاملات {/*parameters*/}
 
-* `ref`: الـ `ref` الذي استلمته كخاصية (prop) في المكوّن `MyInput`.
+* `ref`: الـ `ref` الذي استلمته كـ prop في الـ component `MyInput`.
 
-* `createHandle`: دالة لا تأخذ أي وسيط وتُرجع مقبض المرجع الذي تريد كشفه. يمكن أن يكون لمقبض المرجع أي نوع. وعادةً تُرجع كائنًا يحتوي على الدوال التي تريد كشفها.
+* `createHandle`: دالة (function) لا تأخذ أي وسيط (argument) وتُرجع مقبض الـ ref (handle) الذي تريد كشفه. يمكن أن يكون لمقبض الـ ref أي نوع (type). وعادةً تُرجع كائنًا (object) يحتوي على الدوال التي تريد كشفها.
 
-* `dependencies` **(اختياري)**: قائمة بكل القيم التفاعلية المشار إليها داخل شيفرة `createHandle`. تشمل القيم التفاعلية الخصائص (props) والحالة وكل المتغيرات والدوال المعرّفة مباشرةً داخل جسم المكوّن. إذا كانت أداة الفحص (linter) لديك [مهيّأةً لـ React](/learn/editor-setup#linting)، فستتحقق من أن كل قيمة تفاعلية محددة بشكل صحيح كتبعية. يجب أن يكون عدد عناصر قائمة التبعيات ثابتًا وأن تُكتب مباشرةً بالصيغة `[dep1, dep2, dep3]`. يقارن React كل تبعية بقيمتها السابقة باستخدام المقارنة [`Object.is`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is). إذا أدت إعادة التصيير إلى تغيّر إحدى التبعيات، أو إذا حذفت هذا الوسيط، فستُنفَّذ الدالة `createHandle` من جديد، وسيُسنَد المقبض الجديد إلى المرجع.
+* `dependencies` **(اختياري)**: قائمة بكل القيم التفاعلية (reactive) المشار إليها داخل شيفرة `createHandle`. تشمل القيم التفاعلية الـ props والحالة (state) وكل المتغيرات (variable) والدوال المعرّفة مباشرةً داخل جسم الـ component. إذا كان الـ linter لديك [مهيّأً لـ React](/learn/editor-setup#linting)، فسيتحقق من أن كل قيمة تفاعلية محددة بشكل صحيح كـ dependency. يجب أن يكون عدد عناصر قائمة الـ dependencies ثابتًا وأن تُكتب بشكل مضمّن (inline) بالصيغة `[dep1, dep2, dep3]`. يقارن React كل dependency بقيمتها السابقة باستخدام المقارنة [`Object.is`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is). إذا أدى re-render إلى تغيّر إحدى الـ dependencies، أو إذا حذفت هذا الوسيط، فستُنفَّذ الدالة `createHandle` من جديد، وسيُسنَد المقبض الجديد إلى الـ ref.
 
 <Note>
 
-بدءًا من React 19، أصبح [`ref` متاحًا كخاصية (prop).](/blog/2024/12/05/react-19#ref-as-a-prop) أما في React 18 وما قبله فكان من الضروري الحصول على `ref` من [`forwardRef`.](/reference/react/forwardRef)
+بدءًا من React 19، أصبح [`ref` متاحًا كـ prop.](/blog/2024/12/05/react-19#ref-as-a-prop) أما في React 18 وما قبله فكان من الضروري الحصول على `ref` من [`forwardRef`.](/reference/react/forwardRef)
 
 </Note>
 
@@ -58,9 +58,9 @@ function MyInput({ ref }) {
 
 ## الاستخدام {/*usage*/}
 
-### كشف مقبض مرجع مخصص للمكوّن الأب {/*exposing-a-custom-ref-handle-to-the-parent-component*/}
+### كشف مقبض ref مخصص للـ component الأب {/*exposing-a-custom-ref-handle-to-the-parent-component*/}
 
-لكشف عقدة DOM للعنصر الأب، مرّر الخاصية `ref` إلى العقدة.
+لكشف عقدة DOM (DOM node) للعنصر (element) الأب (parent)، مرّر الـ prop `ref` إلى العقدة.
 
 ```js {2}
 function MyInput({ ref }) {
@@ -68,7 +68,7 @@ function MyInput({ ref }) {
 };
 ```
 
-مع الشيفرة أعلاه، [سيستلم المرجع إلى `MyInput` عقدة DOM الخاصة بـ `<input>`.](/learn/manipulating-the-dom-with-refs) لكن يمكنك كشف قيمة مخصصة بدلًا منها. لتخصيص المقبض المكشوف، استدعِ `useImperativeHandle` في المستوى الأعلى من مكوّنك:
+مع الشيفرة أعلاه، [سيستلم الـ ref الخاص بـ `MyInput` عقدة DOM الخاصة بـ `<input>`.](/learn/manipulating-the-dom-with-refs) لكن يمكنك كشف قيمة مخصصة بدلًا منها. لتخصيص المقبض المكشوف، استدعِ `useImperativeHandle` في المستوى الأعلى من الـ component:
 
 ```js {4-8}
 import { useImperativeHandle } from 'react';
@@ -86,7 +86,7 @@ function MyInput({ ref }) {
 
 لاحظ أن الـ `ref` في الشيفرة أعلاه لم يعد يُمرَّر إلى `<input>`.
 
-على سبيل المثال، لنفترض أنك لا تريد كشف عقدة DOM الخاصة بـ `<input>` بالكامل، بل تريد كشف دالتين منها فقط: `focus` و`scrollIntoView`. للقيام بذلك، احتفظ بعقدة DOM الحقيقية في مرجع منفصل. ثم استخدم `useImperativeHandle` لكشف مقبض يحتوي فقط على الدوال التي تريد أن يستدعيها المكوّن الأب:
+على سبيل المثال، لنفترض أنك لا تريد كشف عقدة DOM الخاصة بـ `<input>` بالكامل، بل تريد كشف دالتين منها فقط: `focus` و`scrollIntoView`. للقيام بذلك، احتفظ بعقدة DOM الحقيقية في ref منفصل. ثم استخدم `useImperativeHandle` لكشف مقبض يحتوي فقط على الدوال التي تريد أن يستدعيها الـ component الأب:
 
 ```js {7-14}
 import { useRef, useImperativeHandle } from 'react';
@@ -109,7 +109,7 @@ function MyInput({ ref }) {
 };
 ```
 
-الآن، إذا حصل المكوّن الأب على مرجع إلى `MyInput`، فسيتمكن من استدعاء الدالتين `focus` و`scrollIntoView` عليه. لكنه لن يملك وصولًا كاملًا إلى عقدة DOM الأصلية الخاصة بـ `<input>`.
+الآن، إذا حصل الـ component الأب على ref إلى `MyInput`، فسيتمكن من استدعاء الدالتين `focus` و`scrollIntoView` عليه. لكنه لن يملك وصولًا كاملًا إلى عقدة DOM الأصلية الخاصة بـ `<input>`.
 
 <Sandpack>
 
@@ -172,7 +172,7 @@ input {
 
 ### كشف دوالك الأمرية الخاصة {/*exposing-your-own-imperative-methods*/}
 
-لا يلزم أن تطابق الدوال التي تكشفها عبر المقبض الأمري (imperative handle) دوال DOM تمامًا. على سبيل المثال، يكشف المكوّن `Post` هذا الدالة `scrollAndFocusAddComment` عبر مقبض أمري. وهذا يتيح للمكوّن الأب `Page` تمرير قائمة التعليقات *و*التركيز على حقل الإدخال عند النقر على الزر:
+لا يلزم أن تطابق الدوال التي تكشفها عبر المقبض الأمري (imperative handle) دوال DOM تمامًا. على سبيل المثال، يكشف هذا الـ component `Post` الدالة `scrollAndFocusAddComment` عبر مقبض أمري. وهذا يتيح للـ component الأب (parent) `Page` تمرير قائمة التعليقات *و*التركيز على حقل الإدخال عند النقر على الزر:
 
 <Sandpack>
 
@@ -285,8 +285,8 @@ export default AddComment;
 
 <Pitfall>
 
-**لا تفرط في استخدام المراجع.** استخدم المراجع فقط للسلوكيات *الأمرية* التي لا يمكنك التعبير عنها كخصائص (props): مثل التمرير إلى عقدة، أو التركيز على عقدة، أو تشغيل حركة، أو تحديد نص، وهكذا.
+**لا تفرط في استخدام الـ refs.** استخدم الـ refs فقط للسلوكيات *الأمرية* التي لا يمكنك التعبير عنها كـ props: مثل التمرير إلى عقدة (node)، أو التركيز على عقدة، أو تشغيل حركة، أو تحديد نص، وهكذا.
 
-**إذا كان بإمكانك التعبير عن شيء ما كخاصية، فلا ينبغي أن تستخدم مرجعًا.** فمثلًا، بدلًا من كشف مقبض أمري مثل `{ open, close }` من المكوّن `Modal`، من الأفضل أن تأخذ `isOpen` كخاصية هكذا: `<Modal isOpen={isOpen} />`. يمكن أن تساعدك [التأثيرات (Effects)](/learn/synchronizing-with-effects) على كشف السلوكيات الأمرية عبر الخصائص.
+**إذا كان بإمكانك التعبير عن شيء ما كـ prop، فلا ينبغي أن تستخدم ref.** فمثلًا، بدلًا من كشف مقبض أمري مثل `{ open, close }` من الـ component `Modal`، من الأفضل أن تأخذ `isOpen` كـ prop هكذا: `<Modal isOpen={isOpen} />`. يمكن أن تساعدك [الـ Effects](/learn/synchronizing-with-effects) على كشف السلوكيات الأمرية عبر الـ props.
 
 </Pitfall>

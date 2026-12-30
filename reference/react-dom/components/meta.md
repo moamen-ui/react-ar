@@ -4,7 +4,7 @@ meta: "<meta>"
 
 <Intro>
 
-يتيح لك [مكوّن `<meta>` المدمج في المتصفح](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta) إضافة بيانات وصفية إلى المستند.
+يتيح لك [الـ component `<meta>` المدمج في المتصفح](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta) إضافة metadata إلى المستند.
 
 ```js
 <meta name="keywords" content="React, JavaScript, semantic markup, html" />
@@ -20,7 +20,7 @@ meta: "<meta>"
 
 ### `<meta>` {/*meta*/}
 
-لإضافة بيانات وصفية إلى المستند، صيّر [مكوّن `<meta>` المدمج في المتصفح](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta). يمكنك تصيير `<meta>` من أي مكوّن (component)، وسيضع React دائمًا عنصر DOM المقابل له داخل رأس المستند (head).
+لإضافة metadata إلى المستند، اعمل render للـ [component `<meta>` المدمج في المتصفح](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta). يمكنك عمل render لـ `<meta>` من أي component، وسيضع React دائمًا عنصر DOM (element) المقابل له داخل رأس المستند (head).
 
 ```js
 <meta name="keywords" content="React, JavaScript, semantic markup, html" />
@@ -28,31 +28,31 @@ meta: "<meta>"
 
 [اطّلع على المزيد من الأمثلة أدناه.](#usage)
 
-#### الخصائص {/*props*/}
+#### الـ props {/*props*/}
 
-يدعم `<meta>` جميع [الخصائص (props) الشائعة للعناصر.](/reference/react-dom/components/common#common-props)
+يدعم `<meta>` جميع [الـ props الشائعة للعناصر (element).](/reference/react-dom/components/common#common-props)
 
-يجب أن يحتوي على خاصية *واحدة فقط* من الخصائص التالية: `name` أو `httpEquiv` أو `charset` أو `itemProp`. يؤدي المكوّن `<meta>` وظيفة مختلفة بحسب الخاصية المحددة منها.
+يجب أن يحتوي على prop *واحد فقط* من الـ props التالية: `name` أو `httpEquiv` أو `charset` أو `itemProp`. يؤدي الـ component `<meta>` وظيفة مختلفة بحسب الـ prop المحدد منها.
 
-* `name`: نص. يحدد [نوع البيانات الوصفية](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta/name) التي ستُرفق بالمستند.
-* `charset`: نص. يحدد مجموعة المحارف التي يستخدمها المستند. القيمة الوحيدة الصالحة هي `"utf-8"`.
-* `httpEquiv`: نص. يحدد توجيهًا لمعالجة المستند.
-* `itemProp`: نص. يحدد بيانات وصفية عن عنصر معيّن داخل المستند بدلًا من المستند كله.
-* `content`: نص. يحدد البيانات الوصفية التي ستُرفق عند استخدامه مع الخاصية `name` أو `itemProp`، أو سلوك التوجيه عند استخدامه مع الخاصية `httpEquiv`.
+* `name`: سلسلة نصية (string). يحدد [نوع الـ metadata](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta/name) الذي سيُرفق بالمستند.
+* `charset`: سلسلة نصية. يحدد مجموعة المحارف التي يستخدمها المستند. القيمة الوحيدة الصالحة هي `"utf-8"`.
+* `httpEquiv`: سلسلة نصية. يحدد directive لمعالجة المستند.
+* `itemProp`: سلسلة نصية. يحدد metadata عن عنصر معيّن داخل المستند بدلًا من المستند كله.
+* `content`: سلسلة نصية. يحدد الـ metadata الذي سيُرفق عند استخدامه مع الـ props `name` أو `itemProp`، أو سلوك الـ directive عند استخدامه مع الـ prop `httpEquiv`.
 
-#### سلوك التصيير الخاص {/*special-rendering-behavior*/}
+#### سلوك الـ render الخاص {/*special-rendering-behavior*/}
 
-سيضع React دائمًا عنصر DOM المقابل للمكوّن `<meta>` داخل `<head>` الخاص بالمستند، بغض النظر عن موضع تصييره في شجرة React. الرأس `<head>` هو المكان الصالح الوحيد لوجود `<meta>` في DOM، لكن من المريح أن يتمكن المكوّن الذي يمثل صفحة معيّنة من تصيير مكوّنات `<meta>` بنفسه، وهذا يحافظ أيضًا على قابلية تركيب المكوّنات.
+سيضع React دائمًا عنصر DOM (element) المقابل للـ component `<meta>` داخل `<head>` الخاص بالمستند، بغض النظر عن مكان عمل الـ render له في شجرة React (tree). الرأس `<head>` هو المكان الصالح الوحيد لوجود `<meta>` في الـ DOM، لكن من المريح أن يتمكن الـ component الذي يمثل صفحة معيّنة من عمل render للـ components `<meta>` بنفسه، وهذا يحافظ أيضًا على قابلية تركيب الـ components.
 
-هناك استثناء واحد: إذا كانت للمكوّن `<meta>` خاصية [`itemProp`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/itemprop)، فلا يوجد سلوك خاص، لأنه في هذه الحالة لا يمثل بيانات وصفية عن المستند، بل عن جزء محدد من الصفحة.
+هناك استثناء واحد: إذا كان لـ `<meta>` prop [`itemProp`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/itemprop)، فلا يوجد سلوك خاص، لأنه في هذه الحالة لا يمثل metadata عن المستند، بل عن جزء محدد من الصفحة.
 
 ---
 
 ## الاستخدام {/*usage*/}
 
-### إضافة بيانات وصفية إلى المستند {/*annotating-the-document-with-metadata*/}
+### إضافة metadata إلى المستند {/*annotating-the-document-with-metadata*/}
 
-يمكنك إضافة بيانات وصفية إلى المستند مثل الكلمات المفتاحية أو ملخص أو اسم المؤلف. سيضع React هذه البيانات الوصفية داخل `<head>` الخاص بالمستند بغض النظر عن موضع تصييرها في شجرة React.
+يمكنك إضافة metadata إلى المستند مثل الكلمات المفتاحية أو ملخص أو اسم المؤلف. سيضع React هذا الـ metadata داخل `<head>` الخاص بالمستند بغض النظر عن مكان عمل الـ render له في شجرة React (tree).
 
 ```html
 <meta name="author" content="John Smith" />
@@ -60,7 +60,7 @@ meta: "<meta>"
 <meta name="description" content="API reference for the <meta> component in React DOM" />
 ```
 
-يمكنك تصيير المكوّن `<meta>` من أي مكوّن. سيضع React عقدة `<meta>` في DOM داخل `<head>` الخاص بالمستند.
+يمكنك عمل render للـ component `<meta>` من أي component. سيضع React عقدة (node) `<meta>` في الـ DOM داخل `<head>` الخاص بالمستند.
 
 <SandpackWithHTMLOutput>
 
@@ -81,9 +81,9 @@ export default function SiteMapPage() {
 
 </SandpackWithHTMLOutput>
 
-### إضافة بيانات وصفية إلى عناصر محددة داخل المستند {/*annotating-specific-items-within-the-document-with-metadata*/}
+### إضافة metadata إلى عناصر محددة داخل المستند {/*annotating-specific-items-within-the-document-with-metadata*/}
 
-يمكنك استخدام المكوّن `<meta>` مع الخاصية `itemProp` لإضافة بيانات وصفية إلى عناصر محددة داخل المستند. في هذه الحالة، *لن* يضع React هذه الإضافات داخل `<head>` الخاص بالمستند، بل سيضعها كما يضع أي مكوّن React آخر.
+يمكنك استخدام الـ component `<meta>` مع الـ prop `itemProp` لإضافة metadata إلى عناصر محددة داخل المستند. في هذه الحالة، *لن* يضع React هذه الإضافات داخل `<head>` الخاص بالمستند، بل سيضعها كما يضع أي component React آخر.
 
 ```js
 <section itemScope>

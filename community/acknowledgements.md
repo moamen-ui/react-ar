@@ -68,7 +68,7 @@ title: شكر وتقدير
 
 إضافةً إلى ذلك، نحن ممتنون لكل من:
 
-* [Jeff Barczewski](https://github.com/jeffbski) لسماحه لنا باستخدام اسم الحزمة `react` على npm
+* [Jeff Barczewski](https://github.com/jeffbski) لسماحه لنا باستخدام اسم الـ package `react` على npm
 * [Christopher Aue](https://christopheraue.net/) لإتاحته لنا استخدام اسم النطاق reactjs.com واسم المستخدم [@reactjs](https://twitter.com/reactjs) على Twitter
-* [ProjectMoon](https://github.com/ProjectMoon) لإتاحته لنا استخدام اسم الحزمة [flux](https://www.npmjs.com/package/flux) على npm
+* [ProjectMoon](https://github.com/ProjectMoon) لإتاحته لنا استخدام اسم الـ package [flux](https://www.npmjs.com/package/flux) على npm
 * Shane Anderson لسماحه لنا باستخدام المنظمة [react](https://github.com/react) على GitHub

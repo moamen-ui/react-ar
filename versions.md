@@ -319,9 +319,9 @@ title: إصدارات React
 - [v0.3.1 (مايو 2013)](https://github.com/react/react/blob/main/CHANGELOG.md#031-may-30-2013)
 - [v0.3.0 (مايو 2013)](https://github.com/react/react/blob/main/CHANGELOG.md#030-may-29-2013)
 
-### الالتزام الأول {/*initial-commit*/}
+### الـ commit الأول {/*initial-commit*/}
 
-أُتيح React مفتوح المصدر في 29 مايو 2013. والالتزام الأول (initial commit) هو: [`75897c`: Initial public release](https://github.com/react/react/commit/75897c2dcd1dd3a6ca46284dd37e13d22b4b16b4)
+أُتيح React مفتوح المصدر في 29 مايو 2013. والـ commit الأول هو: [`75897c`: Initial public release](https://github.com/react/react/commit/75897c2dcd1dd3a6ca46284dd37e13d22b4b16b4)
 
 اطّلع على أول مقال في المدونة: [Why did we build React?](https://legacy.reactjs.org/blog/2013/06/05/why-react.html)
 

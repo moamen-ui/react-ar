@@ -4,7 +4,7 @@ title: lazy
 
 <Intro>
 
-تتيح لك `lazy` تأجيل تحميل شيفرة المكوّن إلى حين تصييره للمرة الأولى.
+تتيح لك `lazy` تأجيل تحميل شيفرة الـ component إلى حين عمل render له للمرة الأولى.
 
 ```js
 const SomeComponent = lazy(load)
@@ -20,7 +20,7 @@ const SomeComponent = lazy(load)
 
 ### `lazy(load)` {/*lazy*/}
 
-استدعِ `lazy` خارج مكوّناتك لتعريف مكوّن React يُحمَّل تحميلًا كسولًا (lazy-loaded):
+استدعِ `lazy` خارج الـ components لتعريف component في React يُحمَّل بطريقة lazy:
 
 ```js
 import { lazy } from 'react';
@@ -32,11 +32,11 @@ const MarkdownPreview = lazy(() => import('./MarkdownPreview.js'));
 
 #### المعاملات {/*parameters*/}
 
-* `load`: دالة تُرجع [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) أو كائنًا آخر *قابلًا للانتظار (thenable)*، أي كائنًا شبيهًا بالـ Promise له دالة `then`. لن يستدعي React الدالة `load` إلا عند أول محاولة لتصيير المكوّن المُرجَع. وبعد أن يستدعي React الدالة `load` أول مرة، سينتظر حتى يُحَلّ الـ Promise، ثم يصيّر قيمة `.default` في القيمة المحلولة بوصفها مكوّن React. تُخزَّن في ذاكرة التخزين المؤقت كلٌّ من الـ Promise المُرجَع والقيمة التي يُحَلّ بها، لذا لن يستدعي React الدالة `load` أكثر من مرة. وإذا رُفض الـ Promise، فسيرمي React (`throw`) سبب الرفض ليعالجه أقرب حدّ خطأ (Error Boundary).
+* `load`: دالة (function) تُرجع [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) أو كائنًا (object) آخر *قابلًا للانتظار (thenable)*، أي كائنًا شبيهًا بالـ Promise له دالة `then`. لن يستدعي React الدالة `load` إلا عند أول محاولة لعمل render للـ component المُرجَع. وبعد أن يستدعي React الدالة `load` أول مرة، سينتظر حتى يُحَلّ الـ Promise، ثم يعمل render لقيمة `.default` في القيمة المحلولة بوصفها component في React. يُخزَّن كلٌّ من الـ Promise المُرجَع والقيمة التي يُحَلّ بها في الـ cache، لذا لن يستدعي React الدالة `load` أكثر من مرة. وإذا رُفض الـ Promise، فسيرمي React (`throw`) سبب الرفض ليعالجه أقرب Error Boundary.
 
 #### القيمة المُرجعة {/*returns*/}
 
-تُرجع `lazy` مكوّن React يمكنك تصييره في شجرتك. وما دامت شيفرة المكوّن الكسول قيد التحميل، فإن محاولة تصييره ستؤدي إلى *تعليقه (suspend).* استخدم [`<Suspense>`](/reference/react/Suspense) لعرض مؤشر تحميل أثناء ذلك.
+تُرجع `lazy` component في React يمكنك عمل render له في شجرتك (tree). وما دامت شيفرة الـ lazy component قيد التحميل، فإن محاولة عمل render له ستجعله يعمل *suspend.* استخدم [`<Suspense>`](/reference/react/Suspense) لعرض مؤشر تحميل أثناء ذلك.
 
 ---
 
@@ -44,25 +44,25 @@ const MarkdownPreview = lazy(() => import('./MarkdownPreview.js'));
 
 #### المعاملات {/*load-parameters*/}
 
-لا تستقبل `load` أي معاملات.
+لا تستقبل `load` أي معاملات (parameter).
 
 #### القيمة المُرجعة {/*load-returns*/}
 
-عليك أن تُرجع [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) أو كائنًا آخر *قابلًا للانتظار (thenable)*، أي كائنًا شبيهًا بالـ Promise له دالة `then`. ويجب أن يُحَلّ في النهاية إلى كائن تكون خاصيته `.default` نوع مكوّن React صالحًا، مثل دالة، أو مكوّن [`memo`](/reference/react/memo)، أو مكوّن [`forwardRef`](/reference/react/forwardRef).
+عليك أن تُرجع [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) أو كائنًا (object) آخر *قابلًا للانتظار (thenable)*، أي كائنًا شبيهًا بالـ Promise له دالة `then`. ويجب أن يُحَلّ في النهاية إلى كائن تكون خاصيته (property) `.default` نوع (type) component صالحًا في React، مثل دالة (function)، أو component [`memo`](/reference/react/memo)، أو component [`forwardRef`](/reference/react/forwardRef).
 
 ---
 
 ## الاستخدام {/*usage*/}
 
-### التحميل الكسول للمكوّنات باستخدام Suspense {/*suspense-for-code-splitting*/}
+### تحميل الـ components بطريقة lazy باستخدام Suspense {/*suspense-for-code-splitting*/}
 
-عادةً تستورد المكوّنات باستخدام التصريح الثابت [`import`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import):
+عادةً تستورد الـ components باستخدام التصريح الثابت [`import`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import):
 
 ```js
 import MarkdownPreview from './MarkdownPreview.js';
 ```
 
-ولتأجيل تحميل شيفرة هذا المكوّن إلى حين تصييره للمرة الأولى، استبدل هذا الاستيراد بما يلي:
+ولتأجيل تحميل شيفرة هذا الـ component إلى حين عمل render له للمرة الأولى، استبدل هذا الاستيراد بما يلي:
 
 ```js
 import { lazy } from 'react';
@@ -70,9 +70,9 @@ import { lazy } from 'react';
 const MarkdownPreview = lazy(() => import('./MarkdownPreview.js'));
 ```
 
-تعتمد هذه الشيفرة على [`import()` الديناميكي،](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import) وقد يتطلب ذلك دعمًا من أداة التحزيم أو إطار العمل لديك. ويشترط استخدام هذا النمط أن يكون المكوّن الكسول الذي تستورده مُصدَّرًا بوصفه التصدير الافتراضي (`default`).
+تعتمد هذه الشيفرة على [`import()` الديناميكي،](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import) وقد يتطلب ذلك دعمًا من الـ bundler أو إطار العمل (framework) لديك. ويشترط استخدام هذا النمط أن يكون الـ lazy component الذي تستورده مُصدَّرًا بوصفه التصدير الافتراضي (`default`).
 
-بما أن شيفرة مكوّنك أصبحت تُحمَّل عند الطلب، فعليك أيضًا تحديد ما يجب عرضه أثناء تحميلها. يمكنك ذلك بلفّ المكوّن الكسول أو أي أب له بحدّ [`<Suspense>`](/reference/react/Suspense):
+بما أن شيفرة الـ component أصبحت تُحمَّل عند الطلب، فعليك أيضًا تحديد ما يجب عرضه أثناء تحميلها. يمكنك ذلك بلفّ الـ lazy component أو أي component أب (parent) له بحدّ [`<Suspense>`](/reference/react/Suspense):
 
 ```js {1,4}
 <Suspense fallback={<Loading />}>
@@ -81,7 +81,7 @@ const MarkdownPreview = lazy(() => import('./MarkdownPreview.js'));
 </Suspense>
 ```
 
-في هذا المثال، لن تُحمَّل شيفرة `MarkdownPreview` إلا عند محاولة تصييره. وإذا لم يكن `MarkdownPreview` قد حُمِّل بعد، فسيظهر `Loading` مكانه. جرّب تحديد مربع الاختيار:
+في هذا المثال، لن تُحمَّل شيفرة `MarkdownPreview` إلا عند محاولة عمل render له. وإذا لم يكن `MarkdownPreview` قد حُمِّل بعد، فسيظهر `Loading` مكانه. جرّب تحديد مربع الاختيار:
 
 <Sandpack>
 
@@ -175,7 +175,7 @@ body {
 
 </Sandpack>
 
-يُحمَّل هذا العرض مع تأخير مصطنع. وفي المرة التالية التي تلغي فيها تحديد المربع ثم تحدده، سيكون `Preview` مخزَّنًا مؤقتًا، فلن تظهر حالة التحميل. ولرؤية حالة التحميل مجددًا، انقر "Reset" في بيئة التجربة.
+يُحمَّل هذا العرض مع تأخير مصطنع. وفي المرة التالية التي تلغي فيها تحديد المربع ثم تحدده، سيكون `Preview` محفوظًا في الـ cache، فلن تظهر حالة (state) التحميل. ولرؤية حالة التحميل مجددًا، انقر "Reset" في الـ sandbox.
 
 [اعرف المزيد عن إدارة حالات التحميل باستخدام Suspense.](/reference/react/Suspense)
 
@@ -183,9 +183,9 @@ body {
 
 ## استكشاف الأخطاء وإصلاحها {/*troubleshooting*/}
 
-### يُعاد ضبط حالة مكوّن `lazy` لديّ بشكل غير متوقع {/*my-lazy-components-state-gets-reset-unexpectedly*/}
+### يُعاد ضبط حالة الـ component الخاص بـ `lazy` لديّ بشكل غير متوقع {/*my-lazy-components-state-gets-reset-unexpectedly*/}
 
-لا تعرّف مكوّنات `lazy` *داخل* مكوّنات أخرى:
+لا تعرّف الـ components الخاصة بـ `lazy` *داخل* components أخرى:
 
 ```js {4-5}
 import { lazy } from 'react';
@@ -197,7 +197,7 @@ function Editor() {
 }
 ```
 
-بدلًا من ذلك، عرّفها دائمًا في المستوى الأعلى من وحدتك:
+بدلًا من ذلك، عرّفها دائمًا في المستوى الأعلى من الـ module:
 
 ```js {3-4}
 import { lazy } from 'react';

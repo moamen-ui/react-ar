@@ -5,13 +5,13 @@ version: experimental
 
 <Experimental>
 
-**`react-devtools-cdt-mcp` تجريبية.** وهي مبنية على [الواجهة البرمجية التجريبية لأدوات المطوّر الخاصة بجهات خارجية](https://developer.chrome.com/blog/devtools-for-agents-3p-tools) في [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp)، وقد تتغير أدواتها ومخرجاتها بين الإصدارات.
+**`react-devtools-cdt-mcp` تجريبية.** وهي مبنية على [الـ API التجريبي لأدوات المطوّر الخاصة بجهات خارجية](https://developer.chrome.com/blog/devtools-for-agents-3p-tools) في [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp)، وقد تتغير أدواتها ومخرجاتها بين الإصدارات.
 
 </Experimental>
 
 <Intro>
 
-تمنح `react-devtools-cdt-mcp` وكلاء البرمجة بالذكاء الاصطناعي النظرة نفسها إلى تطبيقك التي يمنحك إياها React DevTools: شجرة المكوّنات، والخصائص (props)، والخطّافات (Hooks)، والمالكين (owners)، ومواقع الشيفرة المصدرية، وتوقيت التصيير.
+تمنح `react-devtools-cdt-mcp` وكلاء البرمجة بالذكاء الاصطناعي النظرة نفسها إلى تطبيقك التي يمنحك إياها React DevTools: شجرة (tree) الـ components، والـ props، والـ Hooks، والـ owners، ومواقع الشيفرة المصدرية، وتوقيت الـ render.
 
 ```js
 import 'react-devtools-cdt-mcp/register';
@@ -25,13 +25,13 @@ import 'react-devtools-cdt-mcp/register';
 
 ## نظرة عامة {/*overview*/}
 
-يستطيع وكلاء البرمجة الذين يتحكمون في المتصفح عبر [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) النقر والتقاط اللقطات وقراءة DOM، لكن DOM لا يخبرهم أي مكوّن صيّر زرًّا ما، ولا أي حالة يحملها، ولا لماذا كان تفاعل ما بطيئًا.
+يستطيع وكلاء البرمجة الذين يتحكمون في المتصفح عبر [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) النقر والتقاط اللقطات (snapshots) وقراءة DOM، لكن DOM لا يخبرهم أي component عرض زرًّا ما، ولا أي حالة (state) يحملها، ولا لماذا كان تفاعل ما بطيئًا.
 
 `react-devtools-cdt-mcp` مكتبة صغيرة للمتصفح تستورِدها في الصفحة التي تصحّح أخطاءها. وهي تسجّل مجموعة من أدوات React في الصفحة. وعندما يتصل Chrome DevTools MCP بتلك الصفحة، فإنه يكتشف الأدوات تلقائيًا، ويستطيع وكيلك استدعاءها كأي أداة MCP أخرى.
 
 <Note>
 
-`react-devtools-cdt-mcp` **ليست** خادم MCP، ولا توضع في إعدادات عميل MCP لديك. فهي تعمل داخل صفحتك. وخادم MCP الوحيد الذي تُعدّه هو Chrome DevTools MCP.
+`react-devtools-cdt-mcp` **ليست** خادم (server) MCP، ولا توضع في إعدادات عميل (client) MCP لديك. فهي تعمل داخل صفحتك. وخادم MCP الوحيد الذي تُعدّه هو Chrome DevTools MCP.
 
 </Note>
 
@@ -39,7 +39,7 @@ import 'react-devtools-cdt-mcp/register';
 
 ## الإعداد {/*setup*/}
 
-#### ثبّت الحزمة {/*install-the-package*/}
+#### ثبّت الـ package {/*install-the-package*/}
 
 <TerminalBlock>
 
@@ -47,7 +47,7 @@ npm install --save-dev react-devtools-cdt-mcp
 
 </TerminalBlock>
 
-#### استورِدها قبل React {/*import-it-before-react*/}
+#### استورِده قبل React {/*import-it-before-react*/}
 
 استورِد نقطة الدخول `register` في أعلى ملف الدخول لتطبيقك تمامًا، **قبل** أن يستورد أي شيء `react-dom`:
 
@@ -60,11 +60,11 @@ import App from './App';
 createRoot(document.getElementById('root')).render(<App />);
 ```
 
-يجب أن تُحمَّل `react-devtools-cdt-mcp` قبل أن يُحمَّل React. فإذا استوردتها بعد React، فلن ترى الأدوات مكوّناتك.
+يجب أن تُحمَّل `react-devtools-cdt-mcp` قبل أن يُحمَّل React. فإذا استوردتها بعد React، فلن تتمكن الأدوات من رؤية الـ components.
 
 <Pitfall>
 
-تتصل `react-devtools-cdt-mcp` بـ React بالطريقة نفسها التي تتصل بها إضافة React DevTools، وتجعل React يبلّغها عن كل التزام (commit). وهذا يبطئ تطبيقك، لذا ضمّنها في إصدارات التطوير فقط.
+تتصل `react-devtools-cdt-mcp` بـ React بالطريقة نفسها التي تتصل بها إضافة React DevTools، وتجعل React يبلّغها عن كل commit. وهذا يبطئ تطبيقك، لذا ضمّنها في إصدارات التطوير فقط.
 
 </Pitfall>
 
@@ -76,15 +76,15 @@ createRoot(document.getElementById('root')).render(<App />);
 
 ## جرّبها {/*try-it*/}
 
-لا تحتاج إلى وكيل لترى ما تُرجعه الأدوات. تستورد بيئة التجربة أدناه `react-devtools-cdt-mcp/register` تمامًا كما ستفعل في تطبيقك، وتضيف **وحدة تحكم للأدوات** صغيرة أسفل التطبيق. تكتشف هذه الوحدة أدوات React بالطريقة نفسها التي يعتمدها Chrome DevTools MCP، أي بإطلاق الحدث `devtoolstooldiscovery`، وتتيح لك استدعاءها يدويًا.
+لا تحتاج إلى وكيل لترى ما تُرجعه الأدوات. يستورد الـ sandbox أدناه `react-devtools-cdt-mcp/register` تمامًا كما ستفعل في تطبيقك، ويضيف **وحدة تحكم للأدوات** صغيرة أسفل التطبيق. تكتشف هذه الوحدة أدوات React بالطريقة نفسها التي يعتمدها Chrome DevTools MCP، أي بإطلاق الحدث (event) `devtoolstooldiscovery`، وتتيح لك استدعاءها يدويًا.
 
-اختر أداة، وعدّل معاملات JSON، ثم اضغط **Run tool**. إليك جلسة تصحيح أخطاء يمكنك اتباعها وأنت تؤدي دور الوكيل:
+اختر أداة، وعدّل معاملات (parameters) JSON، ثم اضغط **Run tool**. إليك جلسة تصحيح أخطاء يمكنك اتباعها وأنت تؤدي دور الوكيل:
 
-1. **ابحث عن مكوّن.** شغّل `react_find_components` مع `{"name": "Row"}`. لكل نتيجة `uid`، مثل `"r12"`، تقبله الأدوات الأخرى.
-2. **افحصه.** شغّل `react_get_component_by_uid` مع أحد تلك المعرّفات و`"includeHooks": true` لترى خصائصه وخطّافاته.
-3. **ابدأ من الشاشة.** اختر `react_get_component_by_dom_element`، واضغط **Pick element**، ثم انقر منتجًا في القائمة لتحصل على مكوّن المضيف (host component) الذي صيّره.
+1. **ابحث عن component.** شغّل `react_find_components` مع `{"name": "Row"}`. لكل نتيجة `uid`، مثل `"r12"`، تقبله الأدوات الأخرى.
+2. **افحصه.** شغّل `react_get_component_by_uid` مع أحد تلك المعرّفات و`"includeHooks": true` لترى الـ props والـ Hooks الخاصة به.
+3. **ابدأ من الشاشة.** اختر `react_get_component_by_dom_element`، واضغط **Pick element**، ثم انقر منتجًا في القائمة لتحصل على الـ host component الذي عرضه.
 4. **حلّل أداء تفاعل.** شغّل `react_start_profiling`، ثم انقر **Add to cart** في التطبيق، ثم شغّل `react_stop_profiling`.
-5. **اعرف ما صُيّر.** شغّل `react_get_trace_overview`، ثم `react_get_commit_report` للالتزام `0` لترى أي المكوّنات صُيّرت في ذلك الالتزام وكم استغرق كلٌّ منها.
+5. **اعرف ما حدث له render.** شغّل `react_get_trace_overview`، ثم `react_get_commit_report` لـ commit `0` لترى أي الـ components حدث لها render في ذلك الـ commit وكم استغرق كلٌّ منها.
 
 <Sandpack>
 
@@ -325,7 +325,7 @@ ul { padding-left: 20px; max-height: 160px; overflow: auto; }
 
 <Note>
 
-تحلّ وحدة تحكم الأدوات في بيئة التجربة هذه محلّ Chrome DevTools MCP لتتمكن من تجربة الأدوات في هذه الصفحة. أما في تطبيقك أنت، فلا تكتب أيًّا من هذه الشيفرة: يكتشف Chrome DevTools MCP الأدوات، ويقرر وكيلك أيّها يستدعي.
+تحلّ وحدة تحكم الأدوات في هذا الـ sandbox محلّ Chrome DevTools MCP لتتمكن من تجربة الأدوات في هذه الصفحة. أما في تطبيقك أنت، فلا تكتب أيًّا من هذه الشيفرة: يكتشف Chrome DevTools MCP الأدوات، ويقرر وكيلك أيّها يستدعي.
 
 </Note>
 
@@ -337,28 +337,28 @@ ul { padding-left: 20px; max-height: 160px; overflow: auto; }
 
 تسجّل `react-devtools-cdt-mcp` مجموعة أدوات تسمى `react`. يستدعي وكيلك هذه الأدوات عبر Chrome DevTools MCP.
 
-* `react_get_component_tree`: تُرجع لقطة لشجرة المكوّنات.
-* `react_find_components`: تبحث عن المكوّنات بالاسم.
-* `react_get_component_by_uid`: تُرجع خصائص المكوّن وخطّافاته.
-* `react_get_component_by_dom_element`: تُرجع مكوّن React المضيف لعنصر DOM.
-* `react_get_parent_stack`: تُرجع موضع تركيب المكوّن في الشجرة.
-* `react_get_owner_stack`: تُرجع المكوّنات التي أنشأت مكوّنًا ما في JSX الخاص بها.
-* `react_get_owner_stack_trace`: تُرجع مكدّس مالكي المكوّن على هيئة تتبّع للمكدّس (stack trace).
-* `react_get_component_source`: تُرجع موضع تعريف المكوّن.
-* `react_start_profiling`: تبدأ تسجيل توقيت التصيير.
-* `react_stop_profiling`: توقف تسجيل توقيت التصيير.
-* `react_get_trace_overview`: تُرجع ملخصًا لكل الالتزامات في تسجيل ما.
-* `react_get_commit_report`: تُرجع المكوّنات التي صُيّرت في التزام ما وكم استغرق كلٌّ منها.
+* `react_get_component_tree`: تُرجع لقطة (snapshot) لشجرة (tree) الـ components.
+* `react_find_components`: تبحث عن الـ components بالاسم.
+* `react_get_component_by_uid`: تُرجع الـ props والـ Hooks الخاصة بالـ component.
+* `react_get_component_by_dom_element`: تُرجع الـ host component في React لعنصر (element) DOM.
+* `react_get_parent_stack`: تُرجع الموضع الذي عمل React mount للـ component فيه في الشجرة.
+* `react_get_owner_stack`: تُرجع الـ components التي أنشأت component ما في JSX الخاص بها.
+* `react_get_owner_stack_trace`: تُرجع الـ owner stack للـ component على هيئة تتبّع للمكدّس (stack trace).
+* `react_get_component_source`: تُرجع موضع تعريف الـ component.
+* `react_start_profiling`: تبدأ تسجيل توقيت الـ render.
+* `react_stop_profiling`: توقف تسجيل توقيت الـ render.
+* `react_get_trace_overview`: تُرجع ملخصًا لكل الـ commits في تسجيل ما.
+* `react_get_commit_report`: تُرجع الـ components التي حدث لها render في commit ما وكم استغرق كلٌّ منها.
 
-تُعرَّف المكوّنات بمعرّفات (uid) قصيرة وثابتة مثل `"r5"`. يبقى المعرّف نفسه عبر كل الأدوات وعبر إعادات التصيير، لكنه لا يبقى بعد إعادة تحميل الصفحة.
+تُعرَّف الـ components بمعرّفات (uid) قصيرة وثابتة مثل `"r5"`. يبقى المعرّف نفسه عبر كل الأدوات وعبر الـ re-renders، لكنه لا يبقى بعد إعادة تحميل الصفحة.
 
-تُرجع كل أداة كائنًا عاديًا قابلًا للتسلسل. وإذا فشلت أداة، فإنها تُرجع كائنًا يحمل رسالة `error` بدلًا من ذلك.
+تُرجع كل أداة كائنًا (object) عاديًا قابلًا للتسلسل. وإذا فشلت أداة، فإنها تُرجع كائنًا يحمل رسالة `error` بدلًا من ذلك.
 
 ---
 
 ### `register(target?)` {/*register*/}
 
-استدعِ `register` لتثبيت خطّاف React DevTools وتسجيل أدوات React في Chrome DevTools MCP بنفسك، بدلًا من استيراد `react-devtools-cdt-mcp/register`.
+استدعِ `register` لتثبيت الـ hook الخاص بـ React DevTools وتسجيل أدوات React في Chrome DevTools MCP بنفسك، بدلًا من استيراد `react-devtools-cdt-mcp/register`.
 
 ```js
 import { register } from 'react-devtools-cdt-mcp';
@@ -368,18 +368,18 @@ register();
 
 #### المعاملات {/*register-parameters*/}
 
-* **اختياري** `target`: الكائن العام الذي يُثبَّت عليه الخطّاف. الافتراضي هو `globalThis`.
+* **اختياري** `target`: الكائن (object) العام الذي يُثبَّت عليه الـ hook. الافتراضي هو `globalThis`.
 
 #### القيمة المُرجعة {/*register-returns*/}
 
-تُرجع `register` كائنًا له خاصيتان:
+تُرجع `register` كائنًا (object) له خاصيتان (property):
 
-* `facade`: خطّاف React DevTools المثبَّت والحالة التي تقرأ منها الأدوات.
-* `unregister`: دالة توقف تسجيل أدوات React في Chrome DevTools MCP.
+* `facade`: الـ hook الخاص بـ React DevTools المثبَّت والحالة (state) التي تقرأ منها الأدوات.
+* `unregister`: دالة (function) توقف تسجيل أدوات React في Chrome DevTools MCP.
 
 #### محاذير {/*register-caveats*/}
 
-* استدعِ `register` قبل أن يبدأ React بالتهيئة، وإلا فلن يتصل React بالخطّاف.
+* استدعِ `register` قبل أن يبدأ React بالتهيئة، وإلا فلن يتصل React بالـ hook.
 * استدعاء `register` مرة أخرى للـ `target` نفسه يُرجع التسجيل الموجود.
 
 ---
@@ -390,18 +390,18 @@ register();
 
 تأكد من تفعيل [أدوات المطوّر الخاصة بجهات خارجية](https://developer.chrome.com/blog/devtools-for-agents-3p-tools) في إعداد Chrome DevTools MCP لديك. ثم تأكد من أن الصفحة المحددة في Chrome DevTools MCP تستورد `react-devtools-cdt-mcp/register`. تُكتشف الأدوات لكل صفحة على حدة، عند تحميل الصفحة أو تحديدها.
 
-#### شجرة المكوّنات فارغة {/*the-component-tree-is-empty*/}
+#### شجرة الـ components فارغة {/*the-component-tree-is-empty*/}
 
 استُورِدت `react-devtools-cdt-mcp/register` بعد أن بدأ React بالتهيئة. انقل الاستيراد إلى السطر الأول تمامًا من ملف الدخول، قبل أي استيراد يحمّل `react-dom`.
 
 #### تظهر لي رسالة خطأ عن بيئة شبيهة بالمتصفح {/*im-getting-an-error-about-a-browser-like-environment*/}
 
-ترمي `react-devtools-cdt-mcp/register` خطأً إذا استُوردت خارج المتصفح، مثلًا أثناء التصيير على الخادم أو في الاختبارات. استوردها من شيفرة جهة العميل فقط، أو استدعِ `register()` من جذر الحزمة بنفسك في الأماكن التي يكون ذلك آمنًا فيها.
+ترمي `react-devtools-cdt-mcp/register` خطأً إذا استُوردت خارج المتصفح، مثلًا أثناء الـ server rendering أو في الاختبارات. استوردها من شيفرة جهة العميل (client) فقط، أو استدعِ `register()` من جذر الـ package بنفسك في الأماكن التي يكون ذلك آمنًا فيها.
 
-#### مواقع الشيفرة المصدرية ومكدّسات المالكين فارغة {/*source-locations-and-owner-stacks-are-empty*/}
+#### مواقع الشيفرة المصدرية والـ owner stacks فارغة {/*source-locations-and-owner-stacks-are-empty*/}
 
-لا توجد هذه البيانات إلا في إصدارات التطوير من React. تأكد من أنك تشغّل خادم التطوير لتطبيقك لا نسخة الإنتاج.
+لا توجد هذه البيانات إلا في إصدارات التطوير من React. تأكد من أنك تشغّل خادم (server) التطوير لتطبيقك لا نسخة الإنتاج.
 
-#### توقف معرّف (uid) عن العمل {/*a-uid-stopped-working*/}
+#### توقف الـ uid عن العمل {/*a-uid-stopped-working*/}
 
 لا تبقى المعرّفات بعد إعادة تحميل الصفحة. وبعد إعادة التحميل، احصل على معرّفات جديدة باستخدام `react_get_component_tree` أو `react_find_components`.

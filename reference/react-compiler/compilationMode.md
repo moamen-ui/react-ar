@@ -4,7 +4,7 @@ title: compilationMode
 
 <Intro>
 
-يتحكم الخيار `compilationMode` في كيفية اختيار React Compiler للدوال التي سيصرّفها.
+يتحكم الخيار `compilationMode` في كيفية اختيار React Compiler للدوال (function) التي سيصرّفها.
 
 </Intro>
 
@@ -22,7 +22,7 @@ title: compilationMode
 
 ### `compilationMode` {/*compilationmode*/}
 
-يتحكم في الاستراتيجية التي يحدد بها React Compiler الدوال التي سيحسّنها.
+يتحكم في الاستراتيجية التي يحدد بها React Compiler الدوال (function) التي سيحسّنها.
 
 #### النوع {/*type*/}
 
@@ -36,22 +36,22 @@ title: compilationMode
 
 #### الخيارات {/*options*/}
 
-- **`'infer'`** (الافتراضي): يستخدم المصرِّف قواعد استدلال ذكية لتحديد المكوّنات والخطّافات في React:
-  - الدوال الموسومة صراحةً بالتوجيه `"use memo"`
-  - الدوال التي تُسمّى مثل المكوّنات (PascalCase) أو الخطّافات (بالبادئة `use`) وتُنشئ JSX و/أو تستدعي خطّافات أخرى
+- **`'infer'`** (الافتراضي): يستخدم المصرّف (compiler) قواعد استدلال ذكية لتحديد الـ components والـ hooks في React:
+  - الدوال (function) الموسومة صراحةً بالـ directive `"use memo"`
+  - الدوال التي تُسمّى مثل الـ components (PascalCase) أو الـ hooks (بالبادئة `use`) وتُنشئ JSX و/أو تستدعي hooks أخرى
 
-- **`'annotation'`**: يصرّف فقط الدوال الموسومة صراحةً بالتوجيه `"use memo"`. مثالي للتبني التدريجي.
+- **`'annotation'`**: يصرّف فقط الدوال الموسومة صراحةً بالـ directive `"use memo"`. مثالي للتبني التدريجي.
 
-- **`'syntax'`**: يصرّف فقط المكوّنات والخطّافات التي تستخدم صياغة [component](https://flow.org/en/docs/react/component-syntax/) و[hook](https://flow.org/en/docs/react/hook-syntax/) الخاصة بـ Flow.
+- **`'syntax'`**: يصرّف فقط الـ components والـ hooks التي تستخدم صياغة (syntax) [component](https://flow.org/en/docs/react/component-syntax/) و[hook](https://flow.org/en/docs/react/hook-syntax/) الخاصة بـ Flow.
 
 - **`'all'`**: يصرّف جميع الدوال في المستوى الأعلى. لا يُنصح به لأنه قد يصرّف دوالَّ ليست من React.
 
 #### محاذير {/*caveats*/}
 
-- يتطلب الوضع `'infer'` أن تتبع الدوال اصطلاحات التسمية في React حتى يمكن اكتشافها
+- يتطلب الوضع `'infer'` أن تتبع الدوال (function) اصطلاحات التسمية في React حتى يمكن اكتشافها
 - قد يضر استخدام الوضع `'all'` بالأداء لأنه يصرّف الدوال المساعدة
 - يتطلب الوضع `'syntax'` استخدام Flow ولا يعمل مع TypeScript
-- بغض النظر عن الوضع، تُتجاهل دائمًا الدوال التي تحمل التوجيه `"use no memo"`
+- بغض النظر عن الوضع، تُتجاهل دائمًا الدوال التي تحمل الـ directive `"use no memo"`
 
 ---
 
@@ -67,7 +67,7 @@ title: compilationMode
 }
 ```
 
-مع هذا الوضع، ستُصرَّف هذه الدوال:
+مع هذا الوضع، ستُصرَّف هذه الدوال (function):
 
 ```js
 // ✅ Compiled: Named like a component + returns JSX
@@ -95,7 +95,7 @@ function calculateTotal(items) {
 
 ### التبني التدريجي مع وضع annotation {/*incremental-adoption*/}
 
-للانتقال التدريجي، استخدم الوضع `'annotation'` لتصريف الدوال الموسومة فقط:
+للـ migration التدريجي، استخدم الوضع `'annotation'` لتصريف الدوال (function) الموسومة فقط:
 
 ```js
 {
@@ -134,7 +134,7 @@ function NormalComponent(props) {
 }
 ```
 
-ثم استخدم صياغة component في Flow:
+ثم استخدم صياغة (syntax) الـ component في Flow:
 
 ```js
 // Compiled: Flow component syntax
@@ -156,7 +156,7 @@ function helper(data) {
 
 ### استثناء دوال محددة {/*opting-out*/}
 
-بغض النظر عن وضع التصريف، استخدم `"use no memo"` لتخطي تصريف دالة:
+بغض النظر عن وضع التصريف، استخدم `"use no memo"` لتخطي تصريف دالة (function):
 
 ```js
 function ComponentWithSideEffects() {
@@ -173,9 +173,9 @@ function ComponentWithSideEffects() {
 
 ## استكشاف الأخطاء وإصلاحها {/*troubleshooting*/}
 
-### المكوّن لا يُصرَّف في وضع infer {/*component-not-compiled-infer*/}
+### الـ component لا يُصرَّف في وضع infer {/*component-not-compiled-infer*/}
 
-في الوضع `'infer'`، تأكد من أن مكوّنك يتبع اصطلاحات React:
+في الوضع `'infer'`، تأكد من أن الـ component يتبع اصطلاحات React:
 
 ```js
 // ❌ Won't be compiled: lowercase name

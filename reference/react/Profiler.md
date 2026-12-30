@@ -4,7 +4,7 @@ title: <Profiler>
 
 <Intro>
 
-يتيح لك `<Profiler>` قياس أداء تصيير شجرة React برمجيًا.
+يتيح لك `<Profiler>` قياس أداء الـ render لشجرة (tree) React برمجيًا.
 
 ```js
 <Profiler id="App" onRender={onRender}>
@@ -22,7 +22,7 @@ title: <Profiler>
 
 ### `<Profiler>` {/*profiler*/}
 
-غلّف شجرة مكوّنات داخل `<Profiler>` لقياس أداء تصييرها.
+غلّف شجرة (tree) من الـ components داخل `<Profiler>` لقياس أداء الـ render الخاص بها.
 
 ```js
 <Profiler id="App" onRender={onRender}>
@@ -30,10 +30,10 @@ title: <Profiler>
 </Profiler>
 ```
 
-#### الخصائص {/*props*/}
+#### الـ props {/*props*/}
 
-* `id`: سلسلة نصية تحدد الجزء من واجهة المستخدم الذي تقيس أداءه.
-* `onRender`: [دالة الاستدعاء `onRender`](#onrender-callback) التي يستدعيها React في كل مرة تتحدّث فيها المكوّنات داخل الشجرة المقيسة. وتستقبل معلومات عمّا صُيّر وعن الوقت الذي استغرقه.
+* `id`: سلسلة نصية (string) تحدد الجزء من واجهة المستخدم الذي تقيس أداءه.
+* `onRender`: [الـ callback `onRender`](#onrender-callback) الذي يستدعيه React في كل مرة تتحدّث فيها الـ components داخل الشجرة (tree) المقيسة. ويستقبل معلومات عمّا عمل له React render وعن الوقت الذي استغرقه.
 
 #### محاذير {/*caveats*/}
 
@@ -41,9 +41,9 @@ title: <Profiler>
 
 ---
 
-### دالة الاستدعاء `onRender` {/*onrender-callback*/}
+### الـ callback `onRender` {/*onrender-callback*/}
 
-يستدعي React دالة الاستدعاء `onRender` الخاصة بك ويمرر إليها معلومات عمّا صُيّر.
+يستدعي React الـ callback `onRender` ويمرر إليه معلومات عمّا عمل له render.
 
 ```js
 function onRender(id, phase, actualDuration, baseDuration, startTime, commitTime) {
@@ -53,20 +53,20 @@ function onRender(id, phase, actualDuration, baseDuration, startTime, commitTime
 
 #### المعاملات {/*onrender-parameters*/}
 
-* `id`: السلسلة النصية للخاصية `id` الخاصة بشجرة `<Profiler>` التي حدث لها الالتزام (commit) للتو. يتيح لك ذلك معرفة أي جزء من الشجرة حدث له الالتزام إذا كنت تستخدم عدة مكوّنات Profiler.
-* `phase`: إما `"mount"` أو `"update"` أو `"nested-update"`. يتيح لك ذلك معرفة ما إذا كانت الشجرة قد رُكّبت للتو لأول مرة، أم أُعيد تصييرها بسبب تغيّر في الخصائص (props) أو الحالة أو الخطّافات.
-* `actualDuration`: عدد الميلي ثانية التي استُغرقت في تصيير `<Profiler>` وكل ما تحته في الشجرة للتحديث الحالي. يدل ذلك على مدى استفادة الشجرة الفرعية من حفظ النتائج (memoization) (مثل [`memo`](/reference/react/memo) و[`useMemo`](/reference/react/useMemo)). والمثالي أن تنخفض هذه القيمة انخفاضًا كبيرًا بعد التركيب الأول، لأن كثيرًا من المكوّنات التي تحته لن تحتاج إلى إعادة التصيير إلا إذا تغيّرت خصائصها.
-* `baseDuration`: عدد الميلي ثانية التي تقدّر الوقت اللازم لإعادة تصيير شجرة `<Profiler>` الفرعية كاملةً دون أي تحسينات. تُحسب بجمع أحدث مدد التصيير لكل مكوّن في الشجرة. وتقدّر هذه القيمة كلفة التصيير في أسوأ الحالات (مثل التركيب الأول أو شجرة بلا حفظ للنتائج). قارن `actualDuration` بها لمعرفة ما إذا كان حفظ النتائج يعمل.
-* `startTime`: طابع زمني رقمي لوقت بدء React تصيير التحديث الحالي.
-* `commitTime`: طابع زمني رقمي لوقت التزام React بالتحديث الحالي. تُشارَك هذه القيمة بين جميع مكوّنات Profiler في الالتزام نفسه، مما يتيح تجميعها إذا رغبت.
+* `id`: السلسلة النصية (string) الموجودة في الـ prop `id` لشجرة (tree) `<Profiler>` التي عمل لها React commit للتو. يتيح لك ذلك معرفة أي جزء من الشجرة عمل له commit إذا كنت تستخدم عدة Profilers.
+* `phase`: إما `"mount"` أو `"update"` أو `"nested-update"`. يتيح لك ذلك معرفة ما إذا كان React قد عمل mount للشجرة للتو لأول مرة، أم عمل لها re-render بسبب تغيّر في الـ props أو الحالة (state) أو الـ Hooks.
+* `actualDuration`: عدد الميلي ثانية التي استُغرقت في عمل render لـ `<Profiler>` وكل ما تحته في الشجرة للتحديث الحالي. يدل ذلك على مدى استفادة الشجرة الفرعية من الـ memoization (مثل [`memo`](/reference/react/memo) و[`useMemo`](/reference/react/useMemo)). والمثالي أن تنخفض هذه القيمة انخفاضًا كبيرًا بعد الـ mount الأول، لأن كثيرًا من الـ components التي تحته لن تحتاج إلى re-render إلا إذا تغيّرت الـ props الخاصة بها.
+* `baseDuration`: عدد الميلي ثانية التي تقدّر الوقت اللازم لعمل re-render لشجرة `<Profiler>` الفرعية كاملةً دون أي تحسينات. تُحسب بجمع أحدث مدد الـ render لكل component في الشجرة. وتقدّر هذه القيمة كلفة الـ render في أسوأ الحالات (مثل الـ mount الأول أو شجرة بلا memoization). قارن `actualDuration` بها لمعرفة ما إذا كان الـ memoization يعمل.
+* `startTime`: طابع زمني رقمي لوقت بدء React عمل render للتحديث الحالي.
+* `commitTime`: طابع زمني رقمي لوقت عمل React commit للتحديث الحالي. تُشارَك هذه القيمة بين جميع الـ Profilers في الـ commit نفسه، مما يتيح تجميعها إذا رغبت.
 
 ---
 
 ## الاستخدام {/*usage*/}
 
-### قياس أداء التصيير برمجيًا {/*measuring-rendering-performance-programmatically*/}
+### قياس أداء الـ render برمجيًا {/*measuring-rendering-performance-programmatically*/}
 
-غلّف شجرة React بالمكوّن `<Profiler>` لقياس أداء تصييرها.
+غلّف شجرة (tree) React بالـ component `<Profiler>` لقياس أداء الـ render الخاص بها.
 
 ```js {2,4}
 <App>
@@ -77,7 +77,7 @@ function onRender(id, phase, actualDuration, baseDuration, startTime, commitTime
 </App>
 ```
 
-يتطلب خاصيتين: `id` (سلسلة نصية) ودالة الاستدعاء `onRender` (دالة) التي يستدعيها React كلما حدث "التزام" (commit) بتحديث لمكوّن داخل الشجرة.
+يتطلب اثنين من الـ props: الـ prop `id` وهو سلسلة نصية (string)، والـ callback `onRender` وهو دالة (function) يستدعيها React كلما عمل commit لتحديث في component داخل الشجرة.
 
 <Pitfall>
 
@@ -89,8 +89,8 @@ function onRender(id, phase, actualDuration, baseDuration, startTime, commitTime
 
 يتيح لك `<Profiler>` جمع القياسات برمجيًا. وإذا كنت تبحث عن أداة قياس تفاعلية، فجرّب تبويب Profiler في [React Developer Tools](/learn/react-developer-tools). فهو يوفر وظائف مشابهة على هيئة إضافة للمتصفح.
 
-وستُوسَم المكوّنات المغلّفة بـ `<Profiler>` أيضًا في [مسارات المكوّنات (Component tracks)](/reference/dev-tools/react-performance-tracks#components) ضمن مسارات أداء React (React Performance tracks) حتى في نسخ القياس.
-وفي نسخ التطوير، تُوسَم جميع المكوّنات في مسار Components سواء غُلّفت بـ `<Profiler>` أم لا.
+وستُوسَم الـ components المغلّفة بـ `<Profiler>` أيضًا في [مسارات الـ components (Component tracks)](/reference/dev-tools/react-performance-tracks#components) ضمن مسارات أداء React (React Performance tracks) حتى في نسخ القياس.
+وفي نسخ التطوير، تُوسَم جميع الـ components في مسار Components سواء غُلّفت بـ `<Profiler>` أم لا.
 
 </Note>
 
@@ -98,7 +98,7 @@ function onRender(id, phase, actualDuration, baseDuration, startTime, commitTime
 
 ### قياس أجزاء مختلفة من التطبيق {/*measuring-different-parts-of-the-application*/}
 
-يمكنك استخدام عدة مكوّنات `<Profiler>` لقياس أجزاء مختلفة من تطبيقك:
+يمكنك استخدام عدة components من `<Profiler>` لقياس أجزاء مختلفة من تطبيقك:
 
 ```js {5,7}
 <App>
@@ -111,7 +111,7 @@ function onRender(id, phase, actualDuration, baseDuration, startTime, commitTime
 </App>
 ```
 
-ويمكنك أيضًا تضمين مكوّنات `<Profiler>` بعضها داخل بعض:
+ويمكنك أيضًا تضمين components من `<Profiler>` بعضها داخل بعض:
 
 ```js {5,7,9,12}
 <App>
@@ -129,6 +129,6 @@ function onRender(id, phase, actualDuration, baseDuration, startTime, commitTime
 </App>
 ```
 
-مع أن `<Profiler>` مكوّن خفيف، فينبغي استخدامه عند الضرورة فقط. فكل استخدام يضيف بعض الكلفة على المعالج والذاكرة في التطبيق.
+مع أن `<Profiler>` component خفيف، فينبغي استخدامه عند الضرورة فقط. فكل استخدام يضيف بعض الكلفة على المعالج والذاكرة في التطبيق.
 
 ---

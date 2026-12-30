@@ -4,7 +4,7 @@ title: isValidElement
 
 <Intro>
 
-تتحقق `isValidElement` مما إذا كانت القيمة عنصر React.
+تتحقق `isValidElement` مما إذا كانت القيمة عنصر (element) React.
 
 ```js
 const isElement = isValidElement(value)
@@ -20,7 +20,7 @@ const isElement = isValidElement(value)
 
 ### `isValidElement(value)` {/*isvalidelement*/}
 
-استدعِ `isValidElement(value)` للتحقق مما إذا كانت `value` عنصر React.
+استدعِ `isValidElement(value)` للتحقق مما إذا كانت `value` عنصر (element) React.
 
 ```js
 import { isValidElement, createElement } from 'react';
@@ -39,15 +39,15 @@ console.log(isValidElement({ age: 42 })); // false
 
 #### المعاملات {/*parameters*/}
 
-* `value`: القيمة `value` التي تريد التحقق منها. يمكن أن تكون قيمة من أي نوع.
+* `value`: القيمة `value` التي تريد التحقق منها. يمكن أن تكون قيمة من أي نوع (type).
 
 #### القيمة المُرجعة {/*returns*/}
 
-تُرجع `isValidElement` القيمة `true` إذا كانت `value` عنصر React، وتُرجع `false` فيما عدا ذلك.
+تُرجع `isValidElement` القيمة `true` إذا كانت `value` عنصر (element) React، وتُرجع `false` فيما عدا ذلك.
 
 #### محاذير {/*caveats*/}
 
-* **لا يُعدّ من عناصر React إلا [وسوم JSX](/learn/writing-markup-with-jsx) والكائنات التي تُرجعها [`createElement`](/reference/react/createElement).** فمثلًا، رغم أن رقمًا مثل `42` *عقدة* React صالحة (ويمكن إرجاعه من مكوّن)، فإنه ليس عنصر React صالحًا. كما أن المصفوفات والبوابات (portals) المنشأة عبر [`createPortal`](/reference/react-dom/createPortal) *لا* تُعدّ عناصر React أيضًا.
+* **لا يُعدّ من عناصر (element) React إلا [وسوم JSX](/learn/writing-markup-with-jsx) والكائنات (object) التي تُرجعها [`createElement`](/reference/react/createElement).** فمثلًا، رغم أن رقمًا مثل `42` *عقدة (node)* React صالحة (ويمكن إرجاعه من الـ component)، فإنه ليس عنصر React صالحًا. كما أن المصفوفات (array) والـ portals المنشأة عبر [`createPortal`](/reference/react-dom/createPortal) *لا* تُعدّ عناصر React أيضًا.
 
 ---
 
@@ -55,7 +55,7 @@ console.log(isValidElement({ age: 42 })); // false
 
 ### التحقق مما إذا كان شيء ما عنصر React {/*checking-if-something-is-a-react-element*/}
 
-استدعِ `isValidElement` للتحقق مما إذا كانت قيمة ما *عنصر React.*
+استدعِ `isValidElement` للتحقق مما إذا كانت قيمة ما *عنصر (element) React.*
 
 عناصر React هي:
 
@@ -76,7 +76,7 @@ console.log(isValidElement(createElement('p'))); // true
 console.log(isValidElement(createElement(MyComponent))); // true
 ```
 
-أما أي قيم أخرى، مثل السلاسل النصية أو الأرقام أو أي كائنات ومصفوفات أخرى، فليست عناصر React.
+أما أي قيم أخرى، مثل السلاسل النصية (string) أو الأرقام أو أي كائنات (object) ومصفوفات (array) أخرى، فليست عناصر React.
 
 وبالنسبة إليها، تُرجع `isValidElement` القيمة `false`:
 
@@ -90,7 +90,7 @@ console.log(isValidElement([<div />, <div />])); // false
 console.log(isValidElement(MyComponent)); // false
 ```
 
-نادرًا جدًا ما تحتاج إلى `isValidElement`. وتفيد غالبًا عندما تستدعي واجهة برمجية أخرى تقبل العناصر *فقط* (مثل [`cloneElement`](/reference/react/cloneElement)) وتريد تجنّب الخطأ حين لا يكون الوسيط الذي تمرّره عنصر React.
+نادرًا جدًا ما تحتاج إلى `isValidElement`. وتفيد غالبًا عندما تستدعي API آخر يقبل العناصر *فقط* (مثل [`cloneElement`](/reference/react/cloneElement)) وتريد تجنّب الخطأ حين لا يكون الوسيط (argument) الذي تمرّره عنصر React.
 
 وما لم يكن لديك سبب محدد جدًا لإضافة التحقق بـ `isValidElement`، فالأرجح أنك لا تحتاج إليه.
 
@@ -98,7 +98,7 @@ console.log(isValidElement(MyComponent)); // false
 
 #### عناصر React مقابل عُقد React {/*react-elements-vs-react-nodes*/}
 
-عند كتابة مكوّن، يمكنك أن تُرجع منه أي نوع من *عُقد React*:
+عند كتابة component، يمكنك أن تُرجع منه أي نوع من *عُقد (node) React*:
 
 ```js
 function MyComponent() {
@@ -108,14 +108,14 @@ function MyComponent() {
 
 يمكن أن تكون عقدة React:
 
-- عنصر React منشأ مثل `<div />` أو `createElement('div')`
-- بوابة (portal) منشأة عبر [`createPortal`](/reference/react-dom/createPortal)
-- سلسلة نصية
+- عنصر (element) React منشأ مثل `<div />` أو `createElement('div')`
+- portal منشأ عبر [`createPortal`](/reference/react-dom/createPortal)
+- سلسلة نصية (string)
 - رقم
 - `true` أو `false` أو `null` أو `undefined` (ولا تُعرض)
-- مصفوفة من عُقد React أخرى
+- مصفوفة (array) من عُقد React أخرى
 
-**لاحظ أن `isValidElement` تتحقق مما إذا كان الوسيط *عنصر React،* لا مما إذا كان عقدة React.** فمثلًا، `42` ليس عنصر React صالحًا، لكنه عقدة React صالحة تمامًا:
+**لاحظ أن `isValidElement` تتحقق مما إذا كان الوسيط (argument) *عنصر React،* لا مما إذا كان عقدة React.** فمثلًا، `42` ليس عنصر React صالحًا، لكنه عقدة React صالحة تمامًا:
 
 ```js
 function MyComponent() {
@@ -123,6 +123,6 @@ function MyComponent() {
 }
 ```
 
-ولهذا لا ينبغي استخدام `isValidElement` للتحقق مما إذا كان شيء ما قابلًا للتصيير.
+ولهذا لا ينبغي استخدام `isValidElement` للتحقق مما إذا كان من الممكن عمل render لشيء ما.
 
 </DeepDive>
