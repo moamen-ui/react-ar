@@ -377,7 +377,7 @@
         s.src = 'https://app.pinsay.dev/widget.js'
         document.body.appendChild(s)
         var w = document.createElement('pinsay-feedback')
-        w.setAttribute('project', 'taareeb')
+        w.setAttribute('project', 'react-ar')
         w.setAttribute('server', 'https://app.pinsay.dev')
         document.body.appendChild(w)
       } catch (e) {}
